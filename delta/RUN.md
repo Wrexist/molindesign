@@ -36,7 +36,7 @@ Run `git fetch origin`. Work on your session's branch, starting from main plus t
    - Format: 25–40 s, 1080x1920, a hook anyone gets in 3 s.
    - Title and screen: GTA or GTA 6 in the title and on screen early.
    - Visuals: dense, more-graphical frames with one hero object per beat and type at least 36 px.
-   - Voice: Ming US_James, no music.
+   - Voice: the same voice and delivery as Tech, explained (Isac 2026-11-28: "the voice in the explained channel is so much better, use it for all GTA content"): Ming US_James seed 7, global `speed` 1.0, no per-line `speed` above 1.0, `fit` no tighter than min 0.9 (or none). Copy the voice block from the newest factory film (film/stolendevice/vo/script.json). If a Short runs long, cut words, never speed the voice up. No music.
    - Facts: every fact sourced in BRIEF.md, and rumors labeled.
    - Build: `factory/make.sh gta-<slug>` with WORKERS=2.
    - Jury: a fresh jury must give 7.0+ and Truth 8.5+ within 2 rounds. Apply its fixes even on a pass. If it fails, hold the film and try one simpler idea.
