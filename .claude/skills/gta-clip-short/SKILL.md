@@ -31,7 +31,7 @@ Matching is on account ids, never display names: a fan account can be called "GT
 
 ### 2. Pick the story, then the shots
 - Write the idea before the shots: one hook a stranger gets in 3 s, a point the clip proves, our own graphics for the context. A topic from `delta/backlog.csv` with "trailer" in its notes is a good start.
-- `video-researcher` writes `film/gta-<slug>/BRIEF.md` and `vo/script.json` as usual (25–40 s, "GTA 6" in the first second, every fact sourced, guesses labeled THEORY). Transcribe the trailer line you quote with faster-whisper (`~/.venv-ming/bin/python`) rather than trusting articles.
+- `video-researcher` writes `film/gta-<slug>/BRIEF.md` and `vo/script.json` as usual (25–40 s, "GTA 6" in the first second, every fact sourced, guesses labeled THEORY). Voice = the Tech, explained delivery (Isac 2026-11-28): Ming US_James seed 7, `speed` 1.0, no line faster than 1.0, `fit` min ≥ 0.9; cut words instead of speeding up. Transcribe the trailer line you quote with faster-whisper (`~/.venv-ming/bin/python`) rather than trusting articles.
 - Pick 1–3 shots from the contact sheets and `provenance.json` `shots` (hard cuts). Each cut 1.5–3 s; plan where it sits in the voice.
 
 ### 3. Cut the clips (1 min)
