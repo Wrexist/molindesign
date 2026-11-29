@@ -1,0 +1,2 @@
+/home/user/molindesign/film/waterproof/out/waterproof-vo.mp4: 37.3 s, 0 hard cuts (0.0/10 s), motion 0-1 s 0.487, 0-3 s 0.544, median 0.187, still frames 20.7 %
+OK    no frozen stretches, opening moves

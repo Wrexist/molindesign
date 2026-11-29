@@ -398,6 +398,26 @@ Read 2026-11-04 05:50 UTC; Nov 6–11 rows added 2026-11-11 05:50 UTC. YT = YouT
 - Wow: the 5G status tile (the film's thread since frame 0) rides the coral chart line from SLOW through the crossing to FAST.
 - Tooling: the container restarted mid-fix and the resumed director was lost. A fresh director told "some fixes may be half-applied, read film.js first" picked it up cleanly. Save fix lists to a file so they survive.
 
+### stolendevice (#43), jury r1 7.4 / Truth 8.5 (post) → r2 7.7 / Truth 9.0, all r1 fixes and r2 polish applied — handed to the PC for Nov 29 13:00 ET
+- Two hit meters disagreed by 3 dB (our rmsgate −18.3 vs the jury's −21.3). Use one meter: 50 ms rectangular RMS stepped 5 ms, hit = loudest window starting between t−0.01 and t1, voice = median mix RMS where voice-only is within 25 dB of its peak (scratchpad r1/jmeter.py). Calibrate duck.smr_db on each film's first mix; 27.4 (publicwifi) and 58 (stolendevice first try) both missed.
+- A feature film's twist line can't be absolute: "But not with Stolen Device Protection on." needed AWAY FROM FAMILIAR LOCATIONS · APPLE on the word "on".
+- Small hedges count only if readable: MIGHT BE ON BY DEFAULT at 22 px inside a settings row cost Truth; as its own 44 px chip it passed.
+- A RE-CREATED tag on a quote card makes the quote look invented; tag the re-created UI, not the quote.
+- The poster line must keep the scope ("Away from home or work, they still need your face"); "it takes an hour" read as if the thief just waits.
+- Mirror a prop: the key that turns the locks at 9.5 s is refused at 17.6 s. The jury called that the film's own idea; give such a beat 1.15× scale and a held frame.
+
+### publicwifi (#42), jury r1 6.75 / Truth 8.0 → r2 7.4 / Truth 8.5 (post), r2 polish applied — PC offline Nov 25–28; re-handed Nov 28 for 13:00 ET
+- A spot-the-fake test must show the real one first and the fake second, matching the pinned answer; r1 showed them the other way and Clarity fell to 6.5.
+- Fake addresses: reserved .example names only (lumenbank.com is a real domain). One MADE-UP ADDRESSES tag centred under both cards, not under one (that hints the answer).
+- The SFX gain nodes in osc()/band() started at 1, giving a one-sample full-scale click that set the whole SFX normalization. Start gains at 0 in every film built on this engine.
+- `make.sh mix` reuses out/mix.wav: after any SFX change run `node render.mjs audio` first.
+- A source blocked to curl (consumer.ftc.gov) goes to the PC as a STEP 0 browser check inside the scheduling hand-off, with a STOP rule if wording or date differ.
+- A ≠ in a chip (SEALED ≠ HONEST) must be drawn on the chip's first frame; 20 frames without it read as a claim (repeat of whatif-password, math).
+
+### findableoff (#41), jury r1 7.0 / Truth 8.0 → r2 7.4 / Truth 8.5 (post) — scheduled Nov 25 13:00 ET (CKhIhY0bs5Y)
+- The scope chip (FIND MY NETWORK ON) must be at least 44 px and fully readable by 0.8 s; hero props at least 160 px; no navy text on navy.
+- The comment-pin check-in fired while the PC was off for three days. Fold pending pins into the next PC hand-off instead of a separate run.
+
 ### rice (#40), jury r1 7.0 / Truth 8.5 → r2 7.5 / Truth 9.0 (post), all 6 r2 polish items applied — scheduled Nov 24 13:00 ET (SPcupM4VnXI)
 - The PC can be off for a whole day. The Nov 23 slots passed while it was offline (checked 08:15, 11:00 and 15:00 UTC); the film went out the next day once Isac switched it on. Hand off as early as possible in the run, re-run repost.py check for the new day, and stop retrying after two misses: tell Isac once that the PC needs to be on.
 - Keep the source's modal verb: Apple says rice "could" damage it and never says rice doesn't dry a phone. "Could" stayed in the voice, the clipping and the title ("Rice Could Damage Your iPhone, Apple Says").

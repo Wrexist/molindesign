@@ -1,0 +1,121 @@
+{
+  "about": "Is your iPhone waterproof. Factory #44, backlog row 48, slug waterproof. One hard idea: Apple's 'About splash, water, and dust resistance of iPhone 7 and later' (support.apple.com/en-us/108039, Published Date: October 28, 2026) calls iPhone 'splash, water, and dust resistant', 'tested under controlled laboratory conditions'; most current models are rated IP68 at a 'maximum depth of 6 meters up to 30 minutes' (about 20 feet), some older ones IP67 at 1 meter (about 3 feet); yet the same page says to avoid 'Swimming or bathing with your iPhone' and 'pressurized water or high velocity water, such as when showering', says resistance is 'not permanent' and 'might decrease as a result of normal wear', and says 'Liquid damage is not covered under warranty, but you might have rights under consumer law' (Apple US One-Year Limited Warranty, exclusion (d) 'liquid contact'). Check: your model's rating on the same page. Sources read 2026-11-29, see BRIEF.md.",
+  "engine": "ming",
+  "ming": {
+    "voice": "US_James",
+    "seed": 7
+  },
+  "lang": "en-us",
+  "speed": 1,
+  "pace": {
+    "max": 3.5
+  },
+  "names": [
+    "iPhone",
+    "Apple"
+  ],
+  "pronounce": {},
+  "chain": {
+    "room": 0.25
+  },
+  "duck": {
+    "db": -6,
+    "score_db": 0,
+    "smr_db": 26.1
+  },
+  "dur": 37.3,
+  "tail": 0.29,
+  "lines": [
+    {
+      "id": "hook",
+      "text": "Your iPhone isn't waterproof.",
+      "pause": 0.5,
+      "at": 0.2,
+      "tail_fade": 0.15
+    },
+    {
+      "id": "rated",
+      "text": "But most newer ones are rated to about 20 feet.",
+      "pause": 0.3,
+      "at": 2.31,
+      "tail_fade": 0.3,
+      "say": "But most newer ones are rated to about twenty feet."
+    },
+    {
+      "id": "ask",
+      "text": "So can you swim with it?",
+      "pause": 0.4,
+      "at": 5.33,
+      "tail_fade": 0.3
+    },
+    {
+      "id": "avoid",
+      "text": "Apple says avoid it. Even showers.",
+      "pause": 0.95,
+      "at": 7.33,
+      "tail_fade": 0.3
+    },
+    {
+      "id": "spray",
+      "text": "To Apple, a shower is high-velocity water.",
+      "pause": 0.3,
+      "at": 10.53,
+      "tail_fade": 0.15
+    },
+    {
+      "id": "lab",
+      "text": "That 20-foot rating? Up to 30 minutes, in a controlled lab.",
+      "pause": 0.4,
+      "at": 13.82,
+      "tail_fade": 0.15,
+      "say": "That twenty-foot rating? Up to thirty minutes, in a controlled lab."
+    },
+    {
+      "id": "pool",
+      "text": "Your pool is not a controlled lab.",
+      "pause": 0.5,
+      "at": 17.91,
+      "tail_fade": 0.15
+    },
+    {
+      "id": "wear",
+      "text": "Resistance isn't permanent, either. It might decrease with normal wear.",
+      "pause": 0.3,
+      "at": 20.45,
+      "tail_fade": 0.15
+    },
+    {
+      "id": "warranty",
+      "text": "And Apple's one-year warranty doesn't cover liquid damage.",
+      "pause": 0.9,
+      "at": 24.87,
+      "tail_fade": 0.15,
+      "take": 1
+    },
+    {
+      "id": "check",
+      "text": "Check your model's rating on Apple's page.",
+      "pause": 0.3,
+      "at": 28.77
+    },
+    {
+      "id": "older",
+      "text": "Some older ones are rated for about 3 feet.",
+      "pause": 0.4,
+      "at": 31.31,
+      "tail_fade": 0.3,
+      "say": "Some older ones are rated for about three feet."
+    },
+    {
+      "id": "end",
+      "text": "It's water resistant. Would you still swim with yours?",
+      "pause": 0,
+      "at": 34.3,
+      "tail_fade": 0.3
+    }
+  ],
+  "fit": {
+    "min": 0.85,
+    "max": 1.1
+  }
+}
