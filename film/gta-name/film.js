@@ -404,24 +404,43 @@
   }
   function camMoving(t) { return (T.CAM || []).some(function (k) { return t > k[0] - .01 && t < k[0] + k[5] + .01; }); }
   /* the desk (screen space): green steel streaks that slide as the camera travels, the lamp pool */
+  var WSCAN = false;
   function desk(g, t, dim, c) {
+    if (WSCAN) { g.fillStyle = BG; g.fillRect(0, 0, W, H); return; }
     var gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, shade(DESK2, dim)); gr.addColorStop(.5, shade(DESK, dim)); gr.addColorStop(1, shade('#10201d', dim));
     g.fillStyle = gr; g.fillRect(0, 0, W, H);
     var dy = (c.fy - 1040) * c.s * .35;
     g.save(); var r = mulberry(17); g.strokeStyle = 'rgba(255,255,255,.03)'; g.lineWidth = 2; for (var i = 0; i < 90; i++) { var y = ((r() * H - dy) % H + H) % H, s0 = (r() - .5) * 20; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y + s0); g.stroke(); } g.restore();
-    var lx = 360 + 50 * osc(t, 2, 1), lg = g.createRadialGradient(lx, 760, 80, lx, 760, 900); lg.addColorStop(0, 'rgba(255,214,140,' + (.32 * dim).toFixed(3) + ')'); lg.addColorStop(1, 'rgba(255,214,140,0)'); g.fillStyle = lg; g.fillRect(0, 0, W, H);
+    var lx = 360 + 50 * osc(t, 2, 1), lg = g.createRadialGradient(lx, 560, 60, lx, 560, 820); lg.addColorStop(0, 'rgba(255,214,140,' + (.44 * dim).toFixed(3) + ')'); lg.addColorStop(1, 'rgba(255,214,140,0)'); g.fillStyle = lg; g.fillRect(0, 0, W, H);
     g.save(); g.globalAlpha = .45; g.fillStyle = g.createPattern(GRAIN, 'repeat'); g.fillRect(0, 0, W, H); g.restore();
+    /* the desk's leather blotter further down: seen as the camera travels to the paperwork */
+    var by = c.sy + (DESKY - 330 - c.fy) * c.s, bh = 1180 * c.s;
+    if (by < H && by + bh > 0) { g.save(); rr(g, 510 - 410 * c.s, by, 820 * c.s, bh, 18); g.fillStyle = shade('#3a2416', dim); g.fill(); g.strokeStyle = 'rgba(255,226,170,' + (.22 * dim).toFixed(3) + ')'; g.lineWidth = 4; g.stroke();
+      g.fillStyle = shade('#2a1a10', dim); g.fillRect(510 - 410 * c.s, by, 820 * c.s, 34 * c.s); g.fillRect(510 - 410 * c.s, by + bh - 34 * c.s, 820 * c.s, 34 * c.s); g.restore(); }
   }
   function world(g, t) {
     var dim = 1 - .25 * bump2(t, T.dip0, T.dip1), c = camAt(t);
     desk(g, t, dim, c);
+    plateLayer(g, t);
     var nr = NOREC; NOREC = nr || camMoving(t);
+    /* the set never leaves the x 90-930 rail: a push clips it there, and the cut edge falls into a soft shadow */
+    g.save(); g.beginPath(); g.rect(BX0, -10, BX1 - BX0, H + 20); g.clip();
     g.save(); g.translate(510, c.sy); g.scale(c.s, c.s); g.translate(-c.fx, -c.fy);
     var cx = drawSheets(g, t, dim);
     typewriter(g, t, cx, dim);
     if (c.fy > 1250) { g.save(); g.translate(0, DESKY - 1040); paperwork(g, t); g.restore(); }
     g.restore();
+    if (c.s > 1.005 || c.fy > 1250) { var fe = clamp((c.s - 1) / .06, 0, 1); if (c.fy > 1250) fe = 1;
+      [[BX0, BX0 + 46], [BX1, BX1 - 46]].forEach(function (e) { var gr = g.createLinearGradient(e[0], 0, e[1], 0); gr.addColorStop(0, 'rgba(6,14,12,' + (.85 * fe).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(6,14,12,0)'); g.fillStyle = gr; g.fillRect(Math.min(e[0], e[1]), 0, 46, H); }); }
+    g.restore();
     NOREC = nr;
+  }
+  /* GTA 6 beat: Rockstar's own GTA 6 footage as a dimmed full-bleed plate behind the desk set (SAFE-EDIT rule 11) */
+  function plateLayer(g, t) {
+    if (!window.CLIP || !CLIP.manifest() || !LIVE2.bg || WSCAN) return null;
+    var u = CLIP.activePlate(t); if (!u) return null;
+    CLIP.plate(g, t, 0, 0, W, H, { dim: .35 });
+    return u;
   }
   function bump2(t, a, b) { return seg(t, a, a + .35) * (1 - seg(t, b, b + .4)); }
 
@@ -430,7 +449,7 @@
   function chipP(s, w) { return cardPiece(w, 66, INK2, [[s, 38, CREAM, 2]], { r: 6, ring: 'rgba(251,240,234,.5)' }); }
   function buildSet() {
     /* the evidence bag: clear plastic with a red zip strip and a GTA evidence label, a cut-paper car inside (top view) */
-    P.bag = piece([-170, -130, 170, 130], function (g) { rr(g, -170, -130, 340, 260, 14); }, 'rgba(225,238,240,.30)', { sx: 6, sy: 12, blur: 18, grain: .25, edgeCol: 'rgba(255,255,255,.7)', extra: function (g) {
+    function bagPiece(lab) { return piece([-170, -130, 170, 130], function (g) { rr(g, -170, -130, 340, 260, 14); }, 'rgba(225,238,240,.30)', { sx: 6, sy: 12, blur: 18, grain: .25, edgeCol: 'rgba(255,255,255,.7)', extra: function (g) {
       g.fillStyle = RIB; g.fillRect(-170, -130, 340, 22); g.fillStyle = 'rgba(255,255,255,.5)'; g.fillRect(-170, -104, 340, 3);
       g.save(); g.rotate(-.18);
       rr(g, -95, -40, 190, 92, 26); g.fillStyle = '#e34b3c'; g.fill(); g.strokeStyle = '#fff4e2'; g.lineWidth = 3; g.stroke();
@@ -439,16 +458,21 @@
       [[-70, -48], [50, -48], [-70, 46], [50, 46]].forEach(function (p) { rr(g, p[0], p[1], 30, 14, 5); g.fillStyle = '#111'; g.fill(); });
       g.restore();
       /* the evidence label: white, the case name in marker */
-      g.save(); g.translate(-92, 86); g.rotate(-.05); g.fillStyle = 'rgba(255,255,255,.92)'; g.fillRect(-62, -26, 124, 52); g.strokeStyle = RIB; g.lineWidth = 3; g.strokeRect(-56, -20, 112, 40); g.restore();
-      inkText(g, 'GTA', -92, 87, 36, INK, 61, { rot: -.05, dense: 90 });
+      if (lab) { g.save(); g.translate(-92, 86); g.rotate(-.05); g.fillStyle = 'rgba(255,255,255,.92)'; g.fillRect(-62, -26, 124, 52); g.strokeStyle = RIB; g.lineWidth = 3; g.strokeRect(-56, -20, 112, 40); g.restore(); }
+      if (lab) inkText(g, lab, -92, 87, lab.length > 3 ? 30 : 36, INK, 61, { rot: -.05, dense: 90 });
       g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 5; g.beginPath(); g.moveTo(-140, -80); g.lineTo(-60, -95); g.stroke(); g.beginPath(); g.moveTo(110, 90); g.lineTo(150, 40); g.stroke();
-    } });
+    } }); }
+    P.bag = bagPiece(''); P.bag6 = bagPiece('GTA 6');
+    /* the payoff, stamped as one block by ~1.6 s (the typed lines follow as the second pass) */
+    P.pay = buildStamp(['GRAND THEFT AUTO', '= TAKING A CAR TO KEEP IT'], 70, 700, RIB);
+    /* the statute's own words, torn from the page, brought back beside the struck name */
+    P.autoS = buildStrip('“(1) An automobile.” · PC 487(d)', 800, 50, 33);
     P.petty = cardPiece(300, 120, INK2, [['PETTY THEFT', 46, CREAM, 3]], { r: 8, ring: 'rgba(251,240,234,.5)' });
     P.grandC = cardPiece(380, 200, SHEET, [['GRAND', 96, RIB, -30], ['THEFT', 60, INK, 52]], { r: 10, ring: RIB });
     P.wex = chipP('MORE SEVERE · CORNELL WEX', 560);
     /* the statute page, re-created: the statute's own words only, set as a page that fills the frame */
     P.stat = (function () {
-      var w = 820, h = 720, rec = [];
+      var w = 790, h = 720, rec = [];
       var pc = piece([-w / 2, -h / 2, w / 2, h / 2], function (g) { g.beginPath(); g.rect(-w / 2, -h / 2, w, h); }, '#f7f2e4', { extra: function (g) {
         g.strokeStyle = 'rgba(43,74,160,.16)'; g.lineWidth = 2; for (var y = -h / 2 + 200; y < h / 2 - 20; y += 52) { g.beginPath(); g.moveTo(-w / 2 + 30, y); g.lineTo(w / 2 - 30, y); g.stroke(); }
         function L(s, px, col, y, x, wt, fam) { font(g, px, wt || 800, fam); g.fillStyle = col; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(s, x, y); var mm = g.measureText(s); rec.push([x, y - px * .55, x + mm.width, y + px * .45, s]); }
@@ -463,7 +487,7 @@
       return wordsOf(pc, rec);
     })();
     P.recr = cardPiece(250, 58, RIB, [['RE-CREATED', 38, CREAM, 2]], { r: 6 });
-    P.shouse = chipP('SHOUSE · CALIFORNIA LAW FIRM · 2023', 640);
+    P.shouse = chipP('SHOUSE LAW GROUP', 420);
     /* the manila folder, opened across the frame: back with its tab, a cover that swings open, a ruled insert */
     P.folder = (function () {
       var w = 840, h = 800, rec = [];
@@ -522,8 +546,21 @@
         for (var q = 0; q <= 48 * k; q++) { var a = -2.6 + q / 48 * TAU * 1.08; var px = cx0 + Math.cos(a) * (322 + 8 * Math.sin(q * .7)), py = cy0 + Math.sin(a) * (62 + 5 * Math.cos(q)); if (q) g.lineTo(px, py); else g.moveTo(px, py); }
         g.stroke();
       }
+      /* the red pencil: slides in from the right edge of the page, draws the circle, lifts away */
+      if (t > T.circ - .45 && t < T.circ + 1.1) {
+        var kq = eo(seg(t, T.circ, T.circ + .4)), aq = -2.6 + Math.min(48, 48 * kq) / 48 * TAU * 1.08, tx = -28 + Math.cos(aq) * 322, ty = 128 + Math.sin(aq) * 62;
+        var kin = eio(seg(t, T.circ - .45, T.circ)), kout = eio(seg(t, T.circ + .5, T.circ + 1.0));
+        tx = lerp(330, tx, kin) + 260 * kout; ty = lerp(260, ty, kin) + 120 * kout;
+        g.save(); g.translate(tx, ty); g.rotate(-.85);
+        g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(14, 10, 300, 26);
+        g.fillStyle = RIB; g.fillRect(34, -13, 270, 26); g.fillStyle = '#9c1d24'; g.fillRect(34, 4, 270, 9);
+        g.fillStyle = '#e7c48c'; g.beginPath(); g.moveTo(34, -13); g.lineTo(0, 0); g.lineTo(34, 13); g.closePath(); g.fill();
+        g.fillStyle = RIB; g.beginPath(); g.moveTo(10, -4); g.lineTo(0, 0); g.lineTo(10, 4); g.closePath(); g.fill();
+        g.fillStyle = '#c9cdd6'; g.fillRect(292, -13, 22, 26);
+        g.restore();
+      }
       g.restore();
-      putW(g, P.recr, 775, 612, .045);
+      putW(g, P.recr, 760, 612, .045);
     } else {
       /* race + pub: the 1995 design folder, opened across the frame; Jones's own words; BMG on "publisher" */
       putW(g, P.folder, 510, 975, .004);
@@ -536,23 +573,38 @@
   }
 
   /* ---------- the prop layer (screen space, clipped to the rail) ---------- */
+  /* frame 0: the bag is fully in frame at x 680 and already gliding; it travels 330 px left over the first 0.9 s
+     and settles 4 degrees (the run-up before the seam brings it in from the right, so the loop has no bump) */
   function bagPos(t) {
-    var ki = eo(seg(t, -.45, -.02)), ko = eio(seg(t, T.bagO, T.bagO + .4));
-    return { x: lerp(1320, 680, ki) + 900 * ko - 18 * Math.sin(Math.PI * seg(t, 0, 2.2)), y: 690 - 100 * ko + 14 * Math.sin(Math.PI * seg(t, 0, 2.2)), r: lerp(.35, .06, ki) + .4 * ko - .05 * Math.sin(Math.PI * seg(t, 0, 2.2)) };
+    var ki = eo(seg(t, -.45, -.02)), kg = 1 - Math.pow(1 - seg(t, 0, .9), 2.4), ko = eio(seg(t, T.bagO, T.bagO + .4));
+    return { x: lerp(1320, 670, ki) - 330 * kg + 1100 * ko, y: 690 + 22 * kg - 100 * ko, r: lerp(.35, .06, ki) - .07 * kg + .4 * ko };
+  }
+  /* GTA 6: the same evidence bag glides back in from the right (420 px) and lands on the key bed, tag GTA 6 */
+  function bag6Pos(t) {
+    var ki = 1 - Math.pow(1 - seg(t, T.b6, T.b6L), 2.2), ko = eio(seg(t, T.g6O, T.g6O + .4));
+    return { x: lerp(940, 520, ki) + 1000 * ko, y: 1170 - 40 * ko, r: lerp(.18, -.03, ki) + .4 * ko };
   }
   function props(g, t, rt) {
     /* hook: the evidence bag, in place on frame 0; it knocks down in the pause after "crime" */
     if (t < T.bagO + .5) { var b = bagPos(t), kk = T.bagK != null ? kn(t, T.bagK, .06) : 1, nr = NOREC; NOREC = true; g.save(); g.translate(b.x, b.y); g.rotate(b.r); g.scale(1.4 * kk, 1.4 * kk); put(g, P.bag, 0, 0); g.restore(); NOREC = nr; }
-    /* grand: petty vs grand on the key bed, under the typed lines; the source under them */
-    taped(g, P.petty, 285, 1228, -.05, T.pet, T.cardO, t, { fromX: -200, fromY: 0, dir: -1 });
-    taped(g, P.grandC, 668, 1212, .04, T.grd, T.cardO, t, { slam: true, dir: 1 });
-    taped(g, P.wex, 510, 1385, -.01, T.wex, T.wexO, t, { fromY: 40, dir: -1 });
+    /* hook payoff: one stamped block on the key bed, slammed down by ~1.6 s, peeled before PETTY slides in */
+    if (t > T.payI - .02 && t < T.payO + .5) { var kp = cd(t, T.payI, 22), op = eio(seg(t, T.payO, T.payO + .35)), nrp = NOREC; NOREC = kp < .97 || op > 0;
+      g.save(); g.globalAlpha *= fin(t, T.payI, .05); putW(g, P.pay, 510 - 1100 * op, 1262 + 20 * op, -.025 - .3 * op, lerp(1.1, 1, kp)); g.restore(); NOREC = nrp; }
+    /* strike hold: the statute's words come back above the struck name, so name and charge meet in one frame */
+    taped(g, P.autoS, 510 - P.autoS.sw / 2, 575 - P.autoS.sh / 2, -.02, T.autoI, T.y97O, t, { fromX: -360, fromY: 0, dir: -1, tape: false });
+    /* grand: petty slides in once the line is typed; GRAND slams down on its spot and shoves it 300 px right;
+       the Wex chip slams 120 -> 100 % on "serious" */
+    var shv = eo(seg(t, T.grd + .02, T.grd + .2));
+    taped(g, P.petty, 380 + 300 * shv, 1262 - 14 * shv, -.05 + .09 * shv, T.pet, T.cardO, t, { fromX: -200, fromY: 0, dir: -1 });
+    taped(g, P.grandC, 330, 1240, -.03, T.grd, T.cardO, t, { slam: true, dir: -1 });
+    taped(g, P.wex, 510, 1395, -.01, T.wex, T.wexO, t, { fromY: 40, dir: -1, s: t < T.wexK ? 1 : lerp(1.2, 1, eo(seg(t, T.wexK, T.wexK + .16))) });
     /* called: the law firm that names it, on the key bed while the law is typed */
     taped(g, P.shouse, 510, 1385, .008, T.sho, T.shoO, t, { fromY: 40, dir: -1 });
     /* ship: the year, beside the struck name, never on it */
-    taped(g, P.y97, 510, 1272, -.03, T.y97, T.y97O, t, { slam: true, tape: true, dir: -1 });
-    /* gta6: the plate takes the year's place */
-    taped(g, P.g6, 510, 1272, .02, T.g6, T.g6O, t, { slam: true, dir: 1 });
+    taped(g, P.y97, 510, 1272, -.03, T.y97, T.y97O, t, { slam: true, tape: true, dir: -1, kick: T.y97K });
+    /* gta6: the frame-0 evidence bag comes back with the GTA 6 card taped to it */
+    if (t > T.b6 - .02 && t < T.g6O + .5) { var b6 = bag6Pos(t), k6 = kn(t, T.b6L, .07), nr6 = NOREC; NOREC = t < T.b6L + .05 || t > T.g6O;
+      g.save(); g.translate(b6.x, b6.y); g.rotate(b6.r); g.scale(k6, k6); put(g, P.bag6, 0, 0); putW(g, P.g6, 0, 140, .03, .86); g.restore(); NOREC = nr6; }
     /* end: two identical tags over a blank sheet, neither marked (real time, so they leave across the seam) */
     taped(g, P.aR, 510, 690, -.012 + .008 * osc(rt, 9, 0), T.aR, T.tagO, rt, { slam: true, dir: -1 });
     taped(g, P.aG, 510, 935, .012 + .008 * osc(rt, 9, 2), T.aG, T.tagO, rt, { slam: true, dir: 1 });
@@ -566,7 +618,8 @@
       ws.forEach(function (w, i) { cur.push(w); if (/[.?!:]["”]?$/.test(w.w) && i < ws.length - 1) { cur.id = l.id; outc.push(cur); cur = []; } });
       if (cur.length) { cur.id = l.id; outc.push(cur); }
     });
-    return outc.map(function (ws) { return { id: ws.id, t0: ws[0].t0, t1: ws[ws.length - 1].t1, s: ws[0].t0 - .04, words: ws }; });
+    /* "mean" and "called": the typed line on the sheet is the caption (no caption saying the same words twice) */
+    return outc.filter(function (ws) { return ws.id !== 'mean' && ws.id !== 'called'; }).map(function (ws) { return { id: ws.id, t0: ws[0].t0, t1: ws[ws.length - 1].t1, s: ws[0].t0 - .04, words: ws }; });
   })();
   var STRESS;
   function stressed(w) { for (var i = 0; i < STRESS.length; i++) if (Math.abs(STRESS[i] - w.t0) < .02) return true; return false; }
@@ -632,10 +685,11 @@
     g.setTransform(1, 0, 0, 1, 0, 0);
     stage(g);
     var st = sceneT(t);
-    if (LIVE2.bg) { world(g, st); vignette(g); }
+    if (LIVE2.bg) { world(g, st); if (!WSCAN) vignette(g); }
     g.save(); railClip(g); props(g, st, t); g.restore();
+    if (window.CLIP && CLIP.manifest() && LIVE2.bg && !WSCAN) { var cu = CLIP.activePlate(st); if (cu) CLIP.credit(g, cu, 110, 1432); }
     if (!POSTERMODE && LIVE.text) captions(g, t);
-    if (LIVE.grain && NOISE && LIVE2.bg) { g.globalAlpha = .05; g.globalCompositeOperation = 'overlay'; var o = Math.floor(t * 24) * 37 % 256; g.fillStyle = g.createPattern(NOISE, 'repeat'); g.translate(-o, -o); g.fillRect(o, o, W, H); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; }
+    if (LIVE.grain && NOISE && LIVE2.bg && !WSCAN) { g.globalAlpha = .05; g.globalCompositeOperation = 'overlay'; var o = Math.floor(t * 24) * 37 % 256; g.fillStyle = g.createPattern(NOISE, 'repeat'); g.translate(-o, -o); g.fillRect(o, o, W, H); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; }
   }
 
   function TEXTS(t) {
@@ -651,15 +705,16 @@
         if (y >= 560 && y <= 1180) o.push({ id: 'ln' + i, text: L.text, x0: 0, y0: 0, x1: 0, y1: 0 });
       });
     }
-    Tx('bag', 'GTA', -1, T.bagO);
+    Tx('pay1', 'GRAND THEFT AUTO', T.payI + .12, T.payO); Tx('pay2', '= TAKING A CAR TO KEEP IT', T.payI + .12, T.payO);
+    Tx('autoS', '“(1) An automobile.” · PC 487(d)', T.autoI + .2, T.y97O);
     Tx('pet', 'PETTY THEFT', T.pet + .2, T.cardO); Tx('grd', 'GRAND THEFT', T.grd + .16, T.cardO); Tx('wex', 'MORE SEVERE · CORNELL WEX', T.wex + .2, T.wexO);
     Tx('cal', 'CALIFORNIA', T.down1 + .35, T.up1 + .1); Tx('pc', 'PENAL CODE § 487', T.down1 + .35, T.up1 + .1); Tx('auto', '(1) An automobile.', T.down1 + .35, T.up1 + .1); Tx('recr', 'RE-CREATED', T.down1 + .35, T.up1 + .1);
-    Tx('sho', 'SHOUSE · CALIFORNIA LAW FIRM · 2023', T.sho + .2, T.shoO);
+    Tx('sho', 'SHOUSE LAW GROUP', T.sho + .2, T.shoO);
     Tx('tab', 'DMA DESIGN', T.down2 + .35, T.up2 + .1);
     Tx('q1', '“The original name we came up with was Race-n-Chase…”', T.cov + .3, T.up2 + .1); Tx('j1', 'DAVE JONES, DMA FOUNDER · GAMASUTRA 2006', T.cov + .3, T.up2 + .1);
     Tx('bmg', 'PUBLISHER BMG', T.bmg + .16, T.up2 + .1);
     Tx('y97', '1997', T.y97 + .16, T.y97O); Tx('y97b', 'FIRST RELEASE · PC', T.y97 + .16, T.y97O);
-    Tx('g6', 'GTA 6', T.g6 + .16, T.g6O); Tx('g6b', 'NOV 19, 2026', T.g6 + .16, T.g6O); Tx('g6c', 'ROCKSTAR GAMES', T.g6 + .16, T.g6O);
+    Tx('g6', 'GTA 6', T.b6L + .05, T.g6O); Tx('g6b', 'NOV 19, 2026', T.b6L + .05, T.g6O); Tx('g6c', 'ROCKSTAR GAMES', T.b6L + .05, T.g6O);
     if (t >= T.aR + .14 && t < T.tagO) o.push({ id: 'aR', text: "RACE'N'CHASE", x0: 0, y0: 0, x1: 0, y1: 0 });
     if (t >= T.aG + .14 && t < T.tagO) o.push({ id: 'aG', text: 'GTA', x0: 0, y0: 0, x1: 0, y1: 0 });
     return o;
@@ -672,18 +727,20 @@
     function Ln(t0, text, px, col, tEnd, o) { o = o || {}; var L = { t0: t0, text: text, px: px, col: col || TW, cps: Math.max(6, (text.length - 1) / Math.max(.2, tEnd - t0)), gap: o.gap || 0, x: o.x, sh: o.sh || 0, feedT: o.feedT }; LINES.push(L); return LINES.length - 1; }
     /* the camera's travels */
     T.down1 = after('grand'); T.circ = G('circS', after('law') + .02, 'scratch', .3, 1) - .08; T.up1 = T.circ + .38;
-    T.rip = G('ripS', after('but'), 'rip', .3, 1) - .05;
+    T.rip = G('ripS', after('but'), 'rip', .3, 2.2) - .05;
     T.down2 = 0; /* set below, after the race line */
     /* sheet A: the law */
     Ln(at('hook', 'gta') + .02, 'GTA', 130, TW, wend('hook', 'gta'), { x: 60 });
     Ln(at('mean', 'grand'), 'GRAND THEFT AUTO', 60, TW, wend('mean', 'auto'), { gap: 20 });
-    Ln(at('mean', 'stealing') - .05, '= STEALING A CAR', 60, RIB, lastw('mean') + .1);
+    Ln(at('mean', 'taking') - .05, '= TAKING A CAR', 60, RIB, wend('mean', 'car') + .05);
+    T.lnKeep = Ln(at('mean', 'to') - .02, 'TO KEEP IT', 60, RIB, lastw('mean') + .1, { x: 122 });
     Ln(T.up1 + .45, 'CALIF. PC 487(d)(1)', 56, TW, wend('called', 'call') + .3, { gap: 40 });
     Ln(at('called', 'grand'), '= GRAND THEFT AUTO', 56, TW, lastw('called') + .05);
     /* sheet B: the name */
     Ln(T.rip + .5, 'TITLE:', 54, TW, T.rip + .72, { sh: 1 });
     T.lnRace = Ln(T.rip + .76, "RACE'N'CHASE", 76, TW, at('race', 'racenchase') - .02, { sh: 1, gap: 10 });
-    T.lnRed = Ln(at('ship', 'grand') - .05, 'GRAND THEFT AUTO', 60, RIB, lastw('ship') + .1, { sh: 1, feedT: at('ship', 'as') + .05 });
+    T.y97K = G('y97S', lastw('ship') + .32, 'thock', .25, 1.3); T.autoI = at('ship', '1997') + .35;
+    T.lnRed = Ln(at('as', 'grand') - .05, 'GRAND THEFT AUTO', 60, RIB, lastw('as') + .1, { sh: 1, feedT: T.y97K + .2 });
     layoutLines();
     T.down2 = lineDone(LINES[T.lnRace]) + .06; T.cov = T.down2 + .12;
     T.up2 = start('soon') + .65;
@@ -693,12 +750,14 @@
     T.ej2 = after('gta6') + .02;
     T.CAM = [
       [T.down1, 1, 510, DESKY, 1040, .55],
-      [T.down1 + .56, 1.05, 510, DESKY + 20, 1060, T.up1 - T.down1 - .58],
+      [T.down1 + .56, 1.02, 510, DESKY + 20, 1060, T.up1 - T.down1 - .58],
       [T.up1, 1, 510, 1040, 1040, .5],
       [start('but') + .05, 1.12, 510, 1000, 1000, 1.6],
       [T.rip - .05, 1, 510, 1040, 1040, .45],
       [T.down2, 1, 510, DESKY, 1040, .5],
-      [T.up2, 1.3, 465, 990, 900, .6],
+      [T.up2, 1.18, 473, 990, 900, .6],
+      [start('gta6') - .02, .8, 510, 1000, 690, .5],
+      [at('gta6', 'still'), .88, 510, 1000, 690, Math.max(.6, lastw('gta6') - at('gta6', 'still'))],
       [T.ej2 - .1, 1, 510, 1040, 1040, .5]
     ];
     /* key clacks only where the voice leaves room; a carriage return on each feed that lands in a pause */
@@ -707,23 +766,37 @@
     /* hook: the bag knocks down in the pause after "crime", leaves before the next line is typed */
     T.bagK = G('bagS', after('hook'), 'thock', .4, 1.4); T.bagO = start('mean') - .15;
     /* grand: petty slides in, GRAND slams in the pause before the line, the Wex chip under them */
-    T.pet = lastw('mean') + .12; T.grd = G('grdS', after('mean') + .1, 'slap', .3, 1) - .12; T.wex = lastw('mean') + .4;
+    T.payI = wend('hook', 'crime') - .1; T.payO = Math.max(lineDone(LINES[T.lnKeep]) + .06, T.payI + 3.35); T.pet = T.payO + .05; T.grd = Math.max(T.pet + .4, G('grdS', after('mean') + .1, 'slap', .3, 1.6) - .12); T.wex = T.pet + .12; T.wexK = at('grand', 'serious');
     T.cardO = T.down1 - .05; T.wexO = T.down1 + .4;
     /* called: Shouse on the key bed until the sheet is ripped */
-    T.sho = T.up1 + .45; T.shoO = T.rip - .1;
+    T.sho = T.up1 + .05; T.shoO = start('but') - .3;
     T.dip0 = start('but'); T.dip1 = T.rip;
     /* pub: BMG slams in the pause before "Then a publisher" */
     T.bmg = G('bmgS', start('pub') - .12, 'slap', .3, 1) - .12;
     /* ship: 1997 lands on the year, its thock under the end of the word */
-    T.y97 = at('ship', '1997') + .38; F('y97S', T.y97 + .13, 'thock', .9);
+    T.y97 = at('ship', '1997');
     /* gta6: the plate takes the year's place, slapped down in the pause before "GTA 6" */
-    T.g6 = G('g6S', start('gta6') - .18, 'slap', .3, 1.1) - .13; T.y97O = T.g6 - .08; T.g6O = T.ej2 - .1;
+    T.b6L = G('g6S', start('gta6') - .12, 'slap', .3, 1.1); T.b6 = T.b6L - .5; T.g6 = T.b6; T.y97O = T.b6 - .08; T.g6O = T.ej2 - .1;
     /* end: sheet B rolls out, blank sheet C feeds in, then two identical tags */
     G('ej', T.ej2, 'ret', .3, 1.1);
     T.aR = T.ej2 + .3; T.aG = T.aR + .14; G('tA', T.aR + .1, 'slap', .2, .5); G('tB', T.aG + .1, 'slap', .2, .5);
-    STRESS = [['mean', 'stealing'], ['grand', 'serious'], ['law', 'automobile'], ['but', 'wasnt'], ['race', 'racenchase'], ['soon', 'changed'], ['gta6', 'charge']].map(function (p) { return at(p[0], p[1]); });
+    STRESS = [['mean', 'taking'], ['grand', 'serious'], ['law', 'automobile'], ['but', 'wasnt'], ['race', 'racenchase'], ['soon', 'changed'], ['gta6', 'charge']].map(function (p) { return at(p[0], p[1]); });
     CAPS[0].s = -1;
+    /* the race caption waits for the name itself */
+    CAPS.forEach(function (c) { if (c.id === 'race') c.s = at('race', 'racenchase') - .12; });
     EV.sort(function (a, b) { return a.t - b.t; });
+  }
+
+  /* footage: Rockstar's GTA VI launch trailer (official X post), two ranges no other film uses, as dimmed (50 %)
+     full-bleed plates behind the desk set on the GTA 6 beat only. Nothing from GTA 6 sits behind the 1997 story. */
+  function clipUses() {
+    if (!window.CLIP || !CLIP.manifest()) return;
+    CLIP.reset();
+    function fit(name, t0, t1) { var c = CLIP.manifest().clips[name]; return Math.min(1, (c.frames / 30 - .05) / (t1 - t0)); }
+    function plate(name, t0, t1, what) { var u = CLIP.use(name, t0, t1, { plate: true, speed: fit(name, t0, t1), zoom: [1.1, 1.02], focus: [.5, .5], note: 'background plate, dimmed 35 %, tagged CLIP · ROCKSTAR GAMES · GTA 6 FOOTAGE, behind our typewriter set and the GTA 6 evidence bag: ' + what }); u.dim = .35; return u; }
+    var a = start('gta6') - .02, b = T.ej2 + .35, m = (a + b) / 2;
+    plate('pplane', a, m, 'a car under a landing plane');
+    plate('pvault', m, b, 'a figure at a round vault door');
   }
 
   function render(t, samples, shutter, fps) {
@@ -756,15 +829,16 @@
     /* the strike: a heavy type-bar clack and a paper bite (1-3 kHz), the loudest hit of the film */
     function strike(t, g) { tick(t, 2.2 * g, 1300); tick(t + .006, 1.2 * g, 2600); thump(t, .5 * g, 300); band(t, t + .05, 1200, 2800, .3 * g, .03 * g, 1.4); }
     /* the sheet ripped out of the platen: a torn-paper zip over a ratchet */
-    function rip(t, g) { band(t, t + .16, 900, 3200, .16 * g, .06 * g, .9, .15); for (var j = 0; j < 6; j++) tick(t + j * .026, (.5 + .4 * rnd()) * g, 2200); }
+    function rip(t, g) { band(t, t + .16, 900, 3200, .16 * g, .06 * g, .9, .15); band(t, t + .05, 1200, 2800, .28 * g, .04 * g, 1.2, .1); for (var j = 0; j < 6; j++) tick(t + j * .026, (.5 + .4 * rnd()) * g, 2200); }
     function ret(t, g) { for (var j = 0; j < 6; j++) tick(t + j * .022, (.6 + .3 * rnd()) * g, 2400); band(t, t + .26, 900, 2600, .07 * g, .02 * g, 1.2, -.2); thump(t + .25, .3 * g, 260); }
     function ding(t, g) { osc2('sine', 2093, t, t + .3, [[t, 0], [t + .003, .1 * g], [t + .25, 0]]); osc2('sine', 3140, t, t + .2, [[t, 0], [t + .003, .04 * g], [t + .16, 0]]); tick(t, .6 * g, 3000); }
     function scratch(t, g) { band(t, t + .34, 2200, 3400, .09 * g, .05 * g, 2.5, .1); for (var j = 0; j < 5; j++) tick(t + j * .065, .4 * g, 2600); }
     function thock(t, g) { thump(t, .35 * g, 220); tick(t, .9 * g, 1800); }
-    function slap(t, g) { thump(t, .3 * g, 260); band(t, t + .06, 3000, 1500, .12 * g, .01 * g, .9); tick(t, 1.2 * g, 2000); }
+    function slap(t, g) { thump(t, .3 * g, 260); band(t, t + .06, 3000, 1500, .12 * g, .01 * g, .9); band(t, t + .035, 1200, 2600, .16 * g, .02 * g, 1.3); tick(t, 1.2 * g, 2000); }
     function snapS(t, g) { tick(t, 2 * g, 2200); thump(t, .5 * g, 240); band(t, t + .07, 3600, 1800, .1 * g, .01 * g, 1.2); tick(t + .05, .6 * g, 3000); }
     var LEVEL = { key: 4, ret: 5, ding: 4, scratch: 8, thock: 5, slap: 3, snap: 4, strike: 6, rip: 5 };
-    var TRIM = window.SFX_TRIM || {};
+    /* measured on the 2026-11-29 mix: paper hits lifted toward -10 dBFS, the strike 1 dB down so it stays >= 3 dB under the voice and still the loudest */
+    var TRIM = window.SFX_TRIM || { grdS: 5.5, ripS: 5, bagS: 3, y97S: 4, g6S: 3, x0: -2.6, x2: -2.6, x4: -2.6, x6: -2.2, x8: -2.2, x10: -2 };
     var TYPE_DB = window.SFX_TYPE_DB || { key: -22, ret: -22, ding: -12, scratch: -14, thock: -27, slap: -20, snap: -25, strike: -27, rip: -18 };
     EV.forEach(function (e) {
       var g = (e.g == null ? 1 : e.g) * (LEVEL[e.type] || 1) * Math.pow(10, ((TRIM[e.id] || 0) + (TYPE_DB[e.type] || 0)) / 20);
@@ -783,14 +857,14 @@
     for (var i = 0; i < id.data.length; i += 4) { var v = 120 + r() * 135; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; }
     ng.putImageData(id, 0, 0);
     var fonts = ['900 84px Archivo', '800 84px Archivo', '700 46px Archivo', '800 58px "Geist Mono"', '400 50px "Instrument Serif"'];
-    return Promise.all(fonts.map(function (f) { return document.fonts.load(f, 'Aa0%°×−≈≠µ“”’·→…#?‹|~$+—½@&!§()'); })).then(function () { return document.fonts.ready; }).then(function () {
+    return Promise.all((window.CLIP ? [CLIP.load('clips.json')] : []).concat(fonts.map(function (f) { return document.fonts.load(f, 'Aa0%°×−≈≠µ“”’·→…#?‹|~$+—½@&!§()'); }))).then(function () { return document.fonts.ready; }).then(function () {
       buildTextures();
       window.READY = true;
     });
   }
 
   window.FILM = { bare: function () { ctx.setTransform(1, 0, 0, 1, 0, 0); stage(ctx); }, W: W, H: H, DUR: DUR, POSTER: 0, SLUG: 'gta-name', SHOTS: [], init: init, render: render, frame: frame, LIVE: LIVE, LIVE2: LIVE2, T: T, GT: GT };
-  var _bt = buildTextures; buildTextures = function () { _bt(); EV.length = 0; LINES.length = 0; initTimes(); window.FILM.POSTER = Math.round(((lineDone(LINES[T.lnRed]) + T.g6) / 2) * 30) / 30 + 1 / 60;
+  var _bt = buildTextures; buildTextures = function () { _bt(); EV.length = 0; LINES.length = 0; initTimes(); clipUses(); window.FILM.POSTER = Math.round(((lineDone(LINES[T.lnRed]) + T.g6) / 2) * 30) / 30 + 1 / 60;
     window.FILM.SHOTS = [{ id: 'hook', name: 'A real crime', t0: 0, t1: T.down1 }, { id: 'law', name: 'The statute', t0: T.down1, t1: T.rip }, { id: 'race', name: "Race'n'Chase", t0: T.rip, t1: T.up2 }, { id: 'strike', name: 'The new name', t0: T.up2, t1: T.g6 }, { id: 'gta6', name: 'GTA 6', t0: T.g6, t1: DUR }];  };
 
   window.BOUNDS_RUN = function (step) {
@@ -810,6 +884,14 @@
       if (L0.c + R0.c + B0.c > 0) { bad.push({ f: i, t: +t.toFixed(3), left: L0.c && [L0.c, L0.x0, L0.y0, L0.y1], right: R0.c && [R0.c, R0.x1 + 930, R0.y0, R0.y1], bottom: B0.c && [B0.c, B0.y1, B0.x0 + 90, B0.x1 + 90] }); break; }
     }
     LIVE2.bg = true; LIVE2.clip = true; LIVE.grain = lg; LIVE.text = lt; return bad;
+  };
+  /* world scan: desk and footage painted flat, so any set pixel (typewriter, paper, props) outside x 90-930 shows */
+  window.WORLD_SCAN = function (fps) {
+    fps = fps || 30; var bad = [], n = Math.round(DUR * fps); WSCAN = true; var lt = LIVE.text; LIVE.text = false;
+    for (var i = 0; i < n; i++) { var t = (i + .5) / fps; frame(ctx, t);
+      [[0, 88], [932, 148]].forEach(function (r0) { var d = ctx.getImageData(r0[0], 0, r0[1], H).data, c = 0, y0 = 1e9, y1 = -1; for (var k = 0; k < d.length; k += 4) if (Math.abs(d[k] - 0x0b) + Math.abs(d[k + 1] - 0x10) + Math.abs(d[k + 2] - 0x0e) > 24) { c++; var py = Math.floor(k / 4 / r0[1]); y0 = Math.min(y0, py); y1 = Math.max(y1, py); }
+        if (c) bad.push({ t: +t.toFixed(3), x: r0[0], c: c, y0: y0, y1: y1 }); }); }
+    WSCAN = false; LIVE.text = lt; return bad;
   };
   window.DUR = DUR; window.EV = EV; window.TEXTS = TEXTS; window.SCORE = SCORE; window.READY = false;
   window.render = function (t, s, sh, fps) { render(t, s, sh, fps); };

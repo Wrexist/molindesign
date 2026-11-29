@@ -1,0 +1,23 @@
+{
+ "DUR": 37.07,
+ "uses": [
+  {
+   "clip": "pplane",
+   "t0": 30.51,
+   "t1": 31.9675,
+   "from": 0,
+   "srcTo": 1.3166666666666667,
+   "note": "background plate, dimmed 35 %, tagged CLIP · ROCKSTAR GAMES · GTA 6 FOOTAGE, behind our typewriter set and the GTA 6 evidence bag: a car under a landing plane",
+   "plate": true
+  },
+  {
+   "clip": "pvault",
+   "t0": 31.9675,
+   "t1": 33.425000000000004,
+   "from": 0,
+   "srcTo": 1.25,
+   "note": "background plate, dimmed 35 %, tagged CLIP · ROCKSTAR GAMES · GTA 6 FOOTAGE, behind our typewriter set and the GTA 6 evidence bag: a figure at a round vault door",
+   "plate": true
+  }
+ ]
+}
