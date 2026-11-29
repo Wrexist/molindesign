@@ -1,34 +1,42 @@
-# Don't swim · treatment (Delta #14)
+# Don't swim in GTA 6: treatment (revival, 2026-11-29, round 2)
+
+Rebuilt from scratch, footage-first, on the gta-iguana engine. The 2026-11-01 diorama cut is history (BRIEF.md log).
 
 ## Benchmarks
-- **film/gta-editions/** (Delta #11, held at 6.8–7.0): learn its engine (voice-first `at(id, word)` keying, the VAD gate in `vo/vad.js`, `fontStretch` re-applied after every font change, the hand-made paper props juries finally called hand-made). Don't take its story shape: a stake everyone already knew on frame 0 ("two prices") and four separate sets (window, printer, street, window) that each had to be re-introduced.
-- **film/qrcode/** (Tech, explained, passed at 8.0): learn that one physical prop that keeps changing state carries a whole film. Don't take its single static camera: here the camera itself (push, dip, slide, pull back) is the change every ≤ 1.2 s.
+- **gta-iguana (Delta, jury 7.4 / Truth 9.0).** Learn: Rockstar's own screenshot as the hero with a slow push, Rockstar's own words on paper next to it, one REAL WORLD beat on our own paper, every strip timed by readcheck. Don't take: the photo-print frame and the flip (that set is iguana's), the field-guide palette, the vote ending.
+- **gta-gators r2 (held, 6.7 / Truth 7.0).** Learn: the torn newsprint strip with tape and the one pink NOT THE DEADLIEST stamp read as hand-made. Don't take: quote strips that ride over another place (Grassrivers over Keys, Keys over the swamp), our chip touching Rockstar's strip, a graphics-only picture.
 
 ## Three structures
-1. **Map card + quote cards**: Grassrivers on a map, then quote slips. Rejected: gta-leonida already put this exact quote on a map card, and cards on a flat background are the dashboard look that held five Delta films.
-2. **Monster countdown** ("5 things deadlier than gators"): rejected outright: Rockstar names none, so every item would be a rumor stated as a list.
-3. **One paper diorama, one camera** (chosen): a hand-built cut-paper swamp in a cardboard box lives the whole film. The camera pushes toward the water, dips through the vellum water line, slides along the box's paper track to a second panel (the Keys), and pulls back out of the box onto the workbench for the one guess, so "real world" literally sits outside the game box. It returns to frame 0 for the loop.
+1. **Picture-led tour** (gators → stake → quote → ask → beneath → Keys → theory → loop). Each beat is one Rockstar picture of one place with one strip. Chosen: every strip lives over a picture of its own place, and the REAL WORLD beat gets its own all-ours set.
+2. Quote-first: open on Rockstar's sentence, then show the gators. Rejected: frame 0 would be text, not the swamp.
+3. Countdown of "deadlier" candidates. Rejected: Rockstar names none; a list of guesses breaks the one-theory rule.
 
-## The native move
-**The dip.** On "beneath" the camera drops straight down through the vellum water line (one axis, no radial sweep): the gator's paper legs, the root ends and the huge soft shape under the water get bigger and blurrier, and it never resolves into an animal. A muffled swell and bubbles play in the written pause after "beneath."
+## Native move
+**A real gator, moving, at frame 0:** Trailer 1's poacher dragging a gator out of a motel pool (slowed to 0.6) under the torn-paper title, with no Rockstar text over it. Then Rockstar's Grassrivers stills close up, with torn cream newsprint strips taped over them. Between places, a narrow teal torn-paper sheet sweeps right to left. The next place is already drawn on its right, and the last frame of the old place stays on its left until the sheet has passed.
 
-## Rules this cut is built to pass (from LESSONS)
-- Frame 0: DON'T SWIM sign + GTA 6 label = 4 words, fully printed; gator and shape already moving; nothing rolls.
-- One hero stamp (NOT THE DEADLIEST), beside the gator, never on it or on the quote strip. Everything else is a tag, chip or strip.
-- Quotes exactly as Rockstar prints them (mixed case, curly ’, the em dash, … at every cut), no highlighting inside quotes, a source chip under each.
-- THEORY · OUR GUESS on a field card that sits on the workbench outside the game box; the shape in the box stays unresolved.
-- Everything clipped to the box x 90–930, y 300–1430, so a push or dolly can never cross the rail; pixel-scanned on every rendered frame.
-- Sound only in written pauses, gated on `vo/vad.js`; each hit ≥ 3 dB under its neighbouring words, measured on the final mix.
+## Look
+Swamp night: deep ink #081114, Delta pink #ff4fa3 (GTA 6 pill, the one stamp, the ? tag), teal #19d3c5 (rings, place tags, the sweep sheet), orange #ff8a3d (THEORY tag), cream type. Opaque torn strips with tape and a source chip (≥ 25 px clear of the strip). One hero stamp: NOT THE DEADLIEST. No ripple ellipses: rings only.
 
-## Line → picture
-| Line | Picture | Sound (pauses only) |
+## Line → picture (round 2, after jury r1 6.7)
+| Line | Picture | Footage |
 |---|---|---|
-| hook "Don't swim in GTA 6." | Frame 0: the diorama at dusk, DON'T SWIM sign front-left, GTA 6 label on the box rim. The paper gator glides right on the bobbing vellum water; under it a dark soft shape twice its size drifts left. The label knocks on "GTA". | water slosh + paper rustle before the first word |
-| stake "In Grassrivers, the gators aren't the deadliest thing." | GRASSRIVERS tag drops on a string from the mangroves; the gator's head lifts on its split-pin hinge on "gators"; on "deadliest" the shape slides under the gator and swells. | |
-| quote "In Rockstar's own words: far deadlier predators and weirder discoveries." | Hero. A torn newsprint strip with tape slaps onto the lower half: “…The gators may be the most famous attraction, but there are far deadlier predators and weirder discoveries among the mangroves.” Source chip under it. In the pause the pink NOT THE DEADLIEST stamp thumps on beside the gator. Poster frame. | stamp thump in the pause |
-| ask "So what are they? Rockstar won't say." | Camera pushes in 4 %; the strip peels off right; a paper ? tag drops beside the shape; chip ROCKSTAR DOESN’T NAME THEM. | |
-| beneath "It only says you never know what lies beneath." | The dip. Second strip floats in underwater: “You never know what lies beneath the surface…” | swell + bubbles in the pause |
-| keys "Down in the Keys, Rockstar says look out." | Camera rises, then the paper track slides left to panel 2: LEONIDA KEYS tag, dock, deck chair, pink paper sun, paper waves. The chair rocks on "look out"; the Keys strip slaps on. | slide whoosh at the cut (if the VAD gap allows) |
-| waters "The most beautiful and dangerous waters in all of America." | Strip: “…look out — you are right on the doorstep of some of the most beautiful and dangerous waters in all of America.” Camera tilts down to the waves; a dark shadow passes under them on "dangerous". | wave splash in the pause |
-| theory "Our guess? The real Everglades hides Burmese pythons." | Track slides back to the swamp; the camera pulls back out of the box onto the workbench; a lined index card clips onto the box's front edge: THEORY · OUR GUESS, REAL WORLD, REAL EVERGLADES: BURMESE PYTHONS, NPS.GOV, a pencil coil sketch. Nothing on the card touches the box. | paperclip click in the pause |
-| end "So what do you think is down there?" | The card drops away; the camera moves back into frame 0's framing; chip GTA 6 · NOV 19, 2026 · PS5 · XBOX SERIES X|S, gone before the seam. The shape stays unresolved. | soft swish home |
+| hook "Don't swim in GTA 6." | Trailer 1 motel-pool gator, moving, in the top 1500 px (the post's own caption UI cropped out) with its reflection below; DON'T SWIM / IN [GTA 6] torn title above it (5 words); title gone before the cut | t1pool foreground |
+| gators "Rockstar's own description: surrounded by alligators." | Hard cut → g03 at ×1.9 on the gator at the gun, brightened; strip “…SURROUNDED BY ALLIGATORS…” + chip; ring after the cut, orange pulse on "alligators"; caption shows only ROCKSTAR'S OWN DESCRIPTION: | g03 plate |
+| stake "And the gators? Not even the deadliest thing here." | Sweep → g04 two gators in the water, rings on "gators"; caption waits for the sheet | g04 foreground |
+| quote "In its words: far deadlier predators and weirder discoveries." | Hard cut → g03 lone gator (caption IN ITS WORDS:), half strip “…FAR DEADLIER PREDATORS” on "far", hard cut → g01 dead gator on the airboat at 10.9 s, second half “AND WEIRDER DISCOVERIES…” on "weirder"; in the pause the pink NOT THE DEADLIEST stamp lands beside the gator's head (poster) | g03 plate, g01 plate |
+| ask "So what are they? Rockstar doesn't say." | Hard cut → wide g04 swamp; pink ? tag lower right; strips slide off | g04 plate |
+| beneath "It only says: you never know what lies beneath." | Hard cut → g04 open water, bright, pushing in; strip “…WHAT LIES BENEATH…”; on "beneath" an opaque teal water line rises over the lens and the camera is under (our water, light shafts, bubbles) | g04 plate, then ours |
+| keys "Even the Keys get a warning: dangerous waters." | Sweep → k04 underwater (turtle, divers); LEONIDA KEYS tag; strip “…DANGEROUS WATERS IN ALL OF AMERICA.” | k04 foreground |
+| theory "Our best guess? The real Everglades hides Burmese pythons." | Hard cut → all ours: night swamp in cut paper, lined card that asks COULD GTA 6’S BE…? above NPS.GOV · EVERGLADES / REAL EVERGLADES: BURMESE PYTHONS, pencil python drawing from the first frame, THEORY · OUR GUESS + REAL WORLD tags. No game picture, no GTA 6 pill | none |
+| end "So what do you think is down there? One word." | Hard cut → g03 close on the gator, ring on "down"; at the seam a hard cut to the pool's first frame and the title returns | g03 foreground, t1pool |
+
+Footage (after jury r1, superseded below): Rockstar foreground 43 %, plates 42 %, real 85 %.
+
+## Jury r2 fixes (honest plate tags)
+- Plates are real plates now: g03 2.4–5.6 and 8.8–11.4 s and g04 13.5–15.5 s are dimmed 42–45 %, not brightened, with no ring, behind our strips/caption/stamp. The beneath beat (15.5–18.5 s) is our own drawn water cross-section: surface at y 700, mangrove roots, a cut-paper gator and a much bigger unresolved shape below. The camera sinks on "beneath", then a hard cut drops into k04's Keys water.
+- g01 comes in only on "weirder", cropped to the dead gator's legs and claws (no person, no gun) as a torn photo band (y 880–1380) under both strip halves; the stamp lands on it.
+- Strips peel under the 13.5 s cut (caption + stamp + ? only).
+- Theory card: WHAT COULD BE DEADLIER? and a hand-cut paper python (~860 px) slithering right to left under the card, our art only.
+- End ring 15 % larger and 60 px left (head inside); seam at 29.65 s, DUR 30.1. Frame 0: light SVG sharpen, plain dark gradient under the picture.
+- Hard cuts: motion-blur samples never cross a cut. Stamp hit −12 dB.
+- Footage: Rockstar foreground 14.9 s = 49.5 %, plates 7.8 s = 26 %, real 76 %, ours 24 %.

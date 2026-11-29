@@ -1,2 +1,2 @@
-/* SFX gate input: where the voice track (out/vo/vo.wav) is actually sounding, from its energy (10 ms frames within 40 dB of the loudest), as [start, end]. Whisper stretches words over the pauses, so the gate uses this instead and keeps every hit 0.15 s clear. */
-window.VAD = [[0.29, 1.76], [2.37, 5.14], [5.82, 7.25], [7.41, 9.96], [10.72, 12.7], [13.56, 14.41], [14.75, 16.27], [17.12, 18.97], [19.17, 19.87], [20.09, 22.93], [23.76, 24.67], [24.97, 27.54], [28.45, 30.1], [30.5, 31.25]];
+/* voice activity from out/vo/vo.wav: 10 ms frames over (loudest - 40 dB), gaps under 0.12 s joined */
+window.VAD=[[0.22, 1.84], [2.59, 5.34], [6.0, 6.91], [7.3, 8.83], [9.22, 9.95], [10.09, 12.63], [13.69, 15.51], [15.82, 16.57], [16.77, 18.26], [19.14, 20.59], [20.88, 21.86], [22.74, 23.61], [23.89, 26.34], [26.95, 28.43], [28.77, 29.39]];

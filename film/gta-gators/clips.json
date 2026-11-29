@@ -1,0 +1,97 @@
+{
+ "film": "gta-gators",
+ "sources": {
+  "g03": {
+   "key": "lib-rockstar-shot-grassrivers-03",
+   "url": "https://www.rockstargames.com/VI/only-in-leonida",
+   "title": "rockstar-shot-grassrivers-03.mp4",
+   "uploader": "rockstargames.com",
+   "verdict": "OFFICIAL",
+   "checked": null,
+   "credit": "Rockstar Games · Only in Leonida"
+  },
+  "g04": {
+   "key": "lib-rockstar-shot-grassrivers-04",
+   "url": "https://www.rockstargames.com/VI/only-in-leonida",
+   "title": "rockstar-shot-grassrivers-04.mp4",
+   "uploader": "rockstargames.com",
+   "verdict": "OFFICIAL",
+   "checked": null,
+   "credit": "Rockstar Games · Only in Leonida"
+  },
+  "k04": {
+   "key": "lib-rockstar-shot-leonida-keys-04",
+   "url": "https://www.rockstargames.com/VI/only-in-leonida",
+   "title": "rockstar-shot-leonida-keys-04.mp4",
+   "uploader": "rockstargames.com",
+   "verdict": "OFFICIAL",
+   "checked": null,
+   "credit": "Rockstar Games · Only in Leonida"
+  },
+  "t1": {
+   "key": "twitter-1731998653743517697",
+   "url": "https://x.com/RockstarGames/status/1732149328779571313",
+   "title": "Rockstar Games - Hello @X, watch Grand Theft Auto VI Trailer 1",
+   "uploader": "Rockstar Games",
+   "verdict": "OFFICIAL",
+   "checked": null,
+   "credit": "Rockstar Games · GTA VI Trailer 1 (2023)"
+  },
+  "g01": {
+   "key": "lib-rockstar-shot-grassrivers-01",
+   "url": "https://www.rockstargames.com/VI/only-in-leonida",
+   "title": "rockstar-shot-grassrivers-01.mp4",
+   "uploader": "rockstargames.com",
+   "verdict": "OFFICIAL",
+   "checked": null,
+   "credit": "Rockstar Games · Only in Leonida"
+  }
+ },
+ "clips": {
+  "g03": {
+   "src": "g03",
+   "in": 0.0,
+   "out": 0.05,
+   "fps": 30,
+   "frames": 2,
+   "w": 3840,
+   "crop": "3840:2160:0:0"
+  },
+  "g04": {
+   "src": "g04",
+   "in": 0.0,
+   "out": 0.05,
+   "fps": 30,
+   "frames": 2,
+   "w": 3840,
+   "crop": "3840:2160:0:0"
+  },
+  "k04": {
+   "src": "k04",
+   "in": 0.0,
+   "out": 0.05,
+   "fps": 30,
+   "frames": 2,
+   "w": 3840,
+   "crop": "3840:2160:0:0"
+  },
+  "t1pool": {
+   "src": "t1",
+   "in": 42.4,
+   "out": 43.85,
+   "fps": 30,
+   "frames": 44,
+   "w": 1280,
+   "crop": null
+  },
+  "g01": {
+   "src": "g01",
+   "in": 0.0,
+   "out": 0.05,
+   "fps": 30,
+   "frames": 2,
+   "w": 3840,
+   "crop": "3840:2160:0:0"
+  }
+ }
+}
