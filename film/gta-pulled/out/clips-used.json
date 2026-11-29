@@ -1,0 +1,32 @@
+{
+ "DUR": 29.92,
+ "uses": [
+  {
+   "clip": "pstreet",
+   "t0": 24.951666666666664,
+   "t1": 26.031066666666668,
+   "from": 0,
+   "srcTo": 1.0794000000000032,
+   "note": "background plate, dimmed, tagged CLIP · ROCKSTAR GAMES · GTA 6 (2026), under our GTA 6 OUT NOW card: a Leonida street by day",
+   "plate": true
+  },
+  {
+   "clip": "phat",
+   "t0": 26.031066666666668,
+   "t1": 26.80206666666667,
+   "from": 0,
+   "srcTo": 0.7710000000000008,
+   "note": "background plate, dimmed, tagged CLIP · ROCKSTAR GAMES · GTA 6 (2026), under our GTA 6 OUT NOW card: a man in a bucket hat at a window",
+   "plate": true
+  },
+  {
+   "clip": "pdoor",
+   "t0": 26.80206666666667,
+   "t1": 27.52166666666667,
+   "from": 0,
+   "srcTo": 0.7195999999999998,
+   "note": "background plate, dimmed, tagged CLIP · ROCKSTAR GAMES · GTA 6 (2026), under our GTA 6 OUT NOW card: a man at a doorway",
+   "plate": true
+  }
+ ]
+}
