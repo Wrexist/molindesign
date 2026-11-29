@@ -2,6 +2,33 @@
 
 Weekly read from `python3 factory/stats.py --channel UCZXuxrznrR3EfHH5q17xSSA` (delta/RUN.md step 8). Newest read on top. Likes show NA when the count is hidden. The subscriber count is public only rounded to 1k (161k on Nov 18), so subscribers gained and swipe-away live in YouTube Studio.
 
+## 2026-11-29 (week 2 after launch)
+
+Read at 07:23 UTC. **First footage-first batch** (9 Shorts, all posted Nov 24–25 by the PC's last tick): median **448** views vs **~1,010** for the 16 graphics Shorts of Nov 15–21. Same split as before: 3 passed the test audience (pre-orders 1,172, stash house 1,185, settings 1,050) and 6 stalled under 500. Footage alone did not break the ~1,270 ceiling, and the drop is confounded: Nov 24 put 6 Shorts out in one day for the first time, which splits the same test audience (RUN.md "Why 6"). News-number Shorts stalled again (live viewers 317, $3.79B day sales 267, as Metacritic 99 did), while tip/mystery hooks passed. No question comments on any of the 9 (the PC stopped ticking after Nov 24/25), and nothing has posted since Nov 25 with 14 Shorts ready in the queue. The 6-a-day rule needs 7 days at 6 a day before it moves; only ~1.5 days ran, so the slots stay as they are. Next read can split volume from footage once the PC posts again at a steady pace.
+
+Only rows posted since the last read, plus the 1,000+ ones for comparison:
+
+| Posted | Title | Length | Views | Likes | Comments | Like % |
+|---|---|---|---|---|---|---|
+| 20261111 | GTA 6 Needs Up To 212 GB 💾 | 22 s | 1253 | 20 | 3 | 1.6 |
+| 20261115 | GTA 6 Trailer 2 Opens With a Line About Leaks | 29 s | 1273 | 21 | 1 | 1.6 |
+| 20261115 | GTA 5 Launched on PS3. GTA 6 Is for PS5 🎮 | 30 s | 1169 | 13 | 1 | 1.1 |
+| 20261115 | GTA's Crooked Cop Was Samuel L. Jackson 🚔 | 38 s | 1229 | 21 | 1 | 1.7 |
+| 20261115 | The First GTA Was Almost Canceled 🚓 | 33 s | 1073 | 19 | 1 | 1.8 |
+| 20261116 | Which Game Outsold GTA 5? 🤔 | 37 s | 1170 | 22 | 3 | 1.9 |
+| 20261118 | GTA 5 Still Hides These 3 Secrets 👻 | 39 s | 1249 | 16 | 1 | 1.3 |
+| 20261120 | GTA 5 Came Before the PS4. GTA 6 Is Here 🤯 | 39 s | 1270 | 17 | 2 | 1.3 |
+| 20261121 | How Long Is GTA 5's Story? ⏱️ | 31 s | 1565 | 21 | 1 | 1.3 |
+| 20261124 | GTA 6 Had 7.9 Million Live Viewers at Once 🤯 | 28 s | 317 | 1 | NA | 0.3 |
+| 20261124 | GTA 6: Do These 4 Things Before You Get Busted 🚨 | 41 s | 187 | 4 | NA | 2.1 |
+| 20261124 | GTA 6 Cops Remember 4 Things About You 🚔 | 30 s | 200 | 2 | NA | 1.0 |
+| 20261124 | GTA 6 Sold 32.5 Million Before Launch 🤯 | 25 s | 1172 | 8 | NA | 0.7 |
+| 20261125 | GTA 6 Settings: Don't Copy These ⚙️ | 29 s | 1050 | 7 | NA | 0.7 |
+| 20261125 | GTA 6 Has a Stash House Where Everyone's Already Dead 💀 | 28 s | 1185 | 13 | NA | 1.1 |
+| 20261125 | GTA 6 Made $3.79 Billion in One Day 🤯 | 27 s | 267 | 3 | NA | 1.1 |
+| 20261125 | GTA 6 Hid This Cash Bag Behind 4 Locks 🔒 | 32 s | 448 | 4 | NA | 0.9 |
+| 20261125 | Every GTA Main Hero in 30 Seconds ⏱️ | 30 s | 498 | 9 | 1 | 1.8 |
+
 ## 2026-11-22 (week 1 after launch)
 
 Read at 07:36 UTC. The ceiling held: launch week's Shorts split into ~1,100–1,500 (test audience passed) or under ~350 (stalled in the first hour). **Story length (1,490) is the first Short over the 1,270 line**, a plain GTA 5 question with a number answer. Launch-news Metacritic 99 stalled at 169 despite the best like rate (4.1 %), and the Lohan lawsuit at 72: celebrity and review-score angles don't travel on Delta. All of these are graphics-only; the footage-first Shorts (lootrun, daysales, streampeak…) are still in the PC queue because the PC has not ticked since Nov 20 04:11 UTC, so nothing new posted after Nov 21 05:00 UTC. Next read is the first one that can compare footage vs graphics.
