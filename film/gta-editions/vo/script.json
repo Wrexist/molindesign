@@ -1,101 +1,101 @@
 {
-  "about": "GTA 6 editions and price: Standard $79.99, Ultimate $99.99 (US list price on the PlayStation Store and Xbox Store, read 2026-10-31; same prices in Rockstar's June 24, 2026 announcement). The gap is exactly $20. Pre-orders and purchases before November 20, 2026 get the Vintage Vice City Pack in either edition. Rockstar's edition comparison lists 16 Ultimate-only items (cars, a boat, revolvers, outfits) and five shops 'only open for business with the Ultimate Edition'. Rockstar's edition picker offers Ultimate as Digital only; the boxed Standard holds a download code. Factory Delta #11.",
-  "engine": "ming",
-  "ming": {
-    "voice": "US_James",
-    "seed": 7
+ "about": "Revival 2026-11-28 (post-launch): five GTA 6 shops are 'Only open for business with the Ultimate Edition' (rockstargames.com/VI, read 2026-11-28 22:19 UTC): Rideout Customs (mod shop, 'donk stylings'), One-Eyed Willie's (Lake Leonida off-road mod shop), Sara's Unisex Salon (makeup and nails for Lucia), Stock 305 (Stockyard streetwear), Electric Fang Tattoo (over 50 signature tattoos designed by the artist collective FAILE). PlayStation Store US 2026-11-28: Standard $79.99, Ultimate $99.99; gap $20 (derived). Xbox Store US 2026-11-28: Ultimate Edition Upgrade $20.00 (PS Store upgrade shows Unavailable). Delta revival of held #11.",
+ "engine": "ming",
+ "ming": {
+  "voice": "US_James",
+  "seed": 7
+ },
+ "lang": "en-us",
+ "speed": 1.0,
+ "pace": {
+  "max": 3.5
+ },
+ "names": [
+  "GTA",
+  "Rockstar",
+  "Standard",
+  "Ultimate",
+  "Stockyard",
+  "Lucia",
+  "Xbox",
+  "donks",
+  "streetwear"
+ ],
+ "pronounce": {},
+ "chain": {
+  "room": 0.25
+ },
+ "duck": {
+  "db": -6,
+  "score_db": 0,
+  "smr_db": 22
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "at": 0.2,
+   "text": "Five GTA 6 shops cost $20.",
+   "say": "Five G T A six shops cost twenty dollars.",
+   "pause": 0.2
   },
-  "lang": "en-us",
-  "speed": 1.0,
-  "pace": {
-    "max": 3.5
+  {
+   "id": "pair",
+   "at": 3.37,
+   "text": "Standard is $79.99. Ultimate is $99.99.",
+   "say": "Standard is seventy-nine ninety-nine. Ultimate is ninety-nine ninety-nine.",
+   "pause": 0.15
   },
-  "names": [
-    "GTA",
-    "Rockstar",
-    "Vice City",
-    "Standard",
-    "Ultimate"
-  ],
-  "pronounce": {},
-  "chain": {
-    "room": 0.25
+  {
+   "id": "shut",
+   "at": 7.99,
+   "text": "Pick Standard, and these five stay shut.",
+   "pause": 0.8
   },
-  "duck": {
-    "db": -6,
-    "score_db": 0,
-    "smr_db": 22
+  {
+   "id": "mods",
+   "at": 11.3,
+   "text": "Two mod shops. One of them does donks.",
+   "pause": 0.2
   },
-  "lines": [
-    {
-      "id": "hook",
-      "at": 0.3,
-      "text": "GTA 6 has two prices.",
-      "say": "G T A 6 has two prices.",
-      "speed": 1.1
-    },
-    {
-      "id": "ask",
-      "at": 2.45,
-      "text": "So which one should you buy?"
-    },
-    {
-      "id": "hero",
-      "at": 4.35,
-      "text": "That's a $20 gap.",
-      "say": "That's a twenty-dollar gap."
-    },
-    {
-      "id": "bonus",
-      "at": 6.65,
-      "text": "Before November 20, both get the Vintage Vice City Pack.",
-      "say": "Before November twentieth, both get the Vintage Vice City Pack."
-    },
-    {
-      "id": "adds",
-      "at": 10.35,
-      "text": "The $20 adds cars and a boat, revolvers and outfits.",
-      "say": "The twenty adds cars, and a boat, revolvers, and outfits."
-    },
-    {
-      "id": "shops",
-      "at": 14.75,
-      "text": "But five shops only open if you buy Ultimate.",
-      "say": "But five shops only open if you buy Ultimate."
-    },
-    {
-      "id": "names",
-      "at": 18.25,
-      "text": "Tattoos and a salon, two mod shops and a clothing store.",
-      "say": "Tattoos and a salon. Two mod shops and a clothing store."
-    },
-    {
-      "id": "box",
-      "at": 22.15,
-      "text": "Want a box?"
-    },
-    {
-      "id": "box2",
-      "at": 23.75,
-      "text": "Only Standard comes in one."
-    },
-    {
-      "id": "code",
-      "at": 25.55,
-      "text": "And inside that box is a download code."
-    },
-    {
-      "id": "upgrade",
-      "at": 28.45,
-      "text": "Change your mind later? The upgrade is $20 too.",
-      "say": "Change your mind later? The upgrade is twenty dollars, too."
-    },
-    {
-      "id": "end",
-      "at": 31.95,
-      "text": "So, twenty dollars more: Standard or Ultimate?",
-      "say": "So, twenty dollars more: Standard, or Ultimate?"
-    }
-  ],
-  "dur": 35.35
+  {
+   "id": "salon",
+   "at": 13.79,
+   "text": "A salon with makeup and nails for Lucia.",
+   "pause": 0.2
+  },
+  {
+   "id": "stock",
+   "at": 16.49,
+   "text": "A streetwear store in Stockyard.",
+   "pause": 0.2,
+   "say": "A streetwear store, in Stockyard."
+  },
+  {
+   "id": "fang",
+   "at": 18.82,
+   "text": "And a tattoo bar with over 50 tattoos by FAILE.",
+   "say": "And a tattoo bar, with over fifty tattoos by the art crew, Fail.",
+   "pause": 0.25
+  },
+  {
+   "id": "upgrade",
+   "at": 22.71,
+   "text": "On Xbox, the upgrade is $20.",
+   "say": "On Xbox, the upgrade is twenty dollars.",
+   "pause": 0.25
+  },
+  {
+   "id": "end",
+   "at": 25.72,
+   "text": "Five shops, and more, for $20. Worth it?",
+   "say": "Five shops, and more, for twenty bucks. Worth it?",
+   "pause": 0
+  }
+ ],
+ "tail": 0.75,
+ "dur": 29.42,
+ "fit": {
+  "min": 0.9,
+  "max": 1.1
+ }
 }
