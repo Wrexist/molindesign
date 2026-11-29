@@ -1,0 +1,34 @@
+{
+ "film": "gta-name",
+ "sources": {
+  "lt": {
+   "key": "twitter-2110704990339678208",
+   "url": "https://x.com/RockstarGames/status/2110717537964953810",
+   "title": "Rockstar Games - Watch the Grand Theft Auto VI Launch Trailer, featuring the debut of ...",
+   "uploader": "Rockstar Games",
+   "verdict": "OFFICIAL",
+   "checked": null,
+   "credit": "Rockstar Games · GTA 6 footage"
+  }
+ },
+ "clips": {
+  "pvault": {
+   "src": "lt",
+   "in": 34.42,
+   "out": 35.72,
+   "fps": 30,
+   "frames": 39,
+   "w": 1280,
+   "crop": "1920:960:0:60"
+  },
+  "pplane": {
+   "src": "lt",
+   "in": 38.35,
+   "out": 39.7,
+   "fps": 30,
+   "frames": 41,
+   "w": 1280,
+   "crop": "1920:960:0:60"
+  }
+ }
+}

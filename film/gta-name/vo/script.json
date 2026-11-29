@@ -1,5 +1,5 @@
 {
- "about": "Why is it called Grand Theft Auto? (Delta). Grand theft is the more severe form of theft than petty theft (Cornell LII Wex, 'grand theft'). California Penal Code 487: 'Grand theft is theft committed in any of the following cases: ... (d) When the property taken is any of the following: (1) An automobile.' Shouse Law Group: 'The definition of grand theft auto is to take someone else's car ... It is prohibited by California Penal Code 487(d)(1).' Dave Jones (DMA Design founder), Gamasutra 2006: 'The original name we came up with was Race-n-Chase, and this was the design we pitched to BMG.' 'The publisher agreed to work with DMA, though the name was changed soon after, to Grand Theft Auto.' First release 1997. GTA VI: November 19, 2026 (rockstargames.com/VI). Sources in BRIEF.md.",
+ "about": "Why is it called Grand Theft Auto? (Delta). Grand theft is the more severe form of theft than petty theft (Cornell LII Wex, 'grand theft'). California Penal Code 487: 'Grand theft is theft committed in any of the following cases: ... (d) When the property taken is any of the following: (1) An automobile.' Shouse Law Group: 'The definition of grand theft auto is to take someone else's car ... It is prohibited by California Penal Code 487(d)(1).' Dave Jones (DMA Design founder), Gamasutra 2006: 'The original name we came up with was Race-n-Chase, and this was the design we pitched to BMG.' 'The publisher agreed to work with DMA, though the name was changed soon after, to Grand Theft Auto.' First release 1997. GTA 6 launched November 19, 2026. GTA VI: November 19, 2026 (rockstargames.com/VI). Sources in BRIEF.md.",
  "engine": "ming",
  "ming": {
   "voice": "US_James",
@@ -23,7 +23,7 @@
  "duck": {
   "db": -6,
   "score_db": 0,
-  "smr_db": 31
+  "smr_db": 26
  },
  "lines": [
   {
@@ -37,78 +37,87 @@
   {
    "id": "mean",
    "at": 2.39,
-   "text": "Grand theft auto means stealing a car.",
-   "pause": 0.35
+   "text": "Grand theft auto means taking a car to keep it.",
+   "pause": 0.35,
+   "tail_fade": 0.3
   },
   {
    "id": "grand",
-   "at": 4.96,
+   "at": 5.48,
    "text": "Grand theft is the serious kind of theft.",
    "pause": 0.35
   },
   {
    "id": "law",
-   "at": 7.91,
+   "at": 8.43,
    "text": "California's law spells it out: an automobile.",
    "pause": 0.6
   },
   {
    "id": "called",
-   "at": 11.25,
+   "at": 11.77,
    "text": "Lawyers call that grand theft auto.",
-   "pause": 0.4
+   "pause": 0.75
   },
   {
    "id": "but",
-   "at": 13.8,
+   "at": 14.67,
    "text": "But the game wasn't called that at first.",
    "pause": 0.3
   },
   {
    "id": "race",
-   "at": 16.3,
+   "at": 17.13,
    "text": "Its first name was Race'n'Chase.",
    "say": "Its first name was Race and Chase.",
-   "pause": 0.6
+   "pause": 0.75
   },
   {
    "id": "pub",
-   "at": 19.04,
+   "at": 19.81,
    "text": "Then a publisher came on board.",
    "pause": 0.3
   },
   {
    "id": "soon",
-   "at": 21.44,
+   "at": 22.21,
    "text": "And soon after, the name changed.",
    "pause": 0.6
   },
   {
    "id": "ship",
-   "at": 24.2,
-   "text": "It came out in 1997 as Grand Theft Auto.",
-   "say": "It came out in nineteen ninety-seven as Grand Theft Auto.",
-   "pause": 1.4
+   "at": 24.97,
+   "text": "It came out in 1997.",
+   "say": "It came out in nineteen ninety-seven.",
+   "pause": 0.65,
+   "tail_fade": 0.3
+  },
+  {
+   "id": "as",
+   "at": 27.88,
+   "text": "As Grand Theft Auto.",
+   "pause": 1.25
   },
   {
    "id": "gta6",
-   "at": 28.67,
+   "at": 30.53,
    "text": "GTA 6 still carries the charge.",
    "say": "G T A six still carries the charge.",
-   "pause": 0.4
+   "pause": 0.45,
+   "tail_fade": 0.3
   },
   {
    "id": "end",
-   "at": 31.74,
+   "at": 33.65,
    "text": "Better name: Race'n'Chase, or GTA?",
    "say": "Better name: Race and Chase, or G T A?",
    "pause": 0
   }
  ],
- "dur": 34.6,
+ "dur": 37.07,
  "tail": 0.7,
  "fit": {
-  "min": 0.88,
-  "max": 1.1
+  "min": 0.9,
+  "max": 1.0
  }
 }
