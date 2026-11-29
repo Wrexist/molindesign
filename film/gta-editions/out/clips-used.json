@@ -1,0 +1,50 @@
+{
+ "DUR": 29.42,
+ "uses": [
+  {
+   "clip": "ptarmac",
+   "t0": 0,
+   "t1": 4.3,
+   "from": 0,
+   "srcTo": 4.3,
+   "note": "background plate, dimmed, under the drawn row: a private jet on a night runway",
+   "plate": true
+  },
+  {
+   "clip": "paerial",
+   "t0": 4.3,
+   "t1": 7.94,
+   "from": 0,
+   "srcTo": 3.6400000000000006,
+   "note": "background plate, dimmed, under the drawn row: aerial view of Vice City",
+   "plate": true
+  },
+  {
+   "clip": "pnight",
+   "t0": 16.189999999999998,
+   "t1": 20.09,
+   "from": 0,
+   "srcTo": 3.900000000000002,
+   "note": "background plate, dimmed, under the drawn row: two people by a car at night",
+   "plate": true
+  },
+  {
+   "clip": "pcar",
+   "t0": 22.41,
+   "t1": 24.71,
+   "from": 0,
+   "srcTo": 2.25,
+   "note": "background plate, dimmed, under the drawn row: a red car driving",
+   "plate": true
+  },
+  {
+   "clip": "pmotel",
+   "t0": 24.71,
+   "t1": 27.560000000000002,
+   "from": 0,
+   "srcTo": 2.5500000000000003,
+   "note": "background plate, dimmed, under the drawn row: a motel lot",
+   "plate": true
+  }
+ ]
+}

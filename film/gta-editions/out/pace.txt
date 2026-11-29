@@ -1,0 +1,2 @@
+/home/user/molindesign/film/gta-editions/out/gta-editions-vo.mp4: 29.4 s, 1 hard cuts (0.3/10 s), motion 0-1 s 0.882, 0-3 s 1.049, median 0.645, still frames 12.7 %
+OK    no frozen stretches, opening moves

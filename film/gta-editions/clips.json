@@ -1,0 +1,61 @@
+{
+ "film": "gta-editions",
+ "sources": {
+  "el": {
+   "key": "generic-v4-rk721912-flv-en-us-1080p-mp4",
+   "url": "https://videos-rockstargames-com.akamaized.net/v4/rk721912/flv/en-us-1080p.mp4",
+   "title": "en-us-1080p",
+   "uploader": null,
+   "verdict": "OFFICIAL",
+   "checked": null,
+   "credit": "Rockstar · An Extended Look"
+  }
+ },
+ "clips": {
+  "pcar": {
+   "src": "el",
+   "in": 369.6,
+   "out": 371.9,
+   "fps": 30,
+   "frames": 69,
+   "w": 1280,
+   "crop": "1920:1080:0:0"
+  },
+  "pmotel": {
+   "src": "el",
+   "in": 555.0,
+   "out": 557.6,
+   "fps": 30,
+   "frames": 78,
+   "w": 1280,
+   "crop": "1920:1080:0:0"
+  },
+  "ptarmac": {
+   "src": "el",
+   "in": 1176.2,
+   "out": 1180.6,
+   "fps": 30,
+   "frames": 132,
+   "w": 1280,
+   "crop": "1920:1080:0:0"
+  },
+  "paerial": {
+   "src": "el",
+   "in": 1139.2,
+   "out": 1143.9,
+   "fps": 30,
+   "frames": 141,
+   "w": 1280,
+   "crop": "1920:1080:0:0"
+  },
+  "pnight": {
+   "src": "el",
+   "in": 1187.0,
+   "out": 1191.0,
+   "fps": 30,
+   "frames": 120,
+   "w": 1280,
+   "crop": "1920:1080:0:0"
+  }
+ }
+}
