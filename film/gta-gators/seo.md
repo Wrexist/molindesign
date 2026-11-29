@@ -1,46 +1,41 @@
-# SEO and posting text: Don't swim in GTA 6
+# SEO and posting text: Don't swim in GTA 6 (revival, 2026-11-29)
 
-Channel: **Delta** (YouTube @deltaisac) only. YouTube Shorts only; TikTok is paused for Delta, so no TikTok caption is written. Switch to Delta and verify the channel name in YouTube Studio before uploading. Slot: 2026-11-06 (ET), backlog row 14. Upload `out/gta-gators-vo.mp4` (voice + sound effects, no music, 32.3 s). Altered content: No. Written 2026-11-01 for a US audience. Facts and sources: `BRIEF.md`.
+Channel: **Delta** (YouTube @deltaisac), YouTube Shorts. Upload `out/gta-gators-vo.mp4` (voice + sound effects, no music). Rebuilt 2026-11-29 footage-first from Rockstar's Only in Leonida screenshots; the 2026-11-01 diorama cut was held and never posted, so this is not a repost. Post-launch wording (the game is out). Altered content: No. Facts and sources: `BRIEF.md` (top block).
 
-## YouTube Shorts title (53 chars)
-Don't Swim in GTA 6: Something Deadlier Than Gators 😱
+## YouTube Shorts title (43 chars)
+GTA 6's Gators Aren't the Deadliest Thing 🐊
 
 ## Description
-Don't swim in GTA 6. Rockstar's own page for Grassrivers, the GTA 6 swamp, says the gators are not the deadliest thing in it: "The gators may be the most famous attraction, but there are far deadlier predators and weirder discoveries among the mangroves." It also says: "You never know what lies beneath the surface of this primordial expanse."
+Don't swim in GTA 6. One of Rockstar's own Only in Leonida screenshots of the Grassrivers, the game's swamp, is described as "A topdown view of two people in an airboat surrounded by alligators in the Grassrivers." And Rockstar's text for the Grassrivers says the gators are not the deadliest thing in there: "The gators may be the most famous attraction, but there are far deadlier predators and weirder discoveries among the mangroves."
 
-What are those predators? Rockstar doesn't say. Down in the Leonida Keys, Rockstar warns you are "right on the doorstep of some of the most beautiful and dangerous waters in all of America."
+So what are those predators? Rockstar doesn't say. The page only says: "You never know what lies beneath the surface of this primordial expanse." Even the Leonida Keys get a warning: you are "right on the doorstep of some of the most beautiful and dangerous waters in all of America."
 
-Our best guess, and it is only a guess: the real Everglades hides invasive Burmese pythons (National Park Service). Rockstar has not said there are pythons in GTA 6, and this video does not claim there are.
+Our best guess, and it is only a guess: the real Everglades hides invasive Burmese pythons. The National Park Service calls the Burmese python "the best known and most problematic of these snakes" and says they are "secretive and well camouflaged". That is the real world. Rockstar has not said there are pythons in GTA 6, and this video does not claim there are.
 
 So, what do you think is down there? One word.
 
-GTA 6 launches November 19, 2026 on PS5 and Xbox Series X|S.
+Sources (read November 29, 2026):
+- Rockstar Games, Grand Theft Auto VI: Only in Leonida, Grassrivers (text and screenshot descriptions) and Leonida Keys: https://www.rockstargames.com/VI/only-in-leonida/grassrivers
+- National Park Service, Everglades National Park, Burmese python (real world, not the game): https://www.nps.gov/ever/learn/nature/burmese-python.htm
 
-Sources:
-- Rockstar Games, Only in Leonida: Grassrivers and Leonida Keys (quotes above): https://www.rockstargames.com/VI/only-in-leonida/grassrivers (read November 1, 2026)
-- Rockstar Games, Grand Theft Auto VI (launch date, platforms): https://www.rockstargames.com/VI (read November 1, 2026)
-- National Park Service, Everglades National Park, Burmese python (real world, not the game): https://www.nps.gov/ever/learn/nature/burmese-python.htm (read November 1, 2026)
+Clips and screenshots: Rockstar Games (Grand Theft Auto VI Trailer 1 and Only in Leonida), used for commentary. Not affiliated with Rockstar Games or Take-Two.
 
-Made with our own graphics. No Rockstar footage. Not affiliated with Rockstar Games or Take-Two.
-Grand Theft Auto is a trademark of Take-Two Interactive.
-
-#GTA6 #GTAVI #Grassrivers #Leonida #Shorts
+#GTA6 #GTAVI #Grassrivers #Leonida #GTA6Details
 
 ## Hashtags (5)
-#GTA6 #GTAVI #Grassrivers #Leonida #Shorts
+#GTA6 #GTAVI #Grassrivers #Leonida #GTA6Details
 
 ## Pinned comment
-What's down there in GTA 6's swamp? One word only.
+What's really down there in GTA 6's swamp? One word only.
 
 ## Playlist
 GTA 6 Facts
 
 ## YouTube settings
-Altered or synthetic content: No. Made for kids: No. Language English (US). Category Gaming. Post at 13:00 ET on 2026-11-06 (19:00 Stockholm; the US is back on standard time from Nov 1, so the gap is 6 hours): US lunch break, and it leaves the afternoon and evening for the first comments.
+Altered or synthetic content: No. Made for kids: No. Language English (US). Category Gaming. Slot: next free Delta slot (`python3 delta/queue.py next-slot`), 19:00 ET preferred. Run `python3 factory/repost.py check gta-gators --channel delta --at "<slot UTC>"` first.
 
 ## Source URLs (plain, one per line)
 https://www.rockstargames.com/VI/only-in-leonida/grassrivers
-https://www.rockstargames.com/VI
 https://www.nps.gov/ever/learn/nature/burmese-python.htm
 
 ## Search phrases (main first)
@@ -49,25 +44,13 @@ https://www.nps.gov/ever/learn/nature/burmese-python.htm
 3. GTA 6 Grassrivers
 4. GTA 6 swamp
 5. GTA 6 wildlife
-6. GTA 6 Everglades
-
-Autocomplete was not pulled; check the first phrase in YouTube search (English, US) before posting.
 
 ## Cover
-Poster frame ~10.4 s (`out/poster.jpg`): gator, NOT THE DEADLIEST stamp, torn strip, dark shape under the water. Cover text if needed: NOT THE DEADLIEST.
-
-## Alternative hooks (A/B repost)
-1. "GTA 6's gators aren't the worst thing in the swamp."
-2. "Rockstar says something in GTA 6 is deadlier than gators."
+Poster frame (`out/poster.jpg`): Rockstar's lone gator in black Grassrivers water, the pink NOT THE DEADLIEST stamp beside it, Rockstar's "far deadlier predators" strip below. Cover text if needed: NOT THE DEADLIEST.
 
 ## Do not change without re-checking
-- Never say or tag that GTA 6 has pythons. Pythons are the real Everglades (NPS), labeled our guess. No #python or #BurmesePython tag for that reason.
+- Never say or tag that GTA 6 has pythons. Pythons are the real Everglades (NPS), labeled our guess. No #python tag.
 - "Grassrivers is the Everglades" is our comparison; Rockstar never says it.
-- Quotes are Rockstar's exact words; re-check https://www.rockstargames.com/VI/only-in-leonida/grassrivers the day before posting. If the text changed, re-script, don't patch.
-- Re-check https://www.rockstargames.com/VI for the date and platforms; it is a live page.
-- No "<" or ">" anywhere in the description (YouTube rejects them).
-
-## After posting (US growth)
-- Reply to the first US commenters within the hour, one word back or one fact (for example "Most answers so far: pythons. Rockstar still hasn't said.").
-- If someone brings up gators, a good reply is Rockstar's own Macca the Gator, the in-game TV character on the Goodtime Gear merch (rockstargames.com/VI), without drawing or posting the art.
-- After 24 hours, pin a reply with the top three one-word answers to keep the thread going. A small Promote boost targeted at the US is worth it only if that thread takes off in the first day; otherwise skip.
+- Quotes are Rockstar's exact words; re-check the Grassrivers page the day before posting. If the text changed, re-script, don't patch.
+- No angle brackets anywhere in the description (YouTube rejects them).
+- Clips line stays as written: Rockstar screenshots are shown on screen.

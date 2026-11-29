@@ -1,0 +1,43 @@
+# Jury r1: gta-gators revival ("Don't swim in GTA 6"), 2026-11-29
+
+Fresh-eyes jury. I did not make this film. I reviewed `out/gta-gators-vo.mp4` (30.4 s, 1080×1920, 30 fps, −14.1 LUFS, true peak −3.2 dBTP, no black spans). Method: I extracted frames every 0.5 s plus 30.35 s at full resolution and made a contact sheet. I read `vo/script.json`, `out/vo/vo.srt`, `heard.json` and the in-context Whisper check in `mixrun.log` (WER 0.00 on every line), plus `pace.txt`, `picture.log` (clip lint, readcheck), `clips-used.json`, `film.js`, `seo.md`, and the top "Revival 2026-11-29" block of BRIEF.md. On 2026-11-29 I re-fetched both sources with `curl -A "Mozilla/5.0"` (rockstargames.com/VI/only-in-leonida/grassrivers HTTP 200; nps.gov burmese-python HTTP 200, "Last updated: May 14, 2026").
+
+## Scores
+
+| Criterion | Score | Why |
+|---|---|---|
+| Hook | 6.5 | The frame-0 rule passes. "DON'T SWIM IN GTA 6" is 5 words and readable with the sound off, and Rockstar's "…SURROUNDED BY ALLIGATORS…" strip is on screen at 2.0 s. Motion over 0–3 s is 1.83, so that is fine too. But frame 0 is a dark top-down still, and the only gator in it is a dim shape under a translucent ripple oval that looks like a glass blob. On a phone you cannot see a gator, so the stake behind "don't swim" never shows. |
+| Retention | 5.5 | Only 2 hard cuts, and all footage is stills. 9.0–12.4 s is about 3.4 s of the same frame (strip landed, slow 6 % push) before the stamp. 15.3–18.3 s is about 3 s of a nearly black frame where the "dip" water line and bubbles barely read. Four teal wipes show an empty teal stage for about 0.33 s each, at 5.7 s, 18.4 s, 22.0 s and 26.0 s. That repeats LESSONS l.82 (empty stage under a wipe), so −1 is already applied. |
+| Clarity | 7.0 | The one idea comes through: Rockstar says something deadlier than gators is in there and won't say what. Three beats are double reads: the tape caption and the paper strip print the same words at once (2.5–5.2 s "surrounded by alligators", 15.3–18.3 s "what lies beneath", 19–21.4 s "dangerous waters"). The THEORY card never says what the guess is about ("REAL EVERGLADES: BURMESE PYTHONS" alone), so a 14-year-old has to make the jump from swamp to python unaided. |
+| Truth | 8.5 | Every quote is exact against today's page: "far deadlier predators and weirder discoveries", "what lies beneath", "dangerous waters in all of America.", and "surrounded by alligators" from the Grassrivers_03 alt text. Each quote sits only over its own place: Grassrivers quotes over g03 and g04, the Keys quote over k04 only, and the Keys strip is gone under the wipe. That fixes the r2 Truth fault. The THEORY card runs on our own art with no game image, is tagged THEORY · OUR GUESS and REAL WORLD with an NPS.GOV source, and the NPS quote "secretive and well camouflaged" is exact. Nothing says or implies GTA 6 has pythons. Docked 0.5 because the voice and caption call it "Rockstar's own caption", but it is the image's alt text, which visitors never see. |
+| Craft | 6.0 | 1. g03 is on screen 5 times (0–5.6, 8.5–13.1, 15.2–18.3 and 26.7–30.4 s), about 17 of 30 s, mostly as near-black crops. 2. The hook title ghosts at about 40 % under the strip and source chip from 2.0 to 2.6 s, and at 2.0 s the ROCKSTARGAMES.COM/VI chip collides with the title's tape. 3. Captions draw over the wipe smear at 6.0 s and 26.0 s, which repeats LESSONS l.146, so −1 is already applied. 4. The ripple ellipses read as a fake glass overlay rather than water. Safe area is OK: everything is inside x 90–930 and above y 1450. All type is at least 36 px (the bottom row is 36–46 px, the card quote 44 px). |
+| Voice / sound | 7.0 | "GTA 6" is spoken by about 0.9 s and every line is clean through the mix. SFX sit in the pauses and there is no music. The read is measured and a bit flat. "Rockstar" is said 4 times in 15 s. The 0.9 s pause after "discoveries" lands the stamp well. |
+| Loop | 7.5 | "So what do you think is down there? One word." closes on the hero crop with a ring on the gator, and the DON'T SWIM title returns fully printed at 29.95 s, the same layout as frame 0. A clean seam. |
+| Shareability | 6.0 | The NOT THE DEADLIEST stamp beside the lone gator (about 12.4–15 s) is the one screenshot. The image is dark and the gator is small. There is nothing you'd send a friend. |
+
+**Overall: 6.7** (mean 6.75, not rounded up). Truth 8.5.
+
+**Verdict: DON'T POST (fails the gate: Overall < 7.0).** Truth passes, and the SAFE-EDIT jury checklist is clean: no unannotated non-owned footage over 5 s, no rumor stated as fact, no leak, no trailer or radio music, no unsourced number. The film fails on picture energy, not facts. It holds 0.1 above where the old diorama cut stood at r2 (6.7 / Truth 7.0) and sits below the last Delta pass, gta-iguana r1 (7.4 / Truth 9.0).
+
+## Fixes, ordered by impact
+
+1. **0.0–2.4 s, frame 0: make the gator visible and alive (the wow fix).** Use the official Trailer 1 motel-pool gator (`t1pool`, 41.4–43.9 s, which BRIEF.md lists as free) as the frame-0 picture under DON'T SWIM IN GTA 6. A moving gator on frame 0 is the stake. If you keep g03, crop it to zoom ≥ 1.9 on the gator at the gun so the gator fills at least 40 % of the frame width, lift its exposure, and delete the translucent ripple ellipse on frame 0. Hold the 5-word title unchanged.
+2. **9.0–12.4 s, the quote beat: break the 3.4 s still.** Land the "…FAR DEADLIER PREDATORS" line on "far" (about 9.7 s) and "AND WEIRDER DISCOVERIES…" on "weirder" (about 11.1 s) as two strip halves, and add a hard cut at 10.9 s to the g01 dead-gator crop (Grassrivers, unused, in the brief). Something must change at least every 1.5 s.
+3. **15.3–18.3 s, the beneath beat: replace the near-black plate.** Use g04's water at zoom 1.5 brightened at least 1.6×, or the launch-trailer swamp plate `lt` 26.6–27.15 / 28.7–29.0 s. Make the dip line opaque teal (alpha ≥ 0.5) and the bubbles ≥ 0.8 alpha so "beneath" visibly sinks the camera.
+4. **Wipes at 5.7, 18.4, 22.0 and 26.0 s: no empty teal and no caption on the smear.** Draw the next scene, including its caption, under the sheet before it lifts (LESSONS l.82). Hold each caption until the sheet has passed (LESSONS l.146). The 6.0 s "AND ROCKSTAR SAYS…" and 26.0 s "SO WHAT DO YOU THINK…" frames show both faults.
+5. **2.5–5.2, 15.3–18.3 and 18.6–21.4 s: one read at a time.** When a strip prints Rockstar's words, the tape caption shows only our words ("ROCKSTAR'S OWN WORDS:", "IT ONLY SAYS:", "EVEN THE KEYS:"), not the quote a second time.
+6. **2.0–2.6 s: clean the title-to-strip handoff.** Fade the hook title out completely by 2.1 s, or slide it down off-frame at least 300 px, so no ghost card sits under the strip. Move the ROCKSTARGAMES.COM/VI chip at least 25 px clear of the title's tape at 2.0 s.
+7. **Truth wording, "caption" (2.5–5.2 s, VO + caption + seo.md).** It is the screenshot's alt text, which visitors don't see. Say "Rockstar's own description:" (spoken and in the caption), and in seo.md write "is described as" instead of "is captioned:".
+8. **22.2–26.4 s, THEORY card: make the guess explicit without overclaiming.** Add one line on the card above the source, at ≥ 52 px: "COULD GTA 6'S BE…?" (our question, inside the THEORY · OUR GUESS frame). It must stay a question, never a statement. Fill the blank lower card (y 1100–1330) from the card's first frame: start the python sketch at 22.4 s, not on "Burmese".
+9. **Variety: cut g03 to at most 3 uses.** Replace the 15.2–18.3 s g03 crop (fix 3) so the hero still is not on screen for about 17 of 30 s. Split the unbroken 0–5.57 s run of g03 (three back-to-back uses of one image) with a cut at about 3.8 s to the g04 gator crop, which keeps rule 3's "never an unbroken stretch" in spirit as well as by lint.
+10. **Voice: one fewer "Rockstar".** Line `stake`: "And the gators aren't even the deadliest thing here." This saves about 0.3 s, which can go to fix 2.
+
+## Generic or AI-made tells
+- Translucent ripple ellipses over the gators read as a template "water effect", not as ripples on Rockstar's picture.
+- Four identical teal-plus-pink-bar wipes in 30 s turn a transition into wallpaper. Vary them or replace two with hard cuts.
+- The torn-paper strips and tape, the stamp, and the lined index card are the film's own hand-made look and are good. Keep them.
+
+## UX/consistency checks done
+- Safe area: no text right of x 930 or below y 1450 in any sampled frame; bottom row at y ≈ 1402.
+- Minimum type: 36 px (credit and source chips). Caption tape 70 px. Card quote 44 px.
+- Frame-0 words: 5 ("DON'T SWIM IN GTA 6"). Payoff strip on screen at 2.0 s.

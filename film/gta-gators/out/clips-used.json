@@ -1,0 +1,86 @@
+{
+ "DUR": 30.1,
+ "uses": [
+  {
+   "clip": "t1pool",
+   "t0": 0,
+   "t1": 2.4,
+   "from": 0,
+   "srcTo": 1.44,
+   "note": "hook: Trailer 1, a poacher drags a gator out of a motel pool (moving, slowed to 0.6), DON'T SWIM IN GTA 6; no Rockstar text over it",
+   "plate": false
+  },
+  {
+   "clip": "g03",
+   "t0": 2.4,
+   "t1": 5.609999999999999,
+   "from": 0,
+   "srcTo": 0,
+   "note": "plate (dimmed 42 %, no ring): Rockstar's Grassrivers top-down airboat screenshot behind Rockstar's own description \"…surrounded by alligators…\" on a strip",
+   "plate": true
+  },
+  {
+   "clip": "g04",
+   "t0": 5.609999999999999,
+   "t1": 8.78,
+   "from": 0,
+   "srcTo": 0,
+   "note": "stake: Rockstar's Grassrivers swamp-chase screenshot, cropped on two gators in the water, rings on \"gators\"",
+   "plate": false
+  },
+  {
+   "clip": "g03",
+   "t0": 8.78,
+   "t1": 11.41,
+   "from": 0,
+   "srcTo": 0,
+   "note": "plate (dimmed 42 %): black Grassrivers water behind \"In its words:\" and Rockstar's sentence on strips",
+   "plate": true
+  },
+  {
+   "clip": "g01",
+   "t0": 11.41,
+   "t1": 13.520000000000001,
+   "from": 0,
+   "srcTo": 0,
+   "note": "g01 cropped to the dead gator's legs and claws only (no person, no gun), torn photo band under the strips, the NOT THE DEADLIEST stamp",
+   "plate": false
+  },
+  {
+   "clip": "g04",
+   "t0": 13.520000000000001,
+   "t1": 15.51,
+   "from": 0,
+   "srcTo": 0,
+   "note": "plate (dimmed 45 %): the wide Grassrivers swamp behind the caption, stamp and ? tag",
+   "plate": true
+  },
+  {
+   "clip": "k04",
+   "t0": 18.5,
+   "t1": 22.619999999999997,
+   "from": 0,
+   "srcTo": 0,
+   "note": "keys: Rockstar's Leonida Keys underwater screenshot, \"…dangerous waters in all of America.\" strip + LEONIDA KEYS tag",
+   "plate": false
+  },
+  {
+   "clip": "g03",
+   "t0": 27.02,
+   "t1": 29.650000000000002,
+   "from": 0,
+   "srcTo": 0,
+   "note": "end: back to the gator at the gun, ring on \"down there\"",
+   "plate": false
+  },
+  {
+   "clip": "t1pool",
+   "t0": 29.650000000000002,
+   "t1": 30.12,
+   "from": 0,
+   "srcTo": 0,
+   "note": "seam: the pool's first frame (frozen) under the returning title, so the last frame is frame 0",
+   "plate": false
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+/home/user/molindesign/film/gta-gators/out/gta-gators-vo.mp4: 30.1 s, 7 hard cuts (2.3/10 s), motion 0-1 s 1.675, 0-3 s 1.994, median 0.395, still frames 1.1 %
+OK    no frozen stretches, opening moves
