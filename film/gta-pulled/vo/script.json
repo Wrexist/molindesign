@@ -1,77 +1,118 @@
 {
-  "about": "2005: ESRB re-rated GTA San Andreas from M to AO over hidden content unlocked by a third-party mod; Walmart, Target, Best Buy pulled it; M restored on a new version. Delta, pillar 7.",
-  "engine": "ming",
-  "ming": {
-    "voice": "US_James",
-    "seed": 7
+ "about": "2005: the ESRB revoked GTA San Andreas's M rating (AO) over hidden content left locked on the final discs and unlocked by a third-party mod ('Hot Coffee'); Walmart, Target and Best Buy pulled it; new versions with the content removed kept the M. Post-launch end: GTA VI (out Nov 19, 2026) is rated M by the ESRB. Delta, pillar 7. Revival 2026-11-29, facts re-read that day (BRIEF.md).",
+ "engine": "ming",
+ "ming": {
+  "voice": "US_James",
+  "seed": 7
+ },
+ "lang": "en-us",
+ "speed": 1,
+ "pace": {
+  "max": 3.5
+ },
+ "names": [
+  "GTA",
+  "GTA 6",
+  "Walmart",
+  "Rockstar",
+  "San Andreas",
+  "Best Buy"
+ ],
+ "pronounce": {},
+ "chain": {
+  "room": 0.25
+ },
+ "duck": {
+  "db": -6,
+  "score_db": 0,
+  "smr_db": 40
+ },
+ "tail": 0.5,
+ "fit": {
+  "min": 0.9,
+  "max": 1.0
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "at": 0.15,
+   "text": "Walmart once pulled GTA off its shelves.",
+   "say": "Walmart once pulled G T A off its shelves.",
+   "pause": 0.3
   },
-  "lang": "en-us",
-  "speed": 1.0,
-  "pace": {
-    "max": 3.5
+  {
+   "id": "year",
+   "text": "It was 2005: GTA San Andreas.",
+   "say": "It was two thousand five, G T A San Andreas.",
+   "pause": 0.35,
+   "at": 3.18
   },
-  "names": [
-    "GTA",
-    "GTA 6",
-    "Walmart",
-    "Rockstar",
-    "San Andreas"
-  ],
-  "pronounce": {},
-  "chain": {
-    "room": 0.25
+  {
+   "id": "found",
+   "text": "An adult scene was hidden, locked on the disc.",
+   "pause": 0.25,
+   "tail_fade": 0.15,
+   "at": 6.6
   },
-  "duck": {
-    "db": -6,
-    "score_db": 0,
-    "smr_db": 33
+  {
+   "id": "mod",
+   "text": "A third-party mod unlocked it.",
+   "pause": 0.55,
+   "tail_fade": 0.2,
+   "at": 9.51,
+   "say": "A third party mod unlocked it."
   },
-  "lines": [
-    {
-      "id": "hook",
-      "at": 0.2,
-      "text": "Walmart once pulled GTA off its shelves.",
-      "say": "Walmart once pulled G T A off its shelves."
-    },
-    {
-      "id": "year",
-      "at": 3.2,
-      "text": "It was 2005, and the game was GTA San Andreas.",
-      "say": "It was two thousand five, and the game was G T A San Andreas."
-    },
-    {
-      "id": "found",
-      "at": 6.8,
-      "text": "A hidden adult scene was left locked on the disc, and a fan-made mod unlocked it."
-    },
-    {
-      "id": "rating",
-      "at": 12.0,
-      "text": "So the ratings board took away its M, and made it AO: Adults Only.",
-      "say": "So the ratings board took away its M, and made it A O. Adults only."
-    },
-    {
-      "id": "pulled",
-      "at": 17.2,
-      "text": "Walmart, Target and Best Buy pulled every copy."
-    },
-    {
-      "id": "fixed",
-      "at": 20.45,
-      "text": "Rockstar cut the scene, and the new version got its M back."
-    },
-    {
-      "id": "six",
-      "at": 24.4,
-      "text": "GTA 6 is out November 19th.",
-      "say": "G T A 6 is out November nineteenth."
-    },
-    {
-      "id": "end",
-      "at": 27.3,
-      "text": "Should hidden content change a game's rating?",
-      "speed": 0.9
-    }
-  ],
-  "dur": 30.0
+  {
+   "id": "rating",
+   "text": "The ratings board took away its M,",
+   "pause": 0.2,
+   "tail_fade": 0.15,
+   "at": 11.78
+  },
+  {
+   "id": "ao",
+   "text": "and made it AO: Adults Only.",
+   "say": "and made it A O. Adults only.",
+   "pause": 0.7,
+   "tail_fade": 0.2,
+   "at": 13.98
+  },
+  {
+   "id": "pulled",
+   "text": "Walmart, Target and Best Buy pulled every copy.",
+   "pause": 0.45,
+   "tail_fade": 0.2,
+   "at": 16.68
+  },
+  {
+   "id": "cut",
+   "text": "Rockstar cut the scene,",
+   "pause": 0.45,
+   "tail_fade": 0.15,
+   "at": 19.89
+  },
+  {
+   "id": "fixed",
+   "text": "and the new version? Back to M.",
+   "pause": 0.55,
+   "tail_fade": 0.2,
+   "at": 21.98
+  },
+  {
+   "id": "six",
+   "text": "GTA 6 is out now, rated M.",
+   "say": "G T A six is out now, rated M.",
+   "pause": 0.45,
+   "tail_fade": 0.2,
+   "at": 24.71
+  },
+  {
+   "id": "end",
+   "text": "Should hidden content change a game's rating?",
+   "pause": 0,
+   "tail_fade": 0.3,
+   "at": 27.61
+  }
+ ],
+ "dur": 29.92
 }

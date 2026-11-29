@@ -63,7 +63,7 @@
     M.forEach(function (b) { if (b[0] > p) F.push([p, b[0]]); p = Math.max(p, b[1]); });
     F.push([p, DUR + 9]); return F;
   }
-  var BODY = { snip: .16, pin: .1, creak: .24, pop: .12, stab: .1, stamp: .27, swish: .26, slap: .14, snap: .16, door: .12, chime: .5, click: .08, tick: .05, fold: .3 };
+  var BODY = { cascade: .24, snip: .16, pin: .1, creak: .24, pop: .12, stab: .1, stamp: .27, swish: .26, slap: .14, snap: .16, door: .12, chime: .5, click: .08, tick: .05, fold: .3 };
   function nearGap(t, type, m, body) {
     var bd = body || BODY[type] || .12, best = null;
     free(m || (window.VAD ? .15 : .2)).forEach(function (f) {
@@ -85,9 +85,9 @@
   /* ---------- canvas + safe-area check ---------- */
   var cv, ctx, tmp, tctx, acc, actx, LIVE = { grain: true, text: true };
   function mk(w, h) { var c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w)); c.height = Math.max(1, Math.ceil(h)); return c; }
-  var BOUNDS = null, NOREC = false, CURT = 0, SAFE = { x0: 90, x1: 930, y1: 1450 };
+  var BOUNDS = null, NOREC = false, MOVING = false, CURT = 0, SAFE = { x0: 90, x1: 930, y1: 1450 };
   function recBox(g, x0, y0, x1, y1, text) {
-    if (!BOUNDS || NOREC || (g !== ctx && g !== tctx) || g.globalAlpha < .05) return;
+    if (!BOUNDS || NOREC || MOVING || (g !== ctx && g !== tctx) || g.globalAlpha < .05) return;
     var m = g.getTransform(), xs = [], ys = [];
     [[x0, y0], [x1, y0], [x0, y1], [x1, y1]].forEach(function (p) { xs.push(m.a * p[0] + m.c * p[1] + m.e); ys.push(m.b * p[0] + m.d * p[1] + m.f); });
     var a = Math.min.apply(null, xs), b = Math.max.apply(null, xs), c = Math.max.apply(null, ys);
@@ -263,22 +263,55 @@
     /* the shelf unit: two kraft boards on a back panel; plain cases, no art, no text */
     P.shelfBack = piece([-390, -560, 390, 560], function (g) { rr(g, -390, -560, 780, 1120, 8); }, '#2d1a55', { sx: 6, sy: 12, blur: 18, extra: function (g) { g.fillStyle = 'rgba(255,255,255,.04)'; for (var x = -380; x < 380; x += 40) g.fillRect(x, -560, 2, 1120); } });
     P.board = piece([-390, -18, 390, 18], function (g) { rr(g, -390, -18, 780, 36, 4); }, KR, { sx: 3, sy: 8, blur: 10, extra: function (g) { g.fillStyle = 'rgba(255,255,255,.18)'; g.fillRect(-390, -18, 780, 6); g.fillStyle = KR2; g.fillRect(-390, 10, 780, 8); } });
-    P.cases = CASEC.map(function (c, i) { return piece([-50, -75, 50, 75], function (g) { rr(g, -50, -75, 100, 150, 6); }, c, { sx: 3, sy: 6, blur: 7, extra: function (g) { g.fillStyle = 'rgba(255,255,255,.1)'; g.fillRect(-50, -75, 12, 150); g.fillStyle = i % 2 ? TEAL : HOT; g.fillRect(-30, -56, 64, 9); g.fillStyle = 'rgba(251,240,234,.5)'; g.fillRect(-30, 36, 40, 8); } }); });
+    /* a hand-cut case cover: spine, a drawn scene band (sun, hills or a skyline), a printed M corner tile, scuffed corners */
+    function coverArt(g, i, w, h) {
+      var r = mulberry(17 + i * 5), x0 = -w / 2, y0 = -h / 2;
+      g.fillStyle = 'rgba(255,255,255,.1)'; g.fillRect(x0, y0, w * .12, h);
+      var by = y0 + h * .3, bh = h * .36;
+      g.fillStyle = i % 2 ? '#ffb36b' : '#ff7fb8'; g.fillRect(x0 + w * .16, by, w * .76, bh);
+      g.fillStyle = 'rgba(255,240,200,.9)'; g.beginPath(); g.arc(x0 + w * (.45 + r() * .3), by + bh * .45, bh * .22, 0, TAU); g.fill();
+      g.fillStyle = 'rgba(29,18,51,.82)'; g.beginPath(); g.moveTo(x0 + w * .16, by + bh);
+      for (var k = 0; k <= 8; k++) { var xx = x0 + w * (.16 + .76 * k / 8); if (i % 3 === 0) { g.lineTo(xx, by + bh * (.45 + r() * .35)); g.lineTo(xx + w * .095, by + bh * (.45 + r() * .35)); } else g.lineTo(xx, by + bh * (.5 + .3 * Math.sin(k * 1.3 + i))); }
+      g.lineTo(x0 + w * .92, by + bh); g.closePath(); g.fill();
+      g.fillStyle = 'rgba(251,240,234,.85)'; g.fillRect(x0 + w * .16, y0 + h * .1, w * .6, h * .07); g.fillRect(x0 + w * .16, y0 + h * .19, w * .4, h * .045);
+      /* the printed M corner tile */
+      g.fillStyle = CREAM; g.fillRect(x0 + w * .16, y0 + h * .74, w * .26, h * .19); g.fillStyle = INK; g.fillRect(x0 + w * .2, y0 + h * .78, w * .18, h * .022); g.fillRect(x0 + w * .2, y0 + h * .82, w * .04, h * .08); g.fillRect(x0 + w * .34, y0 + h * .82, w * .04, h * .08); g.fillRect(x0 + w * .27, y0 + h * .82, w * .04, h * .05);
+      /* scuffs */
+      g.fillStyle = 'rgba(255,247,228,.35)'; for (var j = 0; j < 7; j++) { var cx = r() < .5 ? x0 + r() * 8 : -x0 - r() * 8, cy = y0 + r() * h; g.fillRect(cx, cy, 2 + r() * 4, 1 + r() * 2); }
+    }
+    P.cases = CASEC.map(function (c, i) { return piece([-50, -75, 50, 75], function (g) { rr(g, -50, -75, 100, 150, 6); }, c, { sx: 3, sy: 6, blur: 7, extra: function (g) { coverArt(g, i, 100, 150); } }); });
+    /* the store's fascia: plain text, no logo */
+    P.header = cardPiece(760, 150, CREAM, [['WALMART', 124, INK, 8]], { r: 8, ring: TEAL });
+    P.tag05 = cardPiece(280, 136, ORG, [['2005', 70, INK, -22], ['BEFORE GTA 6', 40, INK, 42]], { r: 6 });
+    P.disc = piece([-190, -190, 190, 190], function (g) { g.beginPath(); g.arc(0, 0, 190, 0, TAU); g.arc(0, 0, 26, 0, TAU, true); }, '#dfe3ea', { sx: 5, sy: 9, blur: 12, extra: function (g) {
+      var gr = g.createConicGradient ? g.createConicGradient(0, 0, 0) : null; if (gr) { gr.addColorStop(0, 'rgba(255,79,163,.25)'); gr.addColorStop(.3, 'rgba(25,211,197,.25)'); gr.addColorStop(.6, 'rgba(255,138,61,.2)'); gr.addColorStop(1, 'rgba(255,79,163,.25)'); g.fillStyle = gr; g.fillRect(-190, -190, 380, 380); }
+      g.strokeStyle = 'rgba(29,18,51,.25)'; g.lineWidth = 2; g.beginPath(); g.arc(0, 0, 70, 0, TAU); g.stroke(); g.beginPath(); g.arc(0, 0, 150, 0, TAU); g.stroke();
+      g.fillStyle = 'rgba(255,255,255,.4)'; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 186, -1.1, -.7); g.closePath(); g.fill();
+    } });
     P.gtaLabel = cardPiece(250, 112, CREAM, [['GTA', 100, INK, 6]], { r: 6 });
-    P.gtaCase = piece([-50, -75, 50, 75], function (g) { rr(g, -50, -75, 100, 150, 6); }, HOT, { sx: 3, sy: 6, blur: 7, extra: function (g) { g.fillStyle = 'rgba(255,255,255,.14)'; g.fillRect(-50, -75, 12, 150); g.fillStyle = INK; g.fillRect(-30, -56, 64, 9); g.fillRect(-30, 36, 40, 8); } });
+    P.gtaCase = piece([-50, -75, 50, 75], function (g) { rr(g, -50, -75, 100, 150, 6); }, HOT, { sx: 3, sy: 6, blur: 7, extra: function (g) { coverArt(g, 1, 100, 150); } });
     /* the PULLED tag: hero size, a hang tag on a string */
     P.pulled = cardPiece(440, 190, CREAM, [['PULLED', 138, HOT, 8, null, 18]], { path: tagPath(440, 190), after: function (g) { g.fillStyle = '#2a1850'; g.beginPath(); g.arc(-192, 0, 11, 0, TAU); g.fill(); } });
     /* the store sign: plain text, no logos */
-    P.stores = cardPiece(560, 290, CREAM, [['WALMART', 78, INK, -84], ['TARGET', 78, INK, 4], ['BEST BUY', 78, INK, 92]], { r: 10, ring: TEAL });
+    P.stores = cardPiece(700, 290, CREAM, [['WALMART', 78, INK, -84, null, -110], ['TARGET', 78, INK, 4, null, -110], ['BEST BUY', 78, INK, 92, null, -110]], { r: 10, ring: TEAL });
+    P.pstamp = cardPiece(270, 92, HOT, [['PULLED', 74, CREAM, 3]], { r: 6, ring: CREAM, sy: 4 });
     /* the big case: a plain cover with our own type only */
+    /* the big case: our own cover art (a drawn hillside town under a big sun), a spine, scuffed corners; no game art */
     P.bigCase = piece([-200, -270, 200, 270], function (g) { rr(g, -200, -270, 400, 540, 12); }, DEEP, { sx: 8, sy: 16, blur: 24, extra: function (g) {
+      var r = mulberry(5);
       g.fillStyle = 'rgba(255,255,255,.08)'; g.fillRect(-200, -270, 30, 540);
-      g.fillStyle = HOT; g.fillRect(-150, -60, 300, 12); g.fillStyle = ORG; g.fillRect(-150, 40, 220, 10);
+      var sk = g.createLinearGradient(0, -80, 0, 150); sk.addColorStop(0, '#ff7fb8'); sk.addColorStop(1, '#ffb36b'); g.fillStyle = sk; g.fillRect(-160, -80, 330, 230);
+      g.fillStyle = 'rgba(255,240,200,.95)'; g.beginPath(); g.arc(60, 20, 56, 0, TAU); g.fill();
+      g.fillStyle = 'rgba(29,18,51,.85)'; g.beginPath(); g.moveTo(-160, 150); g.lineTo(-160, 70); g.quadraticCurveTo(-90, 20, -20, 75); g.quadraticCurveTo(60, 120, 170, 60); g.lineTo(170, 150); g.closePath(); g.fill();
+      g.fillStyle = '#1d1233'; for (var k = 0; k < 9; k++) { var bx = -150 + k * 36, bh = 30 + r() * 60; g.fillRect(bx, 150 - bh, 26, bh); }
+      g.fillStyle = 'rgba(255,214,120,.8)'; for (k = 0; k < 18; k++) g.fillRect(-146 + r() * 300, 100 + r() * 40, 4, 5);
+      g.fillStyle = 'rgba(251,240,234,.3)'; g.fillRect(-160, 160, 330, 4);
       g.strokeStyle = 'rgba(251,240,234,.35)'; g.lineWidth = 3; rr(g, -170, -246, 350, 492, 8); g.stroke();
+      g.fillStyle = 'rgba(255,247,228,.4)'; for (k = 0; k < 14; k++) { var cx = r() < .5 ? -200 + r() * 10 : 190 + r() * 10, cy = -270 + r() * 540; g.fillRect(cx, cy, 3 + r() * 5, 1 + r() * 3); }
     } });
     P.title = cardPiece(340, 170, DEEP, [['GTA:', 66, CREAM, -40], ['SAN ANDREAS', 66, CREAM, 38]], { r: 0, sy: 0, edge: false });
     P.mTile = cardPiece(200, 200, CREAM, [['M', 120, INK, -22], ['MATURE 17+', 40, INK, 66]], { r: 8, ring: HOT });
-    P.year = cardPiece(270, 140, ORG, [['2005', 112, INK, 6]], { r: 10 });
+    P.year = cardPiece(320, 250, ORG, [['2005', 108, INK, -52], ['PULLED', 52, INK, 28], ['BEFORE GTA 6', 40, INK, 84]], { r: 10 });
     /* the locked box: kraft paper, a cream label, a padlock; it never opens */
     P.box = piece([-290, -210, 290, 210], function (g) { rr(g, -290, -210, 580, 420, 10); }, KR, { sx: 8, sy: 16, blur: 22, extra: function (g) {
       g.fillStyle = KR2; g.fillRect(-290, -210, 580, 70); g.fillStyle = 'rgba(255,255,255,.15)'; g.fillRect(-290, -210, 580, 8);
@@ -286,9 +319,14 @@
     } });
     P.boxLabel = cardPiece(500, 180, CREAM, [['HIDDEN SCENE', 76, INK, -32], ['LOCKED ON THE DISC', 54, HOT, 50]], { r: 6 });
     P.lockBody = piece([-60, -50, 60, 50], function (g) { rr(g, -60, -50, 120, 100, 14); }, '#c9ccd8', { sx: 3, sy: 6, blur: 8, extra: function (g) { g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(-60, -50, 120, 12); g.fillStyle = '#2a1850'; g.beginPath(); g.arc(0, -4, 12, 0, TAU); g.fill(); g.fillRect(-5, 0, 10, 26); } });
-    P.keyTag = cardPiece(450, 100, ORG, [['“HOT COFFEE” MOD', 56, INK, 4]], { r: 8 });
+    P.keyTag = cardPiece(450, 100, ORG, [['THIRD-PARTY MOD', 56, INK, 4]], { r: 8 });
     P.src = cardPiece(560, 170, ORG, [['RATINGS BOARD (ESRB)', 58, INK, -36], ['JULY 20, 2005', 58, INK, 40]], { r: 8 });
     P.newv = cardPiece(430, 170, CREAM, [['NEW VERSION', 58, INK, -36], ['SCENE REMOVED', 58, HOT, 40]], { r: 8, ring: TEAL });
+    P.ap = cardPiece(760, 150, ORG, [['AP: “…WON’T SELL ‘AO’-LABELED', 52, INK, -30], ['GAMES AT ALL.”', 52, INK, 32]], { r: 8 });
+    /* the post-launch beat, on Rockstar's own footage: our cards only */
+    P.out6 = cardPiece(520, 230, CREAM, [['GTA 6', 112, HOT, -42], ['OUT NOW', 72, INK, 62]], { r: 10, ring: HOT });
+    P.esrb6 = cardPiece(470, 96, ORG, [['ESRB · GTA VI: M', 54, INK, 4]], { r: 8 });
+    P.desc6 = cardPiece(800, 96, CREAM, [['“…NUDITY, … STRONG SEXUAL CONTENT…”', 50, INK, 4]], { r: 8, ring: ORG });
     P.key = piece([-120, -26, 20, 26], function (g) { g.beginPath(); g.arc(-90, 0, 26, 0, TAU); g.moveTo(-64, -7); g.lineTo(20, -7); g.lineTo(20, 7); g.lineTo(10, 7); g.lineTo(10, 18); g.lineTo(0, 18); g.lineTo(0, 7); g.lineTo(-64, 7); g.closePath(); }, '#e6b866', { sx: 3, sy: 5, blur: 6, edge: 1.4, after: function (g) { g.fillStyle = '#7a4d27'; g.beginPath(); g.arc(-90, 0, 9, 0, TAU); g.fill(); } });
     /* the one hero sticker: a plain AO letter tile of our own over the M tile (not the ratings board's icon design) */
     P.ao = cardPiece(250, 250, HOT, [['AO', 150, INK, -16], ['ADULTS ONLY', 42, INK, 90]], { r: 12, ring: CREAM, sy: 12 });
@@ -315,42 +353,49 @@
      in it. State B (pulled): a full shelf whose cases all drop away on "every copy". */
   var SH = { x: 510, y: 1000 }, ROWS = [-170, 230], SLOT = 3, GAP = { 2: 1, 3: 1 };
   function stateB(t) { return t > T.shelf2In - .1 && t < T.shelf2Out + .6; }
+  /* state B rises behind the AO close-up while the sticker lands, already in place: no rise, it is revealed */
   function shelfY(t) {
     if (t < T.shelfOut + .5) return eio(seg(t, T.shelfOut, T.shelfOut + .42)) * 1100;
-    if (t >= T.shelf2In - .02 && t < T.shelf2Out + .5) return riseY(t, T.shelf2In, T.shelf2Out, 1100, 12);
+    if (t >= T.shelf2In - .02 && t < T.shelf2Out + .5) return eio(seg(t, T.shelf2Out, T.shelf2Out + .42)) * 1100;
     if (t >= DUR - .55) return (1 - eio(seg(t, DUR - .5, DUR - .06))) * 1100;
     return null;
   }
   function shelf(g, t) {
     var dy = shelfY(t); if (dy === null) return;
     var B = stateB(t);
-    g.save(); g.translate(SH.x, SH.y + dy);
+    g.save(); g.translate(SH.x, SH.y + dy + (B ? sw(t, T.tagBack, 9, 22, 6) : 0));
     put(g, P.shelfBack, 0, 0);
     ROWS.forEach(function (ry, r) {
       for (var i = 0; i < 6; i++) {
         if (!B && r === 0 && GAP[i]) continue;
         var x = -312 + i * 125, fall = 0, rot = 0, a = 1;
         if (!B && r === 0 && i === 4) { var so = t < DUR / 2 ? eio(seg(t, .4, .9)) : 0; if (so >= 1) continue; g.save(); g.globalAlpha *= 1 - seg(so, .55, 1); put(g, P.gtaCase, x + so * 30, ry - 93 - so * 230, so * .25); g.restore(); continue; }
-        if (B) { var t0 = T.drop0 + ((r ? 5 - i : i) * .06 + r * .1), k = seg(t, t0, t0 + .45); fall = k * k * 760; rot = k * (i % 2 ? .5 : -.45); a = 1 - seg(k, .8, 1); }
+        if (B) { var t0 = T.drop0 + ((r ? 5 - i : i) * .035 + r * .06), k = seg(t, t0, t0 + .4); fall = k * k * 760; rot = k * (i % 2 ? .5 : -.45); a = 1 - seg(k, .8, 1); }
         if (a <= 0) continue;
         g.save(); g.globalAlpha *= a; put(g, P.cases[(i + r * 2) % P.cases.length], x, ry - 93 + fall, rot + ((i + r) % 3 - 1) * .015); g.restore();
       }
       put(g, P.board, 0, ry);
     });
     if (!B) { NOREC = dy > 1; putW(g, P.gtaLabel, -312 + SLOT * 125, ROWS[0] + 74); NOREC = false; }
+    /* the fascia: WALMART on frame 0, the stake readable with the sound off; knocks on "Walmart" and swings at 2.0 s */
+    if (!B) { var hk = kn(t, T.kHead, .05) * kn(t, T.kHead2, .03); NOREC = dy > 1; putW(g, P.header, 0, -480 + 0, .004 * osc(t, 5) + sw(t, T.kHead2, .025, 9, 3), hk); NOREC = false; }
     g.restore();
   }
   /* the PULLED tag hangs from a nail in the empty slot; it is swinging through the loop point and knocks on "pulled" */
   function pulledTag(g, t) {
-    var dy = shelfY(t); if (dy === null || stateB(t)) return;
+    var dy = shelfY(t); if (dy === null) return;
+    var B = stateB(t);
+    if (B) return;
     var s = seamS(t), env = Math.exp(-Math.pow(s / 1.1, 2));
-    var a = .16 * Math.sin(TAU * s / 1.3) * env + .02 * osc(t, 7) + sw(t, T.kPulled, .07, 8, 2.6);
-    var hx = SH.x - 312 + 2.5 * 125, hy = SH.y - 552 + dy;
+    var a = .16 * Math.sin(TAU * s / 1.3) * env + .02 * osc(t, 7) + sw(t, T.kPulled, .07, 8, 2.6) + (B ? sw(t, T.tagBack, .16, 7, 2.2) : 0);
+    var hx = SH.x - 312 + 1.2 * 125, hy = SH.y - 400 + dy - (B ? (1 - cd(t, T.tagBack, 16)) * 700 : 0);
     g.save(); g.translate(hx, hy); g.rotate(a);
     g.strokeStyle = '#e9d6bd'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, 0); g.lineTo(-30, 14); g.moveTo(0, 0); g.lineTo(30, 14); g.stroke();
-    var k = kn(t, T.kPulled, .07);
-    g.translate(0, 12 + 95); g.scale(k, k);
-    NOREC = dy > 1; putW(g, P.pulled, 0, 0); NOREC = false;
+    var k = kn(t, T.kPulled, .07) * .85;
+    g.translate(0, 12 + 95 * .85); g.scale(k, k);
+    NOREC = dy > 1 || B; putW(g, P.pulled, 0, 0); NOREC = false;
+    /* the year stamp lands on the tag corner by 1.6 s (the when, scoped to the pull) */
+    if (!B && t < DUR / 2 && t >= T.tag05) { var sk = cd(t, T.tag05, 28); g.save(); g.globalAlpha *= fin(t, T.tag05, .05); NOREC = sk < .98 || dy > 1; putW(g, P.tag05, -10, 150, .06, lerp(1.6, 1, sk)); NOREC = false; g.restore(); }
     g.restore();
     g.fillStyle = '#c9ccd8'; g.beginPath(); g.arc(hx, hy, 8, 0, TAU); g.fill();
   }
@@ -359,14 +404,22 @@
     var on1 = t >= T.case1In - .02 && t < T.case1Out + .6, on2 = t >= T.case2In - .02 && t < T.case2Out + .6;
     if (!on1 && !on2) return;
     var dy = on1 ? riseY(t, T.case1In, T.case1Out, 1100, 12) : riseY(t, T.case2In, T.case2Out, 1100, 12);
-    var x = 510, y = 880 + dy, CS = 1.6, drift = on1 ? .02 * seg(t, T.case1In, T.case1Out) : 0;
+    var x = 440, y = 900 + dy, CS = 1.35, drift = on1 ? .06 * eio(seg(t, T.case1In, T.case1Out)) : .15 * eio(seg(t, T.case2In, T.case2Out));
+    /* the year beat: the case turns a little on "GTA" and the disc slides out of it at 5.3 s */
+    var turn = on1 ? sw(t, T.kTitle, .05, 8, 3) - .03 * eio(seg(t, T.kTitle, T.kTitle + .4)) : 0;
     NOREC = dy > 1;
     g.save(); g.translate(x, y); g.scale(1 + drift, 1 + drift); g.translate(-x, -y);
-    put(g, P.bigCase, x, y, -.015 + .006 * osc(t, 5), CS);
-    if (on1) putW(g, P.title, x + 8, y - 160 * CS, -.015, CS);
+    if (on1 && t >= T.discOut) { var dk = cd(t, T.discOut, 11); g.save(); g.translate(lerp(x + 40, x + 300, dk), y - 40); g.rotate(t * 1.4); put(g, P.disc, 0, 0, 0, .92); g.restore(); }
+    put(g, P.bigCase, x, y, -.015 + .006 * osc(t, 5) + turn, CS);
+    if (on1) putW(g, P.title, x + 8, y - 160 * CS, -.015 + turn, CS * kn(t, T.kTitle, .06));
+    if (on1) { NOREC = NOREC || t < T.case1In + .3; putW(g, P.mTile, x - 110 * CS, y + 175 * CS, -.015 + turn, CS * .8); }
+    if (on2) { g.save(); g.translate(x, y); g.rotate(-.015); g.scale(CS, CS); g.strokeStyle = CREAM; g.lineWidth = 12; rr(g, -190, -260, 380, 520, 10); g.stroke();
+      g.save(); rr(g, -200, -270, 400, 540, 12); g.clip(); g.translate(150, 220); g.rotate(-.785); g.fillStyle = HOT; g.fillRect(-140, -26, 280, 52); g.restore(); g.restore();
+      NOREC = NOREC || t < T.case2In + .3; g.save(); g.translate(x + 150 * CS, y + 220 * CS); g.rotate(-.8); txt(g, 'NEW', 0, 2, { px: 44, align: 'center', col: CREAM }); g.restore();
+      putW(g, P.title, x + 8, y - 160 * CS, -.015, CS); }
     if (on2 && t >= T.mBack) {
       var land = cd(t, T.mBack, 26), s = CS * lerp(1.25, 1, land) * kn(t, T.kM2, .06);
-      g.save(); g.globalAlpha *= fin(t, T.mBack, .05); NOREC = NOREC || land < .98; putW(g, P.mTile, x - 110 * CS, y + 175 * CS, -.015, s); g.restore();
+      g.save(); g.globalAlpha *= fin(t, T.mBack, .05); NOREC = NOREC || land < .98; putW(g, P.mTile, x - 110 * CS, y + 175 * CS, -.015, s * .8); g.restore();
     }
     g.restore();
     NOREC = false;
@@ -377,25 +430,28 @@
     var on1 = t >= T.boxIn - .02 && t < T.boxOut + .6, on2 = t >= T.box2In - .02 && t < T.cut + .6;
     if (!on1 && !on2) return;
     var dy, s = 1.2, x = 510, y = 900, cutK = 0, open;
-    if (on1) { dy = riseY(t, T.boxIn, T.boxOut, 1100, 12); open = cd(t, T.pop, 22); }
+    if (on1) { dy = riseY(t, T.boxIn, T.boxOut, 1100, 12); open = cd(t, T.pop, 22); s = 1.2 * (1 + .1 * eio(seg(t, T.boxIn, T.boxOut))); }
     else { dy = (1 - cd(t, T.box2In, 13)) * 1100; s = 1; y = 860; cutK = seg(t, T.cut + .08, T.cut + .55); open = 0; }
-    g.save(); g.translate(x, y + dy + cutK * cutK * 900); g.rotate(-.01 + cutK * .25); g.scale(s, s);
+    /* life in the found beat: the label knocks on "hidden", the lock clacks on "locked", the box shakes after the pop */
+    var shake = on1 ? 9 * Math.exp(-Math.max(0, t - T.shake) * 5) * Math.sin(Math.max(0, t - T.shake) * 46) * (t >= T.shake ? 1 : 0) : 0;
+    g.save(); g.translate(x + shake, y + dy + cutK * cutK * 900); g.rotate(-.01 + cutK * .25 + shake * .002); g.scale(s, s);
     put(g, P.box, 0, 0);
-    NOREC = dy > 1 || cutK > 0; putW(g, P.boxLabel, 0, -40, -.01); NOREC = false;
+    NOREC = dy > 1 || cutK > 0; putW(g, P.boxLabel, 0, -40, -.01 + (on1 ? sw(t, T.kHidden, .03, 9, 3) : 0), on1 ? kn(t, T.kHidden, .07) : 1); NOREC = false;
     /* the padlock: the shackle lifts out of the body when it pops */
     g.save(); g.translate(0, 140);
     var sy = -50 - 30 * open;
     g.strokeStyle = '#9aa0b0'; g.lineWidth = 14; g.lineCap = 'round';
     g.beginPath(); g.moveTo(-34, -40); g.lineTo(-34, sy); g.arc(0, sy, 34, Math.PI, 0); g.lineTo(34, sy + 10 + 30 * (1 - open)); g.stroke();
-    put(g, P.lockBody, 0, 0, open * .06);
+    put(g, P.lockBody, 0, 0, open * .06 + (on1 ? sw(t, T.kLocked, .12, 10, 3) : 0), on1 ? kn(t, T.kLocked, .1) : 1);
     g.restore();
     if (on2 && t >= T.cut) { g.strokeStyle = 'rgba(251,240,234,.85)'; g.lineWidth = 4; g.beginPath(); g.moveTo(-290, -150); g.lineTo(290, -130); g.stroke(); }
     g.restore();
   }
   function keyAt(g, t) {
     if (t < T.keyIn - .02 || t > T.boxOut + .6) return;
-    var dy = riseY(t, T.boxIn, T.boxOut, 1100, 12), k = cd(t, T.keyIn, 12), turn = eio(seg(t, T.turn, T.turn + .3));
-    var lx = 556, ly = 900 + 168 + dy, x = lerp(lx + 260, lx, k);
+    var dy = riseY(t, T.boxIn, T.boxOut, 1100, 12), k = cd(t, T.keyIn, 12), turn = eio(seg(t, T.turn, T.turn + .3)) + (t < T.turn ? .12 * Math.sin(Math.max(0, t - T.wiggle) * 30) * Math.exp(-Math.max(0, t - T.wiggle) * 4) * (t > T.wiggle ? 1 : 0) : 0);
+    var sc = 1.2 * (1 + .1 * eio(seg(t, T.boxIn, T.boxOut)));
+    var lx = 510 + 38.3 * sc, ly = 900 + 140 * sc + dy, x = lerp(lx + 260, lx, k);
     g.save(); g.translate(x, ly); g.rotate(-turn * Math.PI / 2 * .9); put(g, P.key, 20, 0); g.restore();
     g.save(); g.strokeStyle = '#e9d6bd'; g.lineWidth = 3; g.beginPath(); g.moveTo(x - 50, ly + 20); g.lineTo(x + 20, ly + 108); g.stroke(); g.restore();
     NOREC = k < .98 || dy > 1; putW(g, P.keyTag, Math.min(x + 110, 680), ly + 172, .03 + sw(t, T.keyIn + .2, .06, 8, 3)); NOREC = false;
@@ -403,11 +459,15 @@
   /* the hero: a close-up on the case's rating corner. The M tile knocks on "M"; the AO sticker hovers (its shadow
      growing) through "made it AO", and slaps over the M in the written pause after "Only." */
   var CU = { S: 1.7, x: 362, y: 1080 };
-  function closeUp(g, t) {
+  function closeUp(g, t) { MOVING = t >= T.caseOff; closeUp0(g, t); MOVING = false; }
+  function closeUp0(g, t) {
     if (t < T.cuIn - .02 || t > T.cuOut + .6) return;
     var dy = riseY(t, T.cuIn, T.cuOut, 1100, 12), push = (1 + .015 * eio(seg(t, T.cuIn, T.cuOut))) * (1 + .06 * bump(t, T.stamp, .2)), S = CU.S, tx = CU.x, ty = CU.y;
-    g.save(); g.translate(0, dy); g.translate(510, 900); g.scale(push, push); g.translate(-510, -900);
+    var shk = eio(seg(t, T.shrink, T.shrink + .34)), shs = lerp(1, .5, shk), off = t >= T.caseOff ? eio(seg(t, T.caseOff, T.caseOff + .55)) : 0;
+    g.save(); g.translate(0, dy); g.translate(tx + lerp(0, -62, shk) - off * 520, ty + off * off * 260); g.rotate(-off * .35); g.scale(shs, shs); g.translate(-tx, -ty);
+    g.translate(510, 900); g.scale(push, push); g.translate(-510, -900);
     put(g, P.bigCase, tx + 110 * S, ty - 175 * S, -.015, S);
+    NOREC = dy > 1; putW(g, P.title, tx + 110 * S + 8 * S, ty - 175 * S - 160 * S, -.015, S); NOREC = false;
     NOREC = dy > 1 || t >= T.stamp;
     putW(g, P.mTile, tx, ty, -.015 + sw(t, T.kM, .05, 9, 3), S * kn(t, T.kM, .08));
     NOREC = false;
@@ -449,20 +509,52 @@
     if (t < T.signIn - .02 || t > T.shelf2Out + .6) return;
     var k = cd(t, T.signIn, 14), dy = t > T.shelf2Out ? eio(seg(t, T.shelf2Out, T.shelf2Out + .42)) * 1100 : 0;
     NOREC = k < .98 || dy > 1;
-    g.save(); g.translate(510, lerp(-260, 470, k) + dy); g.rotate(.01 + sw(t, T.signIn + .1, .04, 7, 2.6) + .006 * osc(t, 6));
+    g.save(); g.translate(510, lerp(-260, 560, k) + dy); g.rotate(.01 + sw(t, T.signIn + .1, .04, 7, 2.6) + .006 * osc(t, 6));
     g.strokeStyle = '#e9d6bd'; g.lineWidth = 3; g.beginPath(); g.moveTo(-200, -150); g.lineTo(-200, -420); g.moveTo(200, -150); g.lineTo(200, -420); g.stroke();
-    putW(g, P.stores, 0, 0); g.restore(); NOREC = false;
+    putW(g, P.stores, 0, 0);
+    /* each name gets a PULLED stamp as it is spoken */
+    [[T.kWal, -84], [T.kTar, 4], [T.kBest, 92]].forEach(function (q, i) {
+      if (t < q[0]) return; var sk = cd(t, q[0], 30);
+      g.save(); g.globalAlpha *= fin(t, q[0], .04); NOREC = NOREC || sk < .98; putW(g, P.pstamp, 215, q[1] + 2, (i % 2 ? .07 : -.08), lerp(1.5, 1, sk) * kn(t, q[0] + .03, .06)); g.restore();
+    });
+    g.restore(); NOREC = false;
   }
-  function padEnd(g, t) {
-    if (t < T.novIn - .02 || t > T.novOut + .6) return;
-    var dy = riseY(t, T.novIn, T.novOut, 1300, 12), k = kn(t, T.kNov, .04);
-    g.save(); g.translate(510, 560 + dy); g.rotate(.012 + .01 * osc(t, 5)); g.scale(1.3 * k, 1.3 * k);
-    put(g, P.padBack, 0, 0); NOREC = dy > 1; putW(g, P.nov, 0, 26); NOREC = false; put(g, P.binding, 0, 0); g.restore();
+  /* the post-launch beat: Rockstar's own GTA 6 footage as a dimmed background plate, our cards on top */
+  function plateLayer(g, t) {
+    if (!window.CLIP || !CLIP.manifest() || !LIVE2.bg) return null;
+    var u = CLIP.activePlate(t); if (!u) return null;
+    CLIP.plate(g, t, 0, 0, W, LIP, { dim: u.dim || .45, blur: u.blur || 0 });
+    g.fillStyle = 'rgba(28,16,66,.22)'; g.fillRect(0, 0, W, LIP);
+    return u;
   }
-  function questionCard(g, t) {
-    if (t < T.qIn - .02 || t > T.clear + .6) return;
-    var dy = riseY(t, T.qIn, T.clear, 1100, 12);
-    NOREC = dy > 1; putW(g, P.question, 510, 1000 + dy, -.01 + .005 * osc(t, 6)); NOREC = false;
+  function sixCards(g, t) {
+    if (t < T.sixIn - .02 || t > T.sixOut + .5) return;
+    var o = eio(seg(t, T.sixOut, T.sixOut + .3)) * 1100;
+    var k1 = cd(t, T.sixIn, 15); NOREC = k1 < .98 || o > 0;
+    g.save(); g.globalAlpha *= fin(t, T.sixIn, .06); putW(g, P.out6, 510, lerp(380, 560, k1) + o, -.02 + .006 * osc(t, 6), kn(t, T.kOut, .05)); g.restore();
+    if (t >= T.m6In) { var k2 = cd(t, T.m6In, 26); NOREC = k2 < .98 || o > 0; putW(g, P.mTile, 510, 930 + o, .03, lerp(1.9, 1.45, k2) * kn(t, T.kM6, .07)); }
+    if (t >= T.esrbIn) { var k3 = cd(t, T.esrbIn, 15); NOREC = k3 < .98 || o > 0; g.save(); g.globalAlpha *= fin(t, T.esrbIn, .06); putW(g, P.esrb6, 510, 1150 + (1 - k3) * 40 + o, -.01); g.restore(); }
+    NOREC = false;
+    var u = CLIP.activePlate(t); if (u && o < 1) CLIP.credit(g, u, 110, 1405);
+  }
+  /* GTA 6's own descriptors, quoted from its ESRB rating page (text only): disclosed, and still M */
+  function descChip(g, t) {
+    if (t < T.descIn - .02 || t > T.clear + .3) return;
+    var k = cd(t, T.descIn, 15), a = fin(t, T.descIn, .06) * (1 - seg(t, T.clear, T.clear + .15));
+    var y = t < T.endIn ? 1265 : lerp(1265, 1110, eio(seg(t, T.endIn, T.endIn + .3)));
+    NOREC = k < .98 || t > T.clear; g.save(); g.globalAlpha *= a; putW(g, P.desc6, 510, y + (1 - k) * 40, .008); g.restore(); NOREC = false;
+  }
+  /* the end: M and AO side by side, YES and NO under them; neither is highlighted */
+  function endTiles(g, t) {
+    if (t < T.endIn - .02 || t > T.clear + .5) return;
+    var o = 0, fa = 1 - seg(t, T.clear, T.clear + .15), k = cd(t, T.endIn, 14);
+    if (fa <= 0) return;
+    g.save(); g.globalAlpha *= fa;
+    NOREC = k < .98 || fa < 1;
+    putW(g, P.mTile, 320, lerp(1200, 840, k) + o, -.04 + .01 * osc(t, 6), 1.2);
+    putW(g, P.ao, 700, lerp(1200, 840, k) + o, .04 - .01 * osc(t, 6), 1.0);
+    txt(g, '?', 510, 840 + o + (1 - k) * 300, { px: 150, align: 'center', col: CREAM, a: fin(t, T.endIn + .15, .1) }); NOREC = false;
+    g.restore();
   }
   /* chips and tags */
   function chipAt(g, t, text, x, y, tin, tout, o) {
@@ -474,30 +566,36 @@
   function dropTag(g, t, Pc, x, y, tin, tout, knock, o) {
     o = o || {}; if (t < tin - .02 || t > tout + .5) return;
     var k = cd(t, tin, 16), out = eio(seg(t, tout, tout + .4)), w2 = (Pc.w - 72) / 2;
-    var yy = lerp(y - (o.from || 220), y, k) + out * 600, rot = (o.rot || 0) + sw(t, tin + .08, .08, 8, 2.8) + .015 * osc(t, 7, x) + (knock ? sw(t, knock, .05, 10, 3) : 0), s = knock ? kn(t, knock, .08) : 1;
-    g.save(); g.globalAlpha *= fin(t, tin, .08); g.translate(x - w2 + 24, yy); g.rotate(rot); g.scale(s, s); g.translate(w2 - 24, 0);
+    var yy = lerp(y - (o.from || 220), y, k), rot = (o.rot || 0) + sw(t, tin + .08, .08, 8, 2.8) + .015 * osc(t, 7, x) + (knock ? sw(t, knock, .05, 10, 3) : 0), s = knock ? kn(t, knock, .08) : 1;
+    g.save(); g.globalAlpha *= fin(t, tin, .08) * (1 - seg(t, tout, tout + .15)); g.translate(x - w2 + 24, yy); g.rotate(rot); g.scale(s, s); g.translate(w2 - 24, 0);
     NOREC = k < .98 || out > 0; putW(g, Pc, 0, 0); NOREC = false;
     put(g, P.pin, -w2 + 24, 0);
     g.restore();
   }
   function world(g, t) {
     g.save(); if (LIVE2.bg) put(g, P.wall, 0, 0); else { g.fillStyle = BG; g.fillRect(0, 0, W, H); } g.restore();
+    plateLayer(g, t);
     g.save(); g.beginPath(); if (LIVE2.clip) g.rect(BX0, 0, BX1 - BX0, LIP); else g.rect(-500, -500, 2080, LIP + 500); g.clip();
-    shelf(g, t); bigCase(g, t); lockedBox(g, t); keyAt(g, t); closeUp(g, t); padEnd(g, t); questionCard(g, t);
+    hookCam(g, t, true);
+    shelf(g, t); if (t < T.shelfOut + .6) g.restore(); bigCase(g, t); lockedBox(g, t); keyAt(g, t); closeUp(g, t);
     g.restore();
   }
+  /* the hook's camera: a push into the empty slot from 0.15 s until the shelf drops (scale 1 at frame 0) */
+  function hookCam(g, t) { if (t >= T.shelfOut + .6) return; var k = t < DUR / 2 ? eio(seg(t, .15, T.shelfOut + .4)) : 0, s = 1 + .1 * k; g.save(); g.translate(510, 720); g.scale(s, s); g.rotate(-.012 * k); g.translate(-510, -720); }
   function glass(g, t) {
-    pulledTag(g, t); stores(g, t);
+    hookCam(g, t); pulledTag(g, t); if (t < T.shelfOut + .6) g.restore(); stores(g, t);
     if (t >= T.yearIn - .02 && t < T.case1Out + .5) { var yk = cd(t, T.yearIn, 18), yo = eio(seg(t, T.case1Out, T.case1Out + .42)); NOREC = yk < .98 || yo > 0; g.save(); g.translate(745, 400 + yo * 1100); g.rotate(.05); g.scale(Math.max(.02, yk) * kn(t, T.yearIn, .1), kn(t, T.yearIn, .1)); putW(g, P.year, 0, 0); g.restore(); NOREC = false; }
     cardAt(g, t, P.src, 510, 1340, T.srcIn, T.srcOut, -.01);
-    cardAt(g, t, P.newv, 600, 700, T.newIn, T.case2Out, .03);
+    cardAt(g, t, P.ap, 510, 1360, T.apIn, T.shelf2Out - .05, .01);
+    sixCards(g, t); endTiles(g, t); descChip(g, t);
+    cardAt(g, t, P.newv, 650, 1330, T.newIn, T.case2Out, .03);
     scissors(g, t);
     dropTag(g, t, P.yes, 330, 1300, T.vote, T.clear, T.kYes, { rot: -.02 });
     dropTag(g, t, P.no, 730, 1300, T.vote, T.clear, T.kNo, { rot: .02 });
   }
   /* ---------- captions (the voice, phrase by phrase; the hook line is carried by the picture) ---------- */
   var GLUE = { the: 1, a: 1, an: 1, your: 1, its: 1, of: 1, at: 1, to: 1, and: 1, in: 1, with: 1, on: 1, by: 1, so: 1, for: 1, own: 1, how: 1, that: 1, if: 1, you: 1, no: 1, or: 1, it: 1 };
-  var NOCAP = { hook: 1, year: 1, rating: 1, pulled: 1, six: 1, end: 1 };
+  var NOCAP = { hook: 1, year: 1, rating: 1, ao: 1, pulled: 1, fixed: 1, six: 1 };
   var CAPS = (function () {
     var outc = [];
     VO.lines.forEach(function (l) {
@@ -508,7 +606,7 @@
     });
     var o2 = [];
     outc.forEach(function (ws) {
-      if (ws.length <= 6) { o2.push(ws); return; }
+      if (ws.length <= 6 || ws[0].t0 >= start('end') - .01) { o2.push(ws); return; }
       var cut = -1;
       for (var i = 1; i < ws.length - 2; i++) if (/,$/.test(ws[i].w)) { cut = i; break; }
       if (cut < 0) { var best = 1e9; for (i = 2; i < ws.length - 2; i++) { if (GLUE[norm(ws[i].w)]) continue; var d = Math.abs(i + 1 - ws.length / 2); if (d < best) { best = d; cut = i; } } }
@@ -524,11 +622,12 @@
     var card0 = null, ci = -1;
     CAPS.forEach(function (c, i) { if (t >= c.t0 - .04) { card0 = c; ci = i; } });
     if (!card0) return;
-    var nx = CAPS[ci + 1], ns = nx ? nx.t0 - .04 : 1e9, o1 = Math.min(card0.t1 + .5, ns - .12), o0 = Math.min(card0.t1 + .35, o1 - .12);
+    var nx = CAPS[ci + 1], ns = nx ? nx.t0 - .04 : T.clear + .27, o1 = Math.min(card0.t1 + .5, ns - .12), o0 = Math.min(card0.t1 + .35, o1 - .12);
     var fi = seg(t, card0.t0 - .04, card0.t0 + .06), outk = 1 - seg(t, o0, o1);
     if (fi * outk <= 0) return;
-    if (card0.t0 > at('found', 'and') - .1 && card0.t0 < start('rating')) return;
-    if (card0.t0 > at('fixed', 'and') - .1) return;   /* the NEW VERSION card and the M tile carry it */   /* the key tag carries it */
+    if (card0.t0 >= start('mod') - .01 && card0.t0 < start('rating')) return;
+    if (card0.t0 >= at('found', 'locked') - .01 && card0.t0 < start('mod')) return;   /* the box says LOCKED ON THE DISC */
+    if (card0.t0 >= start('cut') - .01 && card0.t0 < start('fixed') && t < T.shelf2Out + .35) return;   /* wait for the store sign to leave */   /* the key and its "HOT COFFEE" MOD tag carry it */
     var CY = CAPY, k = cd(t, card0.t0 - .04, 16);
     g.save(); cond(g); var cpx = 74; font(g, cpx, 900); ls(g, 1); g.textBaseline = 'alphabetic';
     var words = card0.words, up = words.map(function (w) { return w.w.toUpperCase(); }), ws = up.map(function (u) { return g.measureText(u).width; }), gap = cpx * .26;
@@ -583,18 +682,26 @@
     function Tx(id, text, a, b) { if (t >= a && t < b) o.push({ id: id, text: text, x0: 0, y0: 0, x1: 0, y1: 0 }); }
     Tx('pulled', 'PULLED', 0, T.shelfOut + .1); Tx('pulled', 'PULLED', DUR - .3, DUR + 1);
     Tx('gta', 'GTA', 0, T.shelfOut + .1); Tx('gta', 'GTA', DUR - .3, DUR + 1);
-    Tx('title', 'GTA: SAN ANDREAS', T.case1In + .25, T.case1Out + .05);
-    Tx('year', '2005', T.yearIn + .12, T.case1Out + .05);
+    Tx('walmart', 'WALMART', 0, T.shelfOut + .1); Tx('walmart', 'WALMART', DUR - .3, DUR + 1);
+    Tx('year', '2005 PULLED', T.tag05 + .1, T.shelfOut + .1); Tx('before', 'BEFORE GTA 6', T.tag05 + .1, T.shelfOut + .1);
+    Tx('title', 'GTA: SAN ANDREAS', T.case1In + .25, T.case1Out + .05); Tx('title', 'GTA: SAN ANDREAS', T.cuIn + .25, T.cuOut); Tx('title', 'GTA: SAN ANDREAS', T.case2In + .25, T.case2Out + .05);
+    Tx('year', '2005 PULLED', T.yearIn + .12, T.case1Out + .05); Tx('before', 'BEFORE GTA 6', T.yearIn + .12, T.case1Out + .05);
+    Tx('mtile', 'M MATURE 17+', T.case1In + .3, T.case1Out + .05);
+    Tx('ap', 'AP: “…WON’T SELL ‘AO’-LABELED GAMES AT ALL.”', T.apIn + .12, T.shelf2Out);
+    Tx('pulled', 'PULLED', T.kWal + .05, T.shelf2Out);
+    Tx('desc', '“…NUDITY, … STRONG SEXUAL CONTENT…”', T.descIn + .12, T.clear + .05);
+    Tx('six', 'GTA 6 OUT NOW', T.sixIn + .2, T.sixOut + .05);
+    Tx('mtile', 'M MATURE 17+', T.m6In + .15, T.sixOut + .05);
+    Tx('esrb6', 'ESRB · GTA VI: M', T.esrbIn + .15, T.sixOut + .05);
+    Tx('mtile', 'M MATURE 17+', T.endIn + .2, T.clear + .05); Tx('ao', 'AO ADULTS ONLY', T.endIn + .2, T.clear + .05);
     Tx('box', 'HIDDEN SCENE LOCKED ON THE DISC', T.boxIn + .25, T.boxOut + .05); Tx('box', 'HIDDEN SCENE LOCKED ON THE DISC', T.box2In + .25, T.cut + .1);
-    Tx('key', '“HOT COFFEE” MOD', T.keyIn + .15, T.boxOut + .05);
-    Tx('m1', 'M MATURE 17+', T.cuIn + .25, T.stamp);
+    Tx('key', 'THIRD-PARTY MOD', T.keyIn + .15, T.boxOut + .05);
+    Tx('mtile', 'M MATURE 17+', T.cuIn + .25, T.stamp);
     Tx('src', 'RATINGS BOARD (ESRB) JULY 20, 2005', T.srcIn + .12, T.srcOut + .05);
     Tx('ao', 'AO ADULTS ONLY', T.stamp + .1, T.cuOut + .05);
     Tx('stores', 'WALMART TARGET BEST BUY', T.signIn + .15, T.shelf2Out + .05);
     Tx('scene', 'NEW VERSION SCENE REMOVED', T.newIn + .15, T.case2Out + .05);
-    Tx('m2', 'M MATURE 17+', T.mBack + .1, T.case2Out + .05);
-    Tx('nov', 'GTA 6 NOV 19', T.novIn + .25, T.novOut + .05);
-    Tx('q', 'SHOULD HIDDEN CONTENT CHANGE A RATING?', T.qIn + .15, T.clear + .05);
+    Tx('mtile', 'M MATURE 17+', T.mBack + .1, T.case2Out + .05);
     Tx('yes', 'YES', T.vote + .15, T.clear + .05); Tx('no', 'NO', T.vote + .15, T.clear + .05);
     return o;
   }
@@ -602,52 +709,78 @@
 
   /* ---------- events: hits placed in real pauses of the voice (vo/vad.js); beats with no free pause stay silent ---------- */
   function initTimes() {
-    /* hook: frame 0 is the shelf with its empty slot and the PULLED tag swinging (it came back at the end of the last loop) */
-    T.kPulled = at('hook', 'pulled');
+    /* hook: frame 0 is the shelf under its WALMART fascia, one empty slot, the PULLED tag swinging (it came back at the
+       end of the last loop). Changes: the GTA case lifts out (0.4 s), the fascia knocks on "Walmart", the tag kicks on
+       "pulled", a 2005 stamp lands on the tag (1.55 s), the fascia swings (2.1 s). */
+    T.kHead = at('hook', 'walmart'); T.kPulled = at('hook', 'pulled'); T.tag05 = 1.55; T.kHead2 = 2.1;
     T.shelfOut = G('shelfS', after('hook'), 'tick', .1, .6);
-    /* year: a plain case GTA: SAN ANDREAS rises; the 2005 tile pops on "2005" */
-    T.case1In = T.shelfOut + .05; T.yearIn = at('year', '2005');
+    /* year: the case GTA: SAN ANDREAS rises with its printed M; 2005 · PULLED pops on "2005"; the case turns on "GTA";
+       the disc slides out of it */
+    T.case1In = T.shelfOut + .05; T.yearIn = at('year', '2005'); T.kTitle = at('year', 'gta'); T.discOut = T.kTitle + .6;
     T.case1Out = after('year');
-    /* found: the locked box rises; the key with its FAN-MADE MOD tag slides in on "and a fan-made"; it turns on
-       "unlocked"; the shackle pops in the pause. The box never opens. */
+    /* found + mod: the locked box rises; its label knocks on "hidden", the lock clacks on "locked"; the key slides in
+       with its "HOT COFFEE" MOD tag, wiggles, turns on "unlocked"; the shackle pops and the box shakes. Never opens. */
     T.boxIn = G('boxS', T.case1Out + .05, 'tick', .1, .6);
-    T.keyIn = at('found', 'and') - .25; T.turn = at('found', 'unlocked');
-    T.pop = G('pop', after('found'), 'thock', .3, 1);
-    T.boxOut = Math.max(T.keyIn + .15 + need('“HOT COFFEE” MOD') + .12, T.pop + .35);
-    /* rating: a close-up on the case's corner; M knocks on "M"; the source chip from "ratings"; the AO sticker
-       hovers through "made it AO" and slaps in the written pause after "Only." (the one hero stamp) */
+    T.kHidden = at('found', 'hidden'); T.kLocked = at('found', 'locked');
+    T.keyIn = G('keyS', start('mod') - .15, 'tick', .12, .5); T.wiggle = T.keyIn + .6; T.turn = at('mod', 'unlocked');
+    T.pop = G('pop', after('mod'), 'thock', .3, 1); T.shake = T.pop + .02;
+    T.boxOut = Math.max(T.keyIn + .15 + need('THIRD-PARTY MOD') + .12, T.pop + .35);
+    /* rating + ao: the close-up keeps SAN ANDREAS in frame; M knocks on "M"; the source chip; the AO sticker slaps in the
+       written pause after "Only." (the one hero stamp); in the same pause the close-up shrinks to the corner and every
+       copy on the shelf behind it drops (cause and effect in one image) */
     G('cuS', T.boxOut, 'tick', .15, .6); T.cuIn = T.boxOut + .3;
     T.kM = at('rating', 'M');
     T.srcIn = Math.max(at('rating', 'ratings') - .1, T.cuIn + .05);
-    T.aoHover = at('rating', 'made');
-    T.stamp = G('stamp', after('rating'), 'stamp', .3, 1.2, { heavy: true });
+    T.aoHover = at('ao', 'made');
+    T.stamp = G('stamp', after('ao'), 'stamp', .3, 1.2, { heavy: true });
     T.srcOut = Math.max(T.stamp - .05, T.srcIn + .12 + need('RATINGS BOARD (ESRB) JULY 20, 2005') + .05);
-    /* pulled: the store sign drops over the AO close-up on "Walmart"; the close-up sinks, a full shelf rises,
-       and every case drops away on "every copy" */
-    T.signIn = G('sign', at('pulled', 'walmart') - .05, 'tick', .15, .7);
-    T.cuOut = Math.max(T.stamp + .1 + need('AO ADULTS ONLY') + .1, at('pulled', 'best'));
-    T.shelf2In = T.cuOut + .1;
-    T.drop0 = at('pulled', 'every');
-    G('land', after('pulled'), 'land', .3, 1);
-    T.shelf2Out = Math.max(T.signIn + .15 + need('WALMART TARGET BEST BUY') + .1, T.drop0 + .95);
-    /* fixed: the locked box comes back; the scissors cut on "cut"; a new case rises; the M slaps back on "new" */
+    T.shelf2In = T.stamp + .12; T.drop0 = T.stamp + .34;   /* the shelf behind empties out of sight; it shows empty when the close-up shrinks */
+    T.shrink = T.stamp + 1.02;                                /* the AO slap holds still for 1.0 s (poster) */
+    /* pulled: the store sign drops on "Walmart"; each name is struck as it is spoken; the AP chip on "Target"; the
+       PULLED tag swings back into the empty shelf on "every" */
+    /* the AP line (why stores pulled it) comes in under the AO, right after the slap */
+    T.apIn = T.stamp + .12;
+    T.signIn = T.shrink;
+    T.kWal = Math.max(at('pulled', 'walmart'), T.signIn + .22); T.kTar = Math.max(at('pulled', 'target'), T.kWal + .25); T.kBest = Math.max(at('pulled', 'best'), T.kTar + .25);
+    T.tagBack = at('pulled', 'every');
+    /* the AO case slides off the shelf on "copy" and lands in the pause after it */
+    T.caseOff = at('pulled', 'copy') - .05; G('caseLand', after('pulled'), 'cascade', .3, 1, { dur: .24 });
+    T.shelf2Out = Math.max(T.signIn + .15 + need('WALMART TARGET BEST BUY') + .1, T.apIn + .12 + need('AP: “…WON’T SELL ‘AO’-LABELED GAMES AT ALL.”') + .05);
+    T.cuOut = T.caseOff + .6;
+    /* cut + fixed: the locked box comes back; the scissors close in the pause after "scene," (snip); a new case rises
+       with the NEW VERSION card; the M slaps back on in the pause after "Back to M." */
     T.box2In = T.shelf2Out + .12;
-    T.cut = Math.max(at('fixed', 'cut'), T.box2In + .55);
-    T.case2In = T.cut + .3; T.newIn = T.case2In + .1;
-    T.mBack = at('fixed', 'new'); T.kM2 = at('fixed', 'M');
-    T.case2Out = Math.max(after('fixed'), T.mBack + .1 + need('M MATURE 17+') + .15, T.newIn + .15 + need('NEW VERSION SCENE REMOVED') + .1);
-    /* six: the date page rises; the question card rises under it before "Should"; the page sinks, YES and NO drop in
-       the pause; everything sinks; the shelf with the PULLED tag rises back to frame 0 */
-    T.novIn = G('novS', T.case2Out + .1, 'thock', .12, .8);
-    T.kNov = at('six', 'november');
-    T.clear = DUR - .55;
-    T.qIn = Math.min(T.clear - .15 - need('SHOULD HIDDEN CONTENT CHANGE A RATING?') - .12, at('six', 'november'));
-    T.vote = G('vote', Math.min(T.clear - need('YES') - .25, at('end', 'should') - .3), 'tick', .15, .9);
-    T.novOut = T.vote + .06;
+    T.cut = G('snip', after('cut'), 'snip', .3, 1.2);
+    T.case2In = T.cut + .3; T.newIn = T.cut + .15;
+    T.mBack = G('mstamp', after('fixed'), 'stamp', .35, 1, { heavy: true }); T.kM2 = T.mBack;
+    T.case2Out = Math.max(after('fixed'), T.mBack + .55, T.newIn + .15 + need('NEW VERSION SCENE REMOVED') + .1);
+    /* six: Rockstar's GTA 6 footage behind (dimmed plates, hard cuts); GTA 6 / OUT NOW card, the M tile, the ESRB chip;
+       the M knocks with a stamp in the pause after "rated M." */
+    T.sixIn = T.case2Out + .3; G('sixS', T.sixIn, 'tick', .2, .7);
+    T.kOut = at('six', 'out'); T.m6In = T.sixIn + .1; T.esrbIn = T.sixIn + .1; T.descIn = T.esrbIn + .25;
+    T.kM6 = G('m6', after('six'), 'stamp', .4, 1, { heavy: true });
+    T.sixOut = Math.max(T.kM6 + .3, T.esrbIn + .12 + need('ESRB · GTA VI: M') + .05);
+    /* end: M and AO side by side with a ?, YES and NO drop in; everything sinks; the shelf rises back to frame 0 */
+    T.endIn = T.sixOut + .05;
+    T.clear = DUR - .45;
+    T.vote = G('vote', T.endIn, 'tick', .15, .9);
     T.kYes = T.kNo = at('end', 'rating');
     G('land0', DUR - .15, 'land', .1, .7);
     STRESS = [];
     EV.sort(function (a, b) { return a.t - b.t; });
+  }
+  /* footage: official Rockstar video only (GTA VI "Out Now" spot, Nov 10 2026), as dimmed background plates in the
+     post-launch beat only. No footage of San Andreas is used: none is cached, and GTA V or GTA 6 footage behind the
+     2005 beats would read as the game that was pulled. */
+  function clipUses() {
+    if (!window.CLIP || !CLIP.manifest()) return;
+    CLIP.reset();
+    function fit(name, t0, t1) { var c = CLIP.manifest().clips[name]; return Math.min(1, (c.frames / 30 - .05) / (t1 - t0)); }
+    function plate(name, t0, t1, what) { var u = CLIP.use(name, t0, t1, { plate: true, speed: fit(name, t0, t1), zoom: [1.12, 1.02], focus: [.5, .5], note: 'background plate, dimmed, tagged CLIP · ROCKSTAR GAMES · GTA 6 (2026), under our GTA 6 OUT NOW card: ' + what }); u.dim = .5; return u; }
+    var a = T.case2Out + .3, b = T.sixOut, d = b - a;
+    plate('pstreet', a, a + d * .42, 'a Leonida street by day');
+    plate('phat', a + d * .42, a + d * .72, 'a man in a bucket hat at a window');
+    plate('pdoor', a + d * .72, b, 'a man at a doorway');
   }
 
   function render(t, samples, shutter, fps) {
@@ -685,7 +818,11 @@
     /* a heavy paper stack landing on a desk */
     function land(t, g) { thump(t, .55 * g, 120); band(t, t + .08, 900, 400, .1 * g, .01 * g, .8); }
     function thock(t, g) { thump(t, .35 * g, 220); tick(t, .9 * g, 1800); }
-    var LEVEL = { stamp: .5, swish: 1.6, slap: 1.4, tick: 1.6, tear: 1.3, land: 1.2, thock: 1.4 };
+    /* scissors closing: two blade clicks and a short shear */
+    function snip(t, g) { thump(t, .35 * g, 320); tick(t, 1.4 * g, 4200); band(t + .01, t + .09, 5200, 2600, .12 * g, .02 * g, 2.2, .1); tick(t + .1, 1.0 * g, 3600); }
+    /* a row of cases tipping off a shelf: a quick train of plastic knocks */
+    function cascade(t, g) { for (var j = 0; j < 9; j++) { var tt = t + j * .024 + rnd() * .008; tick(tt, (.5 + rnd() * .4) * g, 1400 + rnd() * 1600); thump(tt + .004, (.12 + rnd() * .08) * g, 180 + rnd() * 120); } }
+    var LEVEL = { stamp: .5, swish: 1.6, slap: 1.4, tick: 1.6, tear: 1.3, land: 1.2, thock: 1.4, snip: 1.6, cascade: 1.2 };
     var TRIM = window.SFX_TRIM || { pop: -2 };
     EV.forEach(function (e) {
       var g = (e.g == null ? 1 : e.g) * (LEVEL[e.type] || 1) * Math.pow(10, (TRIM[e.id] || 0) / 20);
@@ -695,6 +832,8 @@
       else if (e.type === 'tear') tear(e.t, g);
       else if (e.type === 'land') land(e.t, g);
       else if (e.type === 'thock') thock(e.t, g);
+      else if (e.type === 'snip') snip(e.t, g);
+      else if (e.type === 'cascade') cascade(e.t, g);
       else if (e.type === 'tick') { tick(e.t, 1.2 * g, 2200); thump(e.t, .12 * g, 400); }
     });
     /* no music: Isac adds a trending sound on the platform; the film ships voice + sound effects */
@@ -714,15 +853,15 @@
     for (var i = 0; i < id.data.length; i += 4) { var v = 120 + r() * 135; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; }
     ng.putImageData(id, 0, 0);
     var fonts = ['900 84px Archivo', '800 84px Archivo', '700 46px Archivo', '800 58px "Geist Mono"'];
-    return Promise.all(fonts.map(function (f) { return document.fonts.load(f, 'Aa0%°×−≈≠µ“”’·→…#?‹|~$+—'); })).then(function () { return document.fonts.ready; }).then(function () {
+    return Promise.all((window.CLIP ? [CLIP.load('clips.json')] : []).concat(fonts.map(function (f) { return document.fonts.load(f, 'Aa0%°×−≈≠µ“”’·→…#?‹|~$+—'); }))).then(function () { return document.fonts.ready; }).then(function () {
       buildTextures();
       window.READY = true;
     });
   }
 
   window.FILM = { bare: function () { ctx.setTransform(1, 0, 0, 1, 0, 0); stage(ctx); }, W: W, H: H, DUR: DUR, POSTER: 0, SLUG: 'gta-pulled', SHOTS: [], init: init, render: render, frame: frame, LIVE: LIVE, LIVE2: LIVE2, T: T, GT: GT };
-  var _bt = buildTextures; buildTextures = function () { _bt(); EV.length = 0; initTimes(); window.FILM.POSTER = Math.round((T.stamp + .6) * 30) / 30 + 1 / 60;
-    window.FILM.SHOTS = [{ id: 'hook', name: 'Pulled off the shelf', t0: 0, t1: start('found') }, { id: 'found', name: 'Locked on the disc', t0: start('found'), t1: T.cuIn }, { id: 'rating', name: 'M to AO', t0: T.cuIn, t1: T.shelf2In }, { id: 'pulled', name: 'Every copy pulled', t0: T.shelf2In, t1: T.box2In }, { id: 'fixed', name: 'M back', t0: T.box2In, t1: T.novIn }, { id: 'vote', name: 'Yes or no?', t0: T.novIn, t1: DUR }]; };
+  var _bt = buildTextures; buildTextures = function () { _bt(); EV.length = 0; initTimes(); clipUses(); window.FILM.POSTER = Math.round((T.stamp + .2) * 30) / 30 + 1 / 60;
+    window.FILM.SHOTS = [{ id: 'hook', name: 'Pulled off the shelf', t0: 0, t1: start('found') }, { id: 'found', name: 'Locked on the disc', t0: start('found'), t1: T.cuIn }, { id: 'rating', name: 'M to AO', t0: T.cuIn, t1: T.shelf2In }, { id: 'pulled', name: 'Every copy pulled', t0: T.shelf2In, t1: T.box2In }, { id: 'fixed', name: 'M back', t0: T.box2In, t1: T.sixIn }, { id: 'six', name: 'GTA 6, rated M', t0: T.sixIn, t1: T.endIn }, { id: 'vote', name: 'Yes or no?', t0: T.endIn, t1: DUR }]; };
   window.BOUNDS_RUN = function (step) {
     BOUNDS = []; var o = {};
     for (var t = 0; t <= DUR + 1e-6; t += step || 1 / 15) { CURT = t; POSTERMODE = false; frame(ctx, t); }

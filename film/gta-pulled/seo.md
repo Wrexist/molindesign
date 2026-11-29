@@ -1,29 +1,63 @@
-# Walmart pulled GTA off its shelves: packaging (Delta)
+# SEO and posting text: Walmart pulled GTA (revival, 2026-11-29)
 
-Slug `gta-pulled` · Delta, pillar 7 (pop culture and controversies) · channel **Delta** only (switch to Delta and verify the channel name in YouTube Studio before uploading) · written 2026-11-02 for a US audience. GTA 6 launches 2026-11-19.
+Slug `gta-pulled` · Delta, pillar 7 (pop culture and controversies) · channel **Delta** (YouTube @deltaisac) only. Upload `out/gta-pulled-vo.mp4` (voice + sound effects, no music). Re-voiced and rebuilt 2026-11-29 after GTA 6's launch (the 2026-11-02 cut was held and never posted, so this is not a repost). Post-launch wording: GTA 6 is out. Altered content: No. Facts and sources: `BRIEF.md` §3 and the 2026-11-29 log.
 
-## YouTube Short
+## YouTube Shorts title (41 chars)
+Why Walmart Pulled GTA in 2005 (Not GTA 6)
 
-**Title:**
-Why Walmart pulled GTA San Andreas off its shelves
+## Description
+Walmart once pulled GTA off its shelves. It was July 2005, and the game was GTA San Andreas (released in October 2004). An adult scene was hidden, locked on the disc, and a third-party mod, known as "Hot Coffee", unlocked it. The ratings board, the ESRB, took away the game's M (Mature 17+) rating and made it AO, Adults Only. Walmart, Target and Best Buy said they would pull every copy from their shelves; as the AP put it, many retailers sell M games but "won't sell 'AO'-labeled games at all". Rockstar stopped making that version, and the new version, with the hidden content removed, kept its M rating.
 
-**Description:**
-In July 2005 the ratings board (ESRB) took away GTA San Andreas's M rating and made it AO, Adults Only. A hidden adult scene had been left locked on the disc, and a fan-made mod unlocked it. Walmart, Target and Best Buy pulled every copy from their shelves. Rockstar cut the scene, and the new version got its M rating back. GTA 6 is out November 19, 2026. Should hidden content change a game's rating?
+GTA 6 came out on November 19, 2026, and the ESRB rates it M (Mature 17+). Its rating lists its content openly, including "Nudity" and "Strong Sexual Content". In 2005 the problem was content that was on the disc but not disclosed.
 
-Sources:
-- ESRB, July 20 2005, M rating revoked, AO rating: https://www.esrb.org/blog/esrb-concludes-investigation-into-grand-theft-auto-san-andreas-revokes-m-mature-rating/
-- AP via NBC News, stores pull the game: https://www.nbcnews.com/id/wbna8647176
-- CNN Money, July 20 2005: https://money.cnn.com/2005/07/20/technology/personaltech/gta/
-- FTC analysis of the 2006 settlement (new M-rated edition without the hidden content): https://www.ftc.gov/sites/default/files/documents/cases/2006/06/0523158take-twointeractiveandrockstaranalysis.pdf
-- Game Developer, FTC and Take-Two settle: https://www.gamedeveloper.com/game-platforms/ftc-take-two-settle-over-i-gta-i-hot-coffee-mod
+The game was pulled by stores, not banned by law. The ESRB said the material was on the final discs of all three versions but could only be reached with a patch made by an independent third party.
 
-The game was pulled by stores, not banned by law. The ESRB said the content was on the final discs but could only be reached with a third-party patch.
+Should hidden content change a game's rating? Yes or no?
 
-Made with our own graphics. No Rockstar footage. Not affiliated with Rockstar Games or Take-Two.
+Sources (read November 29, 2026):
+- ESRB, July 20, 2005: M rating revoked, AO re-sticker or new version with the hidden content removed and the M rating intact: https://www.esrb.org/blog/esrb-concludes-investigation-into-grand-theft-auto-san-andreas-revokes-m-mature-rating/
+- The Associated Press via NBC News, July 20, 2005: Wal-Mart, Target and Best Buy pull all copies; retailers "won't sell 'AO'-labeled games at all": https://www.nbcnews.com/id/wbna8647176
+- Game Developer, the re-rating and Take-Two's forecast: https://www.gamedeveloper.com/game-platforms/-i-grand-theft-auto-san-andreas-i-re-rated-ao-take-two-drops-forecast
+- ESRB rating for Grand Theft Auto VI, Mature 17+ (descriptors include Nudity and Strong Sexual Content): https://www.esrb.org/ratings/41627/grand-theft-auto-vi/
+- Rockstar Games, Grand Theft Auto VI Now Available, November 19, 2026: https://www.rockstargames.com/newswire/article/39akk424a9oo53
 
-**Hashtags:** #GTA #GTASanAndreas #GTA6 #gaming #shorts
+Trailer clips: Rockstar Games (Grand Theft Auto VI: Out Now), used for commentary. Not affiliated with Rockstar Games or Take-Two.
 
-**Pinned comment (one question):**
-Should hidden content left on a disc change a game's age rating, even if you need a mod to see it? Yes or no?
+#GTA #GTASanAndreas #GTA6 #GamingHistory #HotCoffee
 
-**YouTube settings:** Altered content: No. Not made for kids. Language English (US). Category Gaming. Playlist "GTA History" (create it if missing).
+## Hashtags (5)
+#GTA #GTASanAndreas #GTA6 #GamingHistory #HotCoffee
+
+## Pinned comment
+Should content hidden on the disc change a game's rating? Yes or no?
+
+## Playlist
+GTA History
+
+## YouTube settings
+Altered or synthetic content: No. Made for kids: No. Language English (US). Category Gaming. Slot: next free Delta slot (`python3 delta/queue.py next-slot`). Run `python3 factory/repost.py check gta-pulled --channel delta --at "<slot UTC>"` first.
+
+## Source URLs (plain, one per line)
+https://www.esrb.org/blog/esrb-concludes-investigation-into-grand-theft-auto-san-andreas-revokes-m-mature-rating/
+https://www.nbcnews.com/id/wbna8647176
+https://www.gamedeveloper.com/game-platforms/-i-grand-theft-auto-san-andreas-i-re-rated-ao-take-two-drops-forecast
+https://www.esrb.org/ratings/41627/grand-theft-auto-vi/
+https://www.rockstargames.com/newswire/article/39akk424a9oo53
+
+## Search phrases (main first)
+1. GTA San Andreas Hot Coffee
+
+2. Walmart pulled GTA
+3. GTA controversy
+4. GTA San Andreas AO rating
+5. GTA 6 rating
+
+## Cover
+Poster frame (`out/poster.jpg`): the pink AO · ADULTS ONLY sticker just slapped over the M on the GTA: SAN ANDREAS case, the shelf behind it emptying. Cover text if needed: PULLED · 2005.
+
+## Do not change without re-checking
+- Never say "banned": stores pulled it; no law banned it.
+- The ESRB re-rated because the content was on the discs; the mod only unlocked it. Don't write that the mod caused the rating.
+- Nothing sexual: "adult scene" is the only description of the 2005 content; the only other words are GTA VI's own ESRB descriptors, quoted.
+- GTA 6 footage appears only on the post-launch beat, tagged GTA 6 (2026); never describe GTA 6 as part of the 2005 story.
+- No angle brackets anywhere in the description (YouTube rejects them).
