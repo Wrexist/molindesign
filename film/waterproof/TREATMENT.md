@@ -55,3 +55,37 @@
 - The engine is `film/stolendevice/film.js` (the #43 house engine, itself from `film/nextword/`), with the paper roll replaced by the water-line wipe (`waterBand`, outgoing act's paper, cream foam crest; `dir: -1` drains into the end card).
 - The under-water tint is clipped to the phone's own shape (a safe-box rectangle left a seam at x 92 / 928).
 - Script: the pool line reads "Your pool is not a controlled lab." (Whisper heard "isn't" as "is in"); the avoid pause is 0.95 s.
+
+## Jury r1 fixes (7.3 → re-cut)
+
+1. Warranty pause 0.9 → 0.75 s (the take's ring-out makes the silence 0.68 s). On the thump the card pushes 1.0 → 1.08 and the phone sinks 60 px into water that has crept up the floor since "liquid". Whisper small.en no longer hears "Swim it.".
+2. The avoid act is at poster scale. The phone is 380 × 670 and the shower is on its right, under Apple's list. EVEN SHOWERS is stamped at 150 px over the phone's lower half, and the camera pushes 1.0 → 1.12 about the floor on the thump and holds.
+3. The end line is now "Would you still shower with yours?", so the caption, SHOWER? and YES / NO ask the same question.
+4. Frame 0:
+   - The ruler's 6 M is inked (frame 0 has 4 words).
+   - From 0.6 s the Apple chip carries MAX 6 METERS · iPHONE 12 AND LATER · NOT SE.
+   - The phone glides about 300 px up into place over 0.8 s. The end card dips it back down in its last 0.3 s, so the loop is one motion.
+   - The spray is nine thick cream streaks with droplets bouncing off the glass.
+5. The formula is broken in three acts:
+   - Warranty: water creeps up the floor.
+   - Check: the ruler returns on the left with the four depths, and a small phone slides from 0 to 6 M, then rises to 1 M on "older"; water fills the lower band.
+   - Avoid: Apple's list is laid over the set.
+6. The lab quote prints with the act and peels when the tank walls fall.
+7. The RESISTANCE gauge is the phone's seal: a gasket filled to the rated level, with the dashed MIGHT ghost across it and the label at 54 px beside it.
+8. The SFX now have a hierarchy:
+   - The stamp and warranty thumps are loudest, at −18.5 and −18.8 dB.
+   - Slaps, knocks and pops sit at about −20 dB, ticks and clicks at about −22 dB.
+   - All are ≥ 5.3 dB under the voice (duck.smr_db 28.1).
+9. The avoid card lands with its header and the swimming row together.
+
+## Jury r2 fixes (7.7, Truth 8.5)
+1. Truth: Apple's card strip is now only Apple's words, MAX 6 METERS · UP TO 30 MIN. The model scope moved to its own ink tag, OUR NOTE: iPHONE 12 AND LATER · NOT SE (40 px), 12 px under the card, at 0.6–2.3 s and on the end card. To make room, the settled phone is s .88 and the card sits higher (centre y 1262).
+2. Avoid act: the phone is s .78, fully under the clipping (punch-hole and struck WATERPROOF? clear). The spray aims at its right edge. The stamp is 128 px at −7°, sits low and right (586, 1244), and the push is only 1.05, so the phone stays readable from the thump to the peel (about 3.5 s). On the thump the streaks run at 2× speed for 6 frames and 11 droplets ricochet off the stamp's top edge.
+3. Check wipe: tw .2 → .4 (12 frames), with a band in the check act's water blue. The AppleCare box peels just before the wipe; the warranty line pause is 0.9 s to make room.
+4. Check act: a wider ruler with the depths printed on the strip. The phone is s .32 (122×214), 24 px right of the ticks, with a pointer to its depth. On "older" it rises 6 M → 1 M over 1.26 s, trailing bubbles, and surfaces with a ring and drops. The table is narrower (x 344–916), and FT = OUR CONVERSION moved to its foot.
+5. Lab act: the phone bobs ±12 px with bubbles; the tank pushes 1.0 → 1.08 across the act. The dial sweeps once from "Up" to the end of "minutes".
+6. Once the water is off, the shower head swings out to the right (2.4–3.1 s), so it never sits under the pool line.
+7. Wear act: the dashed ghost draws in on "might" and slides 40 px down over 0.8 s, still dashed. The MIGHT chip rides with it; it appears on the tick just before "might", because readcheck needs 1.8 s.
+8. Frame 0: the phone stands with its foot on the ruler's 6 M tick, 56 px from the ruler. No drip SFX was added, so the meter is unchanged.
+9. The poster has no APPLE SUPPORT chip.
+10. Voice: with the longer pause, Whisper small.en heard the faded "damage." as "dammit". The warranty line's tail_fade is now off, so the final consonant stays; base.en and small.en both hear "damage." The timings are unchanged.

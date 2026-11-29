@@ -104,7 +104,7 @@
   ];
   var OURS = {
     query: 'IS MY IPHONE WATERPROOF?', wp: 'WATERPROOF?', shower: 'SHOWER?', swim: 'SWIM?',
-    ft20: '≈ 20 FT', conv: 'OUR CONVERSION', scope: 'iPHONE 12 AND LATER · NOT SE',     /* BRIEF §3b.2: every 20 FT frame carries the scope and UP TO 30 MIN */
+    ft20: '≈ 20 FT', conv: 'OUR CONVERSION', scope: 'iPHONE 12 AND LATER · NOT SE', note: 'OUR NOTE:',     /* BRIEF §3b.2: every 20 FT frame carries the scope and UP TO 30 MIN */
     stamp: 'EVEN\nSHOWERS', min30: '30 MIN', notLab: 'NOT A LAB', resistance: 'RESISTANCE', might: 'MIGHT', wear: 'NORMAL WEAR',
     us: 'US · STANDARD ONE-YEAR WARRANTY', now: 'NOW', all30: 'ALL: UP TO 30 MIN', ftConv: 'FT = OUR CONVERSION'
   };
@@ -121,7 +121,7 @@
     warranty: start('warranty'), oneYear: at('warranty', 'one-year'), warrW: at('warranty', 'warranty'), cover: at('warranty', 'cover'), liquid: at('warranty', 'liquid'), damage: at('warranty', 'damage.'), warrEnd: lend('warranty'),
     check: start('check'), model: at('check', 'model\'s'), ratingC: at('check', 'rating'), page: at('check', 'page.'), checkEnd: lend('check'),
     older: start('older'), olderW: at('older', 'older'), n3: at('older', '3'), feetO: at('older', 'feet.'), olderEnd: lend('older'),
-    end: start('end'), waterE: at('end', 'water'), resistant: at('end', 'resistant.'), resEnd: wend('end', 'resistant.'), would: at('end', 'Would'), swimE: at('end', 'swim'), yours: at('end', 'yours?'), endEnd: wend('end', 'yours?')
+    end: start('end'), waterE: at('end', 'water'), resistant: at('end', 'resistant.'), resEnd: wend('end', 'resistant.'), would: at('end', 'Would'), showerE: at('end', 'shower'), yours: at('end', 'yours?'), endEnd: wend('end', 'yours?')
   };
   /* the hits: each one sits in a voice gap and lands on a visible beat */
   (function () {
@@ -134,8 +134,8 @@
     place('dl', 'click', K.labEnd + .3, .16, K.labEnd, K.pool);                    /* the dial completes, the tank walls let go */
     place('fr', 'pop', K.poolEnd + .3, .17, K.poolEnd, K.wear);                    /* the float ring lands */
     placeV('se', 'tick', wend('wear', 'either.') + .12, wend('wear', 'either.'), K.might);   /* the MIGHT ghost appears */
-    place('nw', 'knock', K.wearEnd + .3, .16, K.wearEnd, K.warranty);             /* NORMAL WEAR slaps down */
-    place('wt', 'thump', K.warrEnd + .32, .2, K.warrEnd, K.check - .35);          /* the drop hits the phone */
+    placeV('nw', 'knock', K.wearEnd + .12, K.wearEnd, K.warranty - .4);             /* NORMAL WEAR slaps down */
+    placeV('wt', 'thump', K.warrEnd + .28, K.warrEnd, K.check - .1);          /* the drop hits the phone */
     place('ck', 'click', K.checkEnd + .3, .16, K.checkEnd, K.older);              /* the check mark lands on the table */
     place('ol', 'knock', K.olderEnd + .3, .16, K.olderEnd, K.end - .2);           /* the circle closes round ≈ 3 FT */
     placeV('er', 'tick', K.resEnd + .12, K.resEnd, K.would + .04);                /* the strike lands again */
@@ -152,8 +152,8 @@
     { id: 'avoid', fn: 'avoidScene', name: 'Apple\'s list', t0: K.avoid, tw: .34 },
     { id: 'lab', fn: 'labScene', name: 'Lab and pool', t0: K.lab, tw: .32 },
     { id: 'wear', fn: 'wearScene', name: 'Normal wear', t0: K.wear, tw: .32 },
-    { id: 'warranty', fn: 'warrantyScene', name: 'Warranty', t0: K.warranty, tw: .32 },
-    { id: 'check', fn: 'checkScene', name: 'Check yours', t0: K.check, tw: .32 },
+    { id: 'warranty', fn: 'warrantyScene', name: 'Warranty', t0: K.warranty, tw: .6 },
+    { id: 'check', fn: 'checkScene', name: 'Check yours', t0: K.check, tw: .4, band: [hex(WATER2), hex(WATER), hex(WATER2)] },
     { id: 'end', fn: 'endScene', name: 'Would you swim?', t0: K.end, tw: .3, dir: -1 }
   ];
   var SHOTS;
@@ -447,30 +447,33 @@
      the water reach the target, `speed` stretches and speeds the dashes (high velocity) */
   function spray(g, hx, hy, r, ang, tx, ty, t, k, speed, spread) {
     if (k <= 0) return;
-    var fx = hx + Math.cos(ang) * r * .4, fy = hy + Math.sin(ang) * r * .4, px = -Math.sin(ang), py = Math.cos(ang), sp = speed || 1;
+    var fx = hx + Math.cos(ang) * r * .4, fy = hy + Math.sin(ang) * r * .4, px = -Math.sin(ang), py = Math.cos(ang), sp = speed || 1, n = 9;
+    var kk = clamp(k * 1.4, 0, 1), a0 = clamp(k * 2, 0, 1);
     g.save(); g.lineCap = 'round';
-    for (var i = 0; i < 7; i++) {
-      var o = (i - 3) / 3, sx = fx + px * o * r * .7, sy = fy + py * o * r * .7, ex = tx + px * o * (spread || 50), ey = ty + py * o * (spread || 50);
-      var kk = clamp(k * 1.4, 0, 1); ex = lerp(sx, ex, kk); ey = lerp(sy, ey, kk);
-      g.globalAlpha = clamp(k * 2, 0, 1) * .9;
-      g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 6 + sp; g.setLineDash([26 * sp, 22 / Math.sqrt(sp)]); g.lineDashOffset = -(t * 560 * sp + i * 17);
-      g.beginPath(); g.moveTo(sx + 4, sy + 6); g.lineTo(ex + 4, ey + 6); g.stroke();
-      g.strokeStyle = 'rgba(228,242,246,.95)'; g.lineWidth = 5 + sp * .8;
-      g.beginPath(); g.moveTo(sx, sy); g.lineTo(ex, ey); g.stroke();
-      /* where a streak meets the glass, a small splash flick that comes and goes */
-      if (kk >= 1) {
-        var ph = (t * 3.1 * sp + i * .37) % 1, fl = 14 + 18 * ph;
-        g.setLineDash([]); g.lineWidth = 4; g.globalAlpha = clamp(k * 2, 0, 1) * (1 - ph) * .9;
-        g.beginPath(); g.moveTo(ex, ey); g.lineTo(ex + Math.cos(ang + 2.4) * fl, ey + Math.sin(ang + 2.4) * fl); g.stroke();
+    for (var i = 0; i < n; i++) {
+      var o = (i - (n - 1) / 2) / ((n - 1) / 2), sx = fx + px * o * r * .6, sy = fy + py * o * r * .6, ex = tx + px * o * (spread || 50) * 1.8, ey = ty + py * o * (spread || 50) * 1.8;
+      ex = lerp(sx, ex, kk); ey = lerp(sy, ey, kk);
+      var wv = 3 * Math.sin(t * 9 * sp + i * 1.7), mx = (sx + ex) / 2 + px * wv, my = (sy + ey) / 2 + py * wv;
+      g.globalAlpha = a0 * .3; g.strokeStyle = '#0d1418'; g.lineWidth = 9 + 2 * sp;
+      g.beginPath(); g.moveTo(sx + 5, sy + 8); g.quadraticCurveTo(mx + 5, my + 8, ex + 5, ey + 8); g.stroke();
+      g.globalAlpha = a0 * .9; g.strokeStyle = '#d9ebef'; g.lineWidth = 8 + 2 * sp;
+      g.beginPath(); g.moveTo(sx, sy); g.quadraticCurveTo(mx, my, ex, ey); g.stroke();
+      g.strokeStyle = '#ffffff'; g.lineWidth = 3; g.setLineDash([22 * sp, 34]); g.lineDashOffset = -(t * 620 * sp + i * 23);
+      g.beginPath(); g.moveTo(sx, sy); g.quadraticCurveTo(mx, my, ex, ey); g.stroke(); g.setLineDash([]);
+      if (kk >= 1) for (var j = 0; j < 3; j++) {   /* droplets bounce off the glass and fall */
+        var ph = (t * 2.3 * sp + i * .31 + j * .37) % 1, ba = ang + Math.PI + (j - 1) * .8 + o * .5, v = 170 + 50 * j;
+        var dx = ex + Math.cos(ba) * v * ph, dy = ey + Math.sin(ba) * v * ph + 300 * ph * ph, rd = (11 - 2.5 * j) * (1 - ph * .5);
+        g.globalAlpha = a0 * (1 - ph); g.fillStyle = '#e6f2f4'; el(g, dx, dy, rd, rd * 1.2);
       }
     }
-    g.setLineDash([]); g.restore();
+    g.restore();
   }
+
   /* the depth ruler: a cream paper strip with ink ticks every half metre (0 at the top, 6 M at the foot); labels on its
      right print when the rating does */
   var RUL = { x: 116, w: 46, y0: 760, y1: 1390 };
   function rulerY(m) { return RUL.y0 + (RUL.y1 - RUL.y0) * m / 6; }
-  function ruler(g, la, hi) {
+  function ruler(g, la, hi, only) {
     var x = RUL.x, w = RUL.w;
     g.fillStyle = 'rgba(0,0,0,.38)'; rr(g, x + 7, RUL.y0 - 24 + 10, w, RUL.y1 - RUL.y0 + 48, 8); g.fill();
     g.fillStyle = PAPER; rr(g, x, RUL.y0 - 24, w, RUL.y1 - RUL.y0 + 48, 8); g.fill();
@@ -478,11 +481,13 @@
     g.strokeStyle = INK; g.lineCap = 'butt';
     for (var i = 0; i <= 12; i++) { var y = rulerY(i / 2), maj = i % 2 === 0; g.lineWidth = maj ? 5 : 3; g.beginPath(); g.moveTo(x + w, y); g.lineTo(x + w - (maj ? 30 : 16), y); g.stroke(); }
     prop(g, 'ruler', x, RUL.y0 - 24, x + w, RUL.y1 + 24);
-    if (la > 0) for (var m = 0; m <= 6; m++) {
-      var lit = hi != null && hi === m;
-      txt(g, m === 0 ? '0' : m + ' M', x + w + 12, rulerY(m) + 2, 36, lit ? HL : CREAM, 'left', 900, DISP, 0, la, 36, 'condensed');
+    for (var m = 0; m <= 6; m++) {
+      if (only && only.indexOf(m) < 0) continue;
+      var lit = hi != null && hi === m, a = only ? la : m === 6 ? 1 : la;
+      if (a > 0) txt(g, m === 0 ? '0' : m + ' M', x + w + 12, rulerY(m) + 2, m === 6 && !only ? 40 : 36, lit || (m === 6 && !only) ? HL : CREAM, 'left', 900, DISP, 0, a, 36, 'condensed');
     }
   }
+
   /* the water: a flat blue-paper body under a torn foam edge at y `wl`, a lighter band near the top, slow shimmer lines */
   function waterFill(g, wl, ct, x0, x1, a) {
     if (wl > H + 40) return;
@@ -631,19 +636,24 @@
   /* the hook's chip: Apple's own word, two lines left, the APPLE tag on its right */
   function resistChip(g, x, y, a, sc) {
     if (a <= 0) return;
-    var px = 48, lh = 54; font(g, px, 900, DISP, 'condensed');
-    var lw = Math.max(g.measureText(APPLE.resist[0]).width, g.measureText(APPLE.resist[1]).width), tw2 = 150, w = lw + 56 + tw2, h = lh * 2 + 26;
+    var px = 48, lh = 52; font(g, px, 900, DISP, 'condensed');
+    var lw = Math.max(g.measureText(APPLE.resist[0]).width, g.measureText(APPLE.resist[1]).width), tw2 = 140, w = lw + 56 + tw2, h = lh * 2 + 26 + 44;
     g.save(); g.translate(x, y); g.scale(sc || 1, sc || 1); g.globalAlpha *= a;
     var x0 = -w / 2, y0 = -h / 2;
     g.fillStyle = 'rgba(0,0,0,.4)'; rr(g, x0 + 8, y0 + 11, w, h, 18); g.fill();
     g.fillStyle = CREAM; rr(g, x0, y0, w, h, 18); g.fill(); g.strokeStyle = INK; g.lineWidth = 4; rr(g, x0, y0, w, h, 18); g.stroke();
+    g.fillStyle = HL; rr(g, x0 + 14, y0 + lh * 2 + 18, w - 28, 44, 10); g.fill();
     prop(g, 'apple chip', x0, y0, x0 + w, y0 + h);
     onprop(function () {
       APPLE.resist.forEach(function (L, i) { txt(g, L, x0 + 28, y0 + 13 + lh * (i + .5), px, INK, 'left', 900, DISP, 0, 1, 44, 'condensed'); });
-      chip(g, APPLE.credit, x0 + w - tw2 / 2 - 14, 0, { px: 36, wt: 900, st: 'condensed', bg: INK, fg: CREAM, r: 10, w: tw2 - 10 });
+      chip(g, APPLE.credit, x0 + w - tw2 / 2 - 14, y0 + 13 + lh, { px: 36, wt: 900, st: 'condensed', bg: INK, fg: CREAM, r: 10, w: tw2 - 10 });
+      txt(g, APPLE.max6[0] + ' · ' + APPLE.max6[1], x0 + 28, y0 + lh * 2 + 41, 34, INK, 'left', 900, DISP, w - 56, 1, 30, 'condensed');
     });
+    /* OUR NOTE: the model scope is ours, so it rides on its own ink tag 12 px under Apple's card */
+    chip(g, OURS.note + ' ' + OURS.scope, 0, y0 + h + 12 + 26, { px: 40, wt: 900, st: 'condensed', bg: INK, fg: CREAM, line: HL, lw: 3, r: 10, maxw: 680 });
     g.restore();
   }
+
 
   /* ---------- the grounds: one flat paper tone per act ---------- */
   var TTILE = [hex('#1c4a4f'), hex('#255b60'), hex('#123234')], TC = [hex('#3c2b3f'), hex('#4f3a53'), hex('#25192a')],
@@ -673,24 +683,26 @@
      SHOWER? on a tag; the blank depth ruler beside it
      ===================================================================================================== */
   var PW = 380, PH = 670;
-  var F0A = { x: 452, y: 1050, rot: .05 }, F0B = { x: 446, y: 936, rot: .02 }, F0T0 = -1.7, F0T1 = 1.6;
+  var F0A = { x: 372, y: 1122, rot: .03, s: .8 }, F0B = { x: 446, y: 872, rot: .02, s: .88 };
   function f0(ct) {
-    var u = clamp((ct - F0T0) / (F0T1 - F0T0), 0, 1), e = 1 - (1 - u) * (1 - u);
-    return { x: lerp(F0A.x, F0B.x, e), y: lerp(F0A.y, F0B.y, e), rot: lerp(F0A.rot, F0B.rot, e), s: 1 };
+    /* x settles before y on the way up (and leaves after y on the way down), so the phone's corner clears SHOWER? */
+    var k = seg(ct, -.3, 0), ex = ct >= 0 ? eout(seg(ct, 0, .5)) : 1 - Math.pow(k, 3), e = ct >= 0 ? eout(seg(ct, 0, .8)) : 1 - k * k;
+    return { x: lerp(F0A.x, F0B.x, ex), y: lerp(F0A.y, F0B.y, e), rot: lerp(F0A.rot, F0B.rot, e), s: lerp(F0A.s, F0B.s, e) };
   }
+
   var HEAD0 = { x: 806, y: 704, r: 78 };
   function head0(ct) { return { x: HEAD0.x, y: HEAD0.y + 6 * Math.sin(ct * 1.3), ang: 2.62 + .06 * Math.sin(ct * 1.7) }; }
-  function aimAt(p) { return { x: p.x + Math.sin(p.rot) * 40 + 30, y: p.y - 170 }; }
+  function aimAt(p) { return { x: p.x + Math.sin(p.rot) * 40 + 30 * p.s, y: p.y - 170 * p.s }; }
   /* frame 0's set: ruler, phone, head, spray, SHOWER? */
   function f0Set(g, ct, p, strike, sprayK, tagA, bump) {
     ruler(g, 0);
-    phone(g, p.x, p.y, PW * p.s, PH * p.s, p.rot, { name: 'phone', draw: function (g2, S) { wpScreen(g2, S, ct, strike, { bump: bump }); } });
+    quiet(function () { phone(g, p.x, p.y, PW * p.s, PH * p.s, p.rot, { name: 'phone', draw: function (g2, S) { wpScreen(g2, S, ct, strike, { bump: bump }); } }); }, p.s < F0B.s - .001);
     var hd = head0(ct), tgt = aimAt(p);
     showerHead(g, hd.x, hd.y, HEAD0.r, hd.ang, 'shower head');
-    spray(g, hd.x, hd.y, HEAD0.r, hd.ang, tgt.x, tgt.y, ct, sprayK, 1, 70);
+    spray(g, hd.x, hd.y, HEAD0.r, hd.ang, tgt.x, tgt.y, ct, sprayK, 1, 70 * p.s);
     if (tagA > 0) {
-      g.save(); g.globalAlpha *= tagA; g.strokeStyle = 'rgba(244,237,224,.6)'; g.lineWidth = 3; g.beginPath(); g.moveTo(hd.x + 20, hd.y + 40); g.lineTo(812, 812); g.stroke(); g.restore();
-      chip(g, OURS.shower, 794, 852 + 4 * Math.sin(ct * 2.2), { px: 52, wt: 900, st: "condensed", bg: CREAM, fg: INK, r: 14, rot: .02, a: tagA });
+      g.save(); g.globalAlpha *= tagA; g.strokeStyle = 'rgba(244,237,224,.6)'; g.lineWidth = 3; g.beginPath(); g.moveTo(hd.x + 20, hd.y + 40); g.lineTo(812, 806); g.stroke(); g.restore();
+      chip(g, OURS.shower, 794, 844 + 4 * Math.sin(ct * 2.2), { px: 52, wt: 900, st: "condensed", bg: CREAM, fg: INK, r: 14, rot: .02, a: tagA });
     }
   }
 
@@ -703,9 +715,9 @@
   function showerPhone(t) {
     var a = f0(t), u = eio(seg(t, K.rated - .05, K.about + .05));
     var land = Math.sin(Math.PI * seg(t, K.BT - .14, K.BT)) * (1 - seg(t, K.BT, K.BT + .01));
-    return { x: lerp(a.x, SUNK.x, u), y: lerp(a.y, SUNK.y, u) - 14 * land + 5 * Math.sin(t * 1.4) * seg(t, K.BT, K.BT + .4), rot: lerp(a.rot, SUNK.rot, u) + .12 * Math.sin(Math.PI * u), s: lerp(1, SUNK.s, u), u: u };
+    return { x: lerp(a.x, SUNK.x, u), y: lerp(a.y, SUNK.y, u) - 14 * land + 5 * Math.sin(t * 1.4) * seg(t, K.BT, K.BT + .4), rot: lerp(a.rot, SUNK.rot, u) + .12 * Math.sin(Math.PI * u), s: lerp(a.s, SUNK.s, u), u: u };
   }
-  var TY = 532, TY0 = .75, TY1 = 1.5, BARW = 820, BARPX = 50;
+  var TY = 512, TY0 = .75, TY1 = 1.5, BARW = 820, BARPX = 46;
   function searchBar(g, t, out) {
     var sa = seg(t, TY0, TY0 + .1) * (1 - out);
     if (sa <= 0 || !LIVE.text) return;
@@ -728,11 +740,14 @@
     g.restore();
     EXITING = ex; g.restore();
     var ta = seg(t, TY0 + .3, TY0 + .4) * (1 - out);
-    if (ta > 0) quiet(function () { g.save(); g.translate(-140 * eo, 0); tag(g, 'RE-CREATED', 214, 458, ta, 0, 240, CREAM, INK, 30); g.restore(); }, ta < 1 || eo > 0);
+    if (ta > 0) quiet(function () { g.save(); g.translate(-140 * eo, 0); tag(g, 'RE-CREATED', 200, TY - 68, ta, 0, 200, CREAM, INK, 30); g.restore(); }, ta < 1 || eo > 0);
   }
+  /* once the water is off, the head swings out to the right so it never sits under the rising pool line (it swings back
+     in on "Even showers") */
+  function showerHd(t) { var h = head0(t), k = eio(seg(t, K.rated + .12, K.rated + .8)); return { x: h.x + 560 * k, y: h.y - 60 * k, ang: h.ang + .35 * k }; }
   function showerScene(g, t) {
     if (LAYER === 'over') return;
-    var hd = head0(t), wl = WL(t), rope = eio(seg(t, K.ask - .1, K.swim + .25));
+    var hd = showerHd(t), wl = WL(t), rope = eio(seg(t, K.ask - .1, K.swim + .25));
     if (LAYER === 'bg') {
       tileBg(g, t, TTILE); wallArm(g, hd.x, hd.y, HEAD0.r, hd.ang);
       waterFill(g, wl, t);
@@ -744,14 +759,14 @@
     ruler(g, seg(tq(t), K.areR - .1, K.areR - .06), t > K.BT ? 6 : null);
     quiet(function () {
       phone(g, p.x, p.y, PW * p.s, PH * p.s, p.rot, { name: 'phone', draw: function (g2, S) { wpScreen(g2, S, t, strike, { bump: bump }); } });
-    }, p.u > 0 && p.u < 1);
-    showerHead(g, hd.x, hd.y, HEAD0.r, hd.ang, 'shower head');
+    }, (p.u > 0 && p.u < 1) || p.s < F0B.s - .001 && t < 1);
+    if (hd.x < W + 140) quiet(function () { showerHead(g, hd.x, hd.y, HEAD0.r, hd.ang, 'shower head'); }, hd.x > HEAD0.x + .5);
     spray(g, hd.x, hd.y, HEAD0.r, hd.ang, aimAt(p).x, aimAt(p).y, t, sprayK, 1, 70);
     /* drips from the head once the water is off */
     if (sprayK < 1) { var dr = (t * 1.3) % 1; g.fillStyle = 'rgba(228,242,246,.9)'; el(g, hd.x - 40, hd.y + 70 + dr * 260, 7, 11); }
     if (tagA > 0) quiet(function () {
-      g.save(); g.globalAlpha *= tagA; g.strokeStyle = 'rgba(244,237,224,.6)'; g.lineWidth = 3; g.beginPath(); g.moveTo(hd.x + 20, hd.y + 40); g.lineTo(812, 812); g.stroke(); g.restore();
-      chip(g, OURS.shower, 794, 852 + 4 * Math.sin(t * 2.2), { px: 52, wt: 900, st: "condensed", bg: CREAM, fg: INK, r: 14, rot: .02, a: tagA });
+      g.save(); g.globalAlpha *= tagA; g.strokeStyle = 'rgba(244,237,224,.6)'; g.lineWidth = 3; g.beginPath(); g.moveTo(hd.x + 20, hd.y + 40); g.lineTo(812, 806); g.stroke(); g.restore();
+      chip(g, OURS.shower, 794, 844 + 4 * Math.sin(t * 2.2), { px: 52, wt: 900, st: "condensed", bg: CREAM, fg: INK, r: 14, rot: .02, a: tagA });
     }, tagA < 1);
     /* the water over the sinking phone: a translucent pane so it reads as under water */
     wetPhone(g, p, wl, 1);
@@ -768,7 +783,7 @@
     if (sa > 0) chip(g, OURS.swim, 690, 1250 + 6 * Math.sin(t * 2.6), { px: 72, wt: 900, st: 'condensed', bg: CREAM, fg: INK, line: INK, lw: 5, r: 18, rot: -.05, s: lerp(1.3, 1, eout(seg(t, K.BT - .04, K.BT + .14))) * (1 + .07 * Math.sin(Math.PI * seg(t, K.swim - .02, K.swim + .3))) });
     /* the hook's chip: Apple's own word, by 0.6 s, until "rated" */
     var ca = seg(t, .5, .6), co = eio(seg(t, K.rated - .08, K.rated + .2));
-    if (ca > 0 && co < 1) quiet(function () { g.save(); peelT(g, 160, 1420, co); resistChip(g, 510, 1352, ca, lerp(1.12, 1, eout(seg(t, .5, .66)))); g.restore(); }, ca < 1 || co > 0);
+    if (ca > 0 && co < 1) quiet(function () { g.save(); peelT(g, 160, 1420, co); resistChip(g, 580, 1262, ca, lerp(1.12, 1, eout(seg(t, .5, .6)))); g.restore(); }, ca < 1 || co > 0);
     searchBar(g, t, eio(seg(t, K.ask - .3, K.ask - .05)));
   }
 
@@ -776,41 +791,64 @@
      SCENE 2: APPLE'S LIST (avoid → spray). The clipping of Apple's avoid list; the shower head swings over the phone on
      "Even showers"; the coral EVEN SHOWERS stamp in the pause (the DM frame); the streaks speed up on "high-velocity"
      ===================================================================================================== */
-  var AVP = { x: 296, y: 1170, s: .56 };
-  function avHead(t) { var k = eio(seg(t, K.even - .2, K.showers + .05)); return { x: lerp(1190, 728, k), y: lerp(840, 986, k) + 5 * Math.sin(t * 1.5), ang: lerp(2.3, 2.86, k), k: k }; }
+  var AVP = { x: 300, y: 1112, s: .78 }, PUSH = { x: 510, y: 1400 };
+  function avHead(t) { var k = eio(seg(t, K.even - .2, K.showers + .05)); return { x: lerp(1190, 768, k), y: lerp(860, 932, k) + 5 * Math.sin(t * 1.5), ang: lerp(2.6, 3.02, k), k: k }; }
+  /* the camera pushes 1.0 → 1.12 on the EVEN SHOWERS thump, about a point on the floor so the set stays whole */
+  function avPush(t) { return 1 + .05 * eout(seg(t, K.ST - .02, K.ST + .3)); }
+  function pushT(g, p) { g.translate(PUSH.x, PUSH.y); g.scale(p, p); g.translate(-PUSH.x, -PUSH.y); }
+  /* the stamp lands below the phone's screen line, tilted −7°, so the phone's top (punch-hole, struck WATERPROOF?) stays clear */
+  var STP = { x: 586, y: 1244 };
+  /* 11 droplets kick off the stamp's top edge on the thump and fall away (seeded, a pure function of t) */
+  function ricochet(g, t) {
+    var k = seg(t, K.ST, K.ST + .75); if (k <= 0 || k >= 1) return;
+    var r = mulberry(9707); g.save(); g.fillStyle = '#e6f2f4';
+    for (var i = 0; i < 11; i++) {
+      var u = (i + r() * .6) / 11, ex0 = STP.x - 300 + 600 * u, ey0 = STP.y - 150 - Math.tan(.122) * (ex0 - STP.x);
+      var vx = (u - .5) * 520 + (r() - .5) * 160, vy = -(380 + r() * 320), tt = k * .75, rd = 7 + r() * 6;
+      g.globalAlpha = 1 - k * k; el(g, ex0 + vx * tt, ey0 + vy * tt + 1500 * tt * tt, rd * (1 - .4 * k), rd * 1.2 * (1 - .4 * k));
+    }
+    g.restore();
+  }
   function avoidScene(g, t) {
     if (LAYER === 'over') return;
-    var hd = avHead(t);
-    if (LAYER === 'bg') { paperBg(g, t, TC); wallArm(g, hd.x, hd.y, 72, hd.ang); return; }
+    var hd = avHead(t), pu = avPush(t);
+    if (LAYER === 'bg') { g.save(); pushT(g, pu); paperBg(g, t, TC); wallArm(g, hd.x, hd.y, 72, hd.ang); g.restore(); return; }
     var E0 = S('avoid').t0, ex = EXITING; if (t < E0 + .05) EXITING = true;
-    var fast = eio(seg(t, K.hv - .06, K.hv + .3)), shake = 3 * fast * Math.sin(t * 40);
-    var py = AVP.y + 5 * Math.sin(t * 1.6);
-    phone(g, AVP.x + shake, py, PW * AVP.s, PH * AVP.s, -.03, { name: 'phone', draw: function (g2, S2) { wpScreen(g2, S2, t, 1, { drops: 9 + Math.round(6 * hd.k) }); } });
-    quiet(function () { showerHead(g, hd.x, hd.y, 72, hd.ang, 'shower head'); }, hd.k < 1);
-    spray(g, hd.x, hd.y, 72, hd.ang, AVP.x + 20, py - 70, t, seg(t, K.showers - .08, K.showers + .3), lerp(1, 2.7, fast), 66);
+    var fast = eio(seg(t, K.hv - .06, K.hv + .3)), shake = 2 * fast * Math.sin(t * 40);
+    var py = AVP.y + 1.5 * Math.sin(t * 1.6);
+    g.save(); pushT(g, pu);
+    quiet(function () {
+      phone(g, AVP.x + shake, py, PW * AVP.s, PH * AVP.s, 0, { name: 'phone', draw: function (g2, S2) { wpScreen(g2, S2, t, 1, { drops: 9 + Math.round(6 * hd.k) }); } });
+      showerHead(g, hd.x, hd.y, 72, hd.ang, 'shower head');
+    }, hd.k < 1 || (pu > 1 && pu < 1.0495));
+    var burst = t >= K.ST && t < K.ST + .2 ? 2 : 1;
+    spray(g, hd.x, hd.y, 72, hd.ang, AVP.x + 128, py - 130, t, seg(t, K.showers - .08, K.showers + .3), lerp(1, 2.4, fast) * burst, 46);
+    /* EVEN SHOWERS (150 px) inks on its thump over the phone's lower half and holds through "high-velocity water." (the DM frame) */
+    var sOut = eio(seg(t, K.lab - .62, K.lab - .44));
+    if (t >= K.ST - .1 && sOut < 1) quiet(function () {
+      g.save(); g.translate(STP.x, STP.y);
+      var ss = 1 - .04 * Math.sin(Math.PI * seg(t, K.ST, K.ST + .14));
+      g.scale(ss, ss); peelT(g, -200, 140, sOut);
+      onprop(function () { stamp(g, OURS.stamp, 0, 0, t, K.ST - .1, 128, HOT, -.122); });
+      g.restore();
+    }, sOut > 0 || (pu > 1 && pu < 1.0495));
+    ricochet(g, t);
+    g.restore();
     EXITING = ex;
-    /* the clipping: the head and the swimming row on "says"/"avoid", the shower row on "showers." */
-    var rk = eout(seg(t, K.showers - .06, K.showers + .2)), ul = eio(seg(t, K.hv - .04, K.hv + .4));
+    /* Apple's list, laid over the top of the set: the head and the swimming row land with the card, the shower rows on "showers." */
+    var rk = eout(seg(t, K.showers - .06, K.showers + .2)), ul = eio(seg(t, K.hv - .04, K.hv + .4)), r1 = seg(tq(t), E0 - .1, E0 - .04);
     var L = [
-      { s: APPLE.avoidHead },
-      { s: APPLE.avoidSwim[0], a: seg(tq(t), K.avoidW - .04, K.avoidW + .04), ind: 30, dot: 1 },
-      { s: APPLE.avoidSwim[1], a: seg(tq(t), K.avoidW - .04, K.avoidW + .04), ind: 30 },
+      { s: APPLE.avoidHead, a: r1 },
+      { s: APPLE.avoidSwim[0], a: r1, ind: 30, dot: 1 },
+      { s: APPLE.avoidSwim[1], a: r1, ind: 30 },
       { s: APPLE.avoidShower[0], a: seg(tq(t), K.showers - .04, K.showers + .04), ind: 30, dot: 1 },
       { s: APPLE.avoidShower[1], a: seg(tq(t), K.showers - .04, K.showers + .04), ind: 30, ul: [APPLE.avoidShower[1].indexOf('HIGH'), APPLE.avoidShower[1].length, ul] },
       { s: APPLE.avoidShower[2], a: seg(tq(t), K.showers - .04, K.showers + .04), ind: 30, ul: [0, 8, seg(ul, .3, 1)] },
       { s: APPLE.avoidShower[3], a: seg(tq(t), K.showers - .04, K.showers + .04), ind: 30 }
     ];
-    clip2(g, 104, 452, 812, L, 44, APPLE.support, 6101, seg(t, E0 - .1, E0 + .02), 0, lerp(3, 7, rk));
-    /* EVEN SHOWERS inks on its thump and holds through "high-velocity water." (the screenshot frame), peeled before the lab */
-    var sOut = eio(seg(t, K.lab - .62, K.lab - .44));
-    if (t >= K.ST - .1 && sOut < 1) quiet(function () {
-      g.save(); g.translate(650, 1236);
-      var ss = 1 - .04 * Math.sin(Math.PI * seg(t, K.ST, K.ST + .14)) + .02 * sio(seg(t, K.ST + .14, K.lab));
-      g.scale(ss, ss); peelT(g, -200, 140, sOut);
-      onprop(function () { stamp(g, OURS.stamp, 0, 0, t, K.ST - .1, 106, HOT, -.06); });
-      g.restore();
-    }, sOut > 0);
+    clip2(g, 104, 446, 812, L, 36, APPLE.support, 6101, seg(t, E0 - .1, E0 + .02), 0, lerp(3, 7, rk));
   }
+
 
   /* =====================================================================================================
      SCENE 3: THE LAB AND THE POOL (lab → pool). A glass tank with the phone in it, the rating plate (its scope with it),
@@ -831,6 +869,9 @@
     var fall = eio(seg(t, K.DL - .05, K.notP + .05));
     /* the tank: the back pane and the water inside it */
     var wTop = TK.y0 + 70 + 6 * Math.sin(t * 1.8);
+    /* a slow camera push on the tank across the act (1.0 → 1.08 about its base), handed back as the pool spreads */
+    var lpush = lerp(1 + .08 * sio(seg(t, E0 - .2, K.pool - .1)), 1, pk);
+    g.save(); g.translate(418, 1222); g.scale(lpush, lpush); g.translate(-418, -1222);
     if (fall < 1) {
       g.save(); g.globalAlpha *= 1 - fall;
       g.fillStyle = 'rgba(200,226,232,.10)'; g.fillRect(TK.x0, TK.y0, TK.x1 - TK.x0, TK.y1 - TK.y0);
@@ -838,7 +879,7 @@
       g.restore();
     }
     /* the phone: resting in the tank, then afloat in the pool */
-    var lp = { x: 418, y: 1050, rot: .03, s: .46 }, pp = { x: 510, y: 1010 + 8 * Math.sin(t * 1.5), rot: .16 + .05 * Math.sin(t * 1.1), s: .5 };
+    var lp = { x: 418, y: 1046 + 12 * Math.sin(t * 2.6), rot: .03 + .02 * Math.sin(t * 1.9), s: .46 }, pp = { x: 510, y: 1010 + 8 * Math.sin(t * 1.5), rot: .16 + .05 * Math.sin(t * 1.1), s: .5 };
     var ph = { x: lerp(lp.x, pp.x, pk), y: lerp(lp.y, pp.y, pk), rot: lerp(lp.rot, pp.rot, pk), s: lerp(lp.s, pp.s, pk) };
     quiet(function () { phone(g, ph.x, ph.y, PW * ph.s, PH * ph.s, ph.rot, { name: 'phone', draw: function (g2, S2) { wpScreen(g2, S2, t, 1, { drops: 4 }); } }); }, pk > 0 && pk < 1);
     bubbles(g, ph.x, ph.y - PH * ph.s / 2, pk > 0 ? pwl : wTop, t, 1, 6);
@@ -860,6 +901,7 @@
       prop(g, 'tank base', TK.x0 - 22, TK.y1 - 4, TK.x1 + 22, TK.y1 + 26);
       g.restore();
     }, fall > 0);
+    g.restore();
     EXITING = ex;
     /* the rating plate on "rating?" (lands on the slap), the 30-minute dial; both peel as the pool spreads */
     var pOut = eio(seg(t, K.pool - .2, K.pool + .06)), ra = seg(tq(t), E0 - .36, E0 - .3);
@@ -871,13 +913,13 @@
     var da = seg(t, E0 - .1, E0 + .05);
     if (pOut < 1) quiet(function () {
       g.save(); peelT(g, 700, 1100, pOut);
-      dial30(g, 790, 880, 104, eio(seg(t, K.m30 - .04, K.DL)), da);
+      dial30(g, 790, 880, 104, eio(seg(t, K.up - .04, wend('lab', 'minutes,'))), da);
       txt(g, OURS.min30, 790, 1052, 52, CREAM, 'center', 900, DISP, 0, seg(tq(t), K.m30 - .04, K.m30 + .04), 40, 'condensed');
       g.restore();
     }, da < 1 || pOut > 0);
     /* Apple's lab line on "controlled", kept through the pool line */
-    var qa = seg(t, K.ctrl - .12, K.ctrl);
-    if (qa > 0) clip2(g, 104, 1250, 812, [{ s: APPLE.lab[0], a: seg(tq(t), K.ctrl - .04, K.ctrl + .04) }, { s: APPLE.lab[1], a: seg(tq(t), K.ctrl - .04, K.ctrl + .04) }], 40, APPLE.support, 6201, qa, eio(seg(t, K.wear - .5, K.wear - .34)));
+    var qa = seg(t, E0 - .1, E0 + .02), qo = eio(seg(t, K.DL - .12, K.DL + .1));   /* peels as the tank walls let go: it never captions the pool */
+    if (qa > 0 && qo < 1) clip2(g, 104, 1250, 812, [{ s: APPLE.lab[0] }, { s: APPLE.lab[1] }], 40, APPLE.support, 6201, qa, qo);
     /* the pool: NOT A CONTROLLED LAB on "not", the float ring lands on the pop */
     card(g, OURS.notLab, 510, 640, t, K.pool, null, 72, 800, K.FR, true);
     var fr = eout(seg(t, K.notP - .1, K.FR));
@@ -894,122 +936,161 @@
     if (LAYER === 'bg') { paperBg(g, t, TO); return; }
     var E0 = S('wear').t0;
     var sealP = Math.sin(Math.PI * seg(t, K.wear - .02, K.wear + .4)) + Math.sin(Math.PI * seg(t, K.perm - .02, K.perm + .4)) * .6;
-    phone(g, 330 + 6 * Math.sin(t * .9), 1062 + 12 * Math.sin(t * 1.4), PW * .66, PH * .66, -.04 + .035 * Math.sin(t * 1.1), { name: 'phone', seal: 1, sealW: 1 + .6 * sealP, draw: function (g2, S2) { wpScreen(g2, S2, t, 1, { drops: 3 }); } });
-    /* the gauge: an ink frame, a solid cream fill at the rated level that never moves */
-    var lvl = .9, gy = function (k) { return GA.y1 - (GA.y1 - GA.y0) * k; };
-    g.fillStyle = 'rgba(0,0,0,.4)'; rr(g, GA.x0 + 8, GA.y0 + 11, GA.x1 - GA.x0, GA.y1 - GA.y0, 20); g.fill();
-    g.fillStyle = '#2b2219'; rr(g, GA.x0, GA.y0, GA.x1 - GA.x0, GA.y1 - GA.y0, 20); g.fill();
-    g.fillStyle = CREAM; rr(g, GA.x0 + 12, gy(lvl), GA.x1 - GA.x0 - 24, GA.y1 - 12 - gy(lvl), 12); g.fill();
-    /* the fill's surface ripples (the level itself never moves) */
-    g.save(); g.beginPath(); g.rect(GA.x0 + 12, gy(lvl) - 30, GA.x1 - GA.x0 - 24, 60); g.clip();
-    g.strokeStyle = 'rgba(33,29,38,.35)'; g.lineWidth = 4; g.beginPath();
-    for (var sx = GA.x0 + 12; sx <= GA.x1 - 12; sx += 6) { var sy = gy(lvl) + 16 + 5 * Math.sin(sx * .09 - t * 5); if (sx === GA.x0 + 12) g.moveTo(sx, sy); else g.lineTo(sx, sy); }
+    /* the gauge IS the seal: a cream gasket round the phone's edge, filled to the rated level; it never drops. On "might"
+       a dashed ghost level and a dashed arrow (MIGHT), never a solid drop, no cracks */
+    var cx = 360 + 6 * Math.sin(t * .9), cy = 1060 + 10 * Math.sin(t * 1.4), rot = .03 * Math.sin(t * 1.1);
+    var w = PW * .72, h = PH * .72, gp = 8, th = 26 + 6 * sealP, ox = w / 2 + gp + th, oy = h / 2 + gp + th, HH = 2 * oy;
+    var lvl = .9, gl = .58, ly = function (k) { return oy - HH * k; };
+    g.save(); g.translate(cx, cy); g.rotate(rot);
+    g.fillStyle = 'rgba(0,0,0,.4)'; rr(g, -ox + 9, -oy + 12, 2 * ox, 2 * oy, 46); g.fill();
+    function ring() { g.beginPath(); g.roundRect(-ox, -oy, 2 * ox, 2 * oy, 46); g.roundRect(-ox + th, -oy + th, 2 * (ox - th), 2 * (oy - th), 30); }
+    ring(); g.fillStyle = '#2b2219'; g.fill('evenodd');
+    g.save(); ring(); g.clip('evenodd'); g.fillStyle = CREAM; g.fillRect(-ox - 10, ly(lvl), 2 * ox + 20, HH);
+    g.strokeStyle = 'rgba(33,29,38,.4)'; g.lineWidth = 4; g.beginPath();
+    for (var sx = -ox; sx <= ox; sx += 8) { var sy = ly(lvl) + 6 * Math.sin(sx * .05 - t * 5); if (sx === -ox) g.moveTo(sx, sy); else g.lineTo(sx, sy); }
     g.stroke(); g.restore();
-    g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(GA.x0 + 22, gy(lvl) + 10, 10, GA.y1 - gy(lvl) - 34);
-    prop(g, 'gauge', GA.x0, GA.y0, GA.x1, GA.y1);
-    txt(g, OURS.resistance, (GA.x0 + GA.x1) / 2, 1288, 46, CREAM, 'center', 900, DISP, 300, seg(tq(t), K.wear - .04, K.wear + .04), 40, 'condensed');
-    /* MIGHT: a dashed ghost level and a dashed arrow, never a solid drop */
-    var mg = seg(tq(t), K.SE - .04, K.SE + .04), dk = eio(seg(t, K.might, K.might + .45)), gl = .58;
-    if (mg > 0) {
-      g.save(); g.globalAlpha *= mg; g.setLineDash([18, 12]); g.lineDashOffset = -t * 90; g.strokeStyle = HL; g.lineWidth = 7;
-      g.beginPath(); g.moveTo(GA.x0 - 18, gy(gl)); g.lineTo(GA.x1 + 18, gy(gl)); g.stroke();
-      var ax = GA.x1 + 44, ay0 = gy(lvl) + 6, ay1 = lerp(ay0, gy(gl) - 14, dk);
+    g.strokeStyle = INK; g.lineWidth = 4; ring(); g.stroke();
+    prop(g, 'seal gauge', -ox, -oy, ox, oy);
+    phone(g, 0, 0, w, h, 0, { name: 'phone', draw: function (g2, S2) { wpScreen(g2, S2, t, 1, { drops: 3 }); } });
+    var mg = seg(tq(t), K.SE - .04, K.SE + .04), dk = eio(seg(t, K.might, K.might + .45)), gd = eio(seg(t, K.might, K.might + .3)), gs = 40 * eio(seg(t, K.might + .1, K.might + .9));
+    var gy = ly(gl) + gs;
+    if (gd > 0) {
+      g.save(); g.setLineDash([18, 12]); g.lineDashOffset = -t * 90; g.strokeStyle = HL; g.lineWidth = 7;
+      g.beginPath(); g.moveTo(-ox - 22, gy); g.lineTo(lerp(-ox - 22, ox + 22, gd), gy); g.stroke();
+      var ax = ox + 30, ay0 = ly(lvl) + 6, ay1 = lerp(ay0, gy - 14, dk);
       g.beginPath(); g.moveTo(ax, ay0); g.lineTo(ax, ay1); g.stroke(); g.setLineDash([]);
       if (dk > .9) { g.beginPath(); g.moveTo(ax - 14, ay1 - 16); g.lineTo(ax, ay1); g.lineTo(ax + 14, ay1 - 16); g.stroke(); }
       g.restore();
-      chip(g, OURS.might, 822, gy(gl) - 64 + 7 * Math.sin(t * 2.3), { px: 50, wt: 900, st: 'condensed', line: HL, lw: 4, fg: HL, bg: 'rgba(33,29,38,.9)', r: 12, a: mg, s: lerp(1.25, 1, eout(seg(t, K.SE - .04, K.SE + .14))) * (1 + .06 * Math.sin(Math.PI * seg(t, K.might - .02, K.might + .25))) });
     }
-    /* NORMAL WEAR prints on "normal" and slaps down on the knock */
-    card(g, OURS.wear, 330, 1372, t, K.either, null, 54, 420, K.NW, true);
-    /* Apple's whole sentence (A8), on "Resistance"; MIGHT DECREASE gets an ink underline on "might" */
-    var ul = eio(seg(t, K.might - .04, K.decreaseEnd || K.might + .5));
+    g.restore();
+    if (mg > 0) chip(g, OURS.might, 680, cy + ly(gl) + gs + 7 * Math.sin(t * 2.3), { px: 54, wt: 900, st: 'condensed', line: HL, lw: 4, fg: HL, bg: 'rgba(33,29,38,.9)', r: 12, a: mg, s: lerp(1.25, 1, eout(seg(t, K.SE - .04, K.SE + .14))) * (1 + .06 * Math.sin(Math.PI * seg(t, K.might - .02, K.might + .25))) });
+    txt(g, OURS.resistance, 588, 872, 54, CREAM, 'left', 900, DISP, 320, seg(tq(t), K.wear - .04, K.wear + .04), 48, 'condensed');
+    /* NORMAL WEAR prints from "either" and knocks on the hit */
+    card(g, OURS.wear, 510, 1392, t, K.either, null, 54, 420, K.NW, true);
+    /* Apple's whole sentence (A8); MIGHT DECREASE gets an ink underline on "might" */
+    var ul = eio(seg(t, K.might - .04, K.might + .5));
     clip2(g, 104, 452, 812, [
       { s: APPLE.wear[0] }, { s: APPLE.wear[1] },
       { s: APPLE.wear[2], ul: [APPLE.wear[2].indexOf('MIGHT'), APPLE.wear[2].indexOf(' AS'), ul] }, { s: APPLE.wear[3] }
     ], 40, APPLE.support, 6301, seg(t, E0 - .1, E0 + .02), 0);
   }
 
+
   /* =====================================================================================================
      SCENE 5: THE WARRANTY (warranty). The paper warranty card scoped to the US; clause (d) lights on "liquid"; Apple's
      whole A9 sentence; the AppleCare fine print; a drop falls onto the phone lying in a puddle
      ===================================================================================================== */
+  /* the water creeps up the floor from "liquid" to the thump: the act's own water line */
+  function warrWL(t) { return lerp(1520, 1186, eio(seg(t, K.liquid - .3, K.WT + .1))); }
   function warrantyScene(g, t) {
     if (LAYER === 'over') return;
-    if (LAYER === 'bg') { paperBg(g, t, TD); return; }
-    var E0 = S('warranty').t0, ex = EXITING; if (t < E0 + .05) EXITING = true;
-    var bump = Math.sin(Math.PI * seg(t, K.WT - .02, K.WT + .18));
-    /* the card */
-    g.save(); g.translate(0, 3 * Math.sin(t * 1.3));
-    sheet(g, 112, 452, 908, 852, 7101, PAPER, 'warranty card');
+    if (LAYER === 'bg') { paperBg(g, t, TD); waterFill(g, warrWL(t), t); return; }
+    var E0 = S('warranty').t0, ex = EXITING;
+    var bump = Math.sin(Math.PI * seg(t, K.WT - .02, K.WT + .18)), push = 1 + .08 * eout(seg(t, K.WT - .02, K.WT + .3)), wl = warrWL(t);
+    /* the card: pushes 1.0 → 1.08 on the thump and holds */
+    g.save(); g.translate(510, 652); g.scale(push, push); g.translate(-510, -652 - 3 * Math.sin(t * 1.3));
+    sheet(g, 140, 452, 880, 852, 7101, PAPER, 'warranty card');
     onprop(function () {
-      txt(g, APPLE.warrantyTitle, 140, 508, 50, INK, 'left', 900, DISP, 740, 1, 40, 'condensed');
-      chip(g, OURS.us, 140 + 300, 584, { px: 44, wt: 900, st: 'condensed', bg: HL, fg: INK, r: 10, maxw: 600, s: 1 + .05 * Math.sin(Math.PI * seg(t, K.oneYear - .02, K.oneYear + .3)) });
-      g.fillStyle = 'rgba(33,29,38,.25)'; g.fillRect(140, 640, 740, 4);
-      txt(g, APPLE.notApply, 140, 690, 42, INK, 'left', 900, DISP, 740, 1, 36, 'condensed');
+      txt(g, APPLE.warrantyTitle, 166, 508, 50, INK, 'left', 900, DISP, 690, 1, 40, 'condensed');
+      chip(g, OURS.us, 166 + 290, 584, { px: 44, wt: 900, st: 'condensed', bg: HL, fg: INK, r: 10, maxw: 580, s: 1 + .05 * Math.sin(Math.PI * seg(t, K.oneYear - .02, K.oneYear + .3)) });
+      g.fillStyle = 'rgba(33,29,38,.25)'; g.fillRect(166, 640, 690, 4);
+      txt(g, APPLE.notApply, 166, 690, 42, INK, 'left', 900, DISP, 690, 1, 36, 'condensed');
       var hl = eio(seg(t, K.liquid - .04, K.liquid + .2));
       font(g, 60, 900, DISP, 'condensed'); var pre = '(d) … ', pw = g.measureText(pre).width, lw2 = g.measureText('LIQUID CONTACT').width;
-      if (hl > 0) { g.fillStyle = HL; rr(g, 140 + pw - 10, 762 - 36, (lw2 + 20) * hl, 70, 10); g.fill(); }
-      txt(g, APPLE.clauseD, 140, 764, 60, INK, 'left', 900, DISP, 740, 1, 40, 'condensed');
-      txt(g, 'APPLE · US', 880, 818, 30, '#5d564c', 'right', 800, DISP, 0, 1, 30, 'condensed');
+      if (hl > 0) { g.fillStyle = HL; rr(g, 166 + pw - 10, 762 - 36, (lw2 + 20) * hl, 70, 10); g.fill(); }
+      txt(g, APPLE.clauseD, 166, 764, 60, INK, 'left', 900, DISP, 690, 1, 40, 'condensed');
+      txt(g, 'APPLE · US', 856, 818, 30, '#5d564c', 'right', 800, DISP, 0, 1, 30, 'condensed');
     });
     g.restore();
     EXITING = ex;
-    /* the phone, lying in a puddle; a drop falls on "liquid" and hits it on the thump */
-    var PX = 292, PY = 1050;
-    g.fillStyle = 'rgba(58,127,149,.55)'; el(g, PX + 10, PY + 70, 210 + 14 * bump, 52 + 4 * bump);
-    g.strokeStyle = 'rgba(232,241,238,.5)'; g.lineWidth = 4; var rp = seg(t, K.WT, K.WT + .8); if (rp > 0 && rp < 1) { g.globalAlpha = 1 - rp; g.beginPath(); g.ellipse(PX + 10, PY + 70, 120 + 120 * rp, 30 + 30 * rp, 0, 0, 6.283); g.stroke(); g.globalAlpha = 1; }
-    phone(g, PX, PY - 8 * bump, PW * .5, PH * .5, -1.5 + .03 * Math.sin(t * 1.2), { name: 'phone', draw: function (g2, S2) { wpScreen(g2, S2, t, 1, { drops: 5 }); } });
+    /* the phone lies on the floor; a drop falls on the thump and the phone sinks 60 px into the water that crept up */
+    var sink = eout(seg(t, K.WT, K.WT + .35)), PX = 306, PY = 1066 + 60 * sink - 8 * bump;
+    var ph = { x: PX, y: PY, rot: -1.5 + .03 * Math.sin(t * 1.2), s: .58 };
+    phone(g, ph.x, ph.y, PW * ph.s, PH * ph.s, ph.rot, { name: 'phone', draw: function (g2, S2) { wpScreen(g2, S2, t, 1, { drops: 5 }); } });
+    wetPhone(g, ph, wl, 1);
+    g.strokeStyle = 'rgba(232,241,238,.6)'; g.lineWidth = 5; var rp = seg(t, K.WT, K.WT + .8);
+    if (rp > 0 && rp < 1) { g.save(); g.globalAlpha = 1 - rp; g.beginPath(); g.ellipse(PX, wl + 6, 150 + 150 * rp, 18 + 16 * rp, 0, 0, 6.283); g.stroke(); g.restore(); }
     var df = seg(t, K.WT - .3, K.WT);
-    if (df > 0 && df < 1) { var dy = lerp(872, PY - 60, df * df), dd = 18; g.fillStyle = 'rgba(200,230,238,.95)'; g.beginPath(); g.moveTo(PX + 40, dy - dd * 2.2); g.quadraticCurveTo(PX + 40 + dd * 1.2, dy - dd * .2, PX + 40, dy + dd); g.quadraticCurveTo(PX + 40 - dd * 1.2, dy - dd * .2, PX + 40, dy - dd * 2.2); g.fill(); }
+    if (df > 0 && df < 1) { var dy = lerp(880, PY - 110, df * df), dd = 20; g.fillStyle = 'rgba(200,230,238,.95)'; g.beginPath(); g.moveTo(PX + 40, dy - dd * 2.2); g.quadraticCurveTo(PX + 40 + dd * 1.2, dy - dd * .2, PX + 40, dy + dd); g.quadraticCurveTo(PX + 40 - dd * 1.2, dy - dd * .2, PX + 40, dy - dd * 2.2); g.fill(); }
     /* Apple's sentence (A9), whole, on "warranty" */
-    var qa = seg(t, K.warrW - .12, K.warrW);
-    if (qa > 0) { g.save(); var pk = 1 + .02 * bump; g.translate(704, 1080); g.scale(pk, pk); g.translate(-704, -1080);
-      clip2(g, 492, 890, 424, APPLE.notCovered.map(function (s) { return { s: s, a: seg(tq(t), K.warrW - .04, K.warrW + .04) }; }), 42, APPLE.support, 7201, qa, 0); g.restore(); }
+    var qa = seg(t, K.warranty - .12, K.warranty);
+    if (qa > 0) clip2(g, 520, 890, 396, APPLE.notCovered.map(function (s) { return { s: s }; }), 40, APPLE.support, 7201, qa, 0);
     /* the AppleCare fine print, on "one-year" */
-    var fa = seg(tq(t), K.oneYear - .04, K.oneYear + .04);
-    if (fa > 0) {
-      g.save(); g.globalAlpha *= fa;
-      g.fillStyle = 'rgba(16,22,28,.9)'; rr(g, 110, 1262, 368, 150, 14); g.fill(); g.strokeStyle = CREAM; g.lineWidth = 3; rr(g, 110, 1262, 368, 150, 14); g.stroke();
-      APPLE.appleCare.forEach(function (s, i) { txt(g, s, 130, 1300 + i * 40, 34, CREAM, 'left', 800, DISP, 330, 1, 30, 'condensed'); });
-      g.restore();
+    var fa = seg(tq(t), K.warranty - .04, K.warranty + .04), fo = eio(seg(t, S('check').t0 - S('check').tw - .26, S('check').t0 - S('check').tw + .02));
+    if (fa > 0 && fo < 1) {
+      g.save(); var exf = EXITING; if (fo > 0) EXITING = true; peelT(g, 110, 1416, fo); g.globalAlpha *= fa;
+      g.fillStyle = 'rgba(16,22,28,.92)'; rr(g, 110, 1266, 368, 150, 14); g.fill(); g.strokeStyle = CREAM; g.lineWidth = 3; rr(g, 110, 1266, 368, 150, 14); g.stroke();
+      APPLE.appleCare.forEach(function (s, i) { txt(g, s, 130, 1304 + i * 40, 34, CREAM, 'left', 800, DISP, 330, 1, 30, 'condensed'); });
+      g.restore(); EXITING = exf;
     }
   }
+
 
   /* =====================================================================================================
      SCENE 6: CHECK YOURS (check → older). The re-created depth table, titled with Apple's page title; rows print on their
      words; on "older" the 1 M row lights and IP67 · MAX 1 METER · UP TO 30 MIN · APPLE
      ===================================================================================================== */
-  var TB = { x0: 104, x1: 916, y0: 504, rows: 694, rh: 124 };
+  var TB = { x0: 344, x1: 916, y0: 504, rows: 694, rh: 124 };
+  /* the check act's ruler: a wider strip with its depths printed on the strip itself, so the phone (24 px right of the ticks)
+     never covers a label */
+  var CR = { x: 96, w: 84 };
+  function checkRuler(g, hi) {
+    var x = CR.x, w = CR.w, y0 = RUL.y0 - 24, hh = RUL.y1 - RUL.y0 + 48;
+    g.fillStyle = 'rgba(0,0,0,.38)'; rr(g, x + 7, y0 + 10, w, hh, 8); g.fill();
+    g.fillStyle = PAPER; rr(g, x, y0, w, hh, 8); g.fill(); grainIn(g, x, y0, w, hh, 9911, .8);
+    g.strokeStyle = INK; g.lineCap = 'butt';
+    for (var i = 0; i <= 12; i++) { var y = rulerY(i / 2), maj = i % 2 === 0; g.lineWidth = maj ? 5 : 3; g.beginPath(); g.moveTo(x + w, y); g.lineTo(x + w - (maj ? 24 : 12), y); g.stroke(); }
+    prop(g, 'ruler', x, y0, x + w, y0 + hh);
+    onprop(function () { [1, 2, 4, 6].forEach(function (m) {
+      var lit = hi === m;
+      if (lit) { g.fillStyle = HL; rr(g, x + 3, rulerY(m) - 20, w - 30, 40, 6); g.fill(); }
+      txt(g, m + 'M', x + 8, rulerY(m) + 2, 32, INK, 'left', 900, DISP, w - 34, 1, 30, 'condensed');
+    }); });
+  }
+  /* the depth the small phone sits at on the ruler: 0 → 6 M on "rating", up to 1 M on "older" */
+  function chkDepth(t) { return lerp(lerp(0, 6, eio(seg(t, K.ratingC - .1, K.ratingC + .5))), 1, eio(seg(t, K.olderW - .1, K.n3))); }
   function checkScene(g, t) {
     if (LAYER === 'over') return;
-    if (LAYER === 'bg') { paperBg(g, t, TOL); return; }
+    if (LAYER === 'bg') { paperBg(g, t, TOL); waterFill(g, RUL.y0, t); return; }
     var E0 = S('check').t0, ex = EXITING; if (t < E0 + .05) EXITING = true;
-    var y1 = TB.rows + TB.rh * 4 + 64, drift = 3 * Math.sin(t * 1.2);
+    var y1 = TB.rows + TB.rh * 4 + 64, drift = 3 * Math.sin(t * 1.2), lit = eio(seg(t, K.olderW - .04, K.olderW + .2)), d = chkDepth(t);
+    /* the ruler returns on the left with the table's four depths; a small phone slides along it */
+    checkRuler(g, lit > .5 ? 1 : d > 5.5 ? 6 : null);
+    var mp = { x: CR.x + CR.w + 24 + PW * .32 / 2, y: rulerY(d) - PH * .32 / 2 + 8 + 4 * Math.sin(t * 2), rot: .04 * Math.sin(t * 1.7), s: .32 };
+    /* a pointer from the phone's foot to its depth on the ticks */
+    g.strokeStyle = HL; g.lineWidth = 5; g.beginPath(); g.moveTo(CR.x + CR.w + 4, rulerY(d) + 4 * Math.sin(t * 2)); g.lineTo(CR.x + CR.w + 22, rulerY(d) + 4 * Math.sin(t * 2)); g.stroke();
+    phone(g, mp.x, mp.y, PW * mp.s, PH * mp.s, mp.rot, { name: 'phone', draw: function (g2, S2) { g2.fillStyle = '#efe8da'; g2.fillRect(S2.x, S2.y, S2.w, S2.h); } });
+    /* the rise to 1 M trails bubbles; when it settles a ring opens on the surface above it and drops kick up */
+    var rb = seg(t, K.olderW - .1, K.n3 + .6);
+    if (rb > 0 && rb < 1) { var br = mulberry(5150); g.fillStyle = 'rgba(232,241,238,.85)'; for (var bi = 0; bi < 8; bi++) { var bp = (rb * 1.6 + br()) % 1, bx = mp.x - 40 + 80 * br() + 8 * Math.sin(t * 6 + bi), by = lerp(mp.y - 60, RUL.y0 + 10, bp); g.globalAlpha = 1 - bp * .6; el(g, bx, by, 6 + 5 * br(), 6 + 5 * br()); } g.globalAlpha = 1; }
+    var sp2 = seg(t, K.n3, K.n3 + .7);
+    if (sp2 > 0 && sp2 < 1) {
+      g.save(); g.globalAlpha = 1 - sp2; g.strokeStyle = FOAM; g.lineWidth = 5; g.beginPath(); g.ellipse(mp.x, RUL.y0 + 4, 40 + 110 * sp2, 10 + 10 * sp2, 0, 0, 6.283); g.stroke();
+      g.fillStyle = FOAM; var sr = mulberry(5151); for (var si = 0; si < 7; si++) { var vx = (sr() - .5) * 360, vy = -(260 + 260 * sr()), tt = sp2 * .7; el(g, mp.x + vx * tt, RUL.y0 + vy * tt + 1400 * tt * tt, 6, 8); }
+      g.restore();
+    }
     g.save(); g.translate(0, drift);
     sheet(g, TB.x0, TB.y0, TB.x1, y1, 8101, PAPER, 'table');
     g.fillStyle = '#2c3340'; g.fillRect(TB.x0 + 6, TB.y0 + 6, TB.x1 - TB.x0 - 12, 120);
-    var lit = eio(seg(t, K.olderW - .04, K.olderW + .2));
     onprop(function () {
-      APPLE.title.forEach(function (s, i) { txt(g, s, TB.x0 + 30, TB.y0 + 42 + i * 46, 40, CREAM, 'left', 900, DISP, 640, 1, 36, 'condensed'); });
-      txt(g, OURS.all30, TB.x0 + 30, TB.y0 + 158, 36, INK, 'left', 900, DISP, 380, 1, 36, 'condensed');
-      txt(g, OURS.ftConv, TB.x1 - 30, TB.y0 + 158, 36, INK, 'right', 900, DISP, 380, 1, 36, 'condensed');
+      APPLE.title.forEach(function (s, i) { txt(g, s, TB.x0 + 26, TB.y0 + 42 + i * 46, 40, CREAM, 'left', 900, DISP, TB.x1 - TB.x0 - 52, 1, 34, 'condensed'); });
+      txt(g, OURS.all30, TB.x0 + 26, TB.y0 + 158, 36, INK, 'left', 900, DISP, 300, 1, 34, 'condensed');
+      txt(g, OURS.ftConv, TB.x0 + 26, y1 - 32, 34, INK, 'left', 900, DISP, 290, 1, 32, 'condensed');
       ROWS.forEach(function (R, i) {
-        var y = TB.rows + i * TB.rh, a = 1, on = i === 3 ? lit : 0, dim = i === 3 ? 0 : .42 * lit;
-        g.save();
-        g.fillStyle = on > 0 ? mixc(hex('#fbf7ef'), hex(HL), on) : '#fbf7ef'; rr(g, TB.x0 + 18, y, TB.x1 - TB.x0 - 36, TB.rh - 14, 14); g.fill();
-        g.strokeStyle = 'rgba(33,29,38,.25)'; g.lineWidth = 3; rr(g, TB.x0 + 18, y, TB.x1 - TB.x0 - 36, TB.rh - 14, 14); g.stroke();
+        var y = TB.rows + i * TB.rh, on = i === 3 ? lit : 0, dim = i === 3 ? 0 : .42 * lit;
+        g.fillStyle = on > 0 ? mixc(hex('#fbf7ef'), hex(HL), on) : '#fbf7ef'; rr(g, TB.x0 + 16, y, TB.x1 - TB.x0 - 32, TB.rh - 14, 14); g.fill();
+        g.strokeStyle = 'rgba(33,29,38,.25)'; g.lineWidth = 3; rr(g, TB.x0 + 16, y, TB.x1 - TB.x0 - 32, TB.rh - 14, 14); g.stroke();
         var cy = y + (TB.rh - 14) / 2, p3 = i === 3 ? 1 + .1 * Math.sin(Math.PI * seg(t, K.n3 - .04, K.n3 + .3)) : 1;
-        txt(g, R.m, TB.x0 + 38, cy + 2, 62, INK, 'left', 900, DISP, 0, a, 60, 'condensed');
-        g.save(); g.translate(TB.x0 + 132, cy + 2); g.scale(p3, p3); txt(g, R.ft, 0, 0, 44, INK, 'left', 900, DISP, 0, a, 40, 'condensed'); g.restore();
-        txt(g, R.ip, TB.x0 + 306, cy - 24, 34, '#5d564c', 'left', 900, DISP, 0, a, 34, 'condensed');
-        txt(g, R.models, TB.x0 + 306, cy + 20, 38, INK, 'left', 900, DISP, TB.x1 - TB.x0 - 340, a, 32, 'condensed');
-        if (dim > 0) { g.fillStyle = 'rgba(243,236,223,' + dim.toFixed(3) + ')'; rr(g, TB.x0 + 18, y, TB.x1 - TB.x0 - 36, TB.rh - 14, 14); g.fill(); }
-        g.restore();
+        txt(g, R.m, TB.x0 + 36, cy - 22, 54, INK, 'left', 900, DISP, 0, 1, 54, 'condensed');
+        g.save(); g.translate(TB.x0 + 128, cy - 20); g.scale(p3, p3); txt(g, R.ft, 0, 0, 44, INK, 'left', 900, DISP, 0, 1, 40, 'condensed'); g.restore();
+        txt(g, R.ip, TB.x1 - 34, cy - 22, 34, '#5d564c', 'right', 900, DISP, 0, 1, 34, 'condensed');
+        txt(g, R.models, TB.x0 + 36, cy + 28, 36, INK, 'left', 900, DISP, TB.x1 - TB.x0 - 80, 1, 32, 'condensed');
+        if (dim > 0) { g.fillStyle = 'rgba(243,236,223,' + dim.toFixed(3) + ')'; rr(g, TB.x0 + 16, y, TB.x1 - TB.x0 - 32, TB.rh - 14, 14); g.fill(); }
       });
       /* a hand-drawn ink circle closes round ≈ 3 FT on the knock */
       var ck = eio(seg(t, K.n3 + .1, K.OL));
-      if (ck > 0) { var cy3 = TB.rows + 3 * TB.rh + (TB.rh - 14) / 2; g.strokeStyle = INK; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); for (var s2 = 0; s2 <= 40 * ck; s2++) { var an = -1.9 + s2 / 40 * 6.6, rr3 = 1 + .04 * Math.sin(an * 3); g.lineTo(TB.x0 + 190 + Math.cos(an) * 76 * rr3, cy3 + Math.sin(an) * 42 * rr3); } g.stroke(); }
-      tag(g, 'RE-CREATED', TB.x1 - 140, y1 - 34, 1, 0, 240, INK, PAPER, 36);
+      if (ck > 0) { var cy3 = TB.rows + 3 * TB.rh + (TB.rh - 14) / 2 - 20, fw = tw(g, ROWS[3].ft, 44); g.strokeStyle = INK; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); for (var s2 = 0; s2 <= 40 * ck; s2++) { var an = -1.9 + s2 / 40 * 6.6, rr3 = 1 + .04 * Math.sin(an * 3); g.lineTo(TB.x0 + 128 + fw / 2 + Math.cos(an) * (fw / 2 + 22) * rr3, cy3 + Math.sin(an) * 36 * rr3); } g.stroke(); }
+      tag(g, 'RE-CREATED', TB.x1 - 122, y1 - 32, 1, 0, 230, INK, PAPER, 34);
     });
     g.restore();
     EXITING = ex;
@@ -1017,16 +1098,17 @@
     card(g, OURS.now, 832, 466, t, E0, null, 52, 180, K.CK, true);
     /* IP67 · MAX 1 METER · UP TO 30 MIN · APPLE, on "Some" */
     var ia = seg(t, K.older - .12, K.older + .04);
-    if (ia > 0) onprop(function () { appleChip(g, APPLE.ip67, 510, 1348, 1, 44, lerp(1.12, 1, eout(ia)) * (1 + .04 * Math.sin(Math.PI * seg(t, K.OL - .02, K.OL + .16)))); });
+    if (ia > 0) quiet(function () { onprop(function () { appleChip(g, APPLE.ip67, 560, 1348, 1, 44, lerp(1.12, 1, eout(ia)) * (1 + .04 * Math.sin(Math.PI * seg(t, K.OL - .02, K.OL + .16)))); }); }, ia < 1);
   }
+
 
   /* ---------- the closing row: YES / NO (both cream, neither hinted) from the end line, YES tapped on the slap; they lift
      0.24 s before the loop so the cut into frame 0 is clean ---------- */
   function yesNo(g, t) {
-    var o = eio(seg(t, TEND - .14, TEND - .06));
+    var o = eio(seg(t, TEND - .24, TEND - .16));
     var a = seg(t, K.end + .2, K.end + .34);
     if (a <= 0 || o >= 1) return;
-    [['YES', 816, 980], ['NO', 816, 1136]].forEach(function (c, i) {
+    [['YES', 816, 954], ['NO', 816, 1094]].forEach(function (c, i) {
       var tap = i === 0 && t >= K.YN - .02 ? 1 - seg(t, K.YN, K.YN + .133) : 0;
       quiet(function () { onprop(function () { chip(g, c[0], c[1] + 4 * Math.sin(t * 3.6 + i * 2), c[2] + 60 * o, { px: 84, wt: 900, bg: BG, line: CREAM, lw: 6, fg: CREAM, w: 186, h: 126, r: 34, a: a * (1 - o), s: lerp(1.15, 1, eout(a)) * (1 - .08 * tap), st: 'condensed' }); }); }, a < 1 || o > 0);
     });
@@ -1040,11 +1122,11 @@
     if (LAYER === 'over') return;
     var ct = t - TEND, hd = head0(ct);
     if (LAYER === 'bg') { tileBg(g, ct, TTILE); wallArm(g, hd.x, hd.y, HEAD0.r, hd.ang); return; }
-    var lift = eio(seg(t, TEND - .14, TEND - .06));
+    var lift = eio(seg(t, TEND - .24, TEND - .16));
     var strike = eio(seg(t, K.resistant - .1, K.ER)) * (1 - lift), bump = Math.sin(Math.PI * seg(t, K.ER - .02, K.ER + .16));
     f0Set(g, ct, f0(ct), strike, 1, 1, bump);
     var ca = seg(t, K.waterE - .1, K.waterE);
-    if (ca > 0 && lift < 1) quiet(function () { g.save(); g.translate(0, 60 * lift); resistChip(g, 510, 1352, ca * (1 - lift), lerp(1.12, 1, eout(ca))); g.restore(); }, ca < 1 || lift > 0);
+    if (ca > 0 && lift < 1) quiet(function () { g.save(); g.translate(0, 60 * lift); resistChip(g, 580, 1262, ca * (1 - lift), lerp(1.12, 1, eout(ca))); g.restore(); }, ca < 1 || lift > 0);
   }
   /* ---------- captions ---------- */
   var CAPGROUPS = { hook: [[2, 2]], rated: [[4], [3, 3]], ask: [[3, 3]], avoid: [[4], [2]], spray: [[4, 3]], lab: [[3], [4, 4]], pool: [[3, 4]], wear: [[2, 2], [3, 3]], warranty: [[4, 4]], check: [[3, 4]], older: [[3], [3, 3]], end: [[3], [4, 2]] };
@@ -1054,7 +1136,7 @@
     G.forEach(function (card0) { var n = card0.reduce(function (a, b) { return a + b; }, 0), ws = l.words.slice(i, i + n); i += n; CAPS.push({ t0: ws[0].t0, t1: ws[ws.length - 1].t1, words: ws, split: card0 }); });
     if (i !== l.words.length) throw new Error('caption groups for ' + l.id + ' cover ' + i + ' of ' + l.words.length + ' words');
   });
-  var STRESS = [['hook', 'waterproof.'], ['rated', '20'], ['ask', 'swim'], ['avoid', 'avoid'], ['avoid', 'showers.'], ['spray', 'high-velocity'], ['lab', '30'], ['lab', 'lab.'], ['pool', 'pool'], ['wear', 'permanent,'], ['wear', 'might'], ['warranty', 'liquid'], ['check', 'model\'s'], ['older', '3'], ['end', 'swim']]
+  var STRESS = [['hook', 'waterproof.'], ['rated', '20'], ['ask', 'swim'], ['avoid', 'avoid'], ['avoid', 'showers.'], ['spray', 'high-velocity'], ['lab', '30'], ['lab', 'lab.'], ['pool', 'pool'], ['wear', 'permanent,'], ['wear', 'might'], ['warranty', 'liquid'], ['check', 'model\'s'], ['older', '3'], ['end', 'shower']]
     .map(function (p) { return at(p[0], p[1]); });
   function stressed(w) { for (var i = 0; i < STRESS.length; i++) if (Math.abs(STRESS[i] - w.t0) < .02) return true; return false; }
   var CAPPX = 52, CAPMIN = 1e9;
@@ -1144,7 +1226,7 @@
     stage(g);
     var wk = Nx ? seg(te, Nx.t0 - (Nx.tw || .4), Nx.t0) : 0;
     if (wk > 0) {
-      var dir = Nx.dir || 1, e = eio(wk), wy = dir > 0 ? lerp(H + 260, -260, e) : lerp(-260, H + 260, e), T0 = PAL[Sc.id];
+      var dir = Nx.dir || 1, e = eio(wk), wy = dir > 0 ? lerp(H + 260, -260, e) : lerp(-260, H + 260, e), T0 = Nx.band || PAL[Sc.id];
       var STo = STG; STG = PAL[Nx.id][2];
       var nr = NOREC; NOREC = wk < .4; stage(g); fullScene(g, Nx, t); NOREC = nr; STG = STo;
       g.save(); EXITING = true; NOREC = true;
@@ -1171,7 +1253,6 @@
     font(g, bp, 800, DISP, 'condensed'); var wb = g.measureText(b).width;
     g.fillStyle = CREAM; g.beginPath(); g.roundRect(CX - wb / 2 - 14, 420 - bp * .9, wb + 28, bp * 1.2, 14); g.fill();
     g.fillStyle = BG; g.fillText(b, CX, 420);
-    chip(g, APPLE.support, 780, 1408, { px: 44, wt: 900, st: 'condensed', bg: INK, fg: CREAM, line: CREAM, lw: 3, r: 12, maxw: 400 });
     POSTERPX = [ap, bp];
     g.restore();
   }
@@ -1202,7 +1283,7 @@
     });
     return best;
   }
-  var GAIN = { sk: 0.008196, bt: 0.02802, sw: 0.008887, av: 0.04104, st: 0.005151, rg: 0.02181, dl: 0.0134, fr: 0.01109, se: 0.03874, nw: 0.01041, wt: 0.005211, ck: 0.01208, ol: 0.01103, er: 0.03919, yn: 0.009857 };   /* levelled to ≈ −16 dB on rmsgate's sliding 50 ms RMS (≈ −19 dB on the jury's meter) with duck.smr_db 33; re-measure after any change to the hits or the mix */   /* relative only: render.mjs peak-normalizes the stem; voiceover.py sets the voice from duck.smr_db against the room bed */
+  var GAIN = { sk: 0.007305, bt: 0.02497, sw: 0.007921, av: 0.02905, st: 0.005456, rg: 0.01944, dl: 0.009486, fr: 0.009884, se: 0.02743, nw: 0.009278, wt: 0.00552, ck: 0.008552, ol: 0.00983, er: 0.02774, yn: 0.008785 };   /* levelled to ≈ −16 dB on rmsgate's sliding 50 ms RMS (≈ −19 dB on the jury's meter) with duck.smr_db 33; re-measure after any change to the hits or the mix */   /* relative only: render.mjs peak-normalizes the stem; voiceover.py sets the voice from duck.smr_db against the room bed */
   var TYPE = { sk: 'slap', bt: 'knock', sw: 'slap', av: 'tick', st: 'thump', rg: 'slap', dl: 'click', fr: 'pop', se: 'tick', nw: 'knock', wt: 'thump', ck: 'click', ol: 'knock', er: 'tick', yn: 'slap' };
   function initTimes() {
     Object.keys(TYPE).forEach(function (n) { if (GT[n] != null) EV.push({ t: +GT[n].toFixed(3), type: TYPE[n], g: GAIN[n], id: n, t1: +(GT[n] + BODY[TYPE[n]]).toFixed(3) }); });
@@ -1278,7 +1359,7 @@
       var n = noise(0, DUR); n.connect(lp); lp.connect(o);
       env(o.gain, [[0, ROOM], [DUR, ROOM]]); })();
   }
-  var ROOM = .00057;   /* the room bed is the voice's reference (duck.smr_db 26.1): hits sit near −19 dB on the jury meter, 5–6 dB under the voice */
+  var ROOM = .00057;   /* the room bed is the voice's reference (duck.smr_db 28.1): the two thumps (st, wt) sit near −18.5 dB on the jury meter, slaps/knocks/pops near −20, ticks/clicks near −22, all ≥ 3 dB under the voice */
 
   /* ---------- boot ---------- */
   function init(canvas, opts) {

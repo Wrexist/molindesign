@@ -21,9 +21,9 @@
   "duck": {
     "db": -6,
     "score_db": 0,
-    "smr_db": 26.1
+    "smr_db": 28.1
   },
-  "dur": 37.3,
+  "dur": 36.8,
   "tail": 0.29,
   "lines": [
     {
@@ -89,28 +89,27 @@
       "text": "And Apple's one-year warranty doesn't cover liquid damage.",
       "pause": 0.9,
       "at": 24.87,
-      "tail_fade": 0.15,
       "take": 1
     },
     {
       "id": "check",
       "text": "Check your model's rating on Apple's page.",
       "pause": 0.3,
-      "at": 28.77
+      "at": 28.4
     },
     {
       "id": "older",
       "text": "Some older ones are rated for about 3 feet.",
       "pause": 0.4,
-      "at": 31.31,
+      "at": 30.94,
       "tail_fade": 0.3,
       "say": "Some older ones are rated for about three feet."
     },
     {
       "id": "end",
-      "text": "It's water resistant. Would you still swim with yours?",
+      "text": "It's water resistant. Would you still shower with yours?",
       "pause": 0,
-      "at": 34.3,
+      "at": 33.93,
       "tail_fade": 0.3
     }
   ],
