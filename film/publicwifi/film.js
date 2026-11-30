@@ -66,7 +66,7 @@
 
   /* =====================================================================================================
      THE FTC'S STRINGS (one block, so a correction is one edit). BRIEF.md §3, read through WebFetch 2026-11-25;
-     BROWSER CONFIRMATION PENDING (the PC was offline). Page: consumer.ftc.gov/articles/are-public-wi-fi-networks-safe-what-you-need-know
+     browser-confirmed on Isac's PC 2026-11-30 (A7, A10, A11 MATCH; page dated February 2023). Page: consumer.ftc.gov/articles/are-public-wi-fi-networks-safe-what-you-need-know
        A7: "Because of the widespread use of encryption, connecting through a public Wi-Fi network is usually safe."
        A10: "They also create fake websites and encrypt them to make you think they’re safe when they’re not."
        A11: "If you visit a scammer’s website, your data may be encrypted on its way to the site, but it won’t be safe
