@@ -251,7 +251,8 @@ Read 2026-11-04 05:50 UTC; Nov 6–11 rows added 2026-11-11 05:50 UTC. YT = YouT
 | wifibattery (WJUwLbc8-MA) | Nov 20 18:00 | 38 s | 7.3 r1 → 7.6 r2 + polish | – | – | 6 | myth: "barely saves battery" + iPhone Control Center only disconnects + "Settings › Battery, not the toggles"; 1 PM ET slot; read at 6 h and 24 h |
 | trackeralert (PTX9WvpLPi8) | Nov 21 18:00 | 34 s | 7.06 r1 → 7.6 r2 + polish | 1 (25 min) | – | 6 | safety alert + "Bluetooth off won't stop it" twist (Apple + Google) + "check yours"; Sat 1 PM ET slot; read at 6 h and 24 h |
 | restartphone (dgybgH4UMNM) | Nov 22 18:00 | 35 s | 6.9 r1 → 7.6 r2 + polish | 3 (25 min) | – | 5 | agency advice + "its own chart says sometimes" twist + "update closes the hole" + Samsung Auto restart; Sun 1 PM ET slot; read at 6 h and 24 h |
-| rice (SPcupM4VnXI) | Nov 24 18:00 | 38 s | 7.0 r1 → 7.5 r2 + polish | ? (25 min) | – | 6 | Apple support myth-buster ("could allow small particles of rice to damage"), tap/airflow/don't charge wet, Liquid Detected check; Tue 1 PM ET slot, a day late (PC off Nov 23) |
+| rice (SPcupM4VnXI) | Nov 24 18:00 | 38 s | 7.0 r1 → 7.5 r2 + polish | 168 (5.5 d) | – | 6 | Apple support myth-buster ("could allow small particles of rice to damage"), tap/airflow/don't charge wet, Liquid Detected check; Tue 1 PM ET slot, a day late (PC off Nov 23) |
+| findableoff (CKhIhY0bs5Y) | Nov 25 18:00 | 38 s | 7.0 r1 → 7.4 r2 + polish | 52 (4.5 d) | – | 6 | "Turned off? Still findable" myth-buster with Apple scope chip; comment pinned only on day 5 (PC offline), so the end question had no early pin |
 | Parked, never posted | | | | | | | temperature, password, gpus, wifi, math |
 
 ## Delta
