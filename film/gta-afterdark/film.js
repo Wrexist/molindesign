@@ -1,9 +1,8 @@
-/* "GTA 6. Last to second.": Delta, Extended Look deep dive (slug gta-afterdark), r2. Sources in BRIEF.md.
+/* "GTA 6. Last to second.": Delta, Extended Look deep dive (slug gta-afterdark), r3: one race film. Sources in BRIEF.md.
    Rockstar's An Extended Look ("Captured entirely from in-game footage on the PlayStation 5"): in the race shot at
-   20:21 the HUD reads 6 / 6 at 00:04.79 and 2 / 6 at 00:08.26, PROGRESS 5% -> 10%. The shot sits in a run of night
-   scenes, 20:14-20:34. Footage (muted, each use under 5 s): race 1221.45-1225.58 (hook sped up ×3.3, labelled, count, seam,
-   and a dimmed plate under the source card), tower, pool, dance, balcony 1229.05-1231.3; plates selfie
-   1215.85-1217.7, pool 1220.1-1221.35, dance 1225.65-1226.75. Nothing from 1235 s on.
+   20:21 the HUD reads 6 / 6 at 00:04.79 and 2 / 6 at 00:08.26, PROGRESS 5% -> 10%. Footage (muted, each use under 5 s):
+   race 1221.45-1225.58 (hook sped up ×3.1, labelled; the two HUD readings; the whole frame; the count; progress; the
+   end; seam) and one plate, the skyline 1231.45-1232.75, under the source card. Nothing from 1235 s on.
    Pure function of t. Contract: window.FILM, DUR, render(t), READY, EV, TEXTS(t), SCORE(ctx). Engine from gta-fridge. */
 (function () {
   'use strict';
@@ -48,7 +47,7 @@
     M.forEach(function (b) { if (b[0] > p) F.push([p, b[0]]); p = Math.max(p, b[1]); });
     F.push([p, DUR + 9]); return F;
   }
-  var BODY = { slap: .1, tock: .06, pop: .1, sweep: .25, beep: .08, ctick: .05, thump: .15 };
+  var BODY = { slap: .1, tock: .06, pop: .1, sweep: .25, beep: .08, ctick: .05, thump: .15, note: .09 };
   function nearGap(t, type, m) {
     var bd = BODY[type] || .12, best = null;
     free(m || .1).forEach(function (f) { var lo = f[0], hi = f[1] - bd; if (hi < lo) return; var c = clamp(t, lo, hi); if (best === null || Math.abs(c - t) < Math.abs(best - t)) best = c; });
@@ -126,7 +125,6 @@
   var CARD_C = { x: 100, y: 455, w: 820, h: 461 }, CARD_CL = { x: 100, y: 965, w: 820, h: 455 };
   var HUD_POS = [.955, .88], HUD_ALL = [.92, .885], PROMPT = [.956, .918];
   /* the night run in the Extended Look, read frame by frame (BRIEF F5): label, in, out (s) */
-  var SEGS = [['TOWER', 1214.0, 1215.75], ['SELFIE', 1215.8, 1217.75], ['POOL', 1217.8, 1221.4], ['RACE', 1221.44, 1225.6], ['DANCE', 1225.6, 1228.95], ['BALCONY', 1229.0, 1231.35], ['SKYLINE', 1231.4, 1232.75], ['TOWER', 1232.8, 1234.75]];
 
   function buildBG() {
     var c = mk(W, H), g = c.getContext('2d'), r = mulberry(29);
@@ -220,7 +218,7 @@
     T2(g, 'LAST', x0 + wl / 2, y, 168, { col: CREAM });
     g.save(); g.fillStyle = PINK; var ax = x0 + wl + 22, aw = gap - 44; g.fillRect(ax, y - 11, aw - 34, 22); g.beginPath(); g.moveTo(ax + aw, y); g.lineTo(ax + aw - 46, y - 40); g.lineTo(ax + aw - 46, y + 40); g.closePath(); g.fill(); g.restore();
     var cx2 = x0 + wl + gap + w2 / 2;
-    if (!two) T2(g, '?', cx2, y, 168, { col: CREAM });
+    if (!two) T2(g, '?', x0 + wl + gap + tw('?', 168) / 2 - 10, y, 168, { col: CREAM });
     else { var k = seg(t, T.hookB - .02, T.hookB + .12), nr = NOREC; NOREC = nr || k < .999; g.save(); g.translate(cx2, y); var s = lerp(1.5, 1, eo(k)) * kn(t, T.hookB + .12, .08); g.scale(s, s); T2(g, '2ND', 0, 0, 168, { col: PINK }); g.restore(); NOREC = nr; }
   }
   /* the real HUD, zoomed ×5.4 from the race shot; `mask` hides PROGRESS and the timer (frame 0 reads in 5 words) */
@@ -228,7 +226,7 @@
     o = o || {};
     card(g, CARD_HUD, t, u, { zoom: [ZH, ZH], focus: HUD_ALL, nocredit: true, bright: 1.25, after: function (gg, x, y, w, h, tt, uu) {
       var q = CLIP.toScreen(uu, tt, HUD_POS[0], HUD_POS[1], x, y, w, h), m = o.mask || 0;
-      if (m > 0) { gg.save(); gg.globalAlpha *= m; gg.fillStyle = BOX; gg.fillRect(x, y, w, q[1] - 48 - y); gg.fillRect(x, q[1] + 46, w, y + h - q[1] - 46); gg.restore(); }
+      if (m > 0) { gg.save(); gg.globalAlpha *= m * .84; gg.fillStyle = BOX; gg.fillRect(x, y, w, q[1] - 48 - y); gg.fillRect(x, q[1] + 46, w, y + h - q[1] - 46); gg.restore(); }
       boxRing(gg, q[0] - 4, q[1], 280, 116, o.kr == null ? 1 : o.kr, PINK);
     } });
     var kt = o.tag == null ? 1 : o.tag;
@@ -249,7 +247,7 @@
       g.save(); g.translate(dx, 0);
       rr(g, bx + 6, y + 8, bw, LB.rh, 8); g.fillStyle = 'rgba(0,0,0,.4)'; g.fill();
       rr(g, bx, y, bw, LB.rh, 8); g.fillStyle = me ? HOT : 'rgba(20,18,32,.9)'; g.fill();
-      if (me) { T2(g, 'YOU', bx + 58, y + LB.rh / 2, 44, { col: '#fff' }); carGlyph(g, bx + 140, y + LB.rh / 2 + 2, '#fff'); }
+      if (me) { T2(g, 'YOU', bx + 50, y + LB.rh / 2, 38, { col: '#fff' }); carGlyph(g, bx + 146, y + LB.rh / 2 + 2, '#fff'); }
       else carGlyph(g, bx + bw / 2, y + LB.rh / 2 + 2, 'rgba(255,255,255,.35)');
       g.restore();
     });
@@ -263,8 +261,11 @@
     g.restore(); NOREC = nr;
   }
   function hookBeat(g, t) {
-    var u = useAt(t), on = seg(t, .6, .8);
+    var u = useAt(t), on = seg(t, .6, .8), pc = CARD_HUD.x + CARD_HUD.w / 2, pm = CARD_HUD.y + CARD_HUD.h / 2, pk = t >= T.hookB ? kn(t, T.hookB, .08) * (1 + .03 * eo(seg(t, T.hookB, T.hookB + .3))) : 1;
+    g.save(); g.translate(pc, pm); g.scale(pk, pk); g.translate(-pc, -pm);
     hudCard(g, t, u, { mask: 1 - on, tag: seg(t, .45, .6), ff: '×' + T.spd.toFixed(1) + ' SPEED' });
+    var fk = 1 - seg(t, T.hookB, T.hookB + 4 / 30); if (t >= T.hookB && fk > 0) { g.save(); g.globalAlpha *= .55 * fk; g.fillStyle = HOT; rr(g, CARD_HUD.x, CARD_HUD.y, CARD_HUD.w, CARD_HUD.h, 12); g.fill(); g.restore(); }
+    g.restore();
     board(g, t, HF, seg(t, .35, .6));
     stamp(g, t, 330, 1010, T.hookB);
     hookTitle(g, t, t >= T.hookB);
@@ -274,43 +275,66 @@
     hookTitle(g, 0, false);
   }
 
-  /* ---------- timer: our redraw of the two HUD readings, and the difference ---------- */
+  /* ---------- timer: the two real HUD readings (Rockstar's pixels) and the subtraction ---------- */
+  var HC1 = { x: 100, y: 470, w: 400, h: 330 }, HC2 = { x: 520, y: 470, w: 400, h: 330 };
+  function hudCrop(g, box, u, lab, k, lit) {
+    if (k <= 0) return; var nr = NOREC; NOREC = nr || k < .999;
+    g.save(); g.globalAlpha *= clamp(k * 2, 0, 1); g.translate(0, 40 * (1 - eo(k)));
+    card(g, box, 0, u, { zoom: [4.2, 4.2], focus: [.915, .9], nocredit: true, bright: 1.3 });
+    chip(g, lab, box.x + box.w / 2, box.y + box.h + 10, 44, lit ? HOT : CREAM, lit ? '#fff' : INK, { rot: -.02 });
+    g.restore(); NOREC = nr;
+  }
   function timerBeat(g, t) {
-    var X = 100, Y = 470, w = 820;
-    hudBox(g, X, Y, w, 950, { cell: 95, barW: 14 });
-    var k1 = eo(seg(t, T.timerIn - .05, T.timerIn + .25)), k2 = eo(seg(t, T.row2W - .05, T.row2W + .2));
-    function row(y, lab, n, time, k, lit) {
-      g.save(); g.globalAlpha *= lerp(.35, 1, k);
-      T2(g, lab, X + 120, y, 64, { col: lit ? PINK : '#cfcfd6' });
-      posBox(g, X + 360, y, 110, n, 6, k);
-      T2(g, time, X + 640, y, 96, { col: '#fff', st: 'condensed', wt: 800 });
-      g.restore();
-    }
-    row(Y + 130, 'START', 6, '00:04.79', k1, false);
-    row(Y + 320, '2ND', 2, '00:08.26', k2, true);
-    g.save(); g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 4; g.beginPath(); g.moveTo(X + 40, Y + 440); g.lineTo(X + w - 60, Y + 440); g.stroke(); g.restore();
-    g.save(); g.translate(CX, Y + 610); var s = kn(t, T.bigW, .08); g.scale(s, s); T2(g, '3.47 S', 0, 0, 230, { col: HOT }); g.restore();
-    chip(g, '4 PLACES', CX, Y + 770, 60, CREAM, INK, { rot: -.02 });
-    M2(g, 'HUD TIMER · 20:21 → 20:25', CX, Y + 885, 36, { align: 'center', col: '#cfcfd6', ls: 1 });
+    hudCrop(g, HC1, U.tA, 'START · LAST', seg(t, T.cropIn, T.cropIn + .25), false);
+    hudCrop(g, HC2, U.tB, '2ND', seg(t, T.cropIn + .05, T.cropIn + .3), true);
+    var km = eo(seg(t, T.cropIn + .05, T.cropIn + .3)), y = 1010;
+    g.save(); g.globalAlpha *= km; rr(g, 100, y - 80, 820, 160, 12); g.fillStyle = 'rgba(14,13,20,.9)'; g.fill(); g.fillStyle = PINK; g.fillRect(906, y - 80, 14, 160);
+    M2(g, '8.26 − 4.79', CX - 8, y, 66, { align: 'center', col: '#fff', ls: 1 }); g.restore();
+    g.save(); g.translate(CX, 1190); var s = kn(t, T.bigW, .08) * lerp(1.4, 1, eo(seg(t, T.bigW - .05, T.bigW + .15))); g.scale(s, s); g.globalAlpha *= seg(t, T.bigW - .05, T.bigW + .1);
+    T2(g, '= 3.47 S', 0, 0, 170, { col: HOT }); g.restore();
+    g.save(); g.globalAlpha *= km; chip(g, '6/6 → 2/6 · 4 PLACES', CX, 1300, 48, CREAM, INK, { rot: -.015 }); g.restore();
+    M2(g, 'HUD TIMER', CX, 1380, 36, { align: 'center', col: '#cfcfd6', ls: 3 }); M2(g, 'VIDEO 20:21 → 20:25', CX, 1425, 30, { align: 'center', col: '#8f8ca6', ls: 1 });
   }
 
-  /* ---------- race: the real shot behind (plate), Rockstar's own words on the source card ---------- */
+  /* ---------- race: Rockstar's own words on the source card, over a skyline plate from the same video ---------- */
   function raceBeat(g, t) {
-    sticker(g, 'SUNSET', 690, 520, 72, seg(t, T.sunW, T.sunW + .2), 800, 660, { bg: SUN, fg: INK, rot: .04 });
-    var X = 100, Y = 860, w = 820, h = 560;
+    var X = 100, Y = 700, w = 820, h = 560;
     hudBox(g, X, Y, w, h, { cell: 70, barW: 14 });
     T2(g, 'AN EXTENDED LOOK', CX - 6, Y + 72, 84, { col: '#fff', max: 760 });
-    M2(g, 'ROCKSTAR GAMES', CX - 6, Y + 146, 36, { align: 'center', col: PINK, ls: 4 });
+    M2(g, 'ROCKSTAR GAMES · AUG 27 2026', CX - 6, Y + 146, 36, { align: 'center', col: PINK, ls: 2 });
     var kc = seg(t, T.capW - .05, T.capW + .2);
-    g.save(); rr(g, X + 40, Y + 190, w - 94, 170, 10); g.fillStyle = lerp(0, 1, kc) > .5 ? 'rgba(246,123,178,.22)' : 'rgba(255,255,255,.06)'; g.fill(); g.restore();
-    T2(g, '“…CAPTURED ENTIRELY', CX - 6, Y + 238, 62, { col: CREAM, wt: 800, max: 740 });
+    g.save(); rr(g, X + 40, Y + 190, w - 94, 170, 10); g.fillStyle = kc > .5 ? 'rgba(246,123,178,.22)' : 'rgba(255,255,255,.06)'; g.fill(); g.restore();
+    T2(g, '“CAPTURED ENTIRELY', CX - 6, Y + 238, 62, { col: CREAM, wt: 800, max: 740 });
     T2(g, 'FROM IN-GAME FOOTAGE…”', CX - 6, Y + 312, 62, { col: CREAM, wt: 800, max: 740 });
     var sy0 = Y + 400, x0 = X + 40, x1 = X + w - 60, kp = eio(seg(t, T.elW - .3, T.elW + .5)), mx = lerp(x0, lerp(x0, x1, 1221.45 / 1608), kp);
     g.save(); g.fillStyle = 'rgba(255,255,255,.25)'; rr(g, x0, sy0 + 20, x1 - x0, 14, 7); g.fill();
-    var w0 = lerp(x0, x1, 1214 / 1608), w1 = lerp(x0, x1, 1234.75 / 1608); g.fillStyle = PINK; rr(g, w0, sy0 + 14, Math.max(10, w1 - w0), 26, 6); g.fill();
     g.fillStyle = '#fff'; rr(g, x0, sy0 + 20, mx - x0, 14, 7); g.fill(); disc(g, mx, sy0 + 27, 22, '#fff'); g.restore();
+    if (kp > .2) M2(g, '20:21', mx, sy0 - 22, 36, { col: PINK, ls: 1, align: 'center' });
     M2(g, '0:00', x0, sy0 + 92, 36, { col: '#cfcfd6', ls: 1 }); M2(g, '26:48', x1, sy0 + 92, 36, { col: '#cfcfd6', ls: 1, align: 'right' });
-    if (kp > .2) M2(g, '20:21', mx, sy0 + 92, 36, { col: PINK, ls: 1, align: 'center' });
+  }
+
+  /* ---------- where the numbers live: our map of the 16:9 frame, the race HUD bottom right (all ours, no footage) ---------- */
+  function wholeBeat(g, t) {
+    var X = 100, Y = 520, w = 820, h = 461, k = eo(seg(t, T.wholeIn, T.wholeIn + .3));
+    g.save(); g.globalAlpha *= k; g.translate(0, 40 * (1 - k));
+    rr(g, X - 6, Y - 6, w + 12, h + 12, 18); g.fillStyle = '#1a1726'; g.fill();
+    rr(g, X, Y, w, h, 12); g.fillStyle = '#100e1c'; g.fill();
+    g.save(); rr(g, X, Y, w, h, 12); g.clip(); for (var j = 0; j < 8; j++) { g.strokeStyle = 'rgba(255,255,255,.05)'; g.lineWidth = 2; g.beginPath(); g.moveTo(X + j * w / 8, Y); g.lineTo(X + j * w / 8, Y + h); g.stroke(); }
+    var vx = X + w / 2, vy = Y + h * .42; g.strokeStyle = 'rgba(246,123,178,.35)'; g.lineWidth = 3; [[X, Y + h], [X + w, Y + h], [X, Y + h * .7], [X + w, Y + h * .7]].forEach(function (p) { g.beginPath(); g.moveTo(vx, vy); g.lineTo(p[0], p[1]); g.stroke(); });
+    carGlyph(g, vx, Y + h * .68, 'rgba(255,255,255,.55)'); g.restore();
+    M2(g, 'WHOLE FRAME', X + 22, Y + 40, 36, { col: '#cfcfd6', ls: 2 });
+    rr(g, X + 22, Y + h - 120, 140, 96, 8); g.fillStyle = 'rgba(255,255,255,.12)'; g.fill(); M2(g, 'MAP', X + 92, Y + h - 72, 36, { align: 'center', col: '#8f8ca6' });
+    var hx = X + w - 200, hy = Y + h - 150;
+    rr(g, hx, hy, 176, 128, 8); g.fillStyle = 'rgba(255,255,255,.14)'; g.fill();
+    T2(g, '6/6', hx + 88, hy + 64, 64, { col: '#fff' });
+    boxRing(g, hx + 88, hy + 64, 220, 170, seg(t, T.boxW - .05, T.boxW + .3), PINK);
+    g.restore();
+    var kz = seg(t, T.rightW - .05, T.rightW + .3);
+    if (kz > 0) {
+      var nr = NOREC; NOREC = nr || kz < .999;
+      g.save(); g.strokeStyle = PINK; g.lineWidth = 7; g.beginPath(); g.moveTo(hx + 40, hy + 160); g.lineTo(lerp(hx + 40, 360, eo(kz)), lerp(hy + 160, 1170, eo(kz))); g.stroke(); g.restore();
+      g.save(); g.globalAlpha *= clamp(kz * 2, 0, 1); chip(g, 'ZOOM ×' + ZH + ' NEXT', 360, 1200, 60, PINK, INK, { rot: -.03 }); g.restore(); NOREC = nr;
+    }
   }
 
   /* ---------- the count: the HUD's position, place by place, and our board swapping on each beep ---------- */
@@ -321,12 +345,12 @@
 
   /* ---------- progress: 5% -> 10% ---------- */
   function progBeat(g, t) {
-    var X = 100, Y = 520, w = 820;
+    var X = 100, Y = 860, w = 820;
     hudBox(g, X, Y, w, 300, { cell: 75, barW: 14 });
     T2(g, 'PROGRESS', X + 215, Y + 150, 96, { col: '#fff', max: 360 });
     var kt = seg(t, T.tenW - .04, T.tenW + .14), pct = t >= T.tenW ? 10 : 5;
     g.save(); g.translate(X + 610, Y + 150); var s = lerp(1.5, 1, eo(kt)) * kn(t, T.tenW + .14, .07); g.scale(s, s); T2(g, pct + '%', 0, 0, 160, { col: t >= T.tenW ? HOT : '#fff' }); g.restore();
-    var tx0 = X + 30, tx1 = X + w - 50, ty = Y + 470, f = lerp(.05, .10, eio(seg(t, T.tenW - .1, T.tenW + .35)));
+    var tx0 = X + 30, tx1 = X + w - 50, ty = Y + 420, f = lerp(.05, .10, eio(seg(t, T.tenW - .1, T.tenW + .35)));
     g.save(); rr(g, tx0, ty - 40, tx1 - tx0, 80, 12); g.fillStyle = 'rgba(14,13,20,.85)'; g.fill();
     g.setLineDash([24, 18]); g.strokeStyle = 'rgba(255,255,255,.3)'; g.lineWidth = 4; g.beginPath(); g.moveTo(tx0 + 20, ty); g.lineTo(tx1 - 70, ty); g.stroke(); g.setLineDash([]);
     rr(g, tx0, ty - 40, (tx1 - tx0) * f, 80, 12); g.fillStyle = HOT; g.fill();
@@ -336,90 +360,27 @@
     M2(g, '0', tx0, ty + 80, 36, { col: '#cfcfd6' }); M2(g, '100%', tx1, ty + 80, 36, { col: '#cfcfd6', align: 'right' });
     M2(g, 'START 5%', tx0 + (tx1 - tx0) * .05 - 10, ty - 78, 36, { col: '#cfcfd6', ls: 1 });
     var kb = eo(seg(t, T.progIn + .1, T.progIn + .4));
-    g.save(); g.globalAlpha *= kb; T2(g, 'POSITION', X + 250, 1275, 76, { col: '#cfcfd6' }); posBox(g, X + 600, 1275, 150, 2, 6, kb); g.restore();
+    g.save(); g.globalAlpha *= kb; T2(g, 'POSITION', X + 250, 640, 76, { col: '#fff' }); posBox(g, X + 600, 640, 150, 2, 6, kb); g.restore();
   }
 
-  /* ---------- the night run: 20:14 -> 20:34 in the Extended Look, to scale; the race lit ---------- */
-  var SX0 = 110, SX1 = 910, STOT = SEGS[SEGS.length - 1][2] - SEGS[0][1];
-  function segX(i) { return [lerp(SX0, SX1, (SEGS[i][1] - SEGS[0][1]) / STOT), lerp(SX0, SX1, (SEGS[i][2] - SEGS[0][1]) / STOT)]; }
-  function stripBig(g, y, h, lit, hi, scan) {
-    for (var i = 0; i < SEGS.length; i++) {
-      var p = segX(i), on = scan == null ? 1 : clamp((scan - i * .09) / .12, 0, 1); if (on <= 0) continue;
-      g.save(); g.globalAlpha *= on; var yy = y + 20 * (1 - eo(on));
-      rr(g, p[0] + 2, yy, Math.max(4, p[1] - p[0] - 6), h, 8); g.fillStyle = i === 3 ? HOT : (i === hi ? '#fff' : (i % 2 ? '#8a86a8' : '#cfcbe6')); g.fill();
-      if (i === lit) { g.strokeStyle = '#fff'; g.lineWidth = 6; rr(g, p[0] - 4, yy - 6, p[1] - p[0] + 6, h + 12, 10); g.stroke(); }
-      g.restore();
-    }
-    M2(g, '20:14', SX0, y + h + 46, 36, { col: '#cfcfd6', ls: 1 }); M2(g, '20:34', SX1, y + h + 46, 36, { col: '#cfcfd6', ls: 1, align: 'right' });
-  }
-  function runBeat(g, t) {
-    var sc = (t - T.runIn) / .12 + 0;
-    stripBig(g, 820, 130, -1, -1, sc);
-    var p = segX(3), kr = seg(t, T.runIn + .45, T.runIn + .7);
-    sticker(g, 'RACE', (p[0] + p[1]) / 2, 700, 60, kr, (p[0] + p[1]) / 2, 812, { bg: HOT, fg: '#fff', rot: -.03 });
-  }
-  /* ---------- the tour: full-frame hard cuts, a plain timecode chip, the strip with the shot lit ---------- */
-  var TOURSEG = { tower: [0, '20:14'], pool: [2, '20:18'], dance: [4, '20:27'] };
-  function tourBeat(g, t) {
-    var u = useAt(t); if (!u) return; var s = TOURSEG[u.clip];
-    tcChip(g, s[1], 200, 470, seg(t, u.t0, u.t0 + .12));
-    g.save(); rr(g, 96, 1312, 828, 116, 12); g.fillStyle = 'rgba(8,7,18,.72)'; g.fill(); g.restore();
-    stripBig(g, 1326, 34, s[0], -1, null);
-  }
-  function bridgeBeat(g, t) {
-    stripBig(g, 820, 130, 5, -1, null);
-    var p = segX(5); tcChip(g, '20:29', clamp((p[0] + p[1]) / 2, 200, 820), 720, seg(t, T.tourOut, T.tourOut + .12));
-  }
-
-  /* ---------- the balcony: DRINK / DROP ---------- */
-  function drinkBeat(g, t) {
-    var u = U.balc;
-    card(g, CARD_C, t, u, { after: function (gg, x, y, w, h, tt, uu) {
-      var q = CLIP.toScreen(uu, tt, PROMPT[0], PROMPT[1], x, y, w, h); ring(gg, q[0] - 4, q[1], 52, seg(t, T.promptW - .1, T.promptW + .25), PINK, 6);
-      var gq = CLIP.toScreen(uu, tt, .17, .56, x, y, w, h); ring(gg, gq[0], gq[1], 70, seg(t, T.balcW - .05, T.balcW + .3), CYAN, 7);
-    } });
-    card(g, CARD_CL, t, u, { zoom: [5.2, 5.4], focus: PROMPT, nocredit: true, bright: 1.25, after: function (gg, x, y, w, h, tt, uu) {
-      var q = CLIP.toScreen(uu, tt, PROMPT[0] - .02, PROMPT[1] - .025, x, y, w, h);
-      var k = seg(t, T.drinkW - .08, T.drinkW + .2); if (k > 0) { gg.save(); gg.globalAlpha *= clamp(k * 3, 0, 1); gg.strokeStyle = PINK; gg.lineWidth = 8; rr(gg, q[0] - 250 - 20 * (1 - k), q[1] - 70, 500 + 40 * (1 - k), 140, 20); gg.stroke(); gg.restore(); }
-    } });
-    chip(g, 'PROMPT · ZOOM ×5', 260, CARD_CL.y + 46, 36, PINK, INK, { rot: -.02 });
-    tcChip(g, '20:29', 790, CARD_C.y + 62, seg(t, u.t0, u.t0 + .12));
-  }
-
-  /* ---------- the vote: pool party, dance floor or the race (all three equal) ---------- */
-  function flagIcon(g) { for (var j = 0; j < 4; j++) for (var i = 0; i < 5; i++) { g.fillStyle = (i + j) % 2 ? '#111' : '#fff'; g.fillRect(-60 + i * 24, -48 + j * 24, 24, 24); } g.fillStyle = '#ddd'; g.fillRect(-68, -52, 8, 110); }
-  function waveIcon(g) { g.strokeStyle = CYAN; g.lineWidth = 11; g.lineCap = 'round'; for (var j = 0; j < 3; j++) { g.beginPath(); for (var x = -60; x <= 60; x += 4) { var y = -30 + j * 30 + 9 * Math.sin(x / 12); if (x === -60) g.moveTo(x, y); else g.lineTo(x, y); } g.stroke(); } }
-  function ballIcon(g, t) { disc(g, 0, 0, 52, '#cfd2e6'); g.save(); g.beginPath(); g.arc(0, 0, 52, 0, TAU); g.clip(); for (var j = -3; j < 3; j++) for (var i = -3; i < 3; i++) { if ((i + j + Math.floor(t * 6)) % 3 === 0) { g.fillStyle = '#fff'; g.fillRect(i * 18 + 2, j * 18 + 2, 14, 14); } else { g.fillStyle = 'rgba(80,70,140,.5)'; g.fillRect(i * 18 + 2, j * 18 + 2, 14, 14); } } g.restore(); g.fillStyle = '#ddd'; g.fillRect(-3, -80, 6, 30); }
+  /* ---------- the end: the challenge over the race, the stamp ---------- */
   function endBeat(g, t) {
-    var kq = eo(seg(t, T.endIn, T.endIn + .3));
-    g.save(); g.globalAlpha *= kq; g.translate(0, -80 * (1 - kq));
-    T2(g, 'FIRST NIGHT OUT?', CX, 340, 120, { col: '#fff', max: 800 });
+    var kq = eo(seg(t, T.endIn - .02, T.endIn + .22));
+    g.save(); g.globalAlpha *= kq; g.translate(0, -60 * (1 - kq));
+    g.save(); rr(g, 120, 430, 780, 250, 14); g.fillStyle = 'rgba(8,7,18,.8)'; g.fill(); g.restore();
+    T2(g, 'LAST → 2ND', CX, 500, 96, { col: '#fff' }); T2(g, 'FASTER?', CX, 610, 120, { col: HOT });
     g.restore();
-    var B = [['POOL PARTY', T.poolE, waveIcon], ['DANCE FLOOR', T.danceE, ballIcon], ['RACE', T.raceE, flagIcon]];
-    B.forEach(function (b, i) {
-      var k = eo(seg(t, b[1] - .05, b[1] + .2)); if (k <= 0) return;
-      var y = 520 + i * 255, nr = NOREC; NOREC = nr || k < .999;
-      g.save(); g.globalAlpha *= clamp(k * 2, 0, 1); g.translate(lerp(-700, 0, k), 0);
-      var p = kn(t, b[1] + .2, .05);
-      g.translate(CX, y + 100); g.scale(p, p); g.translate(-CX, -y - 100);
-      hudBox(g, 100, y, 820, 200, { cell: 50, barW: 14 });
-      g.save(); g.translate(230, y + 100); b[2](g, t); g.restore();
-      T2(g, b[0], 600, y + 100, 110, { col: '#fff', max: 560 });
-      g.restore(); NOREC = nr;
-    });
-    T2(g, 'PICK ONE ↓', CX, 1345, 60, { col: '#cfcfd6', a: seg(t, T.endIn + .3, T.endIn + .5) });
+    stamp(g, t, CX, 900, T.endIn + .1);
+    T2(g, 'COMMENT YOUR TIME ↓', CX, 1340, 56, { col: '#fff', a: seg(t, T.beatW + .3, T.beatW + .5) });
   }
 
   function propsAt(g, t) {
     if (t < T.timerIn) hookBeat(g, t);
     else if (t < T.raceIn) timerBeat(g, t);
-    else if (t < T.countIn) raceBeat(g, t);
+    else if (t < T.wholeIn) raceBeat(g, t);
+    else if (t < T.countIn) wholeBeat(g, t);
     else if (t < T.progIn) countBeat(g, t);
-    else if (t < T.runIn) progBeat(g, t);
-    else if (t < T.tourIn) runBeat(g, t);
-    else if (t < T.tourOut) tourBeat(g, t);
-    else if (t < T.drinkIn) bridgeBeat(g, t);
-    else if (t < T.endIn) drinkBeat(g, t);
+    else if (t < T.endIn) progBeat(g, t);
     else if (t < T.seamIn) endBeat(g, t);
     else seamBeat(g, t);
   }
@@ -427,19 +388,19 @@
   function useAt(t) { return CLIP.active(t); }
 
   /* ---------- the back layer: footage full frame (bleed), blurred same-clip behind cards, or a plate ---------- */
-  var PLATEOPT = { race: { dim: .35, blur: 0 }, pselfie: { dim: .5, blur: 5 }, ppool: { dim: .55, blur: 16 }, pdance: { dim: .55, blur: 16 } };
-  function fgBeat(t) { return t < T.timerIn || (t >= T.countIn && t < T.progIn) || (t >= T.tourIn && t < T.tourOut) || (t >= T.drinkIn && t < T.endIn) || t >= T.seamIn; }
+  var PLATEOPT = { psky: { dim: .4, blur: 2 } };
+  function fgBeat(t) { return t < T.timerIn || (t >= T.countIn && t < T.progIn) || t >= T.seamIn; }
   function backAt(g, t) {
     var p = CLIP.activePlate(t);
     if (p) { var k = seg(t, p.t0, p.t0 + .2) * (1 - seg(t, p.t1 - .2, p.t1)); g.save(); g.globalAlpha = k; CLIP.plate(g, t, 0, 0, W, H, PLATEOPT[p.clip] || { dim: .5, blur: 3 }); g.restore(); }
     var u = CLIP.active(t); if (!u || !fgBeat(t)) return;
     g.save();
-    if (u.clip === 'balc') { g.filter = 'blur(30px) brightness(.38) saturate(1.2)'; CLIP.draw(g, t, -80, -80, W + 160, H + 160, u); }
+    if (false) { g.filter = 'blur(30px) brightness(.38) saturate(1.2)'; CLIP.draw(g, t, -80, -80, W + 160, H + 160, u); }
     else { g.filter = 'brightness(1.05) contrast(1.05) saturate(1.1)'; CLIP.draw(g, t, 0, 0, W, H, u); }
     g.filter = 'none';
     var tg = g.createLinearGradient(0, 0, 0, 1050); tg.addColorStop(0, 'rgba(6,5,14,.62)'); tg.addColorStop(1, 'rgba(6,5,14,0)'); g.fillStyle = tg; g.fillRect(0, 0, W, 1050);
     g.restore();
-    if (u.clip !== 'balc' && seg(t, .6, .8) > 0 && !(t >= T.seamIn)) { g.save(); g.globalAlpha *= t < T.timerIn ? seg(t, .6, .8) : 1; CLIP.credit(g, u, 110, (t >= T.tourIn && t < T.tourOut) ? 1280 : 1430, '700 36px "Geist Mono", monospace'); g.restore(); }
+    if (seg(t, .6, .8) > 0 && !(t >= T.seamIn)) { g.save(); g.globalAlpha *= t < T.timerIn ? seg(t, .6, .8) : 1; CLIP.credit(g, u, 110, 1430, '700 36px "Geist Mono", monospace'); g.restore(); }
   }
 
   /* =====================================================================================================
@@ -527,75 +488,63 @@
     function Tx(id, text, a, b) { if (t >= a && t < b) o.push({ id: id, text: text, x0: 0, y0: 0, x1: 0, y1: 0 }); }
     Tx('gta6', 'GTA 6', 0, T.timerIn + .1); Tx('gta6', 'GTA 6', T.seamIn, DUR + 1);
     Tx('last', 'LAST', 0, T.timerIn + .1); Tx('last', 'LAST', T.seamIn, DUR + 1);
-    Tx('2nd', '2ND', T.hookB, T.raceIn);
-    Tx('347', '3.47 S', T.hookB, T.raceIn); Tx('places', '4 PLACES', T.hookB, T.raceIn);
+    Tx('2nd', '2ND', T.hookB, T.timerIn + .1); Tx('2nd', '2ND', T.cropIn + .1, T.raceIn);
+    Tx('347', '3.47 S', T.hookB, T.timerIn + .1); Tx('places', '4 PLACES', T.hookB, T.timerIn + .1); Tx('places', '4 PLACES', T.cropIn + .2, T.raceIn); Tx('347', '3.47 S', T.bigW + .1, T.raceIn);
     Tx('zoom', 'HUD ZOOM 5.4', .5, T.timerIn); Tx('zoom', 'HUD ZOOM 5.4', T.countIn, T.progIn);
-    Tx('start', 'START', T.timerIn, T.raceIn); Tx('t1', '00:04.79', T.timerIn, T.raceIn); Tx('t2', '00:08.26', T.timerIn, T.raceIn);
-    Tx('sunset', 'SUNSET', T.sunW + .05, T.countIn);
-    Tx('el', 'AN EXTENDED LOOK', T.raceIn, T.countIn);
-    Tx('quote', 'CAPTURED ENTIRELY FROM IN-GAME FOOTAGE', T.raceIn, T.countIn + .1);
-    Tx('prog', 'PROGRESS', T.progIn, T.runIn);
-    Tx('10', '10%', T.tenW, T.runIn);
-    Tx('pos', 'POSITION 2/6', T.progIn + .2, T.runIn);
-    Tx('strip', '20:14 20:34', T.runIn, T.drinkIn);
-    Tx('raceseg', 'RACE', T.runIn + .5, T.tourIn);
-    Tx('tc', '20:14', T.tourIn, T.endIn);
-    Tx('q', 'FIRST NIGHT OUT?', T.endIn + .1, T.seamIn);
-    Tx('poolb', 'POOL PARTY', T.poolE + .1, T.seamIn); Tx('danceb', 'DANCE FLOOR', T.danceE + .1, T.seamIn); Tx('raceb', 'RACE', T.raceE, T.seamIn + .1);
+    Tx('start', 'START LAST', T.cropIn + .1, T.raceIn); Tx('sub', '8.26 − 4.79', T.cropIn + .12, T.raceIn); Tx('eq', '= 3.47 S', T.bigW + .1, T.raceIn);
+    Tx('el', 'AN EXTENDED LOOK', T.raceIn, T.wholeIn);
+    Tx('quote', 'CAPTURED ENTIRELY FROM IN-GAME FOOTAGE', T.raceIn, T.wholeIn + .1);
+    Tx('whole', 'WHOLE FRAME', T.wholeIn + .05, T.countIn);
+    Tx('prog', 'PROGRESS', T.progIn, T.endIn);
+    Tx('10', '10%', T.tenW, T.endIn);
+    Tx('pos', 'POSITION 2/6', T.progIn + .2, T.endIn);
+    Tx('q', 'FASTER?', T.endIn, T.seamIn); Tx('q2', 'LAST → 2ND', T.endIn, T.seamIn);
+    Tx('end347', '3.47 S', T.endIn + .2, T.seamIn);
     return o;
   }
 
   /* ---------- times, clips and sound events, all from the voice ---------- */
   function initTimes() {
     T.hookB = at('hook', '2nd') - .03;
-    T.timerIn = 2.3; T.row2W = at('timer', '3.5') + .1; T.bigW = at('timer', '3.5') - .08;
-    T.raceIn = 4.4; T.sunW = at('race', 'sunset'); T.elW = at('race', 'extended'); T.capW = at('race', 'captured');
-    T.countIn = 8.45;
-    T.progIn = 12.88; T.tenW = at('prog', 'says');
-    T.runIn = 15.55; T.nightW = at('run', 'night');
-    T.tourIn = 17.9; T.poolC = at('tour', 'a', 1) - .04; T.danceC = at('tour', 'a', 2) - .04; T.tourOut = lastw('tour') + .2;
-    T.drinkIn = T.tourOut + .45; T.balcW = at('drink', 'balcony'); T.promptW = at('drink', 'prompt'); T.drinkW = at('drink', 'drink');
-    T.endIn = 24.25; T.poolE = at('end', 'pool'); T.danceE = at('end', 'dance'); T.raceE = at('end', 'race');
-    T.seamIn = T.raceE + 1.85;
-    WIPES = [T.timerIn, T.raceIn, T.countIn, T.progIn, T.runIn, T.endIn, T.seamIn];
+    T.timerIn = 2.4; T.row2W = at('timer', 'under') + .3; T.bigW = at('timer', '3.5');
+    T.raceIn = start('race') + .02; T.cropIn = T.timerIn + HW + .32; T.elW = at('race', 'extended'); T.capW = at('race', 'captured');
+    T.wholeIn = start('hud') - .12; T.boxW = at('hud', 'box'); T.rightW = at('hud', 'right');
+    T.countIn = start('c6') - .12;
+    T.progIn = start('prog') - .15; T.tenW = at('prog', 'says');
+    T.endIn = start('end') - .25; T.beatW = at('end', '3.47');
+    T.seamIn = lastw('end') + .35;
+    WIPES = [T.timerIn, T.raceIn, T.wholeIn, T.countIn, T.progIn, T.endIn, T.seamIn];
     CLIP.reset();
-    /* hook: the race shot from its first frame (6/6, 00:04.79) to 2/6 (00:08.26), played about ×3.3 so all four place changes fit */
+    /* hook: the race shot from its first frame (6/6, 00:04.79) to 2/6 (00:08.26), played about ×3.1 so all four place changes fit */
     var spd = T.spd = 4.01 / (T.hookB - .3), F = { foc: [.5, .62] };
     HF = [.3 + .52 / spd, .3 + 1.64 / spd, .3 + 2.24 / spd, T.hookB];
     U.hold = CLIP.use('race', 0, .3, { from: 0, speed: .001, zoom: [1, 1], focus: F.foc, note: 'hook: frame 0 holds the race at 6/6 (HUD zoomed and ringed), GTA 6 LAST -> ?' });
     U.hookA = CLIP.use('race', .3, T.hookB, { from: 0, speed: spd, zoom: [1, 1.03], focus: F.foc, note: 'hook: the race sped up (labelled on the HUD tag), HUD 6/6 -> 3/6, our board swaps on each place' });
     U.hookB = CLIP.use('race', T.hookB, T.timerIn + HW, { from: 4.01, speed: .1, zoom: [1.03, 1.04], focus: F.foc, note: 'hook payoff: HUD 2/6 (00:08.26), 2ND, stamp 3.47 S / 4 PLACES' });
+    /* timer: the two real HUD readings, held (BRIEF F3: 1221.45 = 6/6 00:04.79, 1225.45 = 2/6 00:08.26, clip frame 121) */
+    U.tA = CLIP.use('race', T.cropIn, T.raceIn + HW, { from: 0, speed: 0, freeze: 0, zoom: [4.2, 4.2], focus: [.915, .9], note: 'timer: real HUD crop, 6/6 at 00:04.79' });
+    U.tB = CLIP.use('race', T.cropIn, T.raceIn + HW, { from: 4.01, speed: 0, freeze: 0, zoom: [4.2, 4.2], focus: [.915, .9], note: 'timer: real HUD crop, 2/6 at 00:08.26' });
+    /* the source card over a skyline plate from the same video, a range no other beat uses (rule 11) */
+    CLIP.use('psky', T.raceIn - HW, T.wholeIn - HW, { plate: true, from: 0, speed: Math.min(1, 1.25 / (T.wholeIn - T.raceIn)), zoom: [1.0, 1.08], focus: [.45, .45], note: 'plate: Vice City skyline at night, under the source card' });
+    CLIP.use('psky', T.progIn - HW, T.endIn - HW, { plate: true, from: 1.4, speed: Math.min(1, 1.7 / (T.endIn - T.progIn)), zoom: [1.06, 1.0], focus: [.5, .4], note: 'plate: the lit tower after the skyline, under the progress card' });
     /* the count: a beep in each pause, the place flips on the beep, each use from the first frame that shows it (BRIEF F3) */
     var cl = ['c6', 'c5', 'c4', 'c3', 'c2'];
-    for (var i = 0; i < 4; i++) { G('b' + i, (lastw(cl[i]) + start(cl[i + 1])) / 2, 'beep', .4, [1, 2.8, 2.8, 1][i], .03);   /* short pauses sit in the duck: those beeps get more gain (measured on the mix) */ FL.push(GT['b' + i]); }
+    for (var i = 0; i < 4; i++) { G('b' + i, (lastw(cl[i]) + start(cl[i + 1])) / 2, 'beep', .4, [1, 2.8, 2.8, 1][i], .03); FL.push(GT['b' + i]); }
     var src = [0, .52, 1.65, 2.25, 4.01], ed = [FL[0], FL[1], FL[2], FL[3], T.progIn + HW], st0 = [T.countIn - HW, FL[0], FL[1], FL[2], FL[3]];
-    for (var j = 0; j < 5; j++) U['c' + (6 - j)] = CLIP.use('race', st0[j], ed[j], { from: src[j], speed: j === 4 ? Math.min(.3, .09 / (ed[j] - st0[j])) : .28, zoom: [1, 1.03], focus: F.foc, note: 'count: HUD ' + (6 - j) + '/6 zoomed and ringed, our board' });
-    /* the race beat: the same shot as a dimmed full-frame plate under Rockstar's own words */
-    CLIP.use('race', T.raceIn - HW, T.countIn - HW, { plate: true, from: .55, speed: Math.min(1, 3.35 / (T.countIn - T.raceIn)), zoom: [1.0, 1.06], focus: [.5, .4], note: 'plate: the race at sunset under the source card' });
-    /* the night run: the selfie shot as a plate under our strip */
-    CLIP.use('pselfie', T.runIn - HW, T.tourIn, { plate: true, from: 0, speed: Math.min(1, 1.8 / (T.tourIn - T.runIn + HW)), zoom: [1.05, 1.12], focus: [.55, .5], note: 'plate: the selfie by the red car, under the strip' });
-    /* the tour: full frame, hard cuts */
-    U.tower = CLIP.use('tower', T.tourIn, T.poolC, { from: .2, speed: Math.min(.9, 1.4 / (T.poolC - T.tourIn)), zoom: [1.0, 1.06], focus: [.47, .45], note: 'tour: the tower lit purple, 20:14' });
-    U.pool = CLIP.use('pool', T.poolC, T.danceC, { from: .4, speed: .8, zoom: [1.0, 1.05], focus: [.56, .55], note: 'tour: the pool party, 20:18' });
-    U.dance = CLIP.use('dance', T.danceC, T.tourOut, { from: .3, speed: Math.min(.9, 1.45 / (T.tourOut - T.danceC)), zoom: [1.0, 1.05], focus: [.5, .5], note: 'tour: the packed dance floor, 20:27' });
-    U.balc = CLIP.use('balc', T.drinkIn, T.endIn + HW, { from: .3, speed: Math.min(1, (2.2 - .3) / (T.endIn + HW - T.drinkIn)), zoom: [1.0, 1.05], focus: [.5, .6], note: 'balcony: she holds a drink; ring on the prompt, zoom on DRINK (R1) / DROP, 20:29' });
+    for (var j = 0; j < 5; j++) U['c' + (6 - j)] = CLIP.use('race', st0[j], ed[j], { from: src[j], speed: j === 4 ? .04 : .28, zoom: [1, 1.03], focus: F.foc, note: 'count: HUD ' + (6 - j) + '/6 zoomed and ringed, our board' });
     U.seam = CLIP.use('race', T.seamIn - HW, DUR + .02, { from: 0, speed: .001, zoom: [1, 1], focus: F.foc, note: 'loop seam: the frame-0 layout returns (race at 6/6, LAST -> ?)' });
-    var mid = (T.endIn + T.seamIn) / 2;
-    CLIP.use('ppool', T.endIn - HW, mid, { plate: true, from: 0, speed: Math.min(1, 1.2 / (mid - T.endIn + HW)), zoom: [1.1, 1.0], focus: [.5, .5], note: 'plate' });
-    CLIP.use('pdance', mid, T.seamIn - HW, { plate: true, from: 0, speed: Math.min(1, 1.05 / (T.seamIn - HW - mid)), zoom: [1.1, 1.0], focus: [.5, .5], note: 'plate' });
     /* sound */
     G('f0', .02, 'slap', .05, .7);
-    HF.slice(0, 3).forEach(function (x, i) { G('h' + i, x, 'ctick', .15, .8, .03); });
-    G('flip0', T.hookB, 'thump', -1, .25); G('pay', lastw('hook') + .05, 'slap', .3, .4, .03);
-    WIPES.forEach(function (c, i) { G('w' + i, c - .1, 'sweep', .45, c === T.endIn ? .9 : i === 0 ? .5 : c === T.seamIn ? 2 : 1.8); });   /* the sweep right before "Pool party" stays soft: Whisper heard it as a word */
-    G('cut1', T.tourIn, 'tock', .2, 1); G('cut2', T.poolC, 'tock', .2, 1); G('cut3', T.danceC, 'tock', .2, 1); G('cut4', T.tourOut, 'tock', .2, 1); G('cut5', T.drinkIn, 'tock', .2, 1);
-    G('r1', T.timerIn + .1, 'ctick', .3, .45); G('r2', T.row2W, 'ctick', .35, .9); G('big', T.bigW, 'slap', .35, .5);
-    G('sun', T.sunW, 'pop', .35, .8); G('el', T.elW, 'ctick', .35, .8); G('cap', T.capW, 'tock', .35, .9);
+    /* the climb is heard: the three hook flips are notes going up a scale, the fourth is the payoff hit */
+    HF.slice(0, 3).forEach(function (x, i) { G('h' + i, x, 'note', .15, .9, .03); EV[EV.length - 1].f = [784, 988, 1175][i]; });
+    G('flip0', T.hookB, 'thump', -1, .8); G('flipS', T.hookB, 'slap', -1, .45); G('pay', lastw('hook') + .05, 'slap', .3, .6, .03);
+    WIPES.forEach(function (c, i) { G('w' + i, c - .1, 'sweep', .45, i === 0 ? .5 : c === T.seamIn ? 2 : 1.6); });
+    G('r1', T.timerIn + .1, 'ctick', .3, .45); G('r2', T.row2W, 'ctick', .35, .9); G('big', T.bigW, 'slap', .35, .7);
+    G('el', T.elW, 'ctick', .35, .8); G('cap', T.capW, 'tock', .35, .9);
+    G('box', T.boxW, 'pop', .35, .9); G('zm', T.rightW, 'tock', .35, .9);
     G('ten', T.tenW, 'slap', .35, 1);
-    G('race', T.runIn + .5, 'pop', .35, .9);
-    G('prompt', T.promptW, 'tock', .35, .9); G('drink', T.drinkW, 'pop', .35, .9);
-    G('e2', T.danceE, 'tock', .35, .8); G('e3', T.raceE, 'tock', .35, .8);
-    STRESS = [at('timer', '3.5'), at('timer', 'seconds'), at('race', 'sunset'), at('race', 'extended'), at('race', 'captured'), at('c6', 'six'), at('c5', 'five'), at('c4', 'four'), at('c3', 'three'), at('c2', 'two'), at('prog', 'ten'), at('run', 'night'), at('tour', 'tower'), at('tour', 'party'), at('tour', 'dance'), at('drink', 'balcony'), at('drink', 'drink')];
+    G('beat', T.beatW, 'slap', .35, .9);
+    STRESS = [at('timer', '3.5'), at('timer', 'seconds'), at('race', 'extended'), at('race', 'captured'), at('hud', 'box'), at('hud', 'right'), at('c6', 'six'), at('c5', 'five'), at('c4', 'four'), at('c3', 'three'), at('c2', 'two'), at('prog', 'ten')];
     EV.sort(function (a, b) { return a.t - b.t; });
   }
   function render(t, samples, shutter, fps) {
@@ -631,13 +580,14 @@
     /* the race HUD's place change: a short two-tone beep */
     function beep(t, g) { osc2('square', 988, t, t + .08, [[t, 0], [t + .004, .05 * g], [t + .07, 0]]); osc2('sine', 1976, t, t + .07, [[t, 0], [t + .004, .04 * g], [t + .06, 0]]); }
     function ctick(t, g) { tick(t, .5 * g, 4200); osc2('sine', 1250, t, t + .05, [[t, 0], [t + .003, .06 * g], [t + .04, 0]]); }
+    function note(t, g, f) { osc2('triangle', f, t, t + .1, [[t, 0], [t + .004, .09 * g], [t + .09, 0]]); osc2('sine', f * 2, t, t + .07, [[t, 0], [t + .004, .03 * g], [t + .06, 0]]); tick(t, .3 * g, 3600); }
     function thumpH(t, g) { thump(t, .45 * g, 110); tick(t, .6 * g, 1800); mid(t, .5 * g); }
-    var LEVEL = { tock: 2.5, slap: 3, pop: 2.5, sweep: 4, beep: 3, ctick: 2.5, thump: 3 };
+    var LEVEL = { tock: 2.5, slap: 3, pop: 2.5, sweep: 4, beep: 3, ctick: 2.5, thump: 3, note: 3 };
     var TRIM = window.SFX_TRIM || {};
-    var TYPE_DB = { tock: -13, slap: -11, pop: -12, sweep: -11, beep: -9, ctick: -15, thump: -9 };
+    var TYPE_DB = { tock: -13, slap: -11, pop: -12, sweep: -11, beep: -9, ctick: -15, thump: -9, note: -9 };
     EV.forEach(function (e) {
       var g = (e.g == null ? 1 : e.g) * (LEVEL[e.type] || 1) * Math.pow(10, ((TRIM[e.id] || 0) + (TYPE_DB[e.type] || 0)) / 20);
-      ({ slap: slap, tock: tock, pop: pop, sweep: sweep, beep: beep, ctick: ctick, thump: thumpH })[e.type](e.t, g);
+      if (e.type === 'note') note(e.t, g, e.f || 988); else ({ slap: slap, tock: tock, pop: pop, sweep: sweep, beep: beep, ctick: ctick, thump: thumpH })[e.type](e.t, g);
     });
     /* no music: Isac adds a platform sound; the film ships voice + sound effects */
     (function () { var o = bus(1), lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 600; lp.Q.value = .5; var n = noise(0, DUR); n.connect(lp); lp.connect(o); o.gain.value = window.ROOM_GAIN || .03; })();
@@ -658,14 +608,12 @@
       window.FILM.POSTER = 2.0 + 1 / 60; /* the payoff: LAST -> 2ND, the real HUD at 2 / 6, the board swapped, 3.47 S */
       window.FILM.SHOTS = [
         { id: 'hook', name: 'Last to 2nd', t0: 0, t1: T.timerIn },
-        { id: 'timer', name: '3.47 seconds', t0: T.timerIn, t1: T.raceIn },
-        { id: 'race', name: 'Extended Look', t0: T.raceIn, t1: T.countIn },
+        { id: 'timer', name: '08.26 − 04.79', t0: T.timerIn, t1: T.raceIn },
+        { id: 'race', name: 'Extended Look', t0: T.raceIn, t1: T.wholeIn },
+        { id: 'whole', name: 'The whole frame', t0: T.wholeIn, t1: T.countIn },
         { id: 'count', name: '6, 5, 4, 3, 2', t0: T.countIn, t1: T.progIn },
-        { id: 'prog', name: 'Progress 10%', t0: T.progIn, t1: T.runIn },
-        { id: 'run', name: 'A run of night scenes', t0: T.runIn, t1: T.tourIn },
-        { id: 'tour', name: 'Tower, pool, dance floor', t0: T.tourIn, t1: T.drinkIn },
-        { id: 'drink', name: 'The balcony', t0: T.drinkIn, t1: T.endIn },
-        { id: 'end', name: 'First night out?', t0: T.endIn, t1: DUR }];
+        { id: 'prog', name: 'Progress 10%', t0: T.progIn, t1: T.endIn },
+        { id: 'end', name: 'Can you beat it?', t0: T.endIn, t1: DUR }];
       window.READY = true;
     });
   }
