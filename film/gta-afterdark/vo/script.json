@@ -1,20 +1,19 @@
 {
-  "about": "GTA 6 Extended Look deep dive (Delta, slug gta-afterdark): in Rockstar's 'An Extended Look' (Aug 27 2026, 'captured entirely from in-game footage on the PlayStation 5') a run of night shots from 20:14 holds: a purple-lit tower, a selfie in a red car by a HOTEL DIXON sign, a pool party, a race at sunset, a packed dance floor and a woman holding a drink on a balcony (prompt DRINK R1 / DROP). In the race the HUD position goes 6/6 to 2/6 while its timer moves 00:04.79 to 00:08.26 and PROGRESS goes 5% to 10%. Sources in BRIEF.md.",
+  "about": "GTA 6 Extended Look deep dive (Delta, slug gta-afterdark): in Rockstar's 'An Extended Look' (Aug 27 2026, 'captured entirely from in-game footage on the PlayStation 5') In Rockstar's 'An Extended Look' (Aug 27 2026, 'captured entirely from in-game footage on the PlayStation 5') a race shot at 20:21 carries a live HUD: position 6/6 to 2/6 while its timer moves 00:04.79 to 00:08.26 and PROGRESS goes 5% to 10%. r3: one race film. Sources in BRIEF.md.",
   "engine": "ming",
   "ming": {
     "voice": "US_James",
     "seed": 7
   },
   "lang": "en-us",
-  "speed": 1.05,
+  "speed": 1,
   "pace": {
     "max": 3.5
   },
   "names": [
     "GTA",
     "GTA 6",
-    "Rockstar",
-    "Hotel Dixon"
+    "Rockstar"
   ],
   "chain": {
     "room": 0.25
@@ -24,11 +23,11 @@
     "score_db": 0,
     "smr_db": 15
   },
-  "dur": 28.5,
-  "tail": 0.7,
+  "dur": 21.3,
+  "tail": 0.3,
   "fit": {
-    "min": 0.8,
-    "max": 1.1
+    "min": 0.9,
+    "max": 1.0
   },
   "lines": [
     {
@@ -36,83 +35,70 @@
       "at": 0.12,
       "text": "GTA 6. Last to 2nd.",
       "say": "GTA six. Last to second.",
-      "pause": 0.45
+      "pause": 0.5
     },
     {
       "id": "timer",
-      "at": 2.45,
+      "at": 2.55,
       "text": "Under 3.5 seconds.",
-      "pause": 0.35,
-      "say": "Under three and a half seconds."
+      "say": "Under three and a half seconds.",
+      "pause": 0.35
     },
     {
       "id": "race",
-      "at": 4.5,
-      "text": "A race at sunset, in Rockstar's Extended Look. Captured in-game, they say.",
+      "at": 5.1,
+      "text": "It's from Rockstar's own Extended Look. Captured in-game, they say.",
+      "pause": 0.35
+    },
+    {
+      "id": "hud",
+      "at": 9.15,
+      "text": "Watch the box, bottom right.",
       "pause": 0.35
     },
     {
       "id": "c6",
-      "at": 8.6,
+      "at": 11.4,
       "text": "Six of six.",
       "pause": 0.45
     },
     {
       "id": "c5",
-      "at": 10.05,
+      "at": 12.85,
       "text": "Five.",
       "pause": 0.45,
-      "take": 3,
-      "speed": 1.2
+      "take": 3
     },
     {
       "id": "c4",
-      "at": 10.8,
+      "at": 13.65,
       "text": "Four.",
       "pause": 0.45
     },
     {
       "id": "c3",
-      "at": 11.45,
+      "at": 14.4,
       "text": "Three.",
       "pause": 0.45,
       "take": 1
     },
     {
       "id": "c2",
-      "at": 12.4,
+      "at": 15.2,
       "text": "Two.",
       "pause": 0.45
     },
     {
       "id": "prog",
-      "at": 13.0,
+      "at": 15.95,
       "text": "And progress says just ten percent, so far.",
       "pause": 0.4
     },
     {
-      "id": "run",
-      "at": 15.65,
-      "text": "Part of a run of night scenes.",
-      "pause": 0.35,
-      "say": "Part of a run, of night scenes."
-    },
-    {
-      "id": "tour",
-      "at": 18.05,
-      "text": "A purple tower. A pool party. A packed dance floor.",
-      "pause": 0.35
-    },
-    {
-      "id": "drink",
-      "at": 21.5,
-      "text": "And up on a balcony, the prompt says: drink.",
-      "pause": 0.4
-    },
-    {
       "id": "end",
-      "at": 24.4,
-      "text": "Pool party, dance floor, or the race in last place?",
+      "at": 18.7,
+      "text": "Could you beat 3.47 seconds?",
+      "say": "Could you beat three point four seven seconds?",
       "pause": 0
     }
   ]
