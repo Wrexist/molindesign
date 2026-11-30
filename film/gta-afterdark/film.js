@@ -1,7 +1,7 @@
 /* "GTA 6. Last to second.": Delta, Extended Look deep dive (slug gta-afterdark), r3: one race film. Sources in BRIEF.md.
    Rockstar's An Extended Look ("Captured entirely from in-game footage on the PlayStation 5"): in the race shot at
    20:21 the HUD reads 6 / 6 at 00:04.79 and 2 / 6 at 00:08.26, PROGRESS 5% -> 10%. Footage (muted, each use under 5 s):
-   race 1221.45-1225.58 (hook sped up ×3.3, labelled; the two HUD readings; the whole frame; the count; progress; the
+   race 1221.45-1225.58 (hook sped up ×3.1, labelled; the two HUD readings; the whole frame; the count; progress; the
    end; seam) and one plate, the skyline 1231.45-1232.75, under the source card. Nothing from 1235 s on.
    Pure function of t. Contract: window.FILM, DUR, render(t), READY, EV, TEXTS(t), SCORE(ctx). Engine from gta-fridge. */
 (function () {
@@ -247,7 +247,7 @@
       g.save(); g.translate(dx, 0);
       rr(g, bx + 6, y + 8, bw, LB.rh, 8); g.fillStyle = 'rgba(0,0,0,.4)'; g.fill();
       rr(g, bx, y, bw, LB.rh, 8); g.fillStyle = me ? HOT : 'rgba(20,18,32,.9)'; g.fill();
-      if (me) { T2(g, 'YOU', bx + 58, y + LB.rh / 2, 44, { col: '#fff' }); carGlyph(g, bx + 140, y + LB.rh / 2 + 2, '#fff'); }
+      if (me) { T2(g, 'YOU', bx + 50, y + LB.rh / 2, 38, { col: '#fff' }); carGlyph(g, bx + 146, y + LB.rh / 2 + 2, '#fff'); }
       else carGlyph(g, bx + bw / 2, y + LB.rh / 2 + 2, 'rgba(255,255,255,.35)');
       g.restore();
     });
@@ -292,8 +292,8 @@
     M2(g, '8.26 − 4.79', CX - 8, y, 66, { align: 'center', col: '#fff', ls: 1 }); g.restore();
     g.save(); g.translate(CX, 1190); var s = kn(t, T.bigW, .08) * lerp(1.4, 1, eo(seg(t, T.bigW - .05, T.bigW + .15))); g.scale(s, s); g.globalAlpha *= seg(t, T.bigW - .05, T.bigW + .1);
     T2(g, '= 3.47 S', 0, 0, 170, { col: HOT }); g.restore();
-    g.save(); g.globalAlpha *= km; chip(g, '6/6 → 2/6 · 4 PLACES', CX, 1310, 48, CREAM, INK, { rot: -.015 }); g.restore();
-    M2(g, 'HUD TIMER · VIDEO 20:21 → 20:25', CX, 1400, 36, { align: 'center', col: '#8f8ca6', ls: 1 });
+    g.save(); g.globalAlpha *= km; chip(g, '6/6 → 2/6 · 4 PLACES', CX, 1300, 48, CREAM, INK, { rot: -.015 }); g.restore();
+    M2(g, 'HUD TIMER', CX, 1380, 36, { align: 'center', col: '#cfcfd6', ls: 3 }); M2(g, 'VIDEO 20:21 → 20:25', CX, 1425, 30, { align: 'center', col: '#8f8ca6', ls: 1 });
   }
 
   /* ---------- race: Rockstar's own words on the source card, over a skyline plate from the same video ---------- */
@@ -368,7 +368,7 @@
     var kq = eo(seg(t, T.endIn - .02, T.endIn + .22));
     g.save(); g.globalAlpha *= kq; g.translate(0, -60 * (1 - kq));
     g.save(); rr(g, 120, 430, 780, 250, 14); g.fillStyle = 'rgba(8,7,18,.8)'; g.fill(); g.restore();
-    T2(g, 'CAN YOU', CX, 500, 96, { col: '#fff' }); T2(g, 'BEAT IT?', CX, 610, 120, { col: '#fff' });
+    T2(g, 'LAST → 2ND', CX, 500, 96, { col: '#fff' }); T2(g, 'FASTER?', CX, 610, 120, { col: HOT });
     g.restore();
     stamp(g, t, CX, 900, T.endIn + .1);
     T2(g, 'COMMENT YOUR TIME ↓', CX, 1340, 56, { col: '#fff', a: seg(t, T.beatW + .3, T.beatW + .5) });
@@ -498,7 +498,7 @@
     Tx('prog', 'PROGRESS', T.progIn, T.endIn);
     Tx('10', '10%', T.tenW, T.endIn);
     Tx('pos', 'POSITION 2/6', T.progIn + .2, T.endIn);
-    Tx('q', 'CAN YOU BEAT IT?', T.endIn, T.seamIn);
+    Tx('q', 'FASTER?', T.endIn, T.seamIn); Tx('q2', 'LAST → 2ND', T.endIn, T.seamIn);
     Tx('end347', '3.47 S', T.endIn + .2, T.seamIn);
     return o;
   }
@@ -515,7 +515,7 @@
     T.seamIn = lastw('end') + .35;
     WIPES = [T.timerIn, T.raceIn, T.wholeIn, T.countIn, T.progIn, T.endIn, T.seamIn];
     CLIP.reset();
-    /* hook: the race shot from its first frame (6/6, 00:04.79) to 2/6 (00:08.26), played about ×3.3 so all four place changes fit */
+    /* hook: the race shot from its first frame (6/6, 00:04.79) to 2/6 (00:08.26), played about ×3.1 so all four place changes fit */
     var spd = T.spd = 4.01 / (T.hookB - .3), F = { foc: [.5, .62] };
     HF = [.3 + .52 / spd, .3 + 1.64 / spd, .3 + 2.24 / spd, T.hookB];
     U.hold = CLIP.use('race', 0, .3, { from: 0, speed: .001, zoom: [1, 1], focus: F.foc, note: 'hook: frame 0 holds the race at 6/6 (HUD zoomed and ringed), GTA 6 LAST -> ?' });
@@ -537,7 +537,7 @@
     G('f0', .02, 'slap', .05, .7);
     /* the climb is heard: the three hook flips are notes going up a scale, the fourth is the payoff hit */
     HF.slice(0, 3).forEach(function (x, i) { G('h' + i, x, 'note', .15, .9, .03); EV[EV.length - 1].f = [784, 988, 1175][i]; });
-    G('flip0', T.hookB, 'thump', -1, .25); G('pay', lastw('hook') + .05, 'slap', .3, 1, .03); G('pay2', lastw('hook') + .05, 'thump', .3, .9, .03);
+    G('flip0', T.hookB, 'thump', -1, .8); G('flipS', T.hookB, 'slap', -1, .45); G('pay', lastw('hook') + .05, 'slap', .3, .6, .03);
     WIPES.forEach(function (c, i) { G('w' + i, c - .1, 'sweep', .45, i === 0 ? .5 : c === T.seamIn ? 2 : 1.6); });
     G('r1', T.timerIn + .1, 'ctick', .3, .45); G('r2', T.row2W, 'ctick', .35, .9); G('big', T.bigW, 'slap', .35, .7);
     G('el', T.elW, 'ctick', .35, .8); G('cap', T.capW, 'tock', .35, .9);

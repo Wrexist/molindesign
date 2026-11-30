@@ -21,7 +21,7 @@ Sources (Rockstar Games, read Nov 25 and Nov 30, 2026):
 - Grand Theft Auto VI: An Extended Look, August 27, 2026, 20:21 ("Captured entirely from in-game footage on the PlayStation 5"): https://www.rockstargames.com/VI/an-extended-look
 - Grand Theft Auto VI, out November 19, 2026: https://www.rockstargames.com/VI
 
-Every HUD value in this Short was read frame by frame off Rockstar's video; 3.47 s is 00:08.26 minus 00:04.79 on the HUD's own timer. The leaderboard, the frame map and the progress track are our own graphics; the hook plays the race shot at 3.3x speed (labelled); the zoomed HUD crops are Rockstar's own frames, enlarged. We don't know whether this race is a side activity or a story mission, or how it ends.
+Every HUD value in this Short was read frame by frame off Rockstar's video; 3.47 s is 00:08.26 minus 00:04.79 on the HUD's own timer. The leaderboard, the frame map and the progress track are our own graphics; the hook plays the race shot at 3.1x speed (labelled); the zoomed HUD crops are Rockstar's own frames, enlarged. We don't know whether this race is a side activity or a story mission, or how it ends.
 
 Clips: Rockstar Games (Grand Theft Auto VI: An Extended Look), used for commentary. Not affiliated with Rockstar Games or Take-Two.
 
