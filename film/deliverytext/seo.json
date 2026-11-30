@@ -1,0 +1,105 @@
+{
+ "title": "Is that USPS text a scam? Does USPS text you?",
+ "caption": "Is that USPS text a scam? USPS only texts you if you asked first.\nPostal inspectors say a real one has no link.\nWho in your family needs to see this?",
+ "hashtags": [
+  "#techexplained",
+  "#usps",
+  "#scamalert",
+  "#smishing",
+  "#textscam"
+ ],
+ "keywords": [
+  "usps text",
+  "usps text scam",
+  "does usps send text messages",
+  "is usps text message a scam",
+  "does usps send text messages about undeliverable packages",
+  "usps text message fake",
+  "usps smishing text",
+  "forward spam text to 7726"
+ ],
+ "cover_text": "USPS didn't send this",
+ "cover_time": 0.0,
+ "cover_note": "Frame 0 is the loop frame: the re-created fake text (usps-redeliver.example, +1 (202) 555-0147), USPS DIDN'T SEND THIS, RE-CREATED · EXAMPLE tag. If YouTube Studio's picker is used, the best alternative is the FAKE/REAL pair with the NO LINK stamp and the full USPIS plate (about 25-28 s, the DM frame). Never a frame of the fake payment page alone.",
+ "pinned_comment": "Postal inspectors' full sentence: \"USPS will not send customers text messages or e-mails without a customer first requesting the service with a tracking number, and it will NOT contain a link.\" (USPIS, \"Smishing: Package Tracking Text Scams,\" updated May 19, 2025: uspis.gov/news/scam-article/smishing). Have you gotten one of these this month? What did yours say: package on hold, wrong address, or a fee?",
+ "pinned_backups": [
+  {
+   "if": "I got a real USPS text and it had a link",
+   "reply": "We can't see your text, so we won't call it fake. The no-link line is the Postal Inspection Service's, quoted in full above with its date. If you're ever unsure, don't tap: look up your tracking number yourself in the USPS app or on usps.com, which you open on your own."
+  },
+  {
+   "if": "I already tapped it / entered my card",
+   "reply": "USPIS's page says: \"If you have already interacted with the URL provided (even if you did not click \"submit\"), please notify your financial institution.\" So call your bank or card issuer, then forward the text to 7726 and report it as spam."
+  },
+  {
+   "if": "What's 7726?",
+   "reply": "USPIS says to \"Forward the smishing/text message to 7726 (this will assist with reporting the scam phone number).\" On a phone keypad, 7726 spells SPAM. Forward it; don't reply to the sender."
+  },
+  {
+   "if": "Does this go for e-mails too?",
+   "reply": "USPIS's sentence says \"text messages or e-mails,\" and we quoted all of it. This video only covers texts, though, so check USPIS's page for its e-mail advice."
+  },
+  {
+   "if": "I don't see Report spam on my Samsung / other Android",
+   "reply": "We only showed Google Messages, from Google's own help page, and Google says the Report spam button shows \"if you get a suspected spam or scam warning.\" Samsung Messages and other apps label it differently, so check that app's menu. Forwarding to 7726 works from any texting app."
+  },
+  {
+   "if": "Is 28777 the only real number?",
+   "reply": "No. USPIS says USPS \"utilizes the 5-digit short codes\" (plural). 28777 (2USPS) is the one USPS's Text Tracking page names, so the video says \"like 28777.\""
+  },
+  {
+   "if": "I replied STOP, now I can't report it",
+   "reply": "Apple's iPhone guide says: \"You can't report a message after you've replied to it.\" You can still forward it to 7726 and block the sender."
+  }
+ ],
+ "post_time_et": "YouTube Shorts: 13:00 ET (EST) Wed Dec 2, 2026 = 18:00 UTC Wed Dec 2. Why: the earliest free 13:00/19:00 ET slot at least 4 h from the booked posts (stolendevice Nov 30 18:00 UTC, publicwifi Dec 1 18:00 UTC, waterproof Dec 2 00:00 UTC, 18 h earlier), and lunchtime is when people check their phones and their deliveries in the first big shipping week of December. Gate run 2026-11-30: python3 factory/repost.py check deliverytext --channel tech --platform youtube --at \"2026-12-02 18:00\": PASS R1 (no deliverytext post within 7 days on tech/youtube), PASS R6 (0 posts already on 2026-12-02 ET, max 3), OK to schedule. Fallback: 13:00 ET Thu Dec 3 = 18:00 UTC Thu Dec 3, same gate PASS R1, PASS R6, OK. Use the fallback if waterproof moves to its own fallback (18:00 UTC Dec 2), which is this slot. Pick the time from YouTube Studio's dropdown and check the saved UTC time. tolltext (backlog row 53) is the same scam mechanism: post it no earlier than 18:00 UTC Wed Dec 9 (or Thu Dec 10 if the fallback is used), a full week after this. TikTok: on hold.",
+ "post_time_stockholm": "19:00 Wed Dec 2 (CET, 6 h ahead of EST). Fallback: 19:00 Thu Dec 3.",
+ "slot_utc": "2026-12-02 18:00",
+ "fallback_utc": "2026-12-03 18:00",
+ "tolltext_not_before_utc": "2026-12-09 18:00",
+ "sounds": [],
+ "sound_note": "None: YouTube Shorts only, TikTok is on hold, and this film has no music by design (BRIEF). YouTube goes out with the film's own mix. When TikTok resumes, out/deliverytext-voice-only.mp4 is the cut to lay a US-trending sound under; pick it that week with tiktok_music_trending, never from this note.",
+ "youtube_title": "USPS Didn't Send That Text 😱",
+ "youtube_title_alternatives": [
+  "That USPS Text Is a Scam 😱",
+  "Does USPS Really Text You? 🤔"
+ ],
+ "youtube_title_check": "Google US suggestions checked Nov 30, 2026 (suggestqueries, gl=us, hl=en): \"usps text\" completes to \"…tracking\", \"…message\", \"…number\", \"…updates\", \"…alerts\"; \"does usps send text\" to \"…messages\", \"…texts\", \"…messages about packages\", \"…messages about undeliverable packages\", \"…texts about invalid zip\"; \"is usps text\" to \"…a scam\", \"…legit\", \"…message a scam\", \"…real\"; \"usps text message\" to \"…fake\", \"…urgent notice\", \"…to reschedule delivery\", \"…scam reddit\"; \"usps smishing\" to \"…text\"; \"forward spam text to\" to \"…7726\". Chosen: \"USPS Didn't Send That Text 😱\" (5 words): the spoken hook and frame-0 headline, USPS in word 1, \"USPS text\" (the main phrase) inside it, consequence verb \"Didn't Send\", 😱 for a threat. It's scoped by the film's frame-0 chip NEVER SIGNED UP? · USPIS and by the description's first line (\"If you never asked USPS for text updates\"). Alternatives: \"That USPS Text Is a Scam 😱\" (6, matches \"is usps text a scam\") and \"Does USPS Really Text You? 🤔\" (5, matches \"does usps send text messages\"). Rejected: \"USPS Never Texts You\" (false: it does, if you asked), \"Real USPS Texts Have No Link\" (states USPIS's claim as ours).",
+ "youtube_description": "Got a text saying your USPS package is on hold? If you never asked USPS for text updates, USPS didn't send it.\n\nWhat postal inspectors say. The U.S. Postal Inspection Service (USPIS), on its page \"Smishing: Package Tracking Text Scams\": \"USPS will not send customers text messages or e-mails without a customer first requesting the service with a tracking number, and it will NOT contain a link.\"\n\nHow you \"ask first.\" USPIS: \"…customers are required to either register online, or initiate a text message, and provide a tracking number.\" USPS's own Text Tracking page says: \"Send a text to 28777 (2USPS) with your tracking number as the content of the message.\"\n\nWhat a real one comes from. USPIS: \"USPS utilizes the 5-digit short codes to send and receive SMS to and from mobile phones.\" 28777 (2USPS) is the number USPS's Text Tracking page names; it's an example, not the only one. A 10-digit phone number like the one in the video isn't a short code.\n\nWhat USPIS says about the scam text itself: \"If you never signed up for a USPS tracking request for a specific package, then don't click the link! This type of text message is a scam called smishing.\" And: \"USPS does not charge for these services!\"\n\nWhat to do:\n1. Don't tap the link.\n2. Forward it to 7726. USPIS: \"Forward the smishing/text message to 7726 (this will assist with reporting the scam phone number).\" On a keypad, 7726 spells SPAM.\n3. Report it as spam. iPhone (Apple's iPhone User Guide): \"A Report Spam link appears at the bottom of any message from any unknown sender. Tap Report Spam, then tap Delete and Report Spam.\" Apple also notes: \"You can't report a message after you've replied to it.\" Android, Google Messages (Google's help page): \"If you get a suspected spam or scam warning in Google Messages, you can let Google and Carriers know if it's spam or not by tapping \"Report spam\" or \"Report not spam.\"\" Other Android texting apps label it differently.\n\nAlready tapped it? USPIS: \"If you have already interacted with the URL provided (even if you did not click \"submit\"), please notify your financial institution.\"\n\nFine print: The scam text, the payment page, the \"real\" 28777 text and the search bar are re-created by hand as examples. The link usps-redeliver.example and the sender +1 (202) 555-0147 are fictional: .example is a reserved test domain, and 555-0100 to 555-0199 are line numbers set aside for fiction. The phones are generic paper drawings, not real models. No USPS logo is used. Not affiliated with USPS, USPIS, Apple or Google.\n\nSources (all read Nov 30, 2026):\n- U.S. Postal Inspection Service, \"Smishing: Package Tracking Text Scams\" (last updated May 19, 2025): https://www.uspis.gov/news/scam-article/smishing\n- USPS, \"Text Tracking FAQs\": https://www.usps.com/text-tracking/welcome.htm\n- Apple, iPhone User Guide, \"Report spam and block senders in Messages on iPhone\": https://support.apple.com/guide/iphone/report-spam-and-block-senders-iph3f94d910d/ios\n- Google Messages Help, \"How Google protects your privacy with spam and scam protection\": https://support.google.com/messages/answer/9327903\n\nHow tech works, part 28.\n\n#techexplained #usps #scamalert",
+ "youtube_tags": [
+  "usps text",
+  "usps text scam",
+  "usps text message",
+  "usps text message fake",
+  "does usps send text messages",
+  "does usps send text messages about packages",
+  "does usps send text messages about undeliverable packages",
+  "is usps text a scam",
+  "is usps text legit",
+  "usps smishing",
+  "usps smishing text",
+  "usps text tracking",
+  "28777",
+  "forward spam text to 7726",
+  "how to report spam texts",
+  "package text scam",
+  "how tech works",
+  "tech explained"
+ ],
+ "youtube_playlist": "How tech works",
+ "youtube_altered_content": "No",
+ "series": "How tech works, part 28",
+ "disclosure": "None in any copy, per Isac's rule of 2026-11-03: no AI tag, no voice or narration line, no AI hashtag. YouTube Altered content: No (hand-made paper phones, texts and cards; the fake text, fake payment page, real-shaped 28777 text and search bar are re-created by hand and tagged RE-CREATED; no people, no real person's voice, no realistic footage, no real UI screenshot, no USPS logo). The fine print's re-created/fictional/not-affiliated notes are picture and brand notes, not an AI disclosure. TikTok's is_aigc toggle per factory/TIKTOK-PLAYBOOK.md row 14, handled by the orchestrator when TikTok resumes.",
+ "claims_check": "The 5-digit short-code claim is credited to USPIS (\"USPS utilizes the 5-digit short codes…\"), with 28777 credited to USPS's Text Tracking page and called an example. The no-link line is quoted in full from USPIS, \"or e-mails\" included, never stated as ours, and the pinned comment repeats it with the page and date. \"Asked first\" is USPIS's \"register online, or initiate a text message\", never \"text first\". The Google Messages button is quoted with its condition (\"If you get a suspected spam or scam warning\"). Fictional details: usps-redeliver.example (RFC 2606) and +1 (202) 555-0147 (NANP 555-0100…0199 fiction range). No statistics, victims or dollar amounts. No angle brackets in the description (asserted by script).",
+ "packaging_score": {
+  "score": 6,
+  "of": 6,
+  "mine": "1: the viewer's own Messages app in the month they're waiting for a box.",
+  "myth_threat": "1: belief broken (\"a text that says USPS is from USPS\"); threat: the link wants your card.",
+  "frame0_test": "1: frame 0 is the re-created text, link and all; the viewer can check their own Messages.",
+  "takeaway": "1: don't tap, forward to 7726, Report Spam; check: did you ask, is the sender five digits.",
+  "title": "1: \"USPS Didn't Send That Text 😱\": USPS in word 1, 5 words, consequence verb, one emoji.",
+  "searched": "1: \"does usps send text messages\", \"is usps text a scam\", \"usps text message fake\", \"forward spam text to 7726\" are Google US completions (Nov 30, 2026). Volume not measured."
+ },
+ "jury": "r1 7.5, Truth 8.5, FIX THEN POST. The end line (fix 4) and the sender number (fix 6) are in this cut (35.30 s). Schedule only after the fix render passes its jury round, if that round hasn't run."
+}

@@ -1,0 +1,58 @@
+# Jury r1: deliverytext (Factory #45), "USPS didn't send you that text."
+
+**Overall 7.5 · Truth 8.5 · PASS the posting bar (7.0+ with Truth 8.5+) · verdict: fix then post**
+
+Film: `out/deliverytext-vo.mp4`, 35.13 s, 1080x1920, 30 fps. Previous factory film: waterproof (#44), r2 7.7. This first cut beats most recent r1 scores (7.0 to 7.4), and I found no repeated LESSONS mistake that costs a full point.
+
+## Measurements
+- pacecheck: 1 hard cut, motion 0 to 1 s 1.09, 0 to 3 s 0.466 (over 0.30, so no Hook cap), median 0.097, still frames 28.7 %, no frozen stretch.
+- Loudness: −14.1 LUFS integrated, true peak −2.6 dBTP, LRA 3.3. blackdetect found no black frames.
+- House meter (jmeter.py; mix against out/vo/voice-only.wav): voice median −13.2 dB. All 12 hits fall between −18.8 and −21.8 dB, 5.6 to 8.6 dB under the voice. JURY METER PASS. The hero NO LINK thump is the loudest hit at −18.8 (25.04 s).
+- In-mix Whisper: every line wer 0.00.
+- Frame 0 shows 4 body words ("USPS: Package on hold."), the link and the sender. It isn't a title card. The caption "USPS didn't send you that text" is up by 0.5 s and the search bar DOES USPS TEXT YOU? by 2.5 s.
+- Safe zone: the phone, chips, search bar, plates and WHO? all stay inside x ≤ 925 and above y 1430.
+- Loop: the last frame (35.0 s) matches frame 0 at full opacity.
+
+## Scores
+| # | Criterion | Score | Why |
+|---|---|---|---|
+| 1 | Hook | 7.0 | Frame 0 is a scam text that half of America has received ("Mine"), and it moves from the first frame. As a still, though, it carries no conflict: nothing on frame 0 says "fake" until the caption lands at about 0.5 s and the NEVER SIGNED UP? chip at about 0.8 s. The right half of the frame from 0 to 3.5 s is empty below the chip. |
+| 2 | Retention | 7.0 | Colour-coded acts (blue, red page, green, purple pair, blue phones) give a clear re-hook at 10.7, 14.3, 17.7, 25.0 and 29.0 s. 4.5 to 10.5 s is weak: magnifier, box and calendar are small props in the right column while the phone holds still. 28.7 % still frames is high. Speech runs at 2.5 words/s, slow for the channel. |
+| 3 | Clarity | 8.0 | One idea: an unasked-for text with a link isn't USPS. A 14-year-old gets it. The 10-digit bracket underlines 11 digits (see fix 6). |
+| 4 | Truth | 8.5 | Every spoken claim traces to A to D, and the hero plate prints USPIS's A2 sentence whole ("or e-mails" included) with credit and date. There are small issues in the picture: no RE-CREATED tag on the fake text for the first ~0.8 s and on the end frame; the sender number isn't in the fictional range the brief claims; the Google Messages button is shown as always present; the 5-DIGIT plate's credit doesn't name USPIS. Details below. |
+| 5 | Motion and design craft | 7.0 | The cut-paper system is consistent and the hero pair frame is excellent. Against it: cream quote cards again (the house look the waterproof jury flagged); the A4 quote at 14 to 17.5 s is about 28 px; the report phones (29 to 32.5 s) are about 270 px wide with 28 px credits, so the takeaway is the smallest thing in the film; the 17.5 s outgoing stage is stripped before the wipe; the native "link strip" move barely shows (a 2-letter curl, never a tear). |
+| 6 | Voice and sound | 7.5 | Hook in the first word, clean Ming read, no music. Hits sit in the pauses at the right levels. The pace is slow (88 words in 35 s) and "So how do you spot a fake?" plus "It looks real…" spend 6 s before the first check. |
+| 7 | Loop and ending | 8.0 | The last frame is frame 0. "…would've tapped it?" leads into "USPS didn't send you that text." The end card shows a question, not an answer. |
+| 8 | Shareability | 7.5 | The FAKE/REAL pair with NO LINK and the full USPIS sentence (25 to 28.5 s) is the frame people send to a parent. The end line asks for a name in the comments, not a send. |
+
+Mean: (7 + 7 + 8 + 8.5 + 7 + 7.5 + 8 + 7.5) / 8 = 7.56, which I record as **7.5**.
+
+## Truth check (claim by claim)
+- **"USPS didn't send you that text."** It's about the text on screen (unasked-for, with a link). The NEVER SIGNED UP? · USPIS chip scopes it from about 0.8 s and matches A1. OK. Frame 0 itself has neither chip nor tag (fix 3).
+- **"But USPS only texts you if you asked first."** Matches A2 and A4. The SIGNED UP ONLINE / OR / TEXTED 2USPS chips and the A4 quote (with its opening "…") back it. OK.
+- **"Real ones come from a five-digit number, like 28777."** "Five-digit" is USPIS's claim (A3: "utilizes the 5-digit short codes", plural), and "like" plus "e.g." keep 28777 an example, so the scope is right. Two small gaps:
+  - Source B says you text **to** 28777 and "the text reply from USPS" comes back. That the reply comes **from** 28777 is implied, not stated, and the REAL card draws 28777 as the sender. It's acceptable because of "like" and "e.g.".
+  - The big 5-DIGIT SHORT CODE type credits only "USPS", but the 5-digit claim comes from USPIS. Fix 7.
+- **"And postal inspectors say it won't have a link."** The voice credits it, and the plate prints the whole A2 sentence in quotes, "OR E-MAILS" included, with U.S. POSTAL INSPECTION SERVICE and UPDATED MAY 2025. It's quoted in full, not extended. OK.
+  - Residual risk: real 28777 replies may carry a usps.com link, and no source shows a real reply. The credit protects the line. Keep "postal inspectors say", and have the pinned comment point to the USPIS page.
+- **"Don't tap it. Forward it to 7726."** Matches A1 and A7. The link is struck, never pressed, and the forward sheet reads To: 7726. OK.
+- **"Then tap Report Spam, on iPhone or Android."** The iPhone side matches C10 (and unknown senders, as shown). The Android side is scoped to GOOGLE MESSAGES, but Google's own wording (D) is conditional: "If you get a suspected spam or scam warning…". The film draws "Report spam" as if every text had it. Minor, fix 8.
+- **Fictional details.**
+  - `usps-redeliver.example` uses RFC 2606 `.example`. Correct.
+  - `+1 (555) 010-0147` is **not** in the 555-0100…0199 fictional range: that range is the **line** part after exchange 555 (e.g. (202) 555-0147). Here 555 is the area code and 010 the exchange. An exchange can't start with 0 under the NANP, so the number can't ring anyone and is harmless. But the brief's justification is wrong, and a pedant in the comments will say so. Fix 6.
+- **End question.** "Who in your family would've tapped it?" doesn't mock anyone outright: it names no one, draws no person, and "would've" is hypothetical. But it invites viewers to nominate a parent or grandparent as the gullible one, and older viewers are the people this film protects. The comment section will be "my grandma 💀". Low risk, but the softer line also shares better (fix 4).
+
+## Fixes, ranked by impact
+1. **25.0 to 28.5 s, make the native move pay off (wow).** I saw the fake's link strip curl only "ex/ample", about 40 px, while NO LINK lands on the real card. The treatment promised a strip that "flaps loose", and the film's own idea is invisible at phone size, so the hero is one stamp. Change: on "link" (about 24.9 s), tear the whole `usps-redeliver.example` strip off the FAKE card. Let it flutter down ≥ 350 px into the empty band y 1100 to 1420 left of the plate, landing with the existing thump at 25.04. Leave the bubble on the fake card with a torn paper edge where the link was. Hold that through the 0.9 s pause. The DM frame then shows the link literally gone from one card and stamped NO LINK on the other.
+2. **0.0 to 0.8 s, give frame 0 its conflict without words.** I saw a clean, believable USPS text with nothing marking it fake, then 3.5 s of empty right column (x 580 to 920, y 900 to 1430). With the sound off, frame 0 reads as a real notification, and the 0.8 s chip arrives late. Change: draw the RE-CREATED · EXAMPLE tag on frame 0 (it's already 36 px). Bring the NEVER SIGNED UP? · USPIS chip in at 0.4 s, not 0.8 s. Drop the cardboard box (now 3.5 s) into the right column at 1.2 s so y 1000 to 1430 is filled by 1.5 s. Frame 0 then shows four words, plus a tag that names it a fake.
+3. **29.0 to 32.5 s, make the takeaway big.** The two phones are about 270 px wide, "Report Spam" is about 40 px and the credits about 28 px. This is the one action the viewer should do, and it's the smallest picture in the film. Change: scale both phones 1.35x (to about 365 px each, still inside x 110 to 920, gap ≥ 40 px). Crop to the bubble and button (drop the empty keyboard area). Put the credits at ≥ 36 px under each phone.
+4. **32.96 s, the end line.** Swap it to "Who in your family needs to see this?" (6 words, BRIEF §5 fallback). Keep WHO? at 128 px and the loop: "…see this?" leads into "USPS didn't send you that text." as well. The new line asks for a share, not a confession about a gullible relative, and it removes the mocking risk with the 60+ audience the film protects.
+5. **4.5 to 10.5 s, the soft middle.** For 6 s the phone holds still while small props (magnifier, box, ON HOLD? tag, calendar) arrive in the right column. Retention dips exactly where short-form viewers leave. Change: push the camera 1.0 to 1.15x on the bubble across "It looks real" (8.4 to 9.5 s) and slide the calendar in ≥ 250 px, not a flip in place. Optionally cut "and this month" from `look` ("It looks real. You're expecting a box.", brief's own cut). That saves about 0.8 s and brings the red page in earlier.
+6. **The sender number and its count (all frames from 0.0 s; the bracket at 22.5 to 28.5 s).** `+1 (555) 010-0147` isn't the fictional range, and at 25.3 s the yellow dashes sit under 11 digits ("1" included) above a 10 DIGITS label. Change: use `+1 (202) 555-0147` (NANP's 555-01xx fictional line range). Underline only the 10 digits after +1, and start the bracket at the area code's "(".
+7. **18.0 to 22.4 s, the 5-DIGIT plate credit.** "5-DIGIT SHORT CODE" is USPIS's claim (A3), but the only credit chip is "USPS" (for 28777). Change: under the big type, set `"…5-DIGIT SHORT CODES…" · USPIS` (≥ 36 px), and keep `e.g. 28777 (2USPS) · USPS` beneath it. Split credits per source (LESSONS gps r2).
+8. **30.0 to 32.5 s, Google Messages condition.** The "Report spam" / "Report not spam" buttons are drawn as standing UI. Google says they appear "if you get a suspected spam or scam warning". Change: add a one-line warning row above the Android buttons, "Suspected spam" (re-created, cream, ≥ 32 px), so the button has its trigger. Leave the iPhone side as it is (C10 shows the link for any unknown sender).
+9. **14.3 to 17.5 s, the A4 quote is small.** The right-column quote is about 28 px across 7 lines. It carries "online or by text", the scope of the twist. Change: cut it to `"…REGISTER ONLINE, OR INITIATE A TEXT MESSAGE…" · USPIS` at ≥ 40 px. The two chips above already carry the meaning, and the ellipses stay exact.
+10. **17.3 to 17.7 s, the stage strips before the wipe.** Before the purple wipe, the chips and quote leave and the phone sits alone on green for about 0.4 s (sheet 17.5 s). That is a near-empty stage under a wipe (LESSONS gps, wifi), though short enough that I didn't charge the full point. Change: keep the chips and quote on screen until the torn edge covers them, and have the FAKE/REAL cards built under the edge's first frame.
+
+## Generic or AI-made?
+Not AI-looking. The cut-paper look, torn wipes and hand-set chips read as made. What does read as template is the channel's own formula: cream quote card plus one coral stamp plus an end question in big caps, in the same order as waterproof and stolendevice. The colour-per-act backgrounds are new and good. The link strip should be the signature (fix 1), so this film doesn't look like the last five.

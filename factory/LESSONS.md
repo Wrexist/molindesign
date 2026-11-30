@@ -399,6 +399,23 @@ Read 2026-11-04 05:50 UTC; Nov 6–11 rows added 2026-11-11 05:50 UTC. YT = YouT
 - Wow: the 5G status tile (the film's thread since frame 0) rides the coral chart line from SLOW through the crossing to FAST.
 - Tooling: the container restarted mid-fix and the resumed director was lost. A fresh director told "some fixes may be half-applied, read film.js first" picked it up cleanly. Save fix lists to a file so they survive.
 
+### deliverytext (#45), jury r1 7.5 / Truth 8.5 → r2 7.9 / Truth 9.0 (best since juicejacking), r2 polish applied; scheduled Wed Dec 2 13:00 ET
+- When the backlog runs dry, have the researcher add five sourced topics scored on the packaging score before scripting one (rows 50–54). Timely December plus scam topics scored 6/6.
+- Fictional US numbers: the reserved block is the line number 555-0100…0199 after a real area code, e.g. (202) 555-0147. "+1 (555) 010-xxxx" is wrong. Bracket only the 10 digits, not the +1.
+- The film's own idea has to be visible at phone size: a curl of two letters read as nothing, while the whole link tearing off and falling 350 px became the signature shot.
+- Keep a scene's cards until the wipe edge covers them. Peeling them early leaves an empty stage for 0.35 s (r1 at 17.5 s, then the same fault at 28.6 s in r2). Check every scene change, not only the one the jury named.
+- Loop seam: start frame 0's zoom after the first frame so the last frame's camera matches exactly, and gate it at SSIM ≥ 0.97 (it was 0.85 → 0.976).
+- Self-evident facts make great shareable beats with no source needed: on a keypad, 7726 spells SPAM.
+- End question shape "Who in your family needs to see this?" (asks for a share) replaced "…would've tapped it?", which the jury read as inviting viewers to name an older relative as the gullible one.
+
+### waterproof (#44), jury r1 7.3 / Truth 9.0 → r2 7.7 / Truth 8.5, r2 polish applied; scheduled Tue Dec 1 19:00 ET
+- A scope strip inside an APPLE-badged card reads as Apple's words. Put Apple's own scope (MAX 6 METERS · UP TO 30 MIN) in the card and our additions in a separate OUR NOTE tag of 40 px or more. Leaving out "UP TO 30 MIN" cost half a Truth point.
+- Hero beats at poster scale: a 200×340 phone under the stamp was the main "not wow" note. Use at least 380×670 and push the camera on the hit.
+- A frozen card through 1.5 s of silence is where Whisper invents phantom words. Keep pauses at 1.3 s or less and give the hit a move.
+- Keep SFX in a hierarchy: hits all within 0.9 dB of each other read flat. Make the stamp or thump loudest (about −18.5) and keep ticks near −22.
+- A director cleanup glob (`s*.jpg`) deleted out/check/sheet.jpg. Check sheet.jpg exists in the final report.
+- Poster: never put a source chip on our own stamp, or it reads as the source's words.
+
 ### stolendevice (#43), jury r1 7.4 / Truth 8.5 (post) → r2 7.7 / Truth 9.0, all r1 fixes and r2 polish applied — handed to the PC for Nov 29 13:00 ET
 - Two hit meters disagreed by 3 dB (our rmsgate −18.3 vs the jury's −21.3). Use one meter: 50 ms rectangular RMS stepped 5 ms, hit = loudest window starting between t−0.01 and t1, voice = median mix RMS where voice-only is within 25 dB of its peak (scratchpad r1/jmeter.py). Calibrate duck.smr_db on each film's first mix; 27.4 (publicwifi) and 58 (stolendevice first try) both missed.
 - A feature film's twist line can't be absolute: "But not with Stolen Device Protection on." needed AWAY FROM FAMILIAR LOCATIONS · APPLE on the word "on".
