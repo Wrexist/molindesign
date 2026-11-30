@@ -1,0 +1,119 @@
+{
+  "about": "Does USPS text you about your package. Factory #45, backlog row 50, slug deliverytext. One hard idea: the U.S. Postal Inspection Service's page 'Smishing: Package Tracking Text Scams' (uspis.gov, last updated 05.19.2025) says USPS 'will not send customers text messages or e-mails without a customer first requesting the service with a tracking number, and it will NOT contain a link'; USPS 'utilizes the 5-digit short codes' (USPS Text Tracking FAQs: 28777, 2USPS); if you got one, don't click, forward it to 7726, then Report Spam (Apple iPhone User Guide; Google Messages Help). Sources read 2026-11-30, see BRIEF.md.",
+  "engine": "ming",
+  "ming": {
+    "voice": "US_James",
+    "seed": 7
+  },
+  "lang": "en-us",
+  "speed": 1,
+  "pace": {
+    "max": 3.5
+  },
+  "names": [
+    "USPS",
+    "iPhone",
+    "Android",
+    "Report Spam"
+  ],
+  "pronounce": {},
+  "chain": {
+    "room": 0.25
+  },
+  "duck": {
+    "db": -6,
+    "score_db": 0,
+    "smr_db": 28.1
+  },
+  "dur": 34.26,
+  "tail": 0.2,
+  "lines": [
+    {
+      "id": "hook",
+      "text": "USPS didn't send you that text.",
+      "pause": 0.4,
+      "at": 0.2,
+      "tail_fade": 0.15
+    },
+    {
+      "id": "read",
+      "text": "It says your package is on hold.",
+      "pause": 0.3,
+      "at": 2.53,
+      "tail_fade": 0.15
+    },
+    {
+      "id": "ask",
+      "text": "So how do you spot a fake?",
+      "pause": 0.4,
+      "at": 4.83,
+      "tail_fade": 0.3
+    },
+    {
+      "id": "look",
+      "text": "It looks real. You're expecting a box.",
+      "pause": 0.3,
+      "at": 7.19,
+      "tail_fade": 0.3
+    },
+    {
+      "id": "card",
+      "text": "One tap, and the page wants your card number.",
+      "pause": 0.8,
+      "at": 9.63,
+      "tail_fade": 0.3
+    },
+    {
+      "id": "twist",
+      "text": "But USPS only texts you if you asked first.",
+      "pause": 0.4,
+      "at": 13.24,
+      "tail_fade": 0.3,
+      "take": 2,
+      "say": "But USPS only texts you, if you asked first."
+    },
+    {
+      "id": "code",
+      "text": "Real ones come from a five-digit number, like 28777.",
+      "pause": 0.4,
+      "at": 16.65,
+      "tail_fade": 0.15,
+      "say": "Real ones come from a five-digit number, like two eight seven seven seven.",
+      "take": 1
+    },
+    {
+      "id": "nolink",
+      "text": "And postal inspectors say it won't have a link.",
+      "pause": 0.9,
+      "at": 21.37,
+      "tail_fade": 0.3
+    },
+    {
+      "id": "fwd",
+      "text": "Don't tap it. Forward it to 7726.",
+      "pause": 0.3,
+      "at": 24.87,
+      "tail_fade": 0.15,
+      "say": "Don't tap it. Forward it to seven seven two six."
+    },
+    {
+      "id": "report",
+      "text": "Then tap Report Spam, on iPhone or Android.",
+      "pause": 0.4,
+      "at": 27.98,
+      "tail_fade": 0.15
+    },
+    {
+      "id": "end",
+      "text": "Who in your family needs to see this?",
+      "pause": 0,
+      "at": 31.92,
+      "tail_fade": 0.3,
+      "say": "Who, in your family, needs to see this?"
+    }
+  ],
+  "fit": {
+    "min": 0.85,
+    "max": 1.1
+  }
+}

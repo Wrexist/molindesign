@@ -1,0 +1,2 @@
+/home/user/molindesign/film/deliverytext/out/deliverytext-vo.mp4: 34.3 s, 0 hard cuts (0.0/10 s), motion 0-1 s 1.451, 0-3 s 0.653, median 0.131, still frames 17.5 %
+OK    no frozen stretches, opening moves
