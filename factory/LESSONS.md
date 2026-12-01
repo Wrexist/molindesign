@@ -400,13 +400,14 @@ Read 2026-11-04 05:50 UTC; Nov 6–11 rows added 2026-11-11 05:50 UTC. YT = YouT
 - Wow: the 5G status tile (the film's thread since frame 0) rides the coral chart line from SLOW through the crossing to FAST.
 - Tooling: the container restarted mid-fix and the resumed director was lost. A fresh director told "some fixes may be half-applied, read film.js first" picked it up cleanly. Save fix lists to a file so they survive.
 
-### photolocation (#46), jury r1 7.1 / Truth 8.5 → r2 7.6 / Truth 8.5, r2 polish applied; scheduled Thu Dec 3 13:00 ET
+### photolocation (#46), jury r1 7.1 / Truth 8.5 → r2 7.6 / Truth 8.5, r2 polish applied; scheduled Thu Dec 3 13:00 ET (MejkKgRI578)
 - Text-fit routines that stop shrinking at a minimum size let labels spill past their box ("F YOUR CAMERA SAVED IT"). The director added `window.OVER_RUN` to film.js, which lists any text wider than its box; run it with CLIP_RUN and LABELS_RUN on every film.
 - A moving prop can cover the one label that carries a claim's scope (NEW CONVERSATIONS, DOWNLOAD). Check the scope labels frame by frame while props fly, not only at rest.
 - A stamp like CAN'T REMOVE gets screenshotted alone: put its scope (IN GOOGLE PHOTOS) inside the stamp, not only in the voice.
 - Show only what a source covers: a pin on the recipient's screen invented app UI no page describes; a paper tag "LOCATION: SENT WITH IT" carries the claim without it.
 - Loop seam with an encoded keyframe: `X264_PARAMS=keyint=600:ipratio=1.0` codes frame 0 at the same quality as the rest (0.967 → 0.971). Use it whenever the seam sits just under 0.97.
 - Whisper hears "How many know?" as "no" in the mix; know/no is now in voiceover.py's SAME map.
+- YouTube tags cap at 500 characters total: 17 tags at 595 wouldn't save, so the PC dropped two. The SEO agent now keeps the list at 480 or less.
 - Version-scoped tips (iOS 26 share-sheet Location switch) go in grey fine print ≤ 36 px under the card they belong to, and in the description, never in the voice.
 
 ### deliverytext (#45), jury r1 7.5 / Truth 8.5 → r2 7.9 / Truth 9.0 (best since juicejacking), r2 polish applied; scheduled Wed Dec 2 13:00 ET

@@ -31,6 +31,7 @@ You are the growth and SEO lead of the video factory. The film is done; your job
   "post_time_stockholm": "the same moment in Europe/Stockholm, e.g. 19:00",
   "sounds": [{"name": "", "why": ""}],
   "youtube_title": "≤ 7 words, Title Case, one emoji at the end (🤔 why/how, 😮 wow, 😱 danger); the everyday thing in the first three words and a consequence verb, e.g. \"What Incognito Mode Really Hides 🤔\" (843 views in 6 h), \"Why Your Phone Battery Is Shrinking 🤔\"; never \"#Shorts\", never a definition (\"What an AI Agent Actually Is\" got 14); see factory/PERFORMANCE.md §7",
+  "youtube_tags": ["YouTube's tag box holds 500 characters in total (Studio counts each tag plus separators; 17 tags at 595 would not save on photolocation). Keep the list at 480 or less by joining with ', ', longest and most overlapping tags out first"],
   "youtube_description": "full description with sources and fine print; never use < or > (YouTube rejects them), write menu paths with ›",
   "series": "How AI works, part N (AI topics) or How tech works, part N (general tech); never brand the account as an AI channel",
   "disclosure": "No AI label: YouTube Altered content No; TikTok label per factory/TIKTOK-PLAYBOOK.md row 14"
