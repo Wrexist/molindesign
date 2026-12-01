@@ -1,0 +1,122 @@
+{
+ "DUR": 30.7,
+ "uses": [
+  {
+   "clip": "loud",
+   "t0": 0,
+   "t1": 3.15,
+   "from": 1,
+   "srcTo": 2.575,
+   "note": "hook top: GTA V 2013, masked crew in the jewelry store, customers panic (4:11); chip 2013, SAME JOB stamp",
+   "plate": false
+  },
+  {
+   "clip": "store",
+   "t0": 0,
+   "t1": 3.15,
+   "from": 1.6,
+   "srcTo": 3.0175,
+   "note": "hook bottom: GTA VI 2026, jewelry store, guns out, a man goes down (18:01); chip 2026, SAME JOB stamp",
+   "plate": false
+  },
+  {
+   "clip": "pvan",
+   "t0": 3.15,
+   "t1": 4.65,
+   "from": 0,
+   "srcTo": 1.5000000000000004,
+   "note": "background plate",
+   "plate": true
+  },
+  {
+   "clip": "case",
+   "t0": 6.75,
+   "t1": 7.6000000000000005,
+   "from": 0,
+   "srcTo": 0.8500000000000005,
+   "note": "background plate",
+   "plate": true
+  },
+  {
+   "clip": "smash",
+   "t0": 7.6000000000000005,
+   "t1": 10.09,
+   "from": 0.9,
+   "srcTo": 2.05,
+   "note": "GTA V 4:07 masked crew in red suits grabbing from the cases; ring + MASKS + JEWELRY STORE, timecode",
+   "plate": false
+  },
+  {
+   "clip": "pguard",
+   "t0": 10.09,
+   "t1": 12.94,
+   "from": 0,
+   "srcTo": 2.8499999999999996,
+   "note": "background plate",
+   "plate": true
+  },
+  {
+   "clip": "loud",
+   "t0": 13.95,
+   "t1": 14.75,
+   "from": 0.2,
+   "srcTo": 1.0000000000000007,
+   "note": "GTA V 4:11 the loud way: suits and helmets, quote card \"Or we go in loud and dumb.\" (4:08)",
+   "plate": false
+  },
+  {
+   "clip": "pmall",
+   "t0": 14.75,
+   "t1": 15.75,
+   "from": 0,
+   "srcTo": 1,
+   "note": "background plate",
+   "plate": true
+  },
+  {
+   "clip": "mask",
+   "t0": 15.75,
+   "t1": 19,
+   "from": 0.1,
+   "srcTo": 1.7000000000000002,
+   "note": "GTA VI 17:58 a woman pulls her bandana up; ring + BANDANA UP + quote \"Let's try to keep it clean.\"",
+   "plate": false
+  },
+  {
+   "clip": "store",
+   "t0": 20.28,
+   "t1": 24.450000000000003,
+   "from": 0,
+   "srcTo": 3.15,
+   "note": "GTA VI 18:00 jewelry store, two masked gunmen, customers kneeling, a man on the floor; rings + GUNS OUT + MAN DOWN",
+   "plate": false
+  },
+  {
+   "clip": "pmall",
+   "t0": 24.450000000000003,
+   "t1": 26.450000000000003,
+   "from": 1.9,
+   "srcTo": 3.9,
+   "note": "background plate",
+   "plate": true
+  },
+  {
+   "clip": "loud",
+   "t0": 30.25,
+   "t1": 30.72,
+   "from": 1,
+   "srcTo": 1.2349999999999994,
+   "note": "loop seam: the frame-0 layout returns",
+   "plate": false
+  },
+  {
+   "clip": "store",
+   "t0": 30.25,
+   "t1": 30.72,
+   "from": 1.6,
+   "srcTo": 1.8114999999999997,
+   "note": "loop seam: the frame-0 layout returns",
+   "plate": false
+  }
+ ]
+}

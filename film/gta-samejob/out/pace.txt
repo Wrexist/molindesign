@@ -1,0 +1,2 @@
+/home/user/molindesign/film/gta-samejob/out/gta-samejob-vo.mp4: 30.7 s, 0 hard cuts (0.0/10 s), motion 0-1 s 0.827, 0-3 s 0.996, median 0.692, still frames 0.1 %
+OK    no frozen stretches, opening moves
