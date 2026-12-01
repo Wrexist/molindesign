@@ -1,0 +1,135 @@
+{
+  "about": "Do your photos show where you took them. Factory #46, backlog row 52, slug photolocation. One hard idea: a camera that saves your location writes it into the photo (Google Photos Help 6153599; Apple: 'embedded location information (GPS data)'), Apple's iPhone User Guide says 'Sharing a photo or video includes sharing its associated metadata, such as date and time, location, device, and captions', Google says photos shared outside Google Photos, 'such as when you download and email them', show 'the original location your device saved', and a camera-added location 'can't' be removed in Google Photos; so stop it at the camera (iPhone: Location Services › Camera › Never; Android: the camera's own location setting, Google Photos Help 9921876). Sources read 2026-12-01, see BRIEF.md.",
+  "engine": "ming",
+  "ming": {
+    "voice": "US_James",
+    "seed": 7
+  },
+  "lang": "en-us",
+  "speed": 1,
+  "pace": {
+    "max": 3.5
+  },
+  "names": [
+    "iPhone",
+    "Android",
+    "Google Photos",
+    "Apple",
+    "Google"
+  ],
+  "pronounce": {},
+  "chain": {
+    "room": 0.25
+  },
+  "duck": {
+    "db": -6,
+    "score_db": 0,
+    "smr_db": 26.0
+  },
+  "dur": 36.37,
+  "tail": 0.4,
+  "lines": [
+    {
+      "id": "hook",
+      "text": "Your photo knows where you were.",
+      "pause": 0.45,
+      "at": 0.2,
+      "tail_fade": 0.3
+    },
+    {
+      "id": "check",
+      "text": "Swipe up, and there's the location.",
+      "pause": 0.45,
+      "at": 2.17,
+      "tail_fade": 0.15
+    },
+    {
+      "id": "ask",
+      "text": "So when you send it, does that go too?",
+      "pause": 0.35,
+      "at": 4.2,
+      "tail_fade": 0.3,
+      "take": 2,
+      "say": "So. When you send it... does that go too?",
+      "speed": 0.92
+    },
+    {
+      "id": "story",
+      "text": "Say you text a puppy photo from your couch.",
+      "pause": 0.35,
+      "at": 7.13
+    },
+    {
+      "id": "apple",
+      "text": "Apple says sharing includes the location.",
+      "pause": 0.35,
+      "at": 9.91,
+      "tail_fade": 0.15,
+      "say": "Apple says, sharing includes the location."
+    },
+    {
+      "id": "rides",
+      "text": "So your home rides along with the puppy.",
+      "pause": 0.9,
+      "at": 12.71,
+      "tail_fade": 0.15
+    },
+    {
+      "id": "chats",
+      "text": "In Google Photos chats, it's off by default.",
+      "pause": 0.35,
+      "at": 15.49,
+      "tail_fade": 0.3
+    },
+    {
+      "id": "email",
+      "text": "But download it and email it? Google says it shows.",
+      "pause": 0.4,
+      "at": 18.53,
+      "tail_fade": 0.3
+    },
+    {
+      "id": "remove",
+      "text": "If your camera added it, Google Photos can't remove it.",
+      "pause": 1.0,
+      "at": 21.86,
+      "tail_fade": 0.3
+    },
+    {
+      "id": "fix",
+      "text": "So stop it at the camera.",
+      "pause": 0.35,
+      "at": 25.73,
+      "tail_fade": 0.15,
+      "take": 1,
+      "say": "So, stop it at the camera.",
+      "speed": 0.94
+    },
+    {
+      "id": "iphone",
+      "text": "On iPhone, set Camera's location to Never.",
+      "pause": 0.35,
+      "at": 27.68,
+      "tail_fade": 0.15
+    },
+    {
+      "id": "android",
+      "text": "On Android, turn it off in your camera's settings.",
+      "pause": 0.45,
+      "at": 30.73,
+      "tail_fade": 0.3,
+      "take": 1
+    },
+    {
+      "id": "end",
+      "text": "Now check your last five. How many know?",
+      "pause": 0,
+      "at": 33.74,
+      "tail_fade": 0.15
+    }
+  ],
+  "fit": {
+    "min": 0.85,
+    "max": 1.1
+  }
+}
