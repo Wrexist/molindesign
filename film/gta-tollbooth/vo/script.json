@@ -1,0 +1,93 @@
+{
+  "engine": "ming",
+  "ming": {
+    "voice": "US_James",
+    "seed": 7
+  },
+  "lang": "en-us",
+  "speed": 1,
+  "pace": {
+    "max": 3.5
+  },
+  "chain": {
+    "room": 0.25
+  },
+  "duck": {
+    "db": -6,
+    "score_db": 0,
+    "smr_db": 26.1
+  },
+  "tail": 0.2,
+  "fit": {
+    "min": 0.9,
+    "max": 1.0
+  },
+  "about": "Trailer vs Reality (Delta, slug gta-tollbooth): GTA VI Trailer 1 (Rockstar, Dec 2023, 0:31.0-0:32.5) flies over a lit toll plaza with arches at night, next to a lit court and a parking lot, for about 1.5 s. In GTA VI: An Extended Look (Aug 27 2026, 16:27-16:39, 986.8-999.3 s, gameplay HUD with minimap and wanted stars) a maroon van drives through the same toll plaza (signs DO NOT STOP and OR TOLL BY PLATE) without stopping, then the camera rises to the trailer's angle: same plaza, tennis court and parking lot. Sources in BRIEF.md.",
+  "names": [
+    "GTA",
+    "GTA 6",
+    "Rockstar"
+  ],
+  "dur": 28.5,
+  "lines": [
+    {
+      "id": "hook",
+      "at": 0.12,
+      "text": "GTA 6, Trailer 1. See this booth?",
+      "say": "G T A six, Trailer one. See this booth?",
+      "pause": 0.4
+    },
+    {
+      "id": "t1",
+      "at": 3.3,
+      "text": "December 2023. Night, from the sky, for one and a half seconds.",
+      "say": "December twenty twenty-three. Night, from the sky, for one and a half seconds.",
+      "pause": 0.35
+    },
+    {
+      "id": "q",
+      "at": 7.6,
+      "text": "But can you drive through it?",
+      "pause": 0.35,
+      "say": "But... can you drive through it?"
+    },
+    {
+      "id": "el",
+      "at": 10.25,
+      "text": "August 2026, Rockstar's Extended Look. A van drives right at it.",
+      "say": "August twenty twenty-six, Rockstar's Extended Look. A van drives right at it.",
+      "pause": 0.4
+    },
+    {
+      "id": "sign",
+      "at": 14.85,
+      "text": "The wanted stars are still on. The sign says: do not stop.",
+      "pause": 0.4
+    },
+    {
+      "id": "doesnt",
+      "at": 19.0,
+      "text": "It doesn't!",
+      "pause": 0.5
+    },
+    {
+      "id": "rise",
+      "at": 20.3,
+      "text": "Then the camera rises.",
+      "pause": 0.35
+    },
+    {
+      "id": "pay",
+      "at": 21.9,
+      "text": "That trailer shot? A road you can drive.",
+      "pause": 0.45
+    },
+    {
+      "id": "end",
+      "at": 25.1,
+      "text": "Would you have run it too? Yes or no?",
+      "pause": 0,
+      "say": "Would you have run it, too? Yes, or no?"
+    }
+  ]
+}
