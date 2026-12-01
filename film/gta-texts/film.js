@@ -13,7 +13,7 @@
   var BG = '#0a0b1e', CREAM = '#fbf3ea', HOT = '#34e3c4', INK = '#0d1024', BUB = '#e9e7ee', RED = '#ff4b5c';
   var TAU = Math.PI * 2;
   var X0 = 90, X1 = 930, MID = 510, CAPY = 212, PILLY = 100;
-  var PLATE = [0, 380, W, 1040];                     // full-width footage plate
+  var PLATE = [0, 400, W, 1240];                     // footage plate, y 400-1640 (r3: fills the lower band; text stays above 1450)
   var PHONE = [250, 470, 520, 930];                 // our phone, x 250-770, y 470-1400
 
   /* ---------- math ---------- */
@@ -47,14 +47,15 @@
     T.party = start('party') - .12;
     T.gun = start('gunmen') - .1;
     T.jas = start('jason') - .1;
-    T.pops = at('jason', 'pops') - .05;                 // her text drops onto the phone's lock screen
+    T.pops = T.jas + .5;                                // her text floats in within 0.7 s of the cut (r2 fix 3)
+    T.menu = at('jason', 'no');
     T.hide = start('hide') - .1;
     T.intel = start('intel') - .1;
     T.i1 = at('intel', 'ten'); T.i2 = at('intel', 'auto'); T.i3 = at('intel', 'explosives');
     T.close = start('close') - .1;
-    T.end = Math.min(lastw('close') + .5, start('end') - .05);
+    T.end = start('end') - .05;
     T.q = start('end');
-    T.back = DUR - .7;                                  // the hook frame returns for the loop
+    T.back = DUR - .7;
 
     /* foreground uses (each under 4.9 s, annotated; lint checks the caps) */
     var hl = T.party - 0;
@@ -64,11 +65,11 @@
     var ll = T.intel - T.hide;
     U.lucia = CLIP.use('lucia', T.hide, T.intel, { from: .78, speed: Math.min(1, 3.3 / ll), zoom: [1.0, 1.1], focus: [.32, .62], note: 'Lucia crouched among the guests typing on her phone, her text bubble bottom left; ring on the phone, arrow to the bubble' });
     var cl = T.end - T.close;
-    U.close = CLIP.use('pass', T.close, T.end, { from: 0, speed: Math.min(1, 3.3 / cl), zoom: [1.0, 1.12], focus: [.42, .45], note: 'a masked gunman walks up past the glowing table, her bubble still on screen; ring on him, RIGHT THERE chip' });
+    U.close = CLIP.use('pass', T.close, T.end, { from: 0, speed: Math.min(1, 3.3 / cl), zoom: [1.0, 1.15], focus: [.42, .45], note: 'a masked gunman walks up past the glowing table, her bubble still on screen; red ring on him, teal ring on her bubble, RIGHT THERE title' });
     U.back = CLIP.use('jason', T.back, DUR + .001, { from: 3.95, speed: 1, zoom: [1.3, 1.3], focus: [.8, .36], note: 'loop: back to Jason and the GUYS EVERYWHERE bubble under the title' });
     /* background plates (rule 11): dimmed, full bleed, under our graphics */
     U.pparty = CLIP.use('party', T.party, T.gun, { from: .8, speed: 1, zoom: [1.05, 1.12], focus: [.5, .5], plate: true, note: 'plate: the host on the stairs at the opening party, behind our invitation card' });
-    U.pjas = CLIP.use('jplate', T.jas, T.hide, { from: 0, speed: Math.min(1, 4.9 / (T.hide - T.jas)), zoom: [1.1, 1.0], focus: [.55, .55], plate: true, note: 'plate: Jason crouching with his pistol in the dark office, behind our phone' });
+    U.pjas = CLIP.use('jplate', T.jas, Math.min(T.hide, T.jas + 4.5), { from: 0, speed: Math.min(1, 4.9 / (T.hide - T.jas)), zoom: [1.1, 1.0], focus: [.55, .55], plate: true, note: 'plate: Jason crouching with his pistol in the dark office, behind our phone' });
     U.pint = CLIP.use('lplate', T.intel, T.i3 + .1, { from: 0, speed: Math.min(1, 3.9 / (T.close - T.intel)), zoom: [1.05, 1.12], focus: [.5, .4], plate: true, note: 'plate: a gunman on his radio, Lucia looking up, behind our phone with her full text' });
 
     /* sound */
@@ -82,7 +83,7 @@
     ev(T.intel, 'zip', .5);
     ev(T.i1, 'thud', .55); ev(T.i2, 'thud', .55); ev(T.i3, 'slam', .75);
     for (var k = 0; k < 14; k++) ev(T.intel + .1 + k * .085, 'key', .5);
-    ev(T.close, 'slam', .7);
+    ev(T.close, 'slam', .7); ev(T.close + .08, 'thud', .8);
     ev(T.end, 'whoosh', .45);
     ev(T.q + .02, 'pop', .6);
     ev(T.back, 'whoosh', .5); ev(T.back + .25, 'ding', .6);
@@ -154,8 +155,8 @@
     for (var x = -180 + off; x < W + 180; x += 180) g.fillRect(x, 0, 6, H);
     g.restore();
   }
-  function bgPlate(g, t, dim) {
-    CLIP.plate(g, t, 0, 0, W, H, { dim: dim || .5, blur: 2 });
+  function bgPlate(g, t, dim, bright) {
+    CLIP.plate(g, t, 0, 0, W, H, { dim: dim || .5, blur: 2, bright: bright });
     var v = g.createLinearGradient(0, 0, 0, H); v.addColorStop(0, 'rgba(10,11,30,.65)'); v.addColorStop(.3, 'rgba(10,11,30,.15)'); v.addColorStop(.75, 'rgba(10,11,30,.2)'); v.addColorStop(1, 'rgba(10,11,30,.9)');
     g.fillStyle = v; g.fillRect(0, 0, W, H);
   }
@@ -168,6 +169,10 @@
 
   /* ---------- footage plate ---------- */
   function drawUse(g, t, u, r, filter) {
+    /* the same shot, dark and soft, full bleed behind the plate: no bare navy band under the footage */
+    g.save(); g.filter = 'brightness(.42) blur(8px)'; CLIP.draw(g, t, 0, 0, W, H, u); g.filter = 'none';
+    var vg = g.createLinearGradient(0, 0, 0, H); vg.addColorStop(0, 'rgba(10,11,30,.55)'); vg.addColorStop(.25, 'rgba(10,11,30,.1)'); vg.addColorStop(.85, 'rgba(10,11,30,.2)'); vg.addColorStop(1, 'rgba(10,11,30,.85)');
+    g.fillStyle = vg; g.fillRect(0, 0, W, H); g.restore();
     g.save(); g.beginPath(); g.rect(r[0], r[1], r[2], r[3]); g.clip();
     g.filter = filter || 'brightness(1.45) contrast(1.06) saturate(1.08)';
     CLIP.draw(g, t, r[0], r[1], r[2], r[3], u);
@@ -237,7 +242,7 @@
     return h;
   }
   function jasonBeat(g, t) {
-    bgPlate(g, t, .38);
+    bgPlate(g, t, .35, 1.9);
     chipAt(g, 'JASON', MID, 600, CREAM, INK, seg(t, T.jas + .1, T.jas + .25) * (1 - seg(t, T.hide - .15, T.hide)), 'center', 44);
     var bk = seg(t, T.pops, T.pops + .3), out = 1 - eio(seg(t, T.hide - .15, T.hide));
     if (bk > 0) {
@@ -245,6 +250,8 @@
       var bh = floatBubble(g, 130, 760, 760, ['GUYS EVERYWHERE'], bk, 76);
       if (bk >= 1) K.scribble(g, MID, 760 + bh / 2, 430, bh / 2 + 50, eo(seg(t, T.pops + .3, T.pops + .7)), RED, 11, 4);
       chipAt(g, 'RE-DRAWN · 23:47', MID, 1060, 'rgba(251,243,234,.92)', INK, seg(t, T.pops + .2, T.pops + .35), 'center', 30);
+      var mk = seg(t, T.menu - .05, T.menu + .1);
+      if (mk > 0) { g.save(); g.translate(MID, 1250); g.scale(lerp(1.3, 1, eo(mk)), lerp(1.3, 1, eo(mk))); chipAt(g, 'NO MENU. IT JUST POPS UP.', 0, 0, HOT, INK, mk, 'center', 38); g.restore(); }
       g.restore();
     }
   }
@@ -253,6 +260,8 @@
   function phoneIntel(g, t) {
     var k = eo(seg(t, T.intel, T.intel + .25)), out = 1 - eio(seg(t, T.close - .18, T.close));
     var r = [150, lerp(H, 400, k) + (1 - out) * 1000, 780, 1000];
+    var push = 1; [T.i1, T.i2, T.i3].forEach(function (q) { push += .02 * eo(seg(t, q - .1, q + .25)); });
+    g.save(); g.translate(MID, 900); g.scale(push, push); g.translate(-MID, -900);
     phone(g, t, r, function (x, y, w, h) {
       g.fillStyle = 'rgba(244,242,248,.95)'; g.fillRect(x, y, w, h);
       g.fillStyle = '#e1dee8'; g.fillRect(x, y, w, 130);
@@ -277,19 +286,22 @@
         }
       }
     });
-    chipAt(g, 'EXCERPT · RE-DRAWN · 23:53', MID, r[1] + r[3] + 30, 'rgba(251,243,234,.92)', INK, out * seg(t, T.intel + .3, T.intel + .45), 'center', 28);
+    g.restore();
+    chipAt(g, 'OUR MOCK-UP · HER TEXT AT 23:53', MID, r[1] + r[3] + 30, 'rgba(251,243,234,.92)', INK, out * seg(t, T.intel + .3, T.intel + .45), 'center', 28);
   }
   /* the three threats stay listed on the footage while the gunman walks up */
+  var STAMPS = ['10+ GUYS', 'AUTO WEAPONS', 'EXPLOSIVES'];
   function threats(g, t, a) {
     if (a <= 0) return;
-    ROWS.forEach(function (s0, i) { chipAt(g, s0.replace('...', '').replace(',', '').toUpperCase(), X1, 1200 + i * 72, i === 2 ? RED : HOT, INK, a, 'right', 30); });
+    var xs = [X0, MID - 25, X1];
+    STAMPS.forEach(function (s0, i) { chipAt(g, s0, xs[i], 1418, i === 2 ? RED : HOT, INK, a, ['left', 'center', 'right'][i], 32); });
   }
 
   /* ---------- hook: a number and the act, over the real bubble ---------- */
   var HOOKPX = 120;
   function hookTitle(g, t, u) {
     K.slam(g, '10+ GUYS.', MID, 215, HOOKPX, u, { col: CREAM, rot: -.03, wide: false, from: .8 });
-    K.slam(g, 'SHE TEXTS.', MID, 215 + HOOKPX * .95, HOOKPX, u - .05, { col: HOT, rot: -.03, wide: false, from: .8 });
+    K.slam(g, 'LUCIA TEXTS.', MID, 215 + HOOKPX * .95, HOOKPX, u - .05, { col: HOT, rot: -.03, wide: false, from: .8 });
   }
   var BUBK = [[0, .71, .5], [1.0, .71, .5], [2.0, .70, .46], [3.0, .69, .38], [4.0, .87, .30], [4.7, .87, .30]];
   function hookFrame(g, t, u, local) {
@@ -310,19 +322,14 @@
     var k = eo(seg(t, T.end, T.end + .25)), out = 1 - seg(t, T.back - .1, T.back);
     if (out <= 0) return;
     g.save(); g.globalAlpha *= out;
-    K.slam(g, 'WOULD YOU', MID, 470, 120, t - T.q, { col: CREAM, rot: -.03, wide: false, from: .8 });
-    K.slam(g, 'SEND IT?', MID, 600, 140, t - T.q - .1, { col: HOT, rot: -.03, wide: false, from: .8 });
-    var r = [200, lerp(H, 740, k), 620, 640];
-    phone(g, t, r, function (x, y, w, h) {
-      g.fillStyle = 'rgba(244,242,248,.95)'; g.fillRect(x, y, w, h);
-      bubble(g, x + 20, y + 80, w - 40, ['10+ guys, auto weps,', 'explosives...'], 1, 36, true);
-      var pu = 1 + .07 * Math.sin(t * 10);
-      g.save(); g.translate(x + w * .3, y + h - 130); g.scale(pu, pu); K.chip(g, 'SEND', 0, 0, 46, { bg: HOT, col: INK, align: 'center' }); g.restore();
-      K.chip(g, 'HIDE', x + w * .72, y + h - 130, 46, { bg: '#3a3d5c', col: CREAM, align: 'center' });
-      /* a thumb hovers between the two */
-      var hx = x + w * (.5 + .22 * Math.sin(t * 3.2)), hy = y + h - 60 + 10 * Math.sin(t * 6);
-      g.save(); g.globalAlpha *= .9; g.beginPath(); g.ellipse(hx, hy + 60, 58, 80, 0, 0, TAU); g.fillStyle = '#c99a7f'; g.fill(); g.lineWidth = 5; g.strokeStyle = INK; g.stroke(); g.restore();
-    });
+    K.slam(g, 'WOULD YOU', MID, 640, 120, t - T.end, { col: CREAM, rot: -.03, wide: false, from: .8 });
+    K.slam(g, 'SEND IT?', MID, 780, 140, t - T.end - .1, { col: HOT, rot: -.03, wide: false, from: .8 });
+    var by = lerp(1600, 1010, k), pu = 1 + .05 * Math.sin(t * 16);
+    g.save(); g.translate(MID, by + 150); g.scale(pu, pu); g.translate(-MID, -(by + 150));
+    var bh = floatBubble(g, 130, by, 760, ['10+ guys, auto weps,', 'explosives...'], k, 60);
+    g.restore();
+    K.scribble(g, MID, by + bh / 2, 450, bh / 2 + 60, eo(seg(t, T.end + .2, T.end + .6)), HOT, 11, 23);
+    chipAt(g, 'RE-DRAWN · 23:53', MID, by + bh + 70, 'rgba(251,243,234,.92)', INK, k, 'center', 30);
     g.restore();
   }
 
@@ -342,7 +349,7 @@
     } else if (t < T.jas) {                              // gunmen: full-height footage
       var kg = openK(t, U.gun), r = slitRect(kg);
       drawUse(g, t, U.gun, r);
-      chipAt(g, 'OPENING PARTY', MID, 1300, CREAM, INK, 1 - seg(t, T.gun + .1, T.gun + .2), 'center', 44);
+      chipAt(g, 'OPENING PARTY', MID, 1300, CREAM, INK, 1 - seg(t, T.gun + .6, T.gun + .7), 'center', 44);
       chipAt(g, 'GUNMEN', X0, PLATE[1] + 70, RED, INK, seg(t, U.gun.t0 + .05, U.gun.t0 + .15) * (1 - seg(t, T.jas - .08, T.jas)), 'left', 44);
       if (kg > .95) {
         var pg = track(U.gun, t, [[.75, .55, .42], [1.6, .55, .45], [2.6, .52, .45], [3.4, .55, .5]]);
@@ -366,11 +373,12 @@
     } else if (t < T.end) {                              // a gunman right there
       var kc = openK(t, U.close), rc = slitRect(kc);
       drawUse(g, t, U.close, rc);
-      chipAt(g, 'CLOSE', X1, PLATE[1] + 70, RED, INK, seg(t, U.close.t0 + .05, U.close.t0 + .15) * (1 - seg(t, T.end - .08, T.end)), 'right', 44);
-      threats(g, t, 1 - seg(t, T.end - .1, T.end));
+      threats(g, t, 1 - seg(t, T.close + 1.3, T.close + 1.45));
+      K.slam(g, 'RIGHT THERE', MID, 560, 110, t - T.close - .02, { col: RED, rot: -.03, wide: false, from: .8 });
       if (kc > .95) {
-        var pc = track(U.close, t, [[0, .27, .4], [1.0, .3, .4], [1.6, .45, .45], [2.4, .45, .5], [3.4, .5, .5]]);
+        var pc = track(U.close, t, [[0, .27, .4], [1.0, .3, .4], [1.6, .34, .45], [2.4, .45, .5], [3.4, .5, .5]]);
         ringOn(g, t, U.close, rc, pc[0], pc[1], 170, 230, 17, U.close.t0 + .2, RED);
+        if (t < U.close.t0 + 1.3) { g.save(); g.globalAlpha *= 1 - seg(t, U.close.t0 + 1.1, U.close.t0 + 1.3); ringOn(g, t, U.close, rc, .86, .74, 150, 90, 19, U.close.t0 + .5, HOT); g.restore(); }
         credit(g, U.close, rc);
       }
     } else if (t < T.back) {
@@ -397,15 +405,15 @@
     var o = [];
     function Tx(id, text, a, b) { if (t >= a && t < b) o.push({ id: id, text: text, x0: 0, y0: 0, x1: 0, y1: 0 }); }
     Tx('pill', 'GTA 6', 0, DUR + 1);
-    Tx('hook', '10+ GUYS. SHE TEXTS.', 0, T.party); Tx('hook', '10+ GUYS. SHE TEXTS.', T.back + .1, DUR + 1);
-    Tx('inv', 'OPENING PARTY', T.party + .05, T.gun + .1);
+    Tx('hook', '10+ GUYS. LUCIA TEXTS.', 0, T.party); Tx('hook', '10+ GUYS. LUCIA TEXTS.', T.back + .1, DUR + 1);
+    Tx('inv', 'OPENING PARTY', T.party + .05, T.gun + .6);
     Tx('gun', 'GUNMEN', T.gun + .15, T.jas - .05);
     Tx('jas', 'JASON', T.jas + .25, T.hide - .15);
     Tx('msg', 'GUYS EVERYWHERE', T.pops + .3, T.hide - .2); Tx('msg', 'GUYS EVERYWHERE', T.intel + .3, T.close - .2);
     Tx('luc', 'LUCIA', T.hide + .15, T.intel - .05);
-    Tx('i1', '10+ GUYS', T.i1 + .1, T.end - .1); Tx('i2', 'AUTO WEPS', T.i2 + .1, T.end - .1); Tx('i3', 'EXPLOSIVES', T.i3 + .1, T.end - .1);
-    Tx('rt', 'CLOSE', T.close + .15, T.end - .05);
-    Tx('q', 'WOULD YOU SEND IT?', T.q + .2, T.back - .1);
+    Tx('i1', '10+ GUYS', T.i1 + .1, T.close + 1.3); Tx('i2', 'AUTO', T.i2 + .1, T.close + 1.3); Tx('i3', 'EXPLOSIVES', T.i3 + .1, T.close + 1.3);
+    Tx('rt', 'RIGHT THERE', T.close + .02, T.end - .05);
+    Tx('q', 'WOULD YOU SEND IT?', T.end + .22, T.back - .1); Tx('menu', 'NO MENU. IT JUST POPS UP.', T.menu + .2, T.hide - .2);
     return o;
   }
 
@@ -433,7 +441,7 @@
     var fonts = ['900 84px Archivo', '800 84px Archivo', '700 84px Archivo', '600 30px Archivo', '600 30px "Geist Mono"', '700 30px "Geist Mono"'];
     return Promise.all([CLIP.load('clips.json')].concat(fonts.map(function (f) { return document.fonts.load(f, 'Aa0$–·→'); }))).then(function () {
       initTimes(); buildChunks(ctx);
-      HOOKPX = Math.min(130, Math.floor(130 * 800 / K.measure(ctx, 'SHE TEXTS.', 130, { wide: false })));
+      HOOKPX = Math.min(130, Math.floor(130 * 800 / K.measure(ctx, 'LUCIA TEXTS.', 130, { wide: false })));
       window.FILM.SHOTS = [
         { id: 'hook', name: 'Guys everywhere', t0: 0, t1: T.party }, { id: 'party', name: 'The party', t0: T.party, t1: T.gun },
         { id: 'gun', name: 'Gunmen', t0: T.gun, t1: T.jas }, { id: 'jas', name: 'Her text', t0: T.jas, t1: T.hide },

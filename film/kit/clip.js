@@ -16,7 +16,7 @@
                      official Rockstar video only, drawn dimmed full-bleed UNDER our graphics with CLIP.plate(); lint
                      holds plates to their own rules (rule 11) and keeps them out of the foreground caps
    })
-   CLIP.plate(g, t, x, y, w, h, {dim: .45, blur: 0})  draws the plate use at t (dimmed, optional blur) or nothing; returns it
+   CLIP.plate(g, t, x, y, w, h, {dim: .45, blur: 0, bright: 1})  draws the plate use at t (dimmed, optional blur) or nothing; returns it
    CLIP.active(t)                          the use on screen at t, or null
    CLIP.draw(g, t, x, y, w, h)             cover-fits the active use's frame into the rect; returns the use or null
    CLIP.toScreen(use, t, nx, ny, x, y, w, h)  a point (0..1 of the source frame) -> canvas px, for circles and arrows
@@ -90,7 +90,8 @@
     o = o || {}; var dim = o.dim == null ? .45 : Math.max(.35, o.dim);
     var q = geom(u, t, x, y, w, h);
     g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
-    if (o.blur) g.filter = 'blur(' + o.blur + 'px)';
+    var fl = (o.bright ? 'brightness(' + o.bright + ') ' : '') + (o.blur ? 'blur(' + o.blur + 'px)' : '');
+    if (fl) g.filter = fl;              // bright: lift a dark source before the dim (the dim still applies)
     g.drawImage(q.img, q.x, q.y, q.w, q.h);
     g.filter = 'none'; g.fillStyle = 'rgba(0,0,0,' + dim + ')'; g.fillRect(x, y, w, h);
     g.restore();
