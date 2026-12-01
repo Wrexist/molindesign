@@ -41,7 +41,7 @@ End: "Would you have sent it? Because again," running into the hook (loop back t
 **Not shown:** the blood shots around 1426 and 1447 s are not cut.
 
 ## 4. Script (8 lines)
-hook "GTA 6: Lucia sends Jason texts, mid-takeover." · party "It starts at a company's big opening party." · gunmen "Then masked men with rifles crash it." · jason "Jason creeps through the dark. Her text pops up: guys everywhere." · hide "She's hiding with the guests, phone out." · intel "Ten plus guys. Auto weapons. Explosives." · close "And one gunman is right there." (dip) · end "Would you have sent it? Because again,"
+hook "GTA 6: Lucia's text messages pop up mid-takeover." · party "First, a big opening party." · gunmen "Then masked men with rifles crash it." · jason "Jason creeps through the dark. No menu. Her text just pops up: guys everywhere." · hide "She's hiding with the guests, phone out." · intel "Ten plus guys. Auto weapons. Explosives." · close "And one gunman is right there." (dip) · end "Would you have sent it? Because again,"
 
 ## 5. Beat plan
 | Beat | Foreground | Behind |
@@ -53,9 +53,12 @@ hook "GTA 6: Lucia sends Jason texts, mid-takeover." · party "It starts at a co
 | hide | EL `lucia`, ring on her phone, arrow to her bubble, `LUCIA · TYPING` | set |
 | intel | our phone: her thread, the long text types in; `10+ guys` / `auto weps` / `explosives` highlight on the words; stamps `10+ GUYS` `AUTO WEAPONS` `EXPLOSIVES`; `RE-DRAWN · 23:53` | plate `lplate` (gunman on a radio, Lucia) |
 | close | EL `pass`, red ring on the gunman, `RIGHT THERE` | set |
-| end | `WOULD YOU / SEND IT?`, our phone with SEND / HIDE; last 0.7 s back to the hook shot | set |
+| end | `WOULD YOU / SEND IT?` over her floating bubble (re-drawn, no phone app), pulsing ring; last 0.7 s back to the hook shot | plate `party` |
 
 ## Log
 - 2026-11-24 r0: built (this run).
 - 2026-11-24 jury r1: 6.7 / Truth 8.5 (JURY-r1.md). Applied: hook is now a number (`10+ GUYS. SHE TEXTS.`), the footage crops in 1.3x so the real bubble reads, ring on it from frame 0; footage beats fill y 380-1420 (no empty band); the invented invitation card and the lock-screen clock/"Jason's phone" are gone (the party beat is the plate + `OPENING PARTY`; the Jason beat shows her bubble floating the way the game draws it, re-drawn big); her text on our phone shows only the three threat rows at 58 px (tagged EXCERPT); end card cut to about 2.9 s with a pulsing SEND and a hovering thumb; foreground clips brighter; end line "Would you have sent it? Because again,". Background plates trimmed so real footage stays under 85 %.
 - 2026-11-24 jury r2: 6.9 / Truth 8.5 (JURY-r2.md). Below the 7.0 gate after the 2 allowed rounds: **held, not queued**. backlog row 70 lists the next-pass fixes. Note for whoever picks it up: r2 says the footage band ends near y 1050; our r2 contact sheet shows it reaching about y 1410. Check the actual mp4 frames before acting on that fix.
+- 2026-12-01 revival (extra run, queue at 12 ready). Checked the old mp4 first: the plate ran y 380-1420 and y 1420-1920 was bare navy (r2's y 1050 figure was off, the empty band was real). Applied: re-voiced in the Tech, explained voice (speed 1.0, fit min 0.9); hook voice says what's shown ("Lucia's texts pop up, mid take-over", Truth a) and frame 0 reads `10+ GUYS. / LUCIA TEXTS.`; plate now y 400-1640 with the same shot dark and soft full bleed behind it (no bare band); our re-drawn bubble sits under the hook footage; Jason plate lifted (bright 1.9 before the dim) and her bubble lands 0.5 s into the beat; `NO MENU. IT JUST POPS UP.` chip + clause (shown, not a claim about controls); intel phone retagged `OUR MOCK-UP`, pushes on each row; close beat: 1.15x push, RIGHT THERE at 110 px, teal ring on her bubble, stamps at 52 px, thud; ending drops the invented SEND/HIDE app for her floating bubble with a pulsing ring, question lands on the wipe's first frame. Needs a fresh jury.
+
+- 2026-12-01 jury r3: 6.6 / Truth 8.0 (JURY-r3.md). Fell below r1 and r2: **parked**, not queued (LESSONS: park when a later round drops). Kept the render in /mnt/project-files/factory/gta-texts/.

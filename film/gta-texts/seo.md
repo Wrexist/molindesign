@@ -1,9 +1,9 @@
 # SEO and posting text: GTA 6, Lucia texts Jason
 
-Channel: **Delta** (YouTube @deltaisac) only. Upload `out/gta-texts-vo.mp4` (voice + sound effects, no music). Altered content: No. Made for kids: No. Language: English (US). Category: Gaming. Playlist: GTA 6 Facts. Written 2026-11-24 for a US audience. Facts and sources: `BRIEF.md` §3. Footage is official Rockstar video (GTA VI: An Extended Look), muted, each clip under 5 s; the phone and the text bubbles on it are our own redraw (tagged RE-DRAWN).
+Channel: **Delta** (YouTube @deltaisac) only. Upload `out/gta-texts-vo.mp4` (voice + sound effects, no music). Altered content: No. Made for kids: No. Language: English (US). Category: Gaming. Playlist: GTA 6 Facts. Written 2026-11-24, revised 2026-12-01 for a US audience. Facts and sources: `BRIEF.md` §3. Footage is official Rockstar video (GTA VI: An Extended Look), muted, each clip under 5 s; the phone is our mock-up and the bubbles are our redraw (tagged OUR MOCK-UP / RE-DRAWN).
 
 ## YouTube Shorts title
-GTA 6: Lucia Texts Jason While Gunmen Take Over 😳
+GTA 6: Lucia's Texts Pop Up While Gunmen Take Over 😳
 
 Alternates: "GTA 6 Lets Lucia Text Jason Mid-Mission" is NOT allowed (no mission is shown) · "Lucia's Texts in GTA 6 Pop Up Live 😳"
 
