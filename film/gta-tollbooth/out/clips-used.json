@@ -1,0 +1,140 @@
+{
+ "DUR": 28.5,
+ "uses": [
+  {
+   "clip": "sky",
+   "t0": 0,
+   "t1": 2.8,
+   "from": 0,
+   "srcTo": 0.196,
+   "note": "hook top: GTA VI Trailer 1 (Dec 2023) 0:32, night aerial with the lit toll plaza, cropped onto the plaza; ring on the booth, TRAILER 1 · 2023, SAME BOOTH?",
+   "plate": false
+  },
+  {
+   "clip": "rise",
+   "t0": 0,
+   "t1": 2.8,
+   "from": 0,
+   "srcTo": 0.9799999999999999,
+   "note": "hook bottom: An Extended Look (2026) 16:32, the same toll plaza by day, cropped onto the plaza; ring on the booth, GAMEPLAY · 2026, SAME BOOTH?",
+   "plate": false
+  },
+  {
+   "clip": "sky",
+   "t0": 4.4,
+   "t1": 6.8100000000000005,
+   "from": 0.1,
+   "srcTo": 0.1,
+   "note": "Trailer 1 0:32.4 night aerial held in our player, labelled FRAME FROM 0:32.4, while the playhead crosses 0:31.0-0:32.5 in its real 1.5 s; ring on the booth, ON SCREEN 1.5 S",
+   "plate": false
+  },
+  {
+   "clip": "pvan",
+   "t0": 7.449999999999999,
+   "t1": 10.1,
+   "from": 0,
+   "srcTo": 2.6500000000000004,
+   "note": "background plate",
+   "plate": true
+  },
+  {
+   "clip": "pdr2",
+   "t0": 10.1,
+   "t1": 13.639999999999999,
+   "from": 0,
+   "srcTo": 3.539999999999999,
+   "note": "background plate",
+   "plate": true
+  },
+  {
+   "clip": "app",
+   "t0": 13.639999999999999,
+   "t1": 16.06,
+   "from": 1.2800000000000002,
+   "srcTo": 3.7,
+   "note": "An Extended Look 16:27-16:30: the van drives at the toll plaza in gameplay; rings on the booth and the wanted stars, HUD inset at about 3x, WANTED STARS",
+   "plate": false
+  },
+  {
+   "clip": "arch",
+   "t0": 16.38,
+   "t1": 18.3,
+   "from": 0.9,
+   "srcTo": 0.9,
+   "note": "An Extended Look 16:31 held: the real OR TOLL BY PLATE and DO NOT STOP signs on the plaza, ringed; DO NOT STOP stamp",
+   "plate": false
+  },
+  {
+   "clip": "arch",
+   "t0": 18.95,
+   "t1": 19.45,
+   "from": 0.9,
+   "srcTo": 1.275,
+   "note": "An Extended Look 16:31: the van rolls on under the signs; DIDN'T STOP",
+   "plate": false
+  },
+  {
+   "clip": "arch",
+   "t0": 19.45,
+   "t1": 20.759999999999998,
+   "from": 1.275,
+   "srcTo": 1.88,
+   "note": "background plate",
+   "plate": true
+  },
+  {
+   "clip": "rise",
+   "t0": 20.759999999999998,
+   "t1": 23.98,
+   "from": 0,
+   "srcTo": 0.9660000000000006,
+   "note": "An Extended Look 16:32: the aerial over the plaza, full width; rings on the plaza and the court; SAME PLACE",
+   "plate": false
+  },
+  {
+   "clip": "sky",
+   "t0": 21.75,
+   "t1": 23.430000000000003,
+   "from": 0.1,
+   "srcTo": 0.1,
+   "note": "Trailer 1 0:32 night aerial swept over the day aerial by the toll arm, aligned on the plaza and the court; SAME PLACE",
+   "plate": false
+  },
+  {
+   "clip": "rise",
+   "t0": 23.98,
+   "t1": 24.75,
+   "from": 1.4,
+   "srcTo": 2.1699999999999995,
+   "note": "background plate",
+   "plate": true
+  },
+  {
+   "clip": "sky",
+   "t0": 24.75,
+   "t1": 26.55,
+   "from": 0.1,
+   "srcTo": 0.1,
+   "note": "background plate",
+   "plate": true
+  },
+  {
+   "clip": "sky",
+   "t0": 28,
+   "t1": 28.52,
+   "from": 0,
+   "srcTo": 0.036399999999999974,
+   "note": "loop seam: the frame-0 layout returns",
+   "plate": false
+  },
+  {
+   "clip": "rise",
+   "t0": 28,
+   "t1": 28.52,
+   "from": 0,
+   "srcTo": 0.18199999999999983,
+   "note": "loop seam: the frame-0 layout returns",
+   "plate": false
+  }
+ ]
+}

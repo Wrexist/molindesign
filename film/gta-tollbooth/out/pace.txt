@@ -1,0 +1,2 @@
+/home/user/molindesign/film/gta-tollbooth/out/gta-tollbooth-vo.mp4: 28.5 s, 2 hard cuts (0.7/10 s), motion 0-1 s 0.942, 0-3 s 1.027, median 0.791, still frames 0.1 %
+OK    no frozen stretches, opening moves

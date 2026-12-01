@@ -1,0 +1,79 @@
+{
+ "film": "gta-tollbooth",
+ "sources": {
+  "t1": {
+   "key": "twitter-1731998653743517697",
+   "url": "https://x.com/RockstarGames/status/1732149328779571313",
+   "title": "Rockstar Games - Hello @X, watch Grand Theft Auto VI Trailer 1",
+   "uploader": "Rockstar Games",
+   "verdict": "OFFICIAL",
+   "checked": null,
+   "credit": "Rockstar Games \u00b7 Trailer 1"
+  },
+  "el": {
+   "key": "generic-v4-rk721912-flv-en-us-1080p-mp4",
+   "url": "https://videos-rockstargames-com.akamaized.net/v4/rk721912/flv/en-us-1080p.mp4",
+   "title": "en-us-1080p",
+   "uploader": null,
+   "verdict": "OFFICIAL",
+   "checked": null,
+   "credit": "Rockstar Games \u00b7 An Extended Look"
+  }
+ },
+ "clips": {
+  "sky": {
+   "src": "t1",
+   "in": 32.3,
+   "out": 32.53,
+   "fps": 30,
+   "frames": 7,
+   "w": 1280,
+   "crop": null
+  },
+  "pvan": {
+   "src": "el",
+   "in": 978.6,
+   "out": 982.7,
+   "fps": 30,
+   "frames": 123,
+   "w": 1280,
+   "crop": "1920:1080:0:0"
+  },
+  "app": {
+   "src": "el",
+   "in": 986.8,
+   "out": 990.55,
+   "fps": 30,
+   "frames": 113,
+   "w": 1280,
+   "crop": "1920:1080:0:0"
+  },
+  "arch": {
+   "src": "el",
+   "in": 990.55,
+   "out": 992.45,
+   "fps": 30,
+   "frames": 57,
+   "w": 1280,
+   "crop": "1920:1080:0:0"
+  },
+  "rise": {
+   "src": "el",
+   "in": 992.45,
+   "out": 996.45,
+   "fps": 30,
+   "frames": 120,
+   "w": 1280,
+   "crop": "1920:1080:0:0"
+  },
+  "pdr2": {
+   "src": "el",
+   "in": 772.0,
+   "out": 777.5,
+   "fps": 30,
+   "frames": 165,
+   "w": 1280,
+   "crop": "1920:1080:0:0"
+  }
+ }
+}
