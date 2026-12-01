@@ -117,7 +117,7 @@
      SLIDE, two halves (green from the left, pink from the right) slam together on the seam and part again.
      ===================================================================================================== */
   var COPR = RED, V5C = '#4fbf86', V6C = '#ff5aa5';
-  var CARDV = { x: 100, y: 520, w: 820, h: 430 }, CARDS = { x: 100, y: 1000, w: 820, h: 430 }, CARDB = { x: 100, y: 560, w: 820, h: 720 };
+  var CARDV = { x: 100, y: 472, w: 820, h: 500 }, CARDS = { x: 100, y: 1000, w: 820, h: 500 }, CARDF = { x: 0, y: 470, w: 1080, h: 900 }, CARDB = { x: 100, y: 560, w: 820, h: 720 };
   var T = {}, U = {}, BG, NOISE, WIPES = [];
   var ASH = '#14110f';
 
@@ -154,7 +154,7 @@
     var tt = Math.min(t, u.t1 - 1e-3);
     g.filter = 'brightness(1.1) contrast(1.06) saturate(1.05)'; CLIP.draw(g, tt, X, Y, w, h, u); g.filter = 'none';
     if (o.after) o.after(g, X, Y, w, h, tt);
-    if (!o.noCredit) CLIP.credit(g, u, X + 22, Y + h - 22, '700 30px "Geist Mono", monospace');
+    if (!o.noCredit) CLIP.credit(g, u, X + 22, o.creditTop ? Y + 116 : Y + h - 22, '700 30px "Geist Mono", monospace');
     g.restore();
     if (o.year) { var yw = tw(o.year, 50) + 40; chip(g, o.year, X + 20 + yw / 2, Y + 44, 50, col, INK, { rot: -.02 }); if (o.game) chip(g, o.game, X + 40 + yw + (tw(o.game, 50) + 40) / 2, Y + 44, 50, CREAM, INK, { rot: .02 }); }
     if (o.tc) { var c = CLIP.manifest().clips[u.clip], s = c.in + srcAt(u, tt), str = mmss(s); g.save(); g.translate(X + w - 120, Y + 44); rr(g, -96, -32, 192, 64, 12); g.fillStyle = INK; g.fill(); disc(g, -66, 0, 9, RED); M2(g, str, 14, 2, 36, { col: CREAM, align: 'center', ls: 1 }); g.restore(); }
@@ -211,9 +211,9 @@
   function hookBeat(g, t, seam) {
     var a = seam ? U.seamV : U.hookV, b = seam ? U.seamS : U.hookS, k = seam ? 1 : 1;
     card(g, CARDV, t, a, { col: V5C, year: '2013', noCredit: seam || t < 2.0, rot: -.008 });
-    card(g, CARDS, t, b, { col: V6C, year: '2026', noCredit: seam || t < 2.0, rot: .008 });
+    card(g, CARDS, t, b, { col: V6C, year: '2026', noCredit: seam || t < 2.0, creditTop: true, rot: .008 });
     var ks = seam ? 1 : seg(t, T.payW, T.payW + .2);
-    if (ks > 0) { var nr = NOREC; NOREC = nr || ks < .999; g.save(); g.translate(CX, 975); var sc = lerp(1.6, 1, eo(ks)) * kn(t, T.payW + .2, .12); g.scale(sc, sc); g.globalAlpha *= clamp(ks * 3, 0, 1); chip(g, 'SAME JOB', 0, 0, 96, CREAM, INK, { rot: -.03 }); g.restore(); NOREC = nr; }
+    if (ks > 0) { var nr = NOREC; NOREC = nr || ks < .999; g.save(); g.translate(CX, 986); var sc = lerp(1.6, 1, eo(ks)) * kn(t, T.payW + .2, .12); g.scale(sc, sc); g.globalAlpha *= clamp(ks * 3, 0, 1); chip(g, 'SAME JOB?', 0, 0, 96, CREAM, INK, { rot: -.03 }); chip(g, 'LOOKS LIKE', -150, -92, 44, SUN, INK, { rot: -.05 }); g.restore(); NOREC = nr; }
   }
 
   /* ---------- own: the two official videos, as two players, 13 years apart ---------- */
@@ -223,20 +223,20 @@
     g.fillStyle = col; g.beginPath(); g.moveTo(x + 60, y + 60); g.lineTo(x + 60, y + 124); g.lineTo(x + 114, y + 92); g.closePath(); g.fill();
     T2(g, title, x + 140, y + 80, 60, { align: 'left', col: CREAM, max: w - 180 });
     M2(g, sub, x + 142, y + 142, 30, { col: 'rgba(251,243,228,.7)', ls: 1 });
-    var bx0 = x + 60, bx1 = x + w - 60, by = y + 248, kp = eio(seg(t, k0, k0 + .6)), px = lerp(bx0, lerp(bx0, bx1, target), kp);
+    var bx0 = x + 60, bx1 = x + w - 60, by = y + 248, kp = eio(seg(t, k0, k0 + 1.3)), px = lerp(bx0, lerp(bx0, bx1, target), kp);
     g.strokeStyle = 'rgba(251,243,228,.25)'; g.lineWidth = 12; g.lineCap = 'round'; g.beginPath(); g.moveTo(bx0, by); g.lineTo(bx1, by); g.stroke();
-    g.strokeStyle = col; g.beginPath(); g.moveTo(bx0, by); g.lineTo(px, by); g.stroke(); disc(g, px, by, 18, CREAM);
+    g.strokeStyle = col; g.beginPath(); g.moveTo(bx0, by); g.lineTo(px, by); g.stroke(); disc(g, px, by, 26, col); disc(g, px, by, 15, CREAM);
     M2(g, '0:00', bx0, by + 44, 30, { col: 'rgba(251,243,228,.6)', align: 'center', ls: 1 });
     M2(g, end, bx1, by + 44, 30, { col: 'rgba(251,243,228,.6)', align: 'center', ls: 1 });
-    var km = seg(t, k0 + .55, k0 + .75);
+    var km = seg(t, k0 + 1.2, k0 + 1.4);
     if (km > 0) { g.save(); g.globalAlpha *= clamp(km * 3, 0, 1); var sc = lerp(1.4, 1, eo(km)); g.translate(px, by - 50); g.scale(sc, sc); chip(g, mark, 0, 0, 40, col, INK, { rot: 0 }); g.restore(); }
   }
   function ownBeat(g, t) {
     if (t < T.ownIn - .02 || t >= T.v5In) return;
     var k = eo(seg(t, T.ownIn, T.ownIn + .35)), nr = NOREC; NOREC = nr || k < .999;
     g.save(); g.globalAlpha *= clamp(k * 2, 0, 1);
-    g.save(); g.translate(-200 * (1 - k), 0); player(g, 100, 540, 820, 320, V5C, 'GTA V · GAMEPLAY VIDEO', 'ROCKSTAR GAMES · JUL 9 2013', 247 / 290, '4:50', '4:07', T.ownIn + .2, t); g.restore();
-    g.save(); g.translate(200 * (1 - k), 0); player(g, 100, 1060, 820, 320, V6C, 'GTA VI · AN EXTENDED LOOK', 'ROCKSTAR GAMES · AUG 27 2026', 1078 / 1608, '26:48', '17:58', T.ownIn + .5, t); g.restore();
+    g.save(); g.translate(-200 * (1 - k), 0); player(g, 100, 540, 820, 320, V5C, 'GTA V · GAMEPLAY VIDEO', 'ROCKSTAR GAMES · JUL 9 2013', 247 / 290, '4:50', '4:07', T.ownIn + .1, t); g.restore();
+    g.save(); g.translate(200 * (1 - k), 0); player(g, 100, 1060, 820, 320, V6C, 'GTA VI · AN EXTENDED LOOK', 'ROCKSTAR GAMES · AUG 27 2026', 1078 / 1608, '26:48', '17:58', T.ownIn + .3, t); g.restore();
     g.restore();
     sticker(g, '13 YEARS APART', CX, 960, 64, seg(t, T.ownIn + .1, T.ownIn + .3), null, null, { bg: CREAM, fg: INK, rot: -.02, knock: T.ownIn + .3, t: t });
     sticker(g, 'OFFICIAL', 760, 1380, 44, seg(t, T.rockW - .05, T.rockW + .15), null, null, { bg: SUN, fg: INK, rot: .03, knock: T.rockW + .15, t: t });
@@ -276,10 +276,9 @@
       btn(720, 'LOUD', seg(t, T.loudW - .15, T.loudW + .1), RED, CREAM);
             g.restore(); NOREC = nr;
     }
-    if (t >= T.v5bIn + .25 && t < U.loud.t1) quote(g, '"WE GO IN SMART."', 'GTA V GAMEPLAY VIDEO · 4:04', CX, t < T.loudIn ? 1200 : 1080, seg(t, T.v5bIn + .25, T.v5bIn + .45), V5C);
-    if (t >= T.loudQ && t < U.loud.t1) quote(g, '"LOUD AND DUMB."', 'GTA V GAMEPLAY VIDEO · 4:09', CX, t < T.loudIn ? 1350 : 1250, seg(t, T.loudQ, T.loudQ + .2), RED);
-    var u = U.loud; if (t < u.t0 - .02 || t >= u.t1) return;
-    card(g, CARDB, t, u, { col: V5C, year: '2013', game: 'GTA 5', tc: true });
+    var qo = 1 - seg(t, T.loudIn - .3, T.loudIn - .05);
+    if (t >= T.v5bIn + .25 && t < T.loudIn) quote(g, '"WE GO IN SMART."', 'GTA V GAMEPLAY VIDEO · 4:04', CX, 1200, Math.min(qo, seg(t, T.v5bIn + .25, T.v5bIn + .45)), V5C);
+    if (t >= T.loudQ && t < T.loudIn) quote(g, '"LOUD AND DUMB."', 'GTA V GAMEPLAY VIDEO · 4:09', CX, 1350, Math.min(qo, seg(t, T.loudQ, T.loudQ + .2)), RED);
   }
   function v6Beat(g, t) {
     yearCard(g, t, T.v6In, T.maskIn, '2026', 'GTA 6', V6C);
@@ -305,15 +304,31 @@
     var u = U.store; if (t < u.t0 - .02 || t >= u.t1) return;
     card(g, CARDB, t, u, { col: V6C, year: '2026', game: 'GTA 6', tc: true, after: function (gg, x, y, w, h, tt) {
       var s = srcAt(u, tt);
-      var a = CLIP.toScreen(u, tt, .6, .2, x, y, w, h), b = CLIP.toScreen(u, tt, .81, .2, x, y, w, h);
-      var kg = seg(t, T.gunsW - .15, T.gunsW + .2); ring(gg, a[0], a[1], 80, kg, SUN); ring(gg, b[0], b[1], 80, kg, SUN);
-      if (s > 2.2) { var m = CLIP.toScreen(u, tt, .55, .8, x, y, w, h); ring(gg, m[0], m[1], 130, seg(t, T.manW - .15, T.manW + .2), RED); }
+      var a = CLIP.toScreen(u, tt, .6, .2, x, y, w, h), b = CLIP.toScreen(u, tt, .77, .2, x, y, w, h);
+      var kg = seg(t, T.storeIn + .25, T.storeIn + .55); ring(gg, a[0], a[1], 80, kg, SUN); ring(gg, b[0], b[1], 80, kg, SUN);
+      if (s > 2.2) { var m = CLIP.toScreen(u, tt, .55, .8, x, y, w, h); ring(gg, m[0], m[1], 130, seg(t, T.storeIn + 2.2, T.storeIn + 2.5), RED); }
     } });
     chip(g, 'NEXT SHOT', CX, 548, 40, V6C, INK, { rot: .01 });
     sticker(g, 'JEWELRY STORE', CX, 1220, 64, seg(t, T.jewel6W - .05, T.jewel6W + .12), null, null, { bg: CREAM, fg: INK, rot: .02, knock: T.jewel6W + .12, t: t });
-    sticker(g, 'GUNS OUT', 300, 1330, 64, seg(t, T.gunsW - .05, T.gunsW + .12), null, null, { bg: SUN, fg: INK, rot: -.03, knock: T.gunsW + .12, t: t });
-    sticker(g, 'MAN DOWN', 720, 1330, 64, seg(t, T.manW - .25, T.manW - .08), null, null, { bg: RED, fg: CREAM, rot: .03, knock: T.manW + .12, t: t });
+    sticker(g, 'GUNS OUT', 300, 1330, 64, seg(t, T.storeIn + .3, T.storeIn + .45), null, null, { bg: SUN, fg: INK, rot: -.03, knock: T.gunsW + .12, t: t });
+    sticker(g, 'MAN DOWN', 720, 1330, 64, seg(t, T.storeIn + 2.05, T.storeIn + 2.2), null, null, { bg: RED, fg: CREAM, rot: .03, knock: T.manW + .12, t: t });
   }
+  /* the payoff, full width: the man on the floor, held ~1 s */
+  function holdBeat(g, t) {
+    var u = U.hold; if (!u || t < u.t0 - .02 || t >= u.t1) return;
+    var k = eo(seg(t, u.t0, u.t0 + .2)), B = CARDF, X = B.x, Y = B.y + 40 * (1 - k);
+    g.save(); g.globalAlpha *= clamp(k * 2, 0, 1);
+    g.fillStyle = V6C; g.fillRect(0, Y - 10, W, B.h + 20);
+    g.save(); g.beginPath(); g.rect(0, Y, W, B.h); g.clip(); g.fillStyle = '#050309'; g.fillRect(0, Y, W, B.h);
+    var tt = Math.min(t, u.t1 - 1e-3); g.filter = 'brightness(1.1) contrast(1.06) saturate(1.05)'; CLIP.draw(g, tt, X, Y, W, B.h, u); g.filter = 'none';
+    var m = CLIP.toScreen(u, tt, .55, .82, X, Y, W, B.h); ring(g, m[0], m[1], 170, seg(t, u.t0 + .05, u.t0 + .35), RED);
+    CLIP.credit(g, u, 240, Y + B.h - 30, '700 30px "Geist Mono", monospace');
+    g.restore();
+    chip(g, '2026', 170, Y + B.h - 60, 50, V6C, INK, { rot: -.02 });
+    g.restore();
+    sticker(g, 'MAN DOWN', CX, 600, 96, 1, null, null, { bg: RED, fg: CREAM, rot: -.03, knock: u.t0, t: t });
+  }
+
   /* the end: the tally, then the vote */
   function endBeat(g, t) {
     var k = eo(seg(t, T.endIn - .05, T.endIn + .25)); if (k <= 0 || t >= T.seamIn) return;
@@ -321,28 +336,28 @@
     g.save(); g.translate(0, 1200 * (1 - k));
     var vote = t >= T.whichW - .15;
     if (!vote) {
-      chip(g, 'SAME JOB.', CX, 600, 120, CREAM, INK, { rot: -.02 });
+      chip(g, 'SAME JOB?', CX, 600, 120, CREAM, INK, { rot: -.02 });
       chip(g, '2013', 620, 780, 60, V5C, INK, { rot: 0 }); chip(g, '2026', 820, 780, 60, V6C, INK, { rot: 0 });
-      var rows = [['MASKS', T.endIn + .3], ['GUNS', T.thirtW], ['GLASS CASES', T.apartW]];
+      var rows = [['MASKS', T.masksE], ['GUNS', T.gunsE], ['DISPLAY CASES', T.jewelE]];
       rows.forEach(function (r, i) {
         var y = 920 + i * 150, kr = seg(t, r[1] - .1, r[1] + .15); if (kr <= 0) return;
         g.save(); g.globalAlpha *= clamp(kr * 3, 0, 1);
         rr(g, 110, y - 60, 800, 120, 16); g.fillStyle = 'rgba(20,17,15,.88)'; g.fill();
-        T2(g, r[0], 150, y, 64, { align: 'left', col: CREAM, max: 380 });
+        T2(g, r[0], 150, y, 64, { align: 'left', col: CREAM, max: 400 });
         [620, 820].forEach(function (x, j) { var kc = eo(seg(t, r[1] + j * .12, r[1] + j * .12 + .2)); g.save(); g.translate(x, y); g.scale(kc, kc); disc(g, 0, 0, 44, j ? V6C : V5C); g.strokeStyle = INK; g.lineWidth = 10; g.lineCap = 'round'; g.beginPath(); g.moveTo(-18, 2); g.lineTo(-4, 16); g.lineTo(20, -14); g.stroke(); g.restore(); });
         g.restore();
       });
     } else {
       var kv = eo(seg(t, T.whichW - .15, T.whichW + .1)); g.save(); g.globalAlpha *= kv;
-      chip(g, 'SAME JOB.', CX, 540, 72, CREAM, INK, { rot: -.02 });
+      chip(g, 'SAME JOB?', CX, 540, 72, CREAM, INK, { rot: -.02 });
       chip(g, 'WHICH ONE WINS?', CX, 720, 96, CREAM, INK, { rot: -.015 });
       function btn(x, s1, s2, kk, col) {
-        if (kk <= 0) return; g.save(); g.translate(x, 1040); var sc = lerp(.6, 1, kk) * (1 + .035 * Math.sin(TAU * (t - T.whichW) / .9 + (x > CX ? Math.PI : 0))); g.scale(sc, sc); g.globalAlpha *= clamp(kk * 2, 0, 1);
+        if (kk <= 0) return; g.save(); g.translate(x, 1040); var on = t >= T.sixW + .2 ? (Math.floor((t - T.sixW - .2) / .45) % 2 === 0) === (x < CX) : (x < CX ? t >= T.fiveW - .1 && t < T.sixW - .1 : t >= T.sixW - .1), sc = lerp(.6, 1, kk) * (on ? 1.1 : .96); g.scale(sc, sc); g.globalAlpha *= clamp(kk * 2, 0, 1);
         rr(g, -180 + 8, -160 + 10, 360, 320, 30); g.fillStyle = 'rgba(0,0,0,.45)'; g.fill(); rr(g, -180, -160, 360, 320, 30); g.fillStyle = col; g.fill();
         T2(g, s1, 0, -30, 130, { col: INK, max: 320 }); M2(g, s2, 0, 90, 36, { col: INK, align: 'center' }); g.restore();
       }
-      btn(300, 'GTA 5', '2013', eo(seg(t, T.fiveW - .1, T.fiveW + .1)), V5C);
-      btn(720, 'GTA 6', '2026', eo(seg(t, T.sixW - .1, T.sixW + .1)), V6C);
+      btn(300, 'GTA 5', '2013', eo(seg(t, T.whichW - .1, T.whichW + .15)), V5C);
+      btn(720, 'GTA 6', '2026', eo(seg(t, T.whichW, T.whichW + .25)), V6C);
       g.restore();
     }
     g.restore(); NOREC = nr;
@@ -438,6 +453,7 @@
     var ddx = 3 * osc(t, 13, .3) * dw, ddy = 3 * osc(t, 11, 2.1) * dw, ps = push(t);
     g.save(); railClip(g); g.translate(510 + ddx, 900 + ddy); g.scale(ps, ps); g.translate(-510, -900);
     props(g, t); g.restore();
+    holdBeat(g, t);
     if (!POSTERMODE && LIVE.text) { captions(g, t); }
     if (LIVE2.bg) splitWipe(g, t);
     if (LIVE.grain && NOISE && LIVE2.bg) { g.globalAlpha = .05; g.globalCompositeOperation = 'overlay'; var o = Math.floor(t * 24) * 37 % 256; g.fillStyle = g.createPattern(NOISE, 'repeat'); g.translate(-o, -o); g.fillRect(o, o, W, H); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; }
@@ -446,7 +462,7 @@
     var o = [];
     function Tx(id, text, a, b) { if (t >= a && t < b) o.push({ id: id, text: text, x0: 0, y0: 0, x1: 0, y1: 0 }); }
     Tx('title', 'GTA 5 VS GTA 6', 0, T.titleOut + .15); Tx('title', 'GTA 5 VS GTA 6', T.seamIn + .1, DUR + 1);
-    Tx('same', 'SAME JOB', T.payW + .05, T.ownIn - .02);
+    Tx('same', 'SAME JOB?', T.payW + .05, T.ownIn - .02); Tx('looks', 'LOOKS LIKE', T.payW + .05, T.ownIn - .02);
     Tx('apart', '13 YEARS APART', T.ownIn + .2, T.v5In - .02);
     Tx('p5', 'GTA V · GAMEPLAY VIDEO', T.ownIn + .05, T.v5In - .02);
     Tx('p6', 'GTA VI · AN EXTENDED LOOK', T.ownIn + .05, T.v5In - .02);
@@ -454,16 +470,16 @@
     Tx('masks', 'MASKS', T.smashIn + .45, U.smash.t1 - .02);
     Tx('jewel', 'JEWELRY STORE', T.smashIn + .05, U.smash.t1 - .02);
     Tx('ways', '2 WAYS IN', T.v5bIn + .05, T.loudIn - .02);
-    Tx('smart', 'WE GO IN SMART.', T.v5bIn + .3, U.loud.t1 - .02);
-    Tx('loud', 'LOUD AND DUMB.', T.loudQ + .1, U.loud.t1 - .02);
+    Tx('smart', 'WE GO IN SMART.', T.v5bIn + .3, T.loudIn - .2);
+    Tx('loud', 'LOUD AND DUMB.', T.loudQ + .1, T.loudIn - .2);
     Tx('y6', '2026', T.v6In + .1, U.mask.t1 - .02); Tx('g6', 'GTA 6', T.v6In + .35, U.mask.t1 - .02);
     Tx('band', 'BANDANA UP', T.bandW + .05, U.mask.t1 - .02);
     Tx('clean', "LET'S TRY TO KEEP IT CLEAN.", U.mask.t0 + .2, U.mask.t1 - .02);
     Tx('next', 'NEXT SHOT', T.v6bIn + .1, U.store.t1 - .02);
     Tx('j6', 'JEWELRY STORE', T.jewel6W + .05, U.store.t1 - .02);
-    Tx('guns', 'GUNS OUT', T.gunsW + .05, U.store.t1 - .02);
-    Tx('man', 'MAN DOWN', T.manW - .15, U.store.t1 - .02);
-    Tx('samejob', 'SAME JOB.', T.endIn + .2, T.seamIn - .1);
+    Tx('guns', 'GUNS OUT', T.storeIn + .4, U.store.t1 - .02);
+    Tx('man', 'MAN DOWN', T.storeIn + 2.15, U.hold.t1 - .02);
+    Tx('samejob', 'SAME JOB?', T.endIn + .2, T.seamIn - .1);
     Tx('which', 'WHICH ONE WINS?', T.whichW + .05, T.seamIn - .1);
     return o;
   }
@@ -473,18 +489,18 @@
     T.payW = .95;
     T.ownIn = start('own') - .15; T.titleOut = T.ownIn - .32; T.rockW = at('own', 'rockstar');
     T.v5In = start('v5') - .15; T.masksW = at('v5', 'masks'); T.jewelW = at('v5', 'jewelry'); T.smashIn = start('v5') + .7;
-    T.v5bIn = lastw('v5') + .05; T.smartW = at('v5b', 'smart'); T.loudQ = T.smartW + .2; T.loudW = at('v5b', 'loud');
-    T.v6In = start('v6') - .15; T.maskIn = T.v6In + 1.0; T.loudIn = T.v6In - .8; T.bandW = at('v6', 'bandana'); T.someW = at('v6', 'someone');
-    T.v6bIn = start('v6b') - .15; T.storeIn = at('v6b', 'jewelry') - .15; T.jewel6W = at('v6b', 'jewelry'); T.gunsW = at('v6b', 'guns'); T.manW = at('v6b', 'man');
-    T.endIn = start('end') - .15; T.thirtW = at('end', 'thirteen'); T.apartW = at('end', 'apart'); T.whichW = at('end', 'which'); T.fiveW = at('end', '5'); T.sixW = at('end', '6');
+    T.v5bIn = lastw('v5') + .05; T.smartW = at('v5b', 'smart'); T.loudQ = T.v5bIn + .6; T.loudW = at('v5b', 'loud');
+    T.v6In = start('v6') - .15; T.maskIn = T.v6In + 1.0; T.loudIn = T.v6In; T.bandW = at('v6', 'bandana'); T.someW = at('v6', 'someone');
+    T.v6bIn = start('v6b') - .15; T.storeIn = at('v6b', 'jewelry') - .15; T.jewel6W = at('v6b', 'jewelry'); T.gunsW = at('v6b', 'guns'); T.manW = at('v6b', 'man'); T.holdIn = T.storeIn + 2.6;
+    T.endIn = start('end') - .15; T.masksE = at('end', 'masks'); T.gunsE = at('end', 'guns'); T.jewelE = at('end', 'jewelry'); T.whichW = at('end', 'which'); T.fiveW = at('end', '5'); T.sixW = at('end', '6');
     T.seamIn = DUR - .45;
     CLIP.reset();
     U.hookV = CLIP.use('loud', 0, T.ownIn, { from: 1.0, speed: .5, zoom: [1.15, 1.25], focus: [.5, .5], note: 'hook top: GTA V 2013, masked crew in the jewelry store, customers panic (4:11); chip 2013, SAME JOB stamp' });
     U.hookS = CLIP.use('store', 0, T.ownIn, { from: 1.6, speed: .45, zoom: [1.1, 1.2], focus: [.5, .55], note: 'hook bottom: GTA VI 2026, jewelry store, guns out, a man goes down (18:01); chip 2026, SAME JOB stamp' });
     U.smash = CLIP.use('smash', T.smashIn, T.v5bIn, { from: .9, speed: Math.min(1, 1.15 / (T.v5bIn - T.smashIn)), zoom: [1.05, 1.12], focus: [.35, .3], note: 'GTA V 4:07 masked crew in red suits grabbing from the cases; ring + MASKS + JEWELRY STORE, timecode' });
-    U.loud = CLIP.use('loud', T.loudIn, T.v6In, { from: .2, speed: 1, zoom: [1.1, 1.15], focus: [.5, .5], note: 'GTA V 4:11 the loud way: suits and helmets, quote card "Or we go in loud and dumb." (4:08)' });
     U.mask = CLIP.use('mask', T.maskIn, T.v6bIn, { from: .1, speed: Math.min(1, 1.6 / (T.v6bIn - T.maskIn)), zoom: [1.1, 1.18], focus: [.48, .42], note: 'GTA VI 17:58 a woman pulls her bandana up; ring + BANDANA UP + quote "Let\'s try to keep it clean."' });
-    U.store = CLIP.use('store', T.storeIn, T.endIn, { from: 0, speed: Math.min(1, 3.15 / (T.endIn - T.storeIn)), zoom: [1.0, 1.08], focus: [.55, .5], note: 'GTA VI 18:00 jewelry store, two masked gunmen, customers kneeling, a man on the floor; rings + GUNS OUT + MAN DOWN' });
+    U.store = CLIP.use('store', T.storeIn, T.holdIn, { from: 0, speed: 1, zoom: [1.0, 1.08], focus: [.55, .5], note: 'GTA VI 18:00 jewelry store, guns out at the doors, customers crouching, a man goes down; rings + GUNS OUT + MAN DOWN' });
+    U.hold = CLIP.use('store', T.holdIn, T.endIn, { from: 2.62, speed: .25, zoom: [1.12, 1.16], focus: [.55, .72], note: 'GTA VI 18:03 full-width hold on the man on the floor, ring + MAN DOWN' });
     U.seamV = CLIP.use('loud', T.seamIn, DUR + .02, { from: 1.0, speed: .5, zoom: [1.15, 1.15], focus: [.5, .5], note: 'loop seam: the frame-0 layout returns' });
     U.seamS = CLIP.use('store', T.seamIn, DUR + .02, { from: 1.6, speed: .45, zoom: [1.1, 1.1], focus: [.5, .55], note: 'loop seam: the frame-0 layout returns' });
     function plate(name, t0, t1, from) { return CLIP.use(name, t0, t1, { plate: true, from: from || 0, speed: 1, zoom: [1.1, 1.0], focus: [.5, .5], note: 'background plate' }); }
@@ -504,10 +520,10 @@
     G('band', T.bandW, 'slap', .35, 1); G('clean', T.someW, 'ctick', .35, 1);
     G('next', T.v6bIn + .5, 'tick2', .35, 1);
     G('guns', T.gunsW, 'slap', .35, 1); G('man', T.manW, 'crash', .35, .8);
-    G('r1', T.endIn + .3, 'tock', .35, 1); G('r2', T.thirtW, 'tock', .35, 1); G('r3', T.apartW, 'tock', .35, 1);
+    G('r1', T.masksE, 'tock', .35, 1); G('r2', T.gunsE, 'tock', .35, 1); G('r3', T.jewelE, 'tock', .35, 1);
     G('five', T.fiveW, 'pop', .35, .9); G('six', T.sixW, 'pop', .35, .9);
-    CUTS = WIPES.concat([T.smashIn, T.loudIn, T.maskIn, T.storeIn]).sort(function (a, b) { return a - b; });
-    STRESS = [at('own', 'thirteen'), at('own', 'rockstar'), at('v5', 'masks'), at('v5', 'jewelry'), at('v5b', 'smart'), at('v5b', 'loud'), at('v6', 'bandana'), at('v6', 'clean'), at('v6b', 'jewelry'), at('v6b', 'guns'), at('v6b', 'floor')];
+    CUTS = WIPES.concat([T.smashIn, T.maskIn, T.storeIn]).sort(function (a, b) { return a - b; });
+    STRESS = [at('own', 'rockstar'), at('v5', 'masks'), at('v5', 'jewelry'), at('v5b', 'smart'), at('v5b', 'loud'), at('v6', 'bandana'), at('v6', 'clean'), at('v6b', 'jewelry'), at('v6b', 'guns'), at('v6b', 'floor')];
     EV.sort(function (a, b) { return a.t - b.t; });
   }
 
