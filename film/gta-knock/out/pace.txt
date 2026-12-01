@@ -1,0 +1,2 @@
+/home/user/molindesign/film/gta-knock/out/gta-knock-vo.mp4: 27.1 s, 0 hard cuts (0.0/10 s), motion 0-1 s 0.812, 0-3 s 1.091, median 0.442, still frames 1.0 %
+OK    no frozen stretches, opening moves
