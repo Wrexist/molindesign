@@ -1,0 +1,104 @@
+{
+ "DUR": 29.35,
+ "uses": [
+  {
+   "clip": "halo",
+   "t0": 0,
+   "t1": 1.92,
+   "from": 2.1,
+   "srcTo": 2.7720000000000002,
+   "note": "hook: An Extended Look 2:02, Jason bends to the dog, pushed in on the dog (HUD and icon out of frame); ring on its face, GTA 6 PET THE DOG?, YES at 1.75 s",
+   "plate": false
+  },
+  {
+   "clip": "walk",
+   "t0": 6.1,
+   "t1": 7.55,
+   "from": 0.2,
+   "srcTo": 1.6500000000000001,
+   "note": "An Extended Look 1:55-1:57, Jason walks up to the dog; JASON and THIS DOG labels, ring on the dog, source clock",
+   "plate": false
+  },
+  {
+   "clip": "menu",
+   "t0": 8.79,
+   "t1": 10.100000000000001,
+   "from": 0.25,
+   "srcTo": 0.25,
+   "note": "An Extended Look 1:56.65 held: the real HUD menu PRAISE / STUDY / DOG cropped big; our square and R1 tiles light as they are named",
+   "plate": false
+  },
+  {
+   "clip": "menu",
+   "t0": 10.100000000000001,
+   "t1": 12.09,
+   "from": 0.75,
+   "srcTo": 0.75,
+   "note": "An Extended Look 1:57.15 held: the real HUD menu SCOLD / PET / STUDY / DOG cropped big; our circle, triangle and R1 tiles light as they are named",
+   "plate": false
+  },
+  {
+   "clip": "pet",
+   "t0": 13.100000000000001,
+   "t1": 14.850000000000001,
+   "from": 0.3,
+   "srcTo": 2.05,
+   "note": "An Extended Look 1:58-2:01 full width: the dog jumps up on Jason and he pets it; ring on the dog, our PET tile, IT JUMPS UP",
+   "plate": false
+  },
+  {
+   "clip": "halo",
+   "t0": 16,
+   "t1": 17.5,
+   "from": 0.1,
+   "srcTo": 0.475,
+   "note": "An Extended Look 2:00.3-2:00.8, the same shot before the icon appears; the right edge glows, an arrow sweeps to it, RIGHT EDGE",
+   "plate": false
+  },
+  {
+   "clip": "halo",
+   "t0": 18.2,
+   "t1": 19.66,
+   "from": 0.8,
+   "srcTo": 1.9,
+   "note": "An Extended Look 2:01.0-2:02.1 slowed: the smiley icon fades in at the right edge; arrow on the icon, the real icon cropped 10x (40 px, crisp)",
+   "plate": false
+  },
+  {
+   "clip": "halo",
+   "t0": 19.66,
+   "t1": 22.56,
+   "from": 1.9,
+   "srcTo": 2.8,
+   "note": "An Extended Look 2:02.1-2:03.0: the halo draws over the icon on \"grows a halo\", then holds on 2:03.0 (full halo); HALO stamp + chime at the end of \"halo\"",
+   "plate": false
+  },
+  {
+   "clip": "pc",
+   "t0": 22.599999999999998,
+   "t1": 26.299999999999997,
+   "from": 0,
+   "srcTo": 3.6999999999999993,
+   "note": "background plate",
+   "plate": true
+  },
+  {
+   "clip": "pd",
+   "t0": 26.299999999999997,
+   "t1": 29.05,
+   "from": 0,
+   "srcTo": 2.7500000000000036,
+   "note": "background plate",
+   "plate": true
+  },
+  {
+   "clip": "halo",
+   "t0": 29.05,
+   "t1": 29.37,
+   "from": 2.1,
+   "srcTo": 2.212,
+   "note": "loop seam: the frame-0 layout returns",
+   "plate": false
+  }
+ ]
+}

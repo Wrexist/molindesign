@@ -1,0 +1,94 @@
+{
+  "engine": "ming",
+  "ming": {
+    "voice": "US_James",
+    "seed": 7
+  },
+  "lang": "en-us",
+  "speed": 1,
+  "pace": {
+    "max": 3.5
+  },
+  "chain": {
+    "room": 0.25
+  },
+  "duck": {
+    "db": -6,
+    "score_db": 0,
+    "smr_db": 21.0
+  },
+  "tail": 0.2,
+  "fit": {
+    "min": 0.9,
+    "max": 1.0
+  },
+  "about": "Extended Look deep dive (Delta, slug gta-petdog): in Rockstar's GTA VI: An Extended Look (Aug 27 2026, 1:55-2:04, 115.2-123.6 s, gameplay HUD) Jason walks up to a dog in a building; the HUD shows PRAISE (square) and STUDY (R1), then SCOLD (circle), PET (triangle), STUDY (R1) over DOG (L2). The dog jumps up on him and he pets it; at 120.9 s a small smiley icon appears at the right edge of the screen and at about 122.2 s a halo forms over it. Rockstar has not explained the icon; guides (Beebom) call it a good-deed notification. Sources in BRIEF.md.",
+  "names": [
+    "GTA",
+    "GTA 6",
+    "Rockstar",
+    "Jason"
+  ],
+  "dur": 29.35,
+  "lines": [
+    {
+      "id": "hook",
+      "at": 0.12,
+      "text": "Can you pet the dog in GTA 6?",
+      "say": "Can you pet the dog in G T A six?",
+      "pause": 0.35
+    },
+    {
+      "id": "yes",
+      "at": 2.95,
+      "text": "Yes. Rockstar showed it.",
+      "say": "Yes! Rockstar showed it.",
+      "pause": 0.4
+    },
+    {
+      "id": "walk",
+      "at": 5.0,
+      "text": "In the Extended Look, Jason walks up to this dog.",
+      "pause": 0.35
+    },
+    {
+      "id": "menu",
+      "at": 8.2,
+      "text": "First: praise, or study. Then: scold, pet, or study.",
+      "say": "First, praise or study. Then scold, pet or study.",
+      "pause": 0.4
+    },
+    {
+      "id": "pet",
+      "at": 12.8,
+      "text": "He pets it, and it jumps up on him.",
+      "pause": 0.4,
+      "say": "He pets it... and it jumps up, on him."
+    },
+    {
+      "id": "but",
+      "at": 15.65,
+      "text": "Now watch the right edge of the screen.",
+      "pause": 0.35
+    },
+    {
+      "id": "halo",
+      "at": 18.0,
+      "text": "A little smiley pops up. Then it grows a halo.",
+      "pause": 0.5
+    },
+    {
+      "id": "means",
+      "at": 22.7,
+      "text": "Rockstar hasn't explained it. One guide calls it a good deed.",
+      "pause": 0.4
+    },
+    {
+      "id": "end",
+      "at": 26.4,
+      "text": "So would you pet him, or scold him?",
+      "say": "So, would you pet him? Or scold him?",
+      "pause": 0
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "film": "gta-petdog",
+  "sources": {
+    "el": {
+      "key": "generic-v4-rk721912-flv-en-us-1080p-mp4",
+      "url": "https://videos-rockstargames-com.akamaized.net/v4/rk721912/flv/en-us-1080p.mp4",
+      "title": "en-us-1080p",
+      "uploader": null,
+      "verdict": "OFFICIAL",
+      "checked": null,
+      "credit": "Rockstar Games \u00b7 An Extended Look"
+    }
+  },
+  "clips": {
+    "walk": {
+      "src": "el",
+      "in": 115.2,
+      "out": 117.0,
+      "fps": 30,
+      "frames": 54,
+      "w": 1280,
+      "crop": "1920:1080:0:0"
+    },
+    "menu": {
+      "src": "el",
+      "in": 116.4,
+      "out": 118.4,
+      "fps": 30,
+      "frames": 60,
+      "w": 1920,
+      "crop": "1920:1080:0:0"
+    },
+    "pet": {
+      "src": "el",
+      "in": 118.4,
+      "out": 121.0,
+      "fps": 30,
+      "frames": 78,
+      "w": 1280,
+      "crop": "1920:1080:0:0"
+    },
+    "halo": {
+      "src": "el",
+      "in": 120.2,
+      "out": 123.6,
+      "fps": 30,
+      "frames": 102,
+      "w": 1920,
+      "crop": "1920:1080:0:0"
+    },
+    "pc": {
+      "src": "el",
+      "in": 124.0,
+      "out": 128.0,
+      "fps": 30,
+      "frames": 120,
+      "w": 1280,
+      "crop": "1920:1080:0:0"
+    },
+    "pd": {
+      "src": "el",
+      "in": 128.2,
+      "out": 132.2,
+      "fps": 30,
+      "frames": 120,
+      "w": 1280,
+      "crop": "1920:1080:0:0"
+    }
+  }
+}
