@@ -1,0 +1,86 @@
+{
+ "DUR": 28.3,
+ "uses": [
+  {
+   "clip": "fight",
+   "t0": 0,
+   "t1": 2.7,
+   "from": 1.35,
+   "srcTo": 1.8,
+   "note": "hook: a man driven into the hallway wall, the wall bursts (4:38), ringed; GTA 6 THROUGH THE WALL, HE WENT IN.",
+   "plate": false
+  },
+  {
+   "clip": "p1",
+   "t0": 2.7,
+   "t1": 5.239999999999999,
+   "from": 0,
+   "srcTo": 2.539999999999999,
+   "note": "background plate",
+   "plate": true
+  },
+  {
+   "clip": "fight",
+   "t0": 5.239999999999999,
+   "t1": 8.15,
+   "from": 0.1,
+   "srcTo": 1.4095000000000006,
+   "note": "4:37 two men grappling in the hallway, ring + TWO MEN. ONE HALLWAY., timecode chip",
+   "plate": false
+  },
+  {
+   "clip": "fight",
+   "t0": 9.389999999999999,
+   "t1": 12.17,
+   "from": 1.3889999999999998,
+   "srcTo": 2.223,
+   "note": "4:38 driven into the wall, the wall bursts (slowed), ring + THE WALL GIVES",
+   "plate": false
+  },
+  {
+   "clip": "fight",
+   "t0": 14.38,
+   "t1": 16.45,
+   "from": 1.75,
+   "srcTo": 2.45,
+   "note": "4:38-4:39 the hole where he went through, ring + STRAIGHT THROUGH",
+   "plate": false
+  },
+  {
+   "clip": "hole",
+   "t0": 17.46,
+   "t1": 19.97,
+   "from": 0.3,
+   "srcTo": 2.25,
+   "note": "4:46 eight seconds later, Jason moves up the hall past the torn hole, ring + JASON + STILL THERE",
+   "plate": false
+  },
+  {
+   "clip": "p6",
+   "t0": 21.650000000000002,
+   "t1": 24.6,
+   "from": 0,
+   "srcTo": 2.9499999999999993,
+   "note": "background plate",
+   "plate": true
+  },
+  {
+   "clip": "p7",
+   "t0": 24.6,
+   "t1": 27.3,
+   "from": 0,
+   "srcTo": 2.6999999999999993,
+   "note": "background plate",
+   "plate": true
+  },
+  {
+   "clip": "fight",
+   "t0": 27.3,
+   "t1": 28.32,
+   "from": 1.35,
+   "srcTo": 1.53,
+   "note": "loop seam: the frame-0 layout returns",
+   "plate": false
+  }
+ ]
+}
