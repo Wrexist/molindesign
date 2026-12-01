@@ -1,0 +1,78 @@
+{
+  "engine": "ming",
+  "ming": {
+    "voice": "US_James",
+    "seed": 7
+  },
+  "lang": "en-us",
+  "speed": 1,
+  "pace": {
+    "max": 3.5
+  },
+  "chain": {
+    "room": 0.25
+  },
+  "duck": {
+    "db": -6,
+    "score_db": 0,
+    "smr_db": 26.1
+  },
+  "tail": 0.2,
+  "fit": {
+    "min": 0.9,
+    "max": 1.1
+  },
+  "about": "GTA 6 detail (Delta, slug gta-throughwall): in Rockstar's 'An Extended Look' (Aug 27 2026, captured from in-game footage on PS5), a hallway fight at 4:37-4:39 (277.4-278.9 s) ends with one man driven into the wall and the wall bursting open (278.4 s); about eight seconds later (286.2-288 s) Jason moves up the same hall, still shooting, and the torn hole is still there. Sources in BRIEF.md.",
+  "names": [
+    "GTA",
+    "GTA 6",
+    "Rockstar",
+    "Jason"
+  ],
+  "dur": 28.3,
+  "lines": [
+    {
+      "id": "hook",
+      "at": 0.12,
+      "text": "GTA 6 just put a guy through a wall.",
+      "say": "G T A six just put a guy through a wall.",
+      "pause": 0.35
+    },
+    {
+      "id": "own",
+      "at": 2.85,
+      "text": "This is Rockstar's own Extended Look. Two men fight in a hallway.",
+      "pause": 0.35
+    },
+    {
+      "id": "shove",
+      "at": 8.3,
+      "text": "One gets driven into the wall, and the wall gives.",
+      "pause": 0.35
+    },
+    {
+      "id": "through",
+      "at": 12.4,
+      "text": "He doesn't bounce off. He goes straight through.",
+      "pause": 0.35
+    },
+    {
+      "id": "later",
+      "at": 16.5,
+      "text": "Eight seconds later, Jason moves up the hall. The hole is still there.",
+      "pause": 0.35
+    },
+    {
+      "id": "end",
+      "at": 21.8,
+      "text": "One shove, one wall gone. Would you still take cover behind one?",
+      "pause": 0.35
+    },
+    {
+      "id": "loop",
+      "at": 27.3,
+      "text": "Look,",
+      "pause": 0
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+ "film": "gta-throughwall",
+ "sources": {
+  "el": {
+   "key": "generic-v4-rk721912-flv-en-us-1080p-mp4",
+   "url": "https://videos-rockstargames-com.akamaized.net/v4/rk721912/flv/en-us-1080p.mp4",
+   "title": "en-us-1080p",
+   "uploader": null,
+   "verdict": "OFFICIAL",
+   "checked": null,
+   "credit": "Rockstar \u00b7 An Extended Look"
+  }
+ },
+ "clips": {
+  "fight": {
+   "src": "el",
+   "in": 276.9,
+   "out": 279.4,
+   "fps": 30,
+   "frames": 75,
+   "w": 1920,
+   "crop": "1920:1080:0:0"
+  },
+  "hole": {
+   "src": "el",
+   "in": 285.8,
+   "out": 288.1,
+   "fps": 30,
+   "frames": 69,
+   "w": 1920,
+   "crop": "1920:1080:0:0"
+  },
+  "p1": {
+   "src": "el",
+   "in": 262.0,
+   "out": 266.0,
+   "fps": 30,
+   "frames": 120,
+   "w": 1920,
+   "crop": "1920:1080:0:0"
+  },
+  "p6": {
+   "src": "el",
+   "in": 288.2,
+   "out": 291.2,
+   "fps": 30,
+   "frames": 90,
+   "w": 1920,
+   "crop": "1920:1080:0:0"
+  },
+  "p7": {
+   "src": "el",
+   "in": 291.3,
+   "out": 294.3,
+   "fps": 30,
+   "frames": 90,
+   "w": 1920,
+   "crop": "1920:1080:0:0"
+  }
+ }
+}
