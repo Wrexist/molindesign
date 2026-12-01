@@ -1,0 +1,109 @@
+{
+ "engine": "ming",
+ "ming": {
+  "voice": "US_James",
+  "seed": 7
+ },
+ "lang": "en-us",
+ "speed": 1,
+ "pace": {
+  "max": 3.5
+ },
+ "chain": {
+  "room": 0.25
+ },
+ "duck": {
+  "db": -6,
+  "score_db": 0,
+  "smr_db": 21.0
+ },
+ "tail": 0.2,
+ "fit": {
+  "min": 0.9,
+  "max": 1.0
+ },
+ "about": "Extended Look deep dive (Delta, slug gta-knock): in Rockstar's GTA VI: An Extended Look (Aug 27 2026, 2:12-2:33, 132.3-152.9 s, gameplay HUD) Jason walks up to a red apartment door in a dingy hallway with Lucia behind him; a HUD prompt KNOCK with a triangle button icon shows at about 132.7-134.3 s; he knocks (135.1-136.5 s); the door number 907 is on the wall (137.7-138.1 s); a slot in the door slides open (139.9-140.2 s) and a man's eyes look out through it from 140.3 to 150.3 s; the slot slides shut (150.4-150.7 s) and the door starts to open at about 153.2 s. What is inside is not shown or described. Sources in BRIEF.md.",
+ "names": [
+  "GTA",
+  "GTA 6",
+  "Rockstar",
+  "Jason",
+  "Lucia"
+ ],
+ "dur": 27.1,
+ "lines": [
+  {
+   "id": "hook",
+   "at": 0.12,
+   "text": "In GTA 6, you can knock.",
+   "say": "In G T A six you can knock.",
+   "pause": 0.3,
+   "take": 2
+  },
+  {
+   "id": "shown",
+   "at": 2.55,
+   "text": "Rockstar showed it in the Extended Look.",
+   "pause": 0.35
+  },
+  {
+   "id": "walk",
+   "at": 5.1,
+   "text": "Jason walks up to a red door, with Lucia.",
+   "pause": 0.35
+  },
+  {
+   "id": "prompt",
+   "at": 8.2,
+   "text": "A prompt pops up: Knock.",
+   "say": "A prompt pops up. Knock.",
+   "pause": 0.3
+  },
+  {
+   "id": "knock",
+   "at": 10.3,
+   "text": "So he knocks.",
+   "pause": 0.9
+  },
+  {
+   "id": "door",
+   "at": 12.15,
+   "text": "The door: 907.",
+   "say": "The door, nine oh seven.",
+   "pause": 0.5,
+   "tail_fade": 0.2
+  },
+  {
+   "id": "slot",
+   "at": 14.0,
+   "text": "Then a slot in the door slides open,",
+   "pause": 0.2
+  },
+  {
+   "id": "eyes",
+   "at": 16.6,
+   "text": "and a man stares out at him.",
+   "pause": 0.4,
+   "say": "and a man... stares out at him."
+  },
+  {
+   "id": "ten",
+   "at": 19.1,
+   "text": "For about ten seconds.",
+   "pause": 0.4
+  },
+  {
+   "id": "shut",
+   "at": 20.8,
+   "text": "Then the slot shuts, and the door opens.",
+   "pause": 0.4,
+   "tail_fade": 0.3
+  },
+  {
+   "id": "end",
+   "at": 24.25,
+   "text": "Would you knock, or walk away?",
+   "pause": 0
+  }
+ ]
+}
