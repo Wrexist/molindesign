@@ -1,0 +1,2 @@
+/home/user/molindesign/film/gta-petdog/out/gta-petdog-vo.mp4: 29.4 s, 0 hard cuts (0.0/10 s), motion 0-1 s 0.442, 0-3 s 1.007, median 0.406, still frames 0.1 %
+OK    no frozen stretches, opening moves
