@@ -1,0 +1,97 @@
+{
+ "film": "gta-howlong6",
+ "sources": {
+  "el": {
+   "key": "generic-v4-rk721912-flv-en-us-1080p-mp4",
+   "url": "https://videos-rockstargames-com.akamaized.net/v4/rk721912/flv/en-us-1080p.mp4",
+   "title": "en-us-1080p",
+   "uploader": null,
+   "verdict": "OFFICIAL",
+   "checked": null,
+   "credit": "Rockstar Games · An Extended Look"
+  },
+  "vgp": {
+   "key": "generic-v4-ra124rca-flv-en-us-720p-mp4",
+   "url": "https://videos-rockstargames-com.akamaized.net/v4/ra124rca/flv/en-us-720p.mp4",
+   "title": "en-us-720p",
+   "uploader": null,
+   "verdict": "OFFICIAL",
+   "checked": null,
+   "credit": "Rockstar Games · GTA V Gameplay Video"
+  }
+ },
+ "clips": {
+  "sky": {
+   "src": "el",
+   "in": 571.0,
+   "out": 572.8,
+   "fps": 30,
+   "frames": 54,
+   "w": 1280,
+   "crop": "1920:1080:0:0"
+  },
+  "walk": {
+   "src": "el",
+   "in": 592.0,
+   "out": 596.4,
+   "fps": 30,
+   "frames": 132,
+   "w": 1280,
+   "crop": "1920:1080:0:0"
+  },
+  "bar": {
+   "src": "el",
+   "in": 609.2,
+   "out": 612.2,
+   "fps": 30,
+   "frames": 90,
+   "w": 1280,
+   "crop": "1920:1080:0:0"
+  },
+  "ptable": {
+   "src": "el",
+   "in": 645.2,
+   "out": 649.6,
+   "fps": 30,
+   "frames": 132,
+   "w": 1280,
+   "crop": "1920:1080:0:0"
+  },
+  "pwide": {
+   "src": "el",
+   "in": 655.0,
+   "out": 659.4,
+   "fps": 30,
+   "frames": 132,
+   "w": 1280,
+   "crop": "1920:1080:0:0"
+  },
+  "v5ski": {
+   "src": "vgp",
+   "in": 32.65,
+   "out": 34.0,
+   "fps": 30,
+   "frames": 41,
+   "w": 1280,
+   "crop": "1280:720:0:0"
+  },
+  "v5sun": {
+   "src": "vgp",
+   "in": 167.85,
+   "out": 169.2,
+   "fps": 30,
+   "frames": 41,
+   "w": 1280,
+   "crop": "1280:720:0:0"
+  },
+  "pwide2": {
+   "src": "el",
+   "in": 659.7,
+   "out": 663.1,
+   "fps": 30,
+   "frames": 102,
+   "w": 1280,
+   "crop": "1920:1080:0:0"
+  }
+ }
+}
