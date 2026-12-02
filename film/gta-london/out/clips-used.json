@@ -7,7 +7,7 @@
    "t1": 2.25,
    "from": 0,
    "srcTo": 1.5,
-   "note": "PLATE inside our US outline, dimmed 45 %: GTA V Trailer (2011) sunset street, under GTA WENT TO LONDON ONCE (credit from 1.0 s, frame 0 keeps the 5-word cap)",
+   "note": "PLATE inside our US outline, dimmed 35 %: GTA V Trailer (2011) sunset street, under GTA WENT TO LONDON ONCE (credit from 1.0 s, frame 0 keeps the 5-word cap)",
    "plate": true
   },
   {
@@ -43,7 +43,7 @@
    "t1": 25.05,
    "from": 0,
    "srcTo": 1.8500000000000014,
-   "note": "PLATE, dimmed 55 % + blur: GTA VI An Extended Look (2026) neon sidewalk behind our VICE CITY, USA postcard",
+   "note": "PLATE, dimmed 40 % + light blur: GTA VI An Extended Look (2026) neon sidewalk behind our VICE CITY, USA postcard",
    "plate": true
   },
   {
@@ -52,7 +52,7 @@
    "t1": 26.900000000000002,
    "from": 0,
    "srcTo": 1.8500000000000014,
-   "note": "PLATE, dimmed 55 % + blur: GTA VI An Extended Look (2026) red-carpet steps behind our VICE CITY, USA postcard",
+   "note": "PLATE, dimmed 40 % + light blur: GTA VI An Extended Look (2026) red-carpet steps behind our VICE CITY, USA postcard",
    "plate": true
   },
   {
@@ -61,7 +61,7 @@
    "t1": 29.9,
    "from": 0,
    "srcTo": 1,
-   "note": "PLATE inside our US outline, dimmed 45 %: GTA V Trailer (2011) street with a red convertible, the loop seam back to frame 0",
+   "note": "PLATE inside our US outline, dimmed 35 %: GTA V Trailer (2011) street with a red convertible, the loop seam back to frame 0",
    "plate": true
   }
  ]
