@@ -1,0 +1,88 @@
+{
+ "film": "gta-london",
+ "sources": {
+  "v5": {
+   "key": "generic-v4-s6c5c8co-flv-en-us-720p-mp4",
+   "url": "https://videos-rockstargames-com.akamaized.net/v4/s6c5c8co/flv/en-us-720p.mp4",
+   "title": "en-us-720p",
+   "uploader": null,
+   "verdict": "OFFICIAL",
+   "checked": null,
+   "credit": "Rockstar Games · GTA V Trailer (2011)"
+  },
+  "el": {
+   "key": "generic-v4-rk721912-flv-en-us-1080p-mp4",
+   "url": "https://videos-rockstargames-com.akamaized.net/v4/rk721912/flv/en-us-1080p.mp4",
+   "title": "en-us-1080p",
+   "uploader": null,
+   "verdict": "OFFICIAL",
+   "checked": null,
+   "credit": "Rockstar Games · An Extended Look"
+  }
+ },
+ "clips": {
+  "vpark": {
+   "src": "v5",
+   "in": 17.15,
+   "out": 18.65,
+   "fps": 30,
+   "frames": 45,
+   "w": 1280,
+   "crop": "1280:576:0:72"
+  },
+  "vpalm": {
+   "src": "v5",
+   "in": 33.0,
+   "out": 34.45,
+   "fps": 30,
+   "frames": 44,
+   "w": 1280,
+   "crop": "1280:576:0:72"
+  },
+  "vstreet": {
+   "src": "v5",
+   "in": 51.65,
+   "out": 54.3,
+   "fps": 30,
+   "frames": 80,
+   "w": 1280,
+   "crop": "1280:576:0:72"
+  },
+  "eneon": {
+   "src": "el",
+   "in": 1245.0,
+   "out": 1249.0,
+   "fps": 30,
+   "frames": 120,
+   "w": 1280,
+   "crop": "1920:1080:0:0"
+  },
+  "ecarpet": {
+   "src": "el",
+   "in": 1252.5,
+   "out": 1256.0,
+   "fps": 30,
+   "frames": 105,
+   "w": 1280,
+   "crop": "1920:1080:0:0"
+  },
+  "vliquor": {
+   "src": "v5",
+   "in": 55.65,
+   "out": 57.2,
+   "fps": 30,
+   "frames": 47,
+   "w": 1280,
+   "crop": "1280:576:0:72"
+  },
+  "vcar": {
+   "src": "v5",
+   "in": 22.85,
+   "out": 24.2,
+   "fps": 30,
+   "frames": 41,
+   "w": 1280,
+   "crop": "1280:576:0:72"
+  }
+ }
+}

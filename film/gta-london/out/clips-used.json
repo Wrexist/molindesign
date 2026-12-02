@@ -1,0 +1,68 @@
+{
+ "DUR": 29.9,
+ "uses": [
+  {
+   "clip": "vliquor",
+   "t0": 0,
+   "t1": 2.25,
+   "from": 0,
+   "srcTo": 1.5,
+   "note": "PLATE inside our US outline, dimmed 45 %: GTA V Trailer (2011) sunset street, under GTA WENT TO LONDON ONCE (credit from 1.0 s, frame 0 keeps the 5-word cap)",
+   "plate": true
+  },
+  {
+   "clip": "vpark",
+   "t0": 10.549999999999999,
+   "t1": 11.6,
+   "from": 0,
+   "srcTo": 1.0500000000000007,
+   "note": "PLATE, dimmed 55 % + blur: GTA V Trailer (2011) park with a city skyline behind the big \"?\" on \"Why?\"",
+   "plate": true
+  },
+  {
+   "clip": "vpalm",
+   "t0": 11.6,
+   "t1": 15.6,
+   "from": 0,
+   "srcTo": 1.3827160493827158,
+   "note": "PLATE, dimmed 55 % + blur: GTA V Trailer (2011) palm-lined pier behind Houser's badge, quote card and our podcast mic",
+   "plate": true
+  },
+  {
+   "clip": "vstreet",
+   "t0": 15.5,
+   "t1": 18.700000000000003,
+   "from": 0,
+   "srcTo": 2.6,
+   "note": "GTA V Trailer (2011) city street seen inside the lens of our drawn British spyglass on \"an outsider's perspective\": America through a British eye; brass ring, tube and credit are ours",
+   "plate": false
+  },
+  {
+   "clip": "eneon",
+   "t0": 23.2,
+   "t1": 25.05,
+   "from": 0,
+   "srcTo": 1.8500000000000014,
+   "note": "PLATE, dimmed 55 % + blur: GTA VI An Extended Look (2026) neon sidewalk behind our VICE CITY, USA postcard",
+   "plate": true
+  },
+  {
+   "clip": "ecarpet",
+   "t0": 25.05,
+   "t1": 26.900000000000002,
+   "from": 0,
+   "srcTo": 1.8500000000000014,
+   "note": "PLATE, dimmed 55 % + blur: GTA VI An Extended Look (2026) red-carpet steps behind our VICE CITY, USA postcard",
+   "plate": true
+  },
+  {
+   "clip": "vcar",
+   "t0": 28.9,
+   "t1": 29.9,
+   "from": 0,
+   "srcTo": 1,
+   "note": "PLATE inside our US outline, dimmed 45 %: GTA V Trailer (2011) street with a red convertible, the loop seam back to frame 0",
+   "plate": true
+  }
+ ]
+}
