@@ -52,15 +52,15 @@
     M.forEach(function (b) { if (b[0] > p) F.push([p, b[0]]); p = Math.max(p, b[1]); });
     F.push([p, DUR + 9]); return F;
   }
-  var BODY = { whip: .35, thud: .2, tick: .05, pop: .1, rip: .3, flap: .16, fold: .25, horn: .3 };
+  var BODY = { whip: .35, thud: .2, tick: .05, pop: .1, rip: .3, flap: .16, fold: .25, horn: .3, rev: .7 };
   function nearGap(t, type, m) {
     var bd = BODY[type] || .12, best = null;
     free(m || .1).forEach(function (f) { var lo = f[0], hi = Math.min(f[1], DUR - .05) - bd; if (hi < lo) return; var c = clamp(t, lo, hi); if (best === null || Math.abs(c - t) < Math.abs(best - t)) best = c; });
     return best;
   }
   var GT = {}, EV = [];
-  function G(id, t, type, tol, gain) {
-    var n = nearGap(t, type);
+  function G(id, t, type, tol, gain, m) {
+    var n = nearGap(t, type, m);
     if (n !== null && Math.abs(n - t) <= (tol == null ? .3 : tol)) { GT[id] = n; EV.push({ t: n, type: type, g: gain == null ? 1 : gain, id: id }); }
     else GT[id] = t;
     return GT[id];
@@ -162,16 +162,35 @@
     /* map lettering (art, large) */
     g.save(); g.fillStyle = 'rgba(43,47,56,.22)'; cond(g, 'condensed'); font(g, 150, 900); ls(g, 30); g.textAlign = 'center'; g.textBaseline = 'middle';
     font(g, 44, 900); ls(g, 4); g.fillStyle = 'rgba(43,47,56,.55)'; g.textAlign = 'left'; g.fillText('LONDON', LONDON[0] + 22, LONDON[1] + 44); unst(g); ls(g, 0); g.restore();
-    /* compass rose */
-    g.save(); g.translate(1460, 1250); g.strokeStyle = 'rgba(43,47,56,.35)'; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 56, 0, TAU); g.stroke();
-    for (var q = 0; q < 4; q++) { g.rotate(Math.PI / 2); g.beginPath(); g.moveTo(0, -78); g.lineTo(12, 0); g.lineTo(-12, 0); g.closePath(); g.fillStyle = q === 3 ? 'rgba(226,55,42,.6)' : 'rgba(43,47,56,.35)'; g.fill(); }
-    g.restore();
     /* paper fibres and fold creases */
     for (var n = 0; n < 26000; n++) { g.fillStyle = r() < .5 ? 'rgba(255,255,255,.05)' : 'rgba(60,40,10,.045)'; g.fillRect(MAP.x0 + r() * (MAP.x1 - MAP.x0), MAP.y0 + r() * (MAP.y1 - MAP.y0), 1 + r() * 2, 1 + r() * 2); }
     for (var fx = MAP.x0 + 345; fx < MAP.x1; fx += 345) { var gr = g.createLinearGradient(fx - 26, 0, fx + 26, 0); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(.5, 'rgba(40,30,10,.13)'); gr.addColorStop(.52, 'rgba(255,255,255,.22)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(fx - 26, MAP.y0, 52, MAP.y1 - MAP.y0); }
-    var hz = g.createLinearGradient(0, MAP.y0, 0, MAP.y1); hz.addColorStop(0, 'rgba(255,255,255,.08)'); hz.addColorStop(.5, 'rgba(0,0,0,0)'); hz.addColorStop(.51, 'rgba(40,30,10,.08)'); hz.addColorStop(1, 'rgba(0,0,0,.05)'); g.fillStyle = hz; g.fillRect(MAP.x0, MAP.y0, MAP.x1 - MAP.x0, MAP.y1 - MAP.y0);
-    g.strokeStyle = 'rgba(43,47,56,.5)'; g.lineWidth = 3; g.strokeRect(MAP.x0 + 1.5, MAP.y0 + 1.5, MAP.x1 - MAP.x0 - 3, MAP.y1 - MAP.y0 - 3);
     return c;
+  }
+  /* r4: the open sea past the band, so the map bleeds to the whole frame (one tile, graticule in phase with the band) */
+  var SEAT = null;
+  function buildSea() {
+    var tw0 = 300, th0 = 240, c = mk(tw0 * MAP.s, th0 * MAP.s), g = c.getContext('2d'), r = mulberry(1961);
+    g.scale(MAP.s, MAP.s); g.fillStyle = SEA; g.fillRect(0, 0, tw0, th0);
+    g.strokeStyle = 'rgba(43,47,56,.10)'; g.lineWidth = 2;
+    [140, 290].forEach(function (x) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, th0); g.stroke(); });
+    [50, 170].forEach(function (y) { g.beginPath(); g.moveTo(0, y); g.lineTo(tw0, y); g.stroke(); });
+    g.strokeStyle = SEA2; g.lineWidth = 3; g.lineCap = 'round';
+    for (var k = 0; k < 5; k++) { var wx = 20 + r() * 240, wy = 20 + r() * 200; g.beginPath(); g.arc(wx, wy, 9, Math.PI * 1.1, Math.PI * 1.9); g.arc(wx + 17, wy, 9, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); }
+    for (var n = 0; n < 1300; n++) { g.fillStyle = r() < .5 ? 'rgba(255,255,255,.05)' : 'rgba(60,40,10,.045)'; g.fillRect(r() * tw0, r() * th0, 1 + r() * 2, 1 + r() * 2); }
+    return c;
+  }
+  function outerSea(g, C) {
+    var wx0 = C.cx - 560 / C.z, wx1 = C.cx + 560 / C.z, wy0 = C.cy - (C.sy + 40) / C.z, wy1 = C.cy + (H - C.sy + 40) / C.z;
+    var pat = g.createPattern(SEAT, 'repeat'); pat.setTransform(new DOMMatrix([1 / MAP.s, 0, 0, 1 / MAP.s, 0, 0]));
+    g.fillStyle = pat;
+    if (wy0 < MAP.y0) g.fillRect(wx0, wy0, wx1 - wx0, MAP.y0 - wy0 + 1);
+    if (wy1 > MAP.y1) g.fillRect(wx0, MAP.y1 - 1, wx1 - wx0, wy1 - MAP.y1 + 1);
+    for (var fx = MAP.x0 + 345; fx < MAP.x1; fx += 345) {
+      if (fx < wx0 - 30 || fx > wx1 + 30) continue;
+      var gr = g.createLinearGradient(fx - 26, 0, fx + 26, 0); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(.5, 'rgba(40,30,10,.13)'); gr.addColorStop(.52, 'rgba(255,255,255,.22)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr;
+      if (wy0 < MAP.y0) g.fillRect(fx - 26, wy0, 52, MAP.y0 - wy0); if (wy1 > MAP.y1) g.fillRect(fx - 26, MAP.y1, 52, wy1 - MAP.y1);
+    }
   }
   function buildBG() {
     var c = mk(W, H), g = c.getContext('2d'), r = mulberry(61);
@@ -326,7 +345,7 @@
   function cdCase(g, t, x, y, k) {
     if (k <= 0) return; var nr = NOREC; NOREC = nr || k < .999;
     g.save(); g.translate(x - (1 - eo(k)) * 600, y); g.rotate(-.08 + .03 * Math.sin(t * 1.3)); g.globalAlpha *= clamp(k * 3, 0, 1);
-    var s = 300, out = eo(seg(t, T.firstW + .1, T.firstW + .7)) * 120;
+    var s = 300, out = eo(seg(t, T.skyOut + .3, T.skyOut + .8)) * 120;
     /* disc sliding out to the right, spinning */
     g.save(); g.translate(out, 0); g.rotate(t * 2.2);
     var gr = g.createLinearGradient(-130, -130, 130, 130); gr.addColorStop(0, '#d9dde3'); gr.addColorStop(.45, '#f4f6f8'); gr.addColorStop(.55, '#b9c0c9'); gr.addColorStop(1, '#e7eaee');
@@ -358,7 +377,7 @@
   var Q1 = ['“…IT JUST FELT LIKE', 'THE GAME WAS SO MUCH', 'ABOUT AMERICA,'], Q2 = ['POSSIBLY FROM AN', 'OUTSIDER’S PERSPECTIVE.”'];
   function quoteCard(g, t, k, k2, out) {
     if (k <= 0 || out >= 1) return; var nr = NOREC; NOREC = nr || k < .999 || out > 0;
-    var px = 64, lh = 76, n = Q1.length + Q2.length * eio(k2), h = 56 + n * lh, w = 800, x = CX + 10, y0 = 500;
+    var px = 64, lh = 76, n = Q1.length + Q2.length * eio(k2), h = 56 + n * lh, w = 760, x = CX - 10, y0 = 470;
     g.save(); g.translate(-eio(out) * 1100 + (1 - eo(k)) * -900, 0); g.rotate(-.012);
     rr(g, x - w / 2 + 8, y0 + 14, w, h, 14); g.fillStyle = 'rgba(0,0,0,.5)'; g.fill();
     rr(g, x - w / 2, y0, w, h, 14); g.fillStyle = CREAM; g.fill();
@@ -386,7 +405,7 @@
     g.restore();
   }
   /* the British spyglass: its lens is a window onto GTA V's America (official trailer, our ring and tube) */
-  var LENS = { x: 380, y: 1270, r: 235 };
+  var LENS = { x: 380, y: 1215, r: 206 };
   function spyLens(g, t, k, ext, out) {
     if (k <= 0 || out >= 1) return;
     var u = U.lens, nr = NOREC; NOREC = nr || k < .999 || out > 0;
@@ -415,7 +434,7 @@
   /* postcard from Vice City, USA (our drawing; Rockstar's words "Vice City, USA"), 780 x 510 */
   function postcard(g, t, x, y, k) {
     if (k <= 0) return; var nr = NOREC; NOREC = nr || k < .999;
-    var w = 780, h = 510;
+    var w = 760, h = 510;
     g.save(); g.translate(x, y + (1 - eo(k)) * 1000); g.rotate(-.05 + .015 * Math.sin(t * 1.4)); var ks = kn(t, T.usaW, .05); g.scale(ks, ks);
     rr(g, -w / 2 + 10, -h / 2 + 16, w, h, 16); g.fillStyle = 'rgba(0,0,0,.5)'; g.fill();
     rr(g, -w / 2, -h / 2, w, h, 16); g.fillStyle = '#fbf3e1'; g.fill();
@@ -493,16 +512,16 @@
     var my = (1110 - C.cy) * C.z + C.sy;
     g.save(); g.translate(0, my); g.scale(1, f); g.translate(0, -my);
     g.translate(540, C.sy); g.scale(C.z, C.z); g.translate(-C.cx, -C.cy);
-    g.save(); g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 30; g.shadowOffsetY = 16; g.fillStyle = PAPER; g.fillRect(MAP.x0, MAP.y0, MAP.x1 - MAP.x0, MAP.y1 - MAP.y0); g.restore();
+    outerSea(g, C);
     g.drawImage(MAPC, MAP.x0, MAP.y0, MAP.x1 - MAP.x0, MAP.y1 - MAP.y0);
     usPlate(g, t);
     route(g, t);
     pin(g, DUNDEE[0], DUNDEE[1], seg(t, T.madeW - .05, T.madeW + .3), CORAL);
     var dl = seg(t, T.madeW + .1, T.madeW + .3) * (1 - seg(t, T.g60 - .1, T.g60 + .1));
     if (dl > 0) { g.save(); g.globalAlpha *= dl; cond(g, 'condensed'); font(g, 44, 900); ls(g, 4); g.fillStyle = 'rgba(43,47,56,.7)'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('DUNDEE', DUNDEE[0] + 30, DUNDEE[1] + 6); unst(g); ls(g, 0); g.restore(); }
-    pin(g, LONDON[0], LONDON[1], seg(t, T.lonW - .05, T.lonW + .3), GOLD);
+    pin(g, LONDON[0], LONDON[1], seg(t, T.pinL, T.pinL + .3), GOLD);
     var p1 = seg(t, T.whip1 - .15, T.whip1 + .35) * (1 - seg(t, T.drive0 - .1, T.drive0 + .25));
-    var p2 = seg(t, T.lonW, T.lonW + .4) * (1 - seg(t, T.scot0 - .1, T.scot0 + .3));
+    var p2 = seg(t, T.hou0 + .05, T.hou0 + .45) * (1 - seg(t, T.skyOut, T.skyOut + .3));
     skyline(g, LONDON[0] - 20, LONDON[1] + 16, t < T.hou0 ? p1 : p2, t);
     var b = busAt(t);
     var bsc = t < T.whip0 || t >= T.drive1 ? 1 : t < T.whip1 ? lerp(1, .8, eio(seg(t, T.whip0, T.whip1))) : t < T.drive0 ? .8 : lerp(.8, 1, eio(seg(t, T.drive0, T.drive1)));
@@ -519,17 +538,24 @@
   }
 
   /* ---------- screen layers per beat ---------- */
+  /* r4: a title line on its own ink tape with a coral underline, kept inside x 90-930 */
+  function tapeLine(g, s, y, px, col) {
+    var p = px, max = 720; while (tw(s, p) > max && p > 36) p -= 2;
+    var w = tw(s, p), x0 = CX - w / 2 - 26, x1 = CX + w / 2 + 26, yt = y - p * .58, yb = y + p * .56;
+    g.save(); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 14; g.shadowOffsetY = 8; g.fillStyle = INK; rr(g, x0, yt, x1 - x0, yb - yt, 8); g.fill(); g.restore();
+    g.fillStyle = CORAL; g.fillRect(x0, yb - 7, x1 - x0, 7);
+    T2(g, s, CX, y, p, { col: col || CREAM, max: max });
+  }
   function hookTitle(g, t, k, lines) {
     if (k <= 0) return; var nr = NOREC; NOREC = nr || k < .999;
     lines = lines || ['GTA WENT TO', 'LONDON ONCE'];
     g.save(); g.translate(0, -560 * (1 - k));
-    T2(g, lines[0], CX, 420, 150, { col: CREAM, max: 780 });
-    T2(g, lines[1], CX, 580, 150, { col: CREAM, max: 780 });
+    tapeLine(g, lines[0], 420, 150); tapeLine(g, lines[1], 590, 150);
     g.restore(); NOREC = nr;
   }
   function onceLine(g, t) {
     var k = eo(seg(t, .05, .55)); if (k <= 0 || t > T.whip0 + .1) return;
-    var x0 = 640, x1 = 905, y = 665;
+    var x0 = 640, x1 = 905, y = 690;
     g.save(); g.globalAlpha *= 1 - seg(t, T.whip0 - .05, T.whip0 + .1); g.strokeStyle = CORAL; g.lineWidth = 16; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y);
     for (var i = 1; i <= 20 * k; i++) { var u = i / 20; g.lineTo(lerp(x0, x1, u), y + 8 * Math.sin(u * 9)); }
     g.stroke(); g.restore();
@@ -540,8 +566,7 @@
     if (out < 1) {
       g.save(); g.globalAlpha *= (1 - out);
       g.translate(0, -560 * (1 - eo(k)));
-      T2(g, 'BACK TO', CX, 420, 150, { col: CREAM, max: 780 });
-      T2(g, 'LONDON?', CX, 580, 150, { col: GOLD, max: 780 });
+      tapeLine(g, 'BACK TO', 420, 150); tapeLine(g, 'LONDON?', 590, 150, GOLD);
       g.restore();
       var pk = seg(t, T.endIn + .25, T.endIn + .5) * (1 - out);
       if (pk > 0) {
@@ -554,7 +579,7 @@
   function beats(g, t, C) {
     /* hook + london + free: the card and the tag */
     var ck = seg(t, T.card, T.card + .12), rip = seg(t, T.rip, T.rip + .65);
-    if (t < T.rip + .7) londonCard(g, t, CX, 625, ck, rip);
+    if (t < T.rip + .7) londonCard(g, t, CX - 20, 625, ck, rip);
     if (t >= T.card && t < T.free0 + .1) {
       sticker(g, 'MISSION PACK', 690, 790, 50, seg(t, T.y69, T.y69 + .2) * (1 - seg(t, T.free0 - .1, T.free0 + .1)), { bg: INK, fg: CREAM, rot: .03 });
       sticker(g, '1999 · PC + PS1', 300, 1385, 50, seg(t, T.y69 + .1, T.y69 + .3) * (1 - seg(t, T.free0 - .1, T.free0 + .1)), { bg: CREAM, fg: INK, rot: -.03 });
@@ -567,25 +592,34 @@
     /* america: the badge drops in, then shrinks to the top as the quote's byline; mic low right */
     if (t >= T.badge - .05 && t < T.hou0 + .3) {
       var up = eio(seg(t, T.saidW - .25, T.saidW + .15)), bo = seg(t, T.hou0 - .15, T.hou0 + .15);
-      g.save(); g.globalAlpha *= 1 - bo; badge(g, t, CX, lerp(640, 395, up), seg(t, T.badge, T.badge + .25), seg(t, T.danW - .05, T.danW + .2), lerp(1, .75, up)); g.restore();
+      g.save(); g.globalAlpha *= 1 - bo; badge(g, t, CX, lerp(640, 372, up), seg(t, T.badge, T.badge + .25), seg(t, T.badge + .1, T.badge + .35), lerp(1, .75, up)); g.restore();
     }
-    if (t >= T.saidW - .1 && t < T.lonW + 1) quoteCard(g, t, seg(t, T.saidW, T.saidW + .6), seg(t, T.possW - .1, T.possW + .6), seg(t, T.lonW + .65, T.lonW + .95));
+    if (t >= T.saidW - .1 && t < T.hou0 + .3) quoteCard(g, t, seg(t, T.saidW, T.saidW + .6), seg(t, T.q2, T.q2 + .5), seg(t, T.hou0 - .05, T.hou0 + .25));
     if (t >= T.am0 && t < T.out0 + .3) { var mo = seg(t, T.out0 - .2, T.out0 + .2); g.save(); g.translate(mo * 800, 0); mic(g, t, 720, 1190, seg(t, T.am0 + .1, T.am0 + .5)); g.restore(); }
     /* outsider: the spyglass, America in its lens */
     if (t >= T.out0 - .1 && t < T.hou0 + .4) spyLens(g, t, seg(t, T.out0, T.out0 + .4), eio(seg(t, T.outW - .1, T.outW + .4)), seg(t, T.hou0, T.hou0 + .35));
+    /* houser: his name and London on one frame */
+    if (t >= T.pinL && t < T.grewOut + .2) {
+      var hk = seg(t, T.pinL + .1, T.pinL + .3) * (1 - seg(t, T.grewOut, T.grewOut + .15)), lp = w2s(C, LONDON[0], LONDON[1]);
+      if (hk > 0) {
+        var hs = 'HOUSER GREW UP HERE', hw = tw(hs, 50) + 45, hx = Math.min(640, 915 - hw / 2), hy = 800;
+        g.save(); g.globalAlpha *= clamp(hk * 3, 0, 1); g.strokeStyle = INK; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(hx - hw / 2 + 30, hy + 30); g.lineTo(lp[0] + 14, lp[1] - 100); g.stroke(); g.restore();
+        sticker(g, hs, hx, hy, 50, hk, { bg: CORAL, fg: CREAM, rot: -.025, knock: T.pinL + .3, t: t });
+      }
+    }
     /* scotland: the first GTA's disc, the Dundee pin label */
     if (t >= T.scot0 && t < T.g60 + .3) {
       var gone = seg(t, T.g60 - .1, T.g60 + .2);
-      var nrc = NOREC; NOREC = nrc || gone > 0; g.save(); g.translate(-gone * 700, 0); cdCase(g, t, 270, 1150, seg(t, T.firstW - .1, T.firstW + .25)); g.restore(); NOREC = nrc;
+      var nrc = NOREC; NOREC = nrc || gone > 0; g.save(); g.translate(-gone * 700, 0); cdCase(g, t, 270, 1150, seg(t, T.skyOut + .05, T.skyOut + .4)); g.restore(); NOREC = nrc;
       var d = w2s(C, DUNDEE[0], DUNDEE[1]);
-      var lk = seg(t, T.firstW + .1, T.firstW + .3) * (1 - gone), pk2 = seg(t, T.madeW + .2, T.madeW + .4) * (1 - gone);
-      if (pk2 > 0) { g.save(); g.globalAlpha *= clamp(pk2 * 3, 0, 1); g.strokeStyle = CREAM; g.lineWidth = 5; g.beginPath(); g.moveTo(d[0] + 20, d[1] - 60); g.lineTo(690, 770); g.stroke(); g.restore(); }
-      sticker(g, 'DMA DESIGN', 690, 720, 64, lk, { bg: CORAL, fg: CREAM, rot: -.03, knock: T.madeW + .2, t: t });
+      var dgo = seg(t, T.g60 - .42, T.g60 - .22), lk = seg(t, T.firstW - .45, T.firstW - .25) * (1 - dgo), pk2 = seg(t, T.madeW + .2, T.madeW + .4) * (1 - dgo);
+      if (pk2 > 0) { g.save(); g.globalAlpha *= clamp(pk2 * 3, 0, 1); g.strokeStyle = INK; g.lineWidth = 6; g.beginPath(); g.moveTo(d[0] + 20, d[1] - 60); g.lineTo(440, 1350); g.stroke(); g.restore(); }
+      sticker(g, 'DMA · SCOTLAND', 262, 1372, 50, lk, { bg: CORAL, fg: CREAM, rot: -.03, knock: T.madeW + .2, t: t });
     }
     /* gta6: postcard */
     if (t >= T.g60 - .1 && t < T.end0 + .4) {
       var po = seg(t, T.end0 - .1, T.end0 + .3), nrp = NOREC; NOREC = nrp || po > 0;
-      g.save(); g.translate(po * 1100, 0); postcard(g, t, CX, 1010, seg(t, T.g60, T.g60 + .4)); g.restore(); NOREC = nrp;
+      g.save(); g.translate(po * 1100, 0); postcard(g, t, CX - 18, 1010, seg(t, T.g60, T.g60 + .4)); g.restore(); NOREC = nrp;
     }
   }
 
@@ -657,12 +691,13 @@
   function frame(g, t) {
     g.setTransform(1, 0, 0, 1, 0, 0);
     stage(g);
-    if (LIVE2.bg) { g.drawImage(BG, 0, 0); plateLayer(g, t); }
+    if (LIVE2.bg && !window.PROPSONLY) { g.drawImage(BG, 0, 0); plateLayer(g, t); }
     var C = camAt(t), f = foldAt(t);
+    if (!window.PROPSONLY && f > .002) { var Cs = camAt(t), mys = (1110 - Cs.cy) * Cs.z + Cs.sy; g.save(); g.translate(0, mys); g.scale(1, f); g.translate(0, -mys); g.translate(540, Cs.sy); g.scale(Cs.z, Cs.z); g.translate(-Cs.cx, -Cs.cy); outerSea(g, Cs); g.drawImage(MAPC, MAP.x0, MAP.y0, MAP.x1 - MAP.x0, MAP.y1 - MAP.y0); g.restore(); }
     g.save(); railClip(g);
     var dx = 3 * osc(t, 13, .3), dy = 3 * osc(t, 11, 2.1);
     g.translate(dx, dy);
-    mapLayer(g, t, C, f);
+    if (!window.PROPSONLY) mapLayer(g, t, C, f);
     speedLines(g, t);
     beats(g, t, C);
     if (POSTERMODE) hookTitle(g, t, 1);
@@ -684,9 +719,9 @@
     Tx('pack', 'MISSION PACK', T.y69 + .1, T.free0); Tx('pcps', '1999 · PC + PS1', T.y69 + .2, T.free0);
     Tx('free', 'FREE PC · 1999', T.freeW + .1, T.rip + .1); Tx('addon', 'ADD-ON', T.addW + .1, T.rip);
     Tx('main', 'MAIN SERIES', T.mainW + .1, T.am0 + .05);
-    Tx('cofo', 'ROCKSTAR CO-FOUNDER', T.badge + .1, T.hou0); Tx('dan', 'DAN HOUSER', T.danW + .1, T.hou0);
-    Tx('q1', Q1.join(' '), T.saidW + .3, T.lonW + .65); Tx('q2', Q2.join(' '), T.possW + .15, T.lonW + .65); Tx('src', 'LEX FRIDMAN PODCAST · 2025', T.saidW + .3, T.lonW + .65);
-    Tx('dma', 'DMA DESIGN', T.firstW + .2, T.g60 + .1);
+    Tx('cofo', 'ROCKSTAR CO-FOUNDER', T.badge + .1, T.hou0); Tx('dan', 'DAN HOUSER', T.badge + .3, T.hou0);
+    Tx('q1', Q1.join(' '), T.saidW + .3, T.hou0 + .05); Tx('q2', Q2.join(' '), T.q2 + .35, T.hou0 + .05); Tx('src', 'LEX FRIDMAN PODCAST · 2025', T.saidW + .3, T.hou0 + .05);
+    Tx('dma', 'DMA · SCOTLAND', T.firstW - .32, T.g60 - .24); Tx('grew', 'HOUSER GREW UP HERE', T.pinL + .25, T.grewOut + .05);
     Tx('vcusa', 'VICE CITY, USA', T.viceIn + .2, T.end0 + .1);
     Tx('vote', 'BACK TO LONDON?', T.endIn + .1, T.seam); Tx('yn', 'YES NO', T.endIn + .35, T.seam);
     return o;
@@ -701,8 +736,8 @@
     T.mainW = at('why', 'main'); T.whyW = at('why', 'why') - .05; T.whyQ = T.whyW + .1;
     T.am0 = start('america') - .3; T.badge = at('america', 'rockstar') - .05; T.danW = at('america', 'dan'); T.saidW = at('america', 'said');
     T.out0 = start('outsider') - .2; T.possW = at('outsider', 'possibly'); T.outW = at('outsider', 'outsider');
-    T.hou0 = start('houser') - .25; T.lonW = at('houser', 'london');
-    T.scot0 = start('scotland') - .1; T.firstW = at('scotland', 'first'); T.madeW = at('scotland', 'made'); T.scotW = at('scotland', 'scotland');
+    T.hou0 = start('houser') - .25; T.lonW = at('houser', 'london'); T.q2 = T.saidW + .2; T.pinL = T.hou0 + .12;
+    T.scot0 = start('scotland') - .1; T.firstW = at('scotland', 'first'); T.madeW = at('scotland', 'made'); T.scotW = at('scotland', 'scotland'); T.grewOut = Math.max(T.pinL + 2.8, T.firstW + .3); T.skyOut = T.grewOut - .05; T.camD = T.grewOut;
     T.g60 = start('gta6') - .3; T.viceIn = at('gta6', '6') + .35; T.viceW = at('gta6', 'vice'); T.usaW = at('gta6', 'usa');
     T.end0 = start('end') - .3; T.endIn = T.end0 - .15; T.turnE = at('end', 'back');
     T.seam = DUR - 1.0;
@@ -710,7 +745,7 @@
     CAMK = [
       [0].concat(C0), [T.whip0, 1106, 1110, 1.3, 1060], [T.whip1, 2300, 1110, 1.6, 1000], [T.turn0, 2290, 1105, 1.62, 1000],
       [T.drive0, 2290, 1105, 1.62, 1000], [T.drive1 + .05, 800, 1110, 1.3, 1060], [T.whyQ, 790, 1110, 1.31, 1060, 'cut'],
-      [T.hou0 - .05, 2300, 1110, 1.6, 1000], [T.scot0, 2300, 1110, 1.6, 1000], [T.scot0 + .7, 2160, 1000, 1.7, 1060], [T.g60, 2165, 995, 1.72, 1060, 'cut'],
+      [T.hou0 - .05, 2300, 1110, 1.6, 1000], [T.camD, 2300, 1110, 1.6, 1000], [Math.max(T.camD + .4, T.madeW - .05), 2160, 1000, 1.7, 1060], [T.g60, 2165, 995, 1.72, 1060, 'cut'],
       [T.end0 - .05].concat(C0), [DUR].concat(C0)];
     FOLDK = [{ t: T.whyQ, d: .3, open: false }, { t: T.hou0, d: .35, open: true }, { t: T.g60, d: .3, open: false }, { t: T.end0, d: .35, open: true }];
     CLIP.reset();
@@ -735,9 +770,14 @@
     G('badge', T.badge, 'thud', .35, .7); G('quote', T.saidW, 'tick', .3, .6);
     G('lens', T.out0, 'whip', .3, .6); G('glass', T.outW, 'flap', .4, .6);
     G('unfoldH', T.hou0, 'fold', .3, .6); G('pinL', T.lonW, 'pop', .35, .8);
-    G('cd', T.firstW, 'whip', .35, .5); G('pinD', T.madeW, 'pop', .35, .8);
+    G('cd', T.skyOut + .05, 'whip', .35, .5); G('pinD', T.madeW, 'pop', .35, .8);
     G('usa', T.usaW, 'thud', .35, .9);
     G('unfoldE', T.end0, 'fold', .3, .6); G('turn', T.turnE, 'horn', .4, .5); G('seam', T.seam + .05, 'whip', .25, .5);
+    /* r4 (JURY-r3 fix 2): every prop that lands gets a hit in a real voice gap */
+    G('tagSlap', 3.9, 'pop', .35, 1.2, .15); G('lensX', lastw('america') + .5, 'whip', .45, 1, .15);
+    G('wipe', T.hou0, 'fold', .3, 1, .15); G('chipH', lastw('houser') + .3, 'pop', .4, 1.2, .15);
+    G('post', T.g60 - .05, 'thud', .35, 1, .15); G('vice', lastw('gta6') - .9, 'thud', .5, 1, .15);
+    G('pills', T.endIn + .3, 'pop', .4, 1.2, .15); G('rev', lastw('end') + .35, 'rev', .4, 1, .15);
     STRESS = [at('free', 'free'), at('why', 'main'), at('houser', 'london'), at('scotland', 'scotland'), at('gta6', 'vice')];
     EV.sort(function (a, b) { return a.t - b.t; });
   }
@@ -770,12 +810,16 @@
     function flap(t, g) { for (var k = 0; k < 4; k++) tick(t + k * .04, (k === 3 ? 1.1 : .6) * g, 2200); }
     function fold(t, g) { nband(t, t + .24, 900, 2400, .06 * g, .02 * g, .9); tick(t + .2, .5 * g, 1800); }
     function horn(t, g) { [[0, 392], [.13, 494]].forEach(function (h) { var a = t + h[0], lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1400; var o = ac.createOscillator(), og = ac.createGain(); og.gain.value = 0; o.type = 'square'; o.frequency.value = h[1]; o.connect(lp); lp.connect(og); og.connect(bus(1)); env(og.gain, [[a, 0], [a + .01, .05 * g], [a + .1, .045 * g], [a + .12, 0]]); o.start(a); o.stop(a + .14); }); }
-    var LEVEL = { thud: 3, whip: 2, tick: 2, pop: 2, rip: 2.5, flap: 2, fold: 2.5, horn: 2 };
+    /* bus engine rev under the loop seam: two detuned saws through a lowpass, pitch rising (the native move's own sound) */
+    function rev(t, g) { var lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(500, t); lp.frequency.linearRampToValueAtTime(1800, t + .5); var og = ac.createGain(); og.gain.value = 0; lp.connect(og); og.connect(bus(1)); env(og.gain, [[t, 0], [t + .06, .14 * g], [t + .5, .12 * g], [t + .7, 0]]);
+      [[0, 1], [1.5, .7]].forEach(function (d) { var o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(58 + d[0], t); o.frequency.exponentialRampToValueAtTime(118 + d[0], t + .55); o.connect(lp); o.start(t); o.stop(t + .72); });
+      nband(t, t + .6, 1200, 2600, .03 * g, .05 * g, 1.2); }
+    var LEVEL = { thud: 3, whip: 2, tick: 2, pop: 2, rip: 2.5, flap: 2, fold: 2.5, horn: 2, rev: 2 };
     var TRIM = window.SFX_TRIM || {};
-    var TYPE_DB = { thud: -14, whip: -13, tick: -16, pop: -16, rip: -12, flap: -16, fold: -14, horn: -13 };
+    var TYPE_DB = { thud: -12, whip: -7, tick: -9, pop: -8, rip: -9, flap: -9, fold: -7, horn: -11, rev: -8 };
     EV.forEach(function (e) {
       var g = (e.g == null ? 1 : e.g) * (LEVEL[e.type] || 1) * Math.pow(10, ((TRIM[e.id] || 0) + (TYPE_DB[e.type] || 0)) / 20);
-      ({ thud: thud, whip: whip, tick: tick, pop: pop, rip: rip, flap: flap, fold: fold, horn: horn })[e.type](e.t, g);
+      ({ thud: thud, whip: whip, tick: tick, pop: pop, rip: rip, flap: flap, fold: fold, horn: horn, rev: rev })[e.type](e.t, g);
     });
     /* no music: Isac adds a platform sound; the film ships voice + sound effects */
     var MUSIC = false; if (MUSIC) { /* intentionally empty */ }
@@ -793,8 +837,8 @@
     ng.putImageData(id, 0, 0);
     var fonts = ['900 84px Archivo', '800 84px Archivo', '700 40px "Geist Mono"'];
     return Promise.all([CLIP.load('clips.json')].concat(fonts.map(function (f) { return document.fonts.load(f, 'Aa0?“…→+&\''); }))).then(function () { return document.fonts.ready; }).then(function () {
-      BG = buildBG(); MAPC = buildMap(); EV.length = 0; initTimes();
-      window.FILM.POSTER = .4;
+      BG = buildBG(); MAPC = buildMap(); SEAT = buildSea(); EV.length = 0; initTimes();
+      window.FILM.POSTER = 0;
       window.FILM.SHOTS = [
         { id: 'hook', name: 'GTA went to London once', t0: 0, t1: start('london') },
         { id: 'london', name: 'London, 1969', t0: start('london'), t1: start('free') },
