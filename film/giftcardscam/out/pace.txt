@@ -1,0 +1,2 @@
+/home/user/molindesign/film/giftcardscam/out/giftcardscam-vo.mp4: 34.5 s, 0 hard cuts (0.0/10 s), motion 0-1 s 2.06, 0-3 s 0.894, median 0.169, still frames 15.3 %
+OK    no frozen stretches, opening moves

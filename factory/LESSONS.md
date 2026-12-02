@@ -401,6 +401,14 @@ Read 2026-11-04 05:50 UTC; Nov 6–11 rows added 2026-11-11 05:50 UTC. YT = YouT
 - Wow: the 5G status tile (the film's thread since frame 0) rides the coral chart line from SLOW through the crossing to FAST.
 - Tooling: the container restarted mid-fix and the resumed director was lost. A fresh director told "some fixes may be half-applied, read film.js first" picked it up cleanly. Save fix lists to a file so they survive.
 
+### giftcardscam (#47), jury r1 7.2 / Truth 8.5 → r2 7.3 / Truth 9.0, r2 polish applied; scheduled Sat Dec 5 13:00 ET
+- Space same-type topics: a second scam film 3 days after deliverytext. The jury read the shape (EXAMPLE tags, maker quote cards, coral stamp, "who needs to see this" ask) as a template even with new props. Vary the end ask and at least one structural move per film.
+- Credit chips are claims too: maker credits at 18–22 px are unreadable at phone size. Every credit that carries a "who says this" is ≥ 36 px.
+- Flying props crossed a hedge word again (MIGHT BE SPENT) one film after photolocation's lesson. Route props by a path check, not by eye: no prop may cross a scope or hedge label on any frame.
+- A prop the viewer must recognise (a phone call) needs its real silhouette at ≥ 260 px: two grey blobs behind a tag read as nothing.
+- Don't overclaim in the hook: "the code is cash" is false for Google Play ("not redeemable for cash"); "the code is the money" is our summary of both pages.
+- Whisper heard "You owe taxes" as "you OTAX's" in the mix; a spoken-only `say` with a full stop ("You owe. Taxes.") fixed it without changing captions.
+
 ### photolocation (#46), jury r1 7.1 / Truth 8.5 → r2 7.6 / Truth 8.5, r2 polish applied; scheduled Thu Dec 3 13:00 ET (MejkKgRI578)
 - Text-fit routines that stop shrinking at a minimum size let labels spill past their box ("F YOUR CAMERA SAVED IT"). The director added `window.OVER_RUN` to film.js, which lists any text wider than its box; run it with CLIP_RUN and LABELS_RUN on every film.
 - A moving prop can cover the one label that carries a claim's scope (NEW CONVERSATIONS, DOWNLOAD). Check the scope labels frame by frame while props fly, not only at rest.

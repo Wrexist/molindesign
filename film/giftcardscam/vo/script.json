@@ -1,0 +1,126 @@
+{
+ "about": "Why scammers ask for gift cards. Factory #47, backlog row 51, slug giftcardscam. One hard idea: the numbers on the back of a gift card are what the scammer wants, because Apple says 'Once those numbers are obtained by scammers, the funds on the card might be spent before you're able to contact law enforcement or Apple Support', while Apple gift cards 'can be used only to purchase products and services from Apple' and Google Play gift cards 'can only be used to make purchases on Google Play' (never taxes, bills or bail); Google: 'Never share the code on the back of the gift card.' Story is a made-up call (taxes, arrest, a store trip, the code read out), the pattern both pages describe. Sources read 2026-12-02, see BRIEF.md.",
+ "engine": "ming",
+ "ming": {
+  "voice": "US_James",
+  "seed": 7
+ },
+ "lang": "en-us",
+ "speed": 1,
+ "pace": {
+  "max": 3.5
+ },
+ "names": [
+  "Apple",
+  "Google",
+  "Google Play"
+ ],
+ "pronounce": {},
+ "chain": {
+  "room": 0.25
+ },
+ "duck": {
+  "db": -6,
+  "score_db": 0,
+  "smr_db": 27.0
+ },
+ "dur": 34.46,
+ "tail": 0.1,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "The code is the money.",
+   "pause": 0.45,
+   "at": 0.2,
+   "tail_fade": 0.15
+  },
+  {
+   "id": "ask",
+   "text": "So why do scammers ask for gift cards?",
+   "pause": 0.4,
+   "at": 2.08,
+   "tail_fade": 0.3,
+   "take": 1
+  },
+  {
+   "id": "call",
+   "text": "Say your phone rings. You owe taxes.",
+   "pause": 0.3,
+   "at": 4.76,
+   "tail_fade": 0.3,
+   "say": "Say your phone rings. You owe. Taxes.",
+   "take": 3
+  },
+  {
+   "id": "panic",
+   "text": "Pay today, or you'll be arrested.",
+   "pause": 0.4,
+   "at": 7.39,
+   "tail_fade": 0.3,
+   "say": "Pay today. Or you'll be arrested."
+  },
+  {
+   "id": "store",
+   "text": "He tells you exactly which cards to buy.",
+   "pause": 0.35,
+   "at": 9.86,
+   "tail_fade": 0.15
+  },
+  {
+   "id": "scratch",
+   "text": "Now scratch the strip, he says. Read me the code.",
+   "pause": 0.4,
+   "at": 12.5,
+   "tail_fade": 0.3
+  },
+  {
+   "id": "gone",
+   "text": "And Apple says the money might be spent before you can call.",
+   "pause": 0.8,
+   "at": 15.9,
+   "tail_fade": 0.3,
+   "take": 1
+  },
+  {
+   "id": "apple",
+   "text": "But an Apple card only buys from Apple.",
+   "pause": 0.35,
+   "at": 19.97,
+   "tail_fade": 0.3,
+   "take": 1
+  },
+  {
+   "id": "google",
+   "text": "A Google Play card only buys on Google Play.",
+   "pause": 0.35,
+   "at": 22.49,
+   "tail_fade": 0.15
+  },
+  {
+   "id": "not",
+   "text": "Not taxes, not bills, not bail.",
+   "pause": 0.45,
+   "at": 25.35,
+   "tail_fade": 0.3
+  },
+  {
+   "id": "never",
+   "text": "So Google says never share the code on the back.",
+   "pause": 0.95,
+   "at": 28.67,
+   "tail_fade": 0.3
+  },
+  {
+   "id": "end",
+   "text": "Has anyone asked you for a code?",
+   "pause": 0,
+   "at": 32.36,
+   "tail_fade": 0.3,
+   "take": 3
+  }
+ ],
+ "fit": {
+  "min": 0.85,
+  "max": 1.1
+ }
+}
