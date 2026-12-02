@@ -8,7 +8,7 @@
    "uploader": "Rockstar Games",
    "verdict": "OFFICIAL",
    "checked": null,
-   "credit": "Rockstar Games · GTA VI Trailer 2"
+   "credit": "Rockstar Games \u00b7 GTA VI Trailer 2"
   },
   "lt": {
    "key": "twitter-2110704990339678208",
@@ -17,7 +17,7 @@
    "uploader": "Rockstar Games",
    "verdict": "OFFICIAL",
    "checked": null,
-   "credit": "Rockstar Games · GTA VI Launch Trailer"
+   "credit": "Rockstar Games \u00b7 GTA VI Launch Trailer"
   },
   "vgp": {
    "key": "generic-v4-ra124rca-flv-en-us-720p-mp4",
@@ -26,7 +26,7 @@
    "uploader": null,
    "verdict": "OFFICIAL",
    "checked": null,
-   "credit": "Rockstar Games · GTA V Gameplay Video (2013)"
+   "credit": "Rockstar Games \u00b7 GTA V Gameplay 2013"
   }
  },
  "clips": {
@@ -75,15 +75,6 @@
    "w": 1280,
    "crop": "1920:864:0:108"
   },
-  "tower": {
-   "src": "t2",
-   "in": 50.0,
-   "out": 51.7,
-   "fps": 30,
-   "frames": 51,
-   "w": 1280,
-   "crop": "1920:864:0:108"
-  },
   "drive": {
    "src": "t2",
    "in": 27.5,
@@ -110,6 +101,24 @@
    "frames": 90,
    "w": 1280,
    "crop": "1920:864:0:108"
+  },
+  "lot": {
+   "src": "t2",
+   "in": 66.3,
+   "out": 69.0,
+   "fps": 30,
+   "frames": 81,
+   "w": 1280,
+   "crop": "1920:864:0:108"
+  },
+  "v5grove": {
+   "src": "vgp",
+   "in": 71.2,
+   "out": 74.4,
+   "fps": 30,
+   "frames": 96,
+   "w": 1280,
+   "crop": "1280:720:0:0"
   }
  }
 }
