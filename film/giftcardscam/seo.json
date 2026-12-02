@@ -1,0 +1,102 @@
+{
+ "title": "Why do scammers ask for gift cards? The code is the money",
+ "caption": "Why do scammers ask for gift cards? The code is the money.\nApple: once they have it, the funds might be spent before you can call.\nHas anyone ever asked you for a gift card code?",
+ "hashtags": [
+  "#techexplained",
+  "#scamalert",
+  "#giftcards",
+  "#giftcardscam",
+  "#scamawareness"
+ ],
+ "keywords": [
+  "why do scammers ask for gift cards",
+  "why do scammers want gift cards",
+  "why do scammers ask for gift cards instead of cash",
+  "gift card scam",
+  "gift card scam how does it work",
+  "apple gift card scam",
+  "google play gift card scam",
+  "can you pay taxes with gift cards"
+ ],
+ "cover_text": "The code = money",
+ "cover_time": 0.0,
+ "cover_note": "Frame 0 is the loop frame: the paper gift card back, strip half scratched, XXXX XXXX, coin on the strip, headline THE CODE = MONEY. If YouTube Studio's picker is used, the best alternative is the DM frame at about 29.5 s: APPLE GIFT CARD and GOOGLE PLAY GIFT CARD fenced, ONLY FROM APPLE / ONLY ON GOOGLE PLAY chips, and the three bounced slips BILLS (APPLE), TAXES (APPLE + GOOGLE), BAIL (GOOGLE) with DRAWN BY US. Never the MIGHT BE SPENT grey card alone (it reads as a promise of loss without Apple's sentence).",
+ "pinned_comment": "Has anyone ever asked you for a gift card code? Just yes or no, please: never post a code or a card photo. The fact behind it: Google Play Help says, \"If anyone asks you for a code, it could be a scam.\" And Apple says Apple gift cards \"can be used only to purchase products and services from Apple,\" so they can't pay taxes or bills.",
+ "pinned_backups": [
+  {
+   "if": "Why not just ask for cash or a wire?",
+   "reply": "Neither page we read says why scammers prefer gift cards over other payments, so we won't guess. What Apple does say: \"Once those numbers are obtained by scammers, the funds on the card might be spent before you're able to contact law enforcement or Apple Support.\""
+  },
+  {
+   "if": "Can I get my money back?",
+   "reply": "We didn't read a refund policy, so we can't promise anything. Google says: \"report the scam to your local police department. Next, report the gift card scam to Google.\" Apple says you can contact Apple Support online or call 800-275-2273 (U.S.) and say \"gift cards\" when prompted."
+  },
+  {
+   "if": "Does the IRS take gift cards?",
+   "reply": "We only quote the two pages we read. Google's example is a caller who \"pretends to be from a government agency (like the IRS in the US...)\" and Google says: \"Never use Google Play gift cards to pay for taxes.\" Apple lists \"Government agency fees (taxes, immigration, social security, etc.)\" among things Apple gift cards can't pay."
+  },
+  {
+   "if": "Apple never said bail",
+   "reply": "Right. BAIL is Google's word only (\"taxes, bail money, or anything outside Google Play\"), and that's why the video credits it to Google. BILLS is Apple's (\"Bills (utilities, debt collection, hospital, etc.)\"). TAXES is on both pages."
+  },
+  {
+   "if": "What about Amazon / Steam / Target cards?",
+   "reply": "We only read Apple's and Google's pages, so the video only says what their cards can buy. Check the card maker's own help page for theirs."
+  },
+  {
+   "if": "It's not always a phone call",
+   "reply": "True. Apple's pattern starts with \"Contact via call, text message, email, or social media.\" The call in the video is one example."
+  },
+  {
+   "if": "Is that a real number in the video?",
+   "reply": "No. +1 (202) 555-0163 is fictional: 555-0100 to 555-0199 are set aside for fiction, so it can't belong to anyone."
+  }
+ ],
+ "post_time_et": "YouTube Shorts: 13:00 ET (EST) Sat Dec 5, 2026 = 18:00 UTC Sat Dec 5. Why: the orchestrator's slot, 3 days after deliverytext (the USPS scam-text film, Dec 2 18:00 UTC) so the two scam films don't sit side by side; Saturday lunchtime is when people are out shopping, in the first big gift-card weekend of December. Gate run 2026-12-02: python3 factory/repost.py check giftcardscam --channel tech --platform youtube --at \"2026-12-05 18:00\": PASS R1 (no giftcardscam post within 7 days on tech/youtube), PASS R6 (0 posts already on 2026-12-05 ET on tech/youtube, max 3), OK to schedule (Sat 13:00 ET). Fallback: 19:00 ET Sat Dec 5 = 00:00 UTC Sun Dec 6, same gate: PASS R1, PASS R6, OK to schedule (Sat 19:00 ET). Pick the time from YouTube Studio's dropdown and check the saved UTC time. TikTok: on hold.",
+ "post_time_stockholm": "19:00 Sat Dec 5 (CET, 6 h ahead of EST). Fallback: 01:00 Sun Dec 6.",
+ "slot_utc": "2026-12-05 18:00",
+ "fallback_utc": "2026-12-06 00:00",
+ "sounds": [],
+ "sound_note": "None: YouTube Shorts only, TikTok is on hold, and this film has no music by design (BRIEF). YouTube goes out with the film's own mix. When TikTok resumes, out/giftcardscam-voice-only.mp4 is the cut to lay a US-trending sound under; pick it that week with tiktok_music_trending, never from this note.",
+ "youtube_title": "Gift Card Codes Are What Scammers Want 😱",
+ "youtube_title_alternatives": [
+  "Gift Card Codes Are the Money 😱",
+  "Why Do Scammers Ask for Gift Cards? 🤔"
+ ],
+ "youtube_title_check": "Google US suggestions checked Dec 2, 2026 (suggestqueries, gl=us, hl=en): \"why do scammers ask for gift cards\" completes to \"…instead of cash\", \"…reddit\", \"why do scammers ask for apple gift cards\", \"…always ask for gift cards\", \"…itunes gift cards\", \"…steam gift cards\"; \"why do scammers want gift cards\" to \"…instead of cash\", \"why do scammers like gift cards\", \"…need gift cards\"; \"gift card scam\" to \"gift card scams\", \"…apple\", \"…what to do\", \"…in stores\", \"…how does it work\"; \"apple gift card scam\" and \"google play gift card scam\" are their own completions; \"irs gift card\" to \"irs gift card scam\"; \"can you pay taxes with gift cards\" is its own completion. Chosen: \"Gift Card Codes Are What Scammers Want 😱\" (7 words, 40 chars): \"Gift Card Codes\" in words 1-3, matches \"why do scammers want gift cards\", 😱 for a threat, and true (Apple and Google both say the code on the back is the thing not to share). Alternatives: \"Gift Card Codes Are the Money 😱\" (6, the spoken hook and frame 0; our summary of Apple's \"the funds on the card\") and \"Why Do Scammers Ask for Gift Cards? 🤔\" (7, the exact main search phrase). Rejected: anything with \"cash\" (Google: Play cards \"are also not redeemable for cash\"), \"untraceable\" or \"instantly\" (no page read says so), \"Scammers Will Drain Your Gift Card\" (drops Apple's \"might\").",
+ "youtube_description": "Why do scammers ask for gift cards? Because the code on the back is what they're after. Once someone has those numbers, Apple says, the money on the card might be spent before you can call anyone.\n\nWhat Apple says (Apple Support, \"About gift card scams\"): \"Once those numbers are obtained by scammers, the funds on the card might be spent before you're able to contact law enforcement or Apple Support.\" And: \"Do not provide the numbers on the back of a gift card to someone you don't know well or haven't met.\"\n\nWhat Google says (Google Play Help): \"Never share the code on the back of the gift card.\" And: \"If anyone asks you for a code, it could be a scam.\"\n\nEach card only buys its own maker's stuff:\n- Apple: \"Apple gift cards can be used only to purchase products and services from Apple.\"\n- Google: \"Google Play gift cards can only be used to make purchases on Google Play.\"\n\nNot taxes, not bills, not bail. Who says which:\n- TAXES: Apple and Google. Apple lists \"Government agency fees (taxes, immigration, social security, etc.)\" among things that can't be paid with Apple gift cards. Google: \"Never use Google Play gift cards to pay for taxes, bail money, or anything outside Google Play.\"\n- BILLS: Apple. \"Bills (utilities, debt collection, hospital, etc.)\"\n- BAIL: Google. The same Google sentence: \"taxes, bail money, or anything outside Google Play.\"\n\nThe call in the video is an example of the pattern both pages describe. Google: \"A scammer calls and pretends to be from a government agency (like the IRS in the US. Other countries have agencies with different names). The scammer says that you owe money for taxes, bail money, debt collection, and more.\" Apple lists the steps: \"Contact via call, text message, email, or social media\", \"Create a sense of panic and urgency\", \"Guide you through gift card purchase process using precise instructions\", \"Demand gift card redemption code(s)\".\n\nIf it already happened: Google says, \"If you're a victim of a gift card scam, report the scam to your local police department. Next, report the gift card scam to Google.\" Apple says you can contact Apple Support online, or \"call Apple at 800-275-2273 (U.S.) and say \"gift cards\" when prompted.\"\n\nFine print: The scenes are re-created by hand as examples: the phone call, the caller ID, the times, the store rack, the search bar and the bills. The gift cards are drawn by us, with no logos and no real card art, and the codes are X'd out. The caller number +1 (202) 555-0163 is fictional: 555-0100 to 555-0199 are line numbers set aside for fiction. No real stores or people are shown. Not affiliated with Apple or Google.\n\nSources (both read Dec 2, 2026):\n- Apple Support, \"About gift card scams\" (published June 24, 2026): https://support.apple.com/en-us/120933\n- Google Play Help, \"What to do if you're a victim of a Google Play gift card scam\": https://support.google.com/googleplay/answer/9057338?hl=en\n\n#techexplained #scamalert #giftcards\n\nHow tech works, part 30.",
+ "youtube_tags": [
+  "why do scammers ask for gift cards",
+  "why do scammers want gift cards",
+  "why do scammers ask for gift cards instead of cash",
+  "why do scammers ask for apple gift cards",
+  "gift card scam",
+  "gift card scams",
+  "gift card scam how does it work",
+  "gift card scams in stores",
+  "apple gift card scam",
+  "google play gift card scam",
+  "irs gift card scam",
+  "can you pay taxes with gift cards",
+  "gift card scam what to do",
+  "how tech works",
+  "tech explained"
+ ],
+ "youtube_tags_chars": 418,
+ "youtube_playlist": "How tech works",
+ "youtube_altered_content": "No",
+ "series": "How tech works, part 30",
+ "disclosure": "None in any copy, per Isac's rule of 2026-11-03: no AI tag, no voice or narration line, no AI hashtag. YouTube Altered content: No (hand-made paper gift cards, coin, handset, rack and slips; the call, caller ID, times and search bar are re-created by hand and tagged RE-CREATED or EXAMPLE; no people, no real person's voice, no realistic footage, no real UI screenshot, no Apple or Google Play logo). The fine print's re-created/fictional/not-affiliated notes are picture and brand notes, not an AI disclosure. TikTok's is_aigc toggle per factory/TIKTOK-PLAYBOOK.md row 14, handled by the orchestrator when TikTok resumes.",
+ "claims_check": "Both pages re-read by curl on 2026-12-02 (HTTP 200) and every quote matched word for word (Apple published June 24, 2026; Google's page has no date). Each claim carries its maker: TAXES Apple + Google, BILLS Apple, BAIL Google (Apple's page has no \"bail\", checked). Apple's \"might\" is kept in the description, caption and title check. The IRS appears only inside Google's quoted example; no IRS claim of ours. \"Cash\" is not used for the code (Google: \"not redeemable for cash\"). No victim figures, losses, ages or \"most common\". FTC page not read and not quoted. Fictional number +1 (202) 555-0163 (NANP 555-0100…0199). No angle brackets in the description (asserted by script). Pinned comment asks for yes or no only, never a code or card photo.",
+ "packaging_score": {
+  "score": 5,
+  "of": 6,
+  "mine": "1: gift cards on every December checkout rack and gift list.",
+  "myth_threat": "1: belief broken ('the card is the plastic'); threat: one call walks you to the rack.",
+  "frame0_test": "0.5: the back of a card with the strip half scratched; not everyone has one in hand.",
+  "takeaway": "1: never share the code on the back (Google); an Apple or Google Play card can't pay taxes, bills or bail.",
+  "title": "1: 'Gift Card Codes Are What Scammers Want 😱': thing in words 1-3, 7 words, one emoji.",
+  "searched": "1: 'why do scammers ask for gift cards', 'why do scammers want gift cards', 'gift card scams', 'apple gift card scam', 'google play gift card scam' are Google US completions (Dec 2, 2026). Volume not measured."
+ },
+ "jury": "Round 1 fixes in the voice: call 'Say your phone rings. You owe taxes.', end 'Has anyone asked you for a code?' (end card ASKED FOR A CODE?). Film out/giftcardscam-vo.mp4, 34.47 s. Schedule only after the fix render passes its jury round, if that round hasn't run."
+}
