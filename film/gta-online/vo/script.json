@@ -25,14 +25,14 @@
  "duck": {
   "db": -6,
   "score_db": -6,
-  "smr_db": 34
+  "smr_db": 26
  },
  "lines": [
   {
    "id": "hook",
    "at": 0.2,
-   "text": "GTA Online outlived its launch consoles.",
-   "say": "G T A Online outlived its launch consoles.",
+   "text": "GTA Online outlived its consoles.",
+   "say": "G T A Online outlived its consoles.",
    "pause": 0.5
   },
   {
@@ -44,7 +44,7 @@
   {
    "id": "warn",
    "at": 7.02,
-   "text": "It even warned the first days would be temperamental.",
+   "text": "It even warned the first days would be shaky.",
    "pause": 0.4
   },
   {
@@ -82,23 +82,23 @@
   },
   {
    "id": "zel",
-   "at": 30.09,
+   "at": 31.0,
    "text": "Take-Two's boss has every reason to believe they'll keep supporting it.",
    "pause": 1.4,
    "say": "Take Two's boss has every reason to believe they'll keep supporting it."
   },
   {
    "id": "end",
-   "at": 34.9,
+   "at": 35.4,
    "text": "Which lasts longer? GTA 6, or GTA Online?",
    "say": "Which lasts longer? G T A six, or G T A Online?",
    "pause": 0
   }
  ],
- "dur": 38.83,
+ "dur": 39.5,
  "tail": 0.5,
  "fit": {
-  "min": 0.88,
+  "min": 0.9,
   "max": 1.1
  }
 }

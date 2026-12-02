@@ -348,9 +348,10 @@
   }
   /* consoles: generic boxes (no likeness) on the shelf in front of the rack: one dark slab and one pale box at
      launch, each with its paper name tag; later two newer generic boxes and a small PC tower */
-  var CONS = [{ x0: 262, x1: 420, side: -1 }, { x0: 600, x1: 758, side: 1 }];
+  var CONS = [{ x0: 272, x1: 430, side: -1 }, { x0: 590, x1: 748, side: 1 }];
   var PORTS = [[372, 1100], [648, 1100]];
-  function consoleBox(g, c, kind, lit, dim, sink, i, t) {
+  function consoleBox(g, c, kind, lit, dim, sink, i, t, offline) {
+    if (kind === 'old') sink = 0;
     var x0 = c.x0, x1 = c.x1, w = x1 - x0, h = kind === 'old' ? 120 : 104, y1 = SHELFY + sink, y0 = y1 - h;
     var body = kind === 'old' ? (c.side < 0 ? '#16171b' : '#e6e3da') : (c.side < 0 ? '#f0efe9' : '#22252b');
     var trim = kind === 'old' ? (c.side < 0 ? '#3b3e46' : '#b9b4a6') : (c.side < 0 ? '#c9ccd2' : '#3a3f48');
@@ -429,9 +430,11 @@
     CONS.forEach(function (cn, i) {
       var sway = 5 * Math.sin(t * 2.1 + i * 2);
       var yk = T.yank != null ? clamp(eo(seg(t, T.yank + i * .12, T.yank + i * .12 + .45)), 0, 1) : 0;
-      var sink = T.sink != null ? 200 * eio(seg(t, T.sink + i * .1, T.sink + i * .1 + .55)) : 0;
-      var lit = t < (T.yank || 1e9) + .2 + i * .12 ? 1 : 0;
-      if (sink < 199) { cable(g, cn, t, dim * (lit ? 1 : .75), yk, sink, sway, i); consoleBox(g, cn, 'old', lit, dim * (lit ? 1 : .55), sink, i, t); }
+      /* r3: the plugs leave, the boxes keep their power lights on and slide aside along the shelf (only GTA Online's PS3 / 360 versions ended) */
+      var sk = T.sink != null ? eio(seg(t, T.sink + i * .1, T.sink + i * .1 + .6)) : 0, slide = 30 * sk;
+      var lit = t < 0.3 || hash(i * 7 + Math.floor((t + 40) * 5)) > .18 ? 1 : 0;
+      var ol = t >= (T.yank || 1e9) + .12 * i;
+      if (sk < .999) { g.save(); g.globalAlpha *= 1 - sk; var bx = (cn.x0 + cn.x1) / 2; g.translate(bx + cn.side * slide, SHELFY); g.scale(1 - .15 * sk, 1 - .15 * sk); g.translate(-bx, -SHELFY); var nrS = NOREC; NOREC = nrS || slide > 0; cable(g, cn, t, dim, yk, 0, sway, i); consoleBox(g, cn, 'old', lit, dim * (ol ? .8 : 1), slide > 0 ? 1 : 0, i, t, ol); NOREC = nrS; g.restore(); }
       if (T.nIn != null && t >= T.nIn + i * .14) {
         var rise = 200 * (1 - clamp(cd(t, T.nIn + i * .14, 12), 0, 1)), pk = 1 - eio(seg(t, T.nPlug + i * .14, T.nPlug + i * .14 + .35));
         cable(g, cn, t, dim, pk, rise, sway, i); consoleBox(g, cn, 'new', t > T.nPlug + i * .14 + .35 ? 1 : 0, dim, rise, i, t);
@@ -468,6 +471,7 @@
   function buildTextures() { GRAIN = buildGrain(); PEGC = buildPeg(); buildSet(); }
   function credC(text, w) { return cardPiece(w, 66, INK2, [[text, 36, CREAM, 2]], { r: 6, ring: 'rgba(251,240,234,.5)' }); }
   function buildSet() {
+    P.hk = cardPiece(400, 104, AMBER, [['2013 → 2026', 70, INK, 4]], { r: 10, ring: 'rgba(29,18,51,.3)' });
     P.plate = cardPiece(300, 64, AMBER, [['GTA ONLINE', 44, INK, 3]], { r: 8, ring: 'rgba(29,18,51,.3)' });
     P.d13 = cardPiece(760, 360, CREAM, [['OCT 1, 2013', 150, INK, -50], ['WENT LIVE · PS3 · XBOX 360', 54, RED, 96]], { r: 10, ring: '#3aa58a' });
     P.tt = credC('TAKE-TWO', 260);
@@ -479,12 +483,12 @@
     P.cN = credC('NBC NEWS · OCT 1, 2013', 440);
     P.qS = buildStrip('“…buy and add more servers…”', 640, 54, 45);
     P.d21 = cardPiece(560, 220, CREAM, [['DEC 16, 2021', 82, INK, -40], ['PS3 + XBOX 360 VERSIONS', 40, RED, 32], ['SHUT DOWN', 40, RED, 76]], { r: 8, ring: '#3aa58a' });
-    P.c21 = credC('ROCKSTAR, ANNOUNCED JUNE 2021 · VIA VGC', 680);
+    P.c21 = credC('ROCKSTAR, JUNE 2021 · VIA VGC', 560);
     P.tN = cardPiece(470, 66, CREAM, [['NEWER CONSOLES + PC', 44, INK, 3]], { r: 6, ring: '#3aa58a' });
     P.yr = cardPiece(420, 180, CREAM, [], { r: 10, ring: '#3aa58a' });
     P.yrL = cardPiece(330, 60, RED, [['SINCE OCT 2013', 42, CREAM, 3]], { r: 6, ring: 'rgba(255,240,234,.8)' });
-    P.stR = buildStamp(['STILL RUNNING', '13 YEARS LATER'], 80, 540, RED);
-    P.qZ = buildStrip('“…every reason to believe we’ll continue to support GTA Online.”', 310, 42, 57);
+    P.stR = buildStamp(['STILL RUNNING'], 96, 540, RED);
+    P.qZ = buildStrip('“…every reason to believe we’ll continue…”', 310, 44, 57);
     P.cZ = cardPiece(310, 160, INK2, [['STRAUSS ZELNICK', 38, CREAM, -46], ['TAKE-TWO CEO', 38, CREAM, 2], ['FEB 2026', 38, CREAM, 50]], { r: 6, ring: 'rgba(251,240,234,.5)' });
     P.a6 = cardPiece(260, 130, CREAM, [['GTA 6', 72, INK, 4]], { r: 12, ring: '#3aa58a' });
     P.aO = cardPiece(330, 130, CREAM, [['GTA ONLINE', 64, INK, 4]], { r: 12, ring: '#3aa58a' });
@@ -496,8 +500,8 @@
   /* ---------- set-attached paper (moves with the camera): the rack plate, the newer-hardware tag ---------- */
   function setTags(g, t) {
     var c = camAt(t); g.save(); camApply(g, c);
-    if (t >= T.plate - .02) { var k = cd(t, T.plate, 14), nr = NOREC; NOREC = nr || k < .97; g.save(); g.globalAlpha *= fin(t, T.plate, .06) * (1 - bump2(t, T.dip0, T.pb)) * (1 - bump2(t, T.pc0, T.pc1)); g.translate(510, 590 - (1 - k) * 60); g.rotate(-.02); putW(g, P.plate, 0, 0); g.restore(); NOREC = nr; }
-    if (t >= T.tN - .02) { var k2 = cd(t, T.tN, 14), nr2 = NOREC; NOREC = nr2 || k2 < .97; g.save(); g.globalAlpha *= fin(t, T.tN, .06); g.translate(510, 1128 + (1 - k2) * 40); g.rotate(-.01); g.scale(1 / S0, 1 / S0); putW(g, P.tN, 0, 0); g.restore(); NOREC = nr2; }
+    if (t >= T.plate - .02) { var k = cd(t, T.plate, 14), nr = NOREC; NOREC = nr || k < .97; g.save(); g.globalAlpha *= fin(t, T.plate, .06) * (1 - bump2(t, T.dip0, T.pb)) * (1 - bump2(t, T.pc0, T.pc1)) * (1 - seg(t, T.qZO, T.qZO + .25)); g.translate(510, 590 - (1 - k) * 60); g.rotate(-.02); putW(g, P.plate, 0, 0); g.restore(); NOREC = nr; }
+    if (t >= T.tN - .02 && t < T.tNO + .3) { var k2 = cd(t, T.tN, 14), nr2 = NOREC; NOREC = nr2 || k2 < .97; g.save(); g.globalAlpha *= fin(t, T.tN, .06) * (1 - seg(t, T.tNO, T.tNO + .25)); g.translate(510, 1128 + (1 - k2) * 40); g.rotate(-.01); g.scale(1 / S0, 1 / S0); putW(g, P.tN, 0, 0); g.restore(); NOREC = nr2; }
     g.restore();
   }
 
@@ -505,6 +509,8 @@
   function props(g, t) {
     var c = camAt(t);
     setTags(g, t);
+    /* r4 hook payoff: on by 1.3 s, peeled before Rockstar's strip */
+    taped(g, P.hk, 510, 640, -.03, T.hk, T.hkO, t, { slam: true, tape: false, dir: -1 });
     /* before launch: Rockstar's own words about servers, low on the rack while units go in */
     stripAt(g, P.qS, 510, 1060, -.015, T.qS, T.qSO, t, { from: -100, dur: .24 });
     taped(g, P.cW, 510, 1190, .01, T.qS + .25, T.qSO, t, { fromY: 30, tape: false, dir: -1, od: .24 });
@@ -518,23 +524,24 @@
     taped(g, P.cN, 510, 700, .01, T.cN, T.qNO, t, { fromY: 30, tape: false, dir: -1 });
     /* 2021: the shutdown card high; the camera pushes onto the shelf; the plugs come out in the pause */
     taped(g, P.d21, 510, 690, .02, T.d21, T.d21O, t, { slam: true, dir: 1 });
-    taped(g, P.c21, 510, 845, -.01, T.d21 + .2, T.d21O, t, { fromY: 30, tape: false, dir: 1 });
+    taped(g, P.c21, 510, 845, -.01, T.d21 + .12, T.d21O, t, { fromY: 30, tape: false, dir: 1 });
     /* thirteen years: digits roll with no label; the label pops when 2026 lands; both ride with the rack */
     var py = w2s(c, 510, 759);
-    taped(g, P.yr, py.x, py.y, -.02, T.yr, T.yrO, t, { s: py.s, kick: T.yrL, dir: -1, draw: function (q, k) {
+    taped(g, P.yr, py.x, py.y, -.02, T.yr, T.yrO, t, { s: py.s, kick: T.yrL, dir: -1, fromY: 90, draw: function (q, k) {
       var u = clamp(seg(tq(t), T.yr + .15, T.yrL), 0, 1), y = Math.round(lerp(2013, 2026, eio(u)));
       var nr = NOREC; NOREC = true; txt(q, String(y), 0, 8, { px: 120, col: u >= 1 ? INK : '#8b949c', align: 'center', ls: 2 }); NOREC = nr;
     } });
-    taped(g, P.yrL, py.x, py.y - 100 * py.s, .03, T.yrL, T.yrO, t, { s: py.s, slam: true, tape: false, dir: -1 });
+    taped(g, P.yrL, py.x, py.y - 100 * py.s, .03, T.yrL, T.yrLO, t, { s: py.s, slam: true, tape: false, dir: -1 });
     var ps = w2s(c, 510, 1000);
     taped(g, P.stR, ps.x, ps.y, -.06, T.stR, T.stRO, t, { s: ps.s, slam: true, tape: false, dir: 1 });
     if (t >= T.stR && t < T.stR + .5) KIT.impact(g, ps.x, ps.y, t - T.stR, 1.4, RED);
+    PORTS.forEach(function (pt, i) { var ty = T.yank + i * .12; if (t >= ty && t < ty + .45) { var q = w2s(c, pt[0], pt[1]); KIT.impact(g, q.x, q.y, t - ty, .9, AMBER); } });
     /* Take-Two's boss: the rack moves left, his sentence runs down the right */
     stripAt(g, P.qZ, 770, 740, .012, T.qZ, T.qZO, t, { from: 100, dir: 1 });
     taped(g, P.cZ, 770, 1010, -.01, T.qZ + .25, T.qZO, t, { fromY: 30, tape: false, dir: 1 });
     /* end: two identical answers, spread wide, neither highlighted */
-    taped(g, P.a6, 235, 980, -.03 + .02 * osc(t, 9, 0), T.a6, T.seamC, t, { slam: true, tape: false, dir: -1 });
-    taped(g, P.aO, 755, 980, .03 + .02 * osc(t, 9, 2), T.aO, T.seamC, t, { slam: true, tape: false, dir: 1 });
+    taped(g, P.a6, 235, 980, -.03 + .02 * osc(t, 9, 0), T.a6, T.seamC, t, { slam: true, tape: false, dir: -1, kick: at('end', '6') });
+    taped(g, P.aO, 755, 980, .03 + .02 * osc(t, 9, 2), T.aO, T.seamC, t, { slam: true, tape: false, dir: 1, kick: at('end', 'online') });
   }
   function pieceIn(g, pc, x, y, rot, s, tin, tout, t, o) {
     o = o || {}; if (t < tin - .02 || t > tout + (o.od || .4)) return;
@@ -582,8 +589,9 @@
     if (t >= T.loopCap) { card0 = CAPS[0]; ci = -1; }
     else CAPS.forEach(function (c, i) { if (t >= c.s) { card0 = c; ci = i; } });
     if (!card0) return;
-    var nx = ci >= 0 ? CAPS[ci + 1] : null, ns = nx ? nx.s : T.loopCap, end = ci === 0 ? ns : Math.min(card0.t1 + .55, ns);
+    var nx = ci >= 0 ? CAPS[ci + 1] : null, ns = nx ? nx.s : T.loopCap, end = ci === 0 ? ns : Math.min(card0.t1 + (card0.id === 'cut' ? .05 : .55), ns);
     if (ci >= 0 && t >= end) return;
+    if (card0.id === 'day1b' && t >= T.qN + .1) return; /* r4: NBC's strip carries those words; one read */
     var k = ci === -1 ? cd(t, T.loopCap, 16) : (ci === 0 ? 1 : cd(t, card0.s, 16));
     g.save(); cond(g); var cpx = 76; font(g, cpx, 900); ls(g, 1); g.textBaseline = 'alphabetic';
     var words = card0.words, up = words.map(function (w) { return w.w.toUpperCase(); }), ws = up.map(function (u) { return g.measureText(u).width; }), gap = cpx * .26;
@@ -628,12 +636,19 @@
   }
   function railClip(g) { g.beginPath(); if (LIVE2.clip) g.rect(BX0, 0, BX1 - BX0, BY1); else g.rect(-500, -500, 2080, BY1 + 500); g.clip(); }
   /* the loop: from the seam on, the picture is the hook's run-up (t - DUR), so the last frame leads into frame 0 */
+  /* r3: launch-day plates, official GTA V gameplay (2013), the game GTA Online shipped free with; dimmed under the date card (SAFE-EDIT rule 11) */
+  function plates(g, t) {
+    var u = CLIP.activePlate(t); if (!u) return;
+    var k = Math.min(fin(t, T.pl0, .18), 1 - seg(t, T.pl1 - .2, T.pl1));
+    g.save(); g.globalAlpha *= k; CLIP.plate(g, t, 0, 0, W, H, { dim: .5 }); g.restore();
+    g.save(); g.globalAlpha *= k; var nr = NOREC; NOREC = k < .97; chip(g, 'GTA V GAMEPLAY · ROCKSTAR, 2013', 510, 1340, { px: 40, bg: INK2, fg: CREAM, line: 'rgba(251,240,234,.5)' }); NOREC = nr; g.restore();
+  }
   function sceneT(t) { return t >= T.seamC ? t - DUR : t; }
   function frame(g, t) {
     g.setTransform(1, 0, 0, 1, 0, 0);
     stage(g);
     var st = sceneT(t);
-    if (LIVE2.bg) { world(g, st); vignette(g); }
+    if (LIVE2.bg) { world(g, st); vignette(g); plates(g, st); }
     g.save(); railClip(g); props(g, st); g.restore();
     if (!POSTERMODE && LIVE.text) captions(g, t);
     g.save(); sweep(g, t, T.seamC, P.sweepK, .17); g.restore();
@@ -643,24 +658,24 @@
   function TEXTS(t) {
     var o = [];
     function Tx(id, text, a, b) { if (t >= a && t < b) o.push({ id: id, text: text, x0: 0, y0: 0, x1: 0, y1: 0 }); }
-    Tx('plate', 'GTA ONLINE', T.plate + .2, T.dip0); Tx('plate2', 'GTA ONLINE', T.pb + .4, T.pc0); Tx('plate3', 'GTA ONLINE', T.pc1 + .4, DUR - .5);
-    Tx('tP', 'PS3', T.tagIn + .2, T.sink); Tx('tX', 'XBOX 360', T.tagIn + .32, T.sink);
-    Tx('qS', '“…buy and add more servers…”', T.qS + .2, T.qSO); Tx('cW1', 'ROCKSTAR NEWSWIRE · SEPT 2013', T.qS + .45, T.qSO);
+    Tx('plate', 'GTA ONLINE', T.plate + .2, T.dip0); Tx('plate2', 'GTA ONLINE', T.pb + .4, T.pc0); Tx('plate3', 'GTA ONLINE', T.pc1 + .4, T.qZO);
+    Tx('tP', 'PS3', T.tagIn + .2, T.sink); Tx('tX', 'XBOX 360', T.tagIn + .32, T.sink); Tx('pl', 'GTA V GAMEPLAY · ROCKSTAR, 2013', T.pl0 + .2, T.pl1 - .2);
+    Tx('hk', '2013 → 2026', T.hk + .14, T.hkO); Tx('qS', '“…buy and add more servers…”', T.qS + .2, T.qSO); Tx('cW1', 'ROCKSTAR NEWSWIRE · SEPT 2013', T.qS + .45, T.qSO);
     Tx('qW', '“…even more temperamental…”', T.qW + .2, T.qWO);
     Tx('d13', 'OCT 1, 2013', T.d13 + .16, T.d13O); Tx('d13b', 'WENT LIVE · PS3 · XBOX 360', T.d13 + .16, T.d13O); Tx('tt', 'TAKE-TWO', T.d13 + .45, T.d13O);
     Tx('qN', '“…lags and complete outages.”', T.qN + .2, T.qNO); Tx('cN', 'NBC NEWS · OCT 1, 2013', T.cN + .25, T.qNO);
-    Tx('d21', 'DEC 16, 2021', T.d21 + .16, T.d21O); Tx('d21b', 'PS3 + XBOX 360 VERSIONS SHUT DOWN', T.d21 + .16, T.d21O); Tx('c21', 'ROCKSTAR, ANNOUNCED JUNE 2021 · VIA VGC', T.d21 + .45, T.d21O);
-    Tx('tN', 'NEWER CONSOLES + PC', T.tN + .2, T.seamC);
-    Tx('yr', '2026', T.yrL, T.yrO); Tx('yrL', 'SINCE OCT 2013', T.yrL + .16, T.yrO);
-    Tx('stR', 'STILL RUNNING 13 YEARS LATER', T.stR + .16, T.stRO);
-    Tx('qZ', '“…every reason to believe we’ll continue to support GTA Online.”', T.qZ + .2, T.qZO); Tx('cZ', 'STRAUSS ZELNICK TAKE-TWO CEO FEB 2026', T.qZ + .45, T.qZO);
+    Tx('d21', 'DEC 16, 2021', T.d21 + .16, T.d21O); Tx('d21b', 'PS3 + XBOX 360 VERSIONS SHUT DOWN', T.d21 + .16, T.d21O); Tx('c21', 'ROCKSTAR, JUNE 2021 · VIA VGC', T.d21 + .3, T.d21O);
+    Tx('tN', 'NEWER CONSOLES + PC', T.tN + .2, T.tNO);
+    Tx('yr', '2026', T.yrL, T.yrO); Tx('yrL', 'SINCE OCT 2013', T.yrL + .16, T.yrLO);
+    Tx('stR', 'STILL RUNNING', T.stR + .16, T.stRO);
+    Tx('qZ', '“…every reason to believe we’ll continue…”', T.qZ + .2, T.qZO); Tx('cZ', 'STRAUSS ZELNICK TAKE-TWO CEO FEB 2026', T.qZ + .45, T.qZO);
     Tx('a6', 'GTA 6', T.a6 + .14, T.seamC); Tx('aO', 'GTA ONLINE', T.aO + .14, T.seamC);
     return o;
   }
 
   /* ---------- times and sound events, all from the voice ---------- */
   function initTimes() {
-    T.seamC = DUR - .45; T.loopCap = DUR - .15;
+    CLIP.reset(); T.seamC = DUR - .45; T.loopCap = DUR - .15;
     function F(id, t, type, gain) { GT[id] = t; EV.push({ t: t, type: type, g: gain == null ? 1 : gain, id: id }); return t; }
     G('h0', .02, 'swish', .1, .8);
     /* hook: the console name tags are on from frame 0 */
@@ -670,47 +685,51 @@
     T.uIn = [at('servers', 'adding') - .05, at('servers', 'servers') - .05, 0];
     T.uIn[2] = G('u2', after('servers'), 'slap', .4, 1.4) - .12;
     T.qS = at('servers', 'rockstar') - .1;
+    T.hk = G('hkS', at('hook', 'outlived') + .05, 'slap', .25, 1) - .05; T.hkO = T.qS - .3;
     /* warn: the Newswire line; both Rockstar strips are torn off before the date lands */
     T.qW = lastw('servers') - .25; G('qWS', T.qW + .05, 'snap', .3, 1);
     T.qWO = vadEndBefore(start('day1'), lastw('warn') - .6); G('trW', T.qWO + .04, 'tear', .1, 1.2); T.qSO = T.qWO; /* r2: both strips gone before the date card lands */
     /* day1: the date card full width over the blurred closet; the rack plate */
     T.d13 = Math.max(G('d13S', start('day1') - .1, 'thock', .2, 1.4) - .05, T.qWO + .22);
-    T.plate = at('day1', 'live') - .05;
-    T.d13O = at('day1', '360') - .1; /* r2: the date card leaves as NBC's strip arrives (one read at a time) */
+    T.plate = T.d13O + .1; /* r4: the GTA ONLINE plate waits until the GTA V footage is gone */
+    T.d13O = lastw('day1') + .05; /* r3: the date card holds through "Xbox 360" */
+    T.pl0 = T.d13; T.pl1 = T.d13O + .1;
+    (function () { var a = T.pl0, L = [['sky', 1.95], ['river', 1.9], ['street', 1.35]], i = 0; while (a < T.pl1 - .05 && i < L.length) { var b = Math.min(a + L[i][1], T.pl1); CLIP.use(L[i][0], a, b, { from: 0, speed: 1, zoom: [1.0, 1.06], plate: true, note: 'PLATE: GTA V Gameplay Video (2013) behind OCT 1, 2013 / WENT LIVE · PS3 · XBOX 360' }); a = b; i++; } })();
     /* day1b: the push into the red rack; NBC's words */
-    T.dip0 = start('day1b') - .05; T.qN = at('day1', '360') - .05; G('qNS', T.qN + .05, 'snap', .3, 1);
-    T.cN = T.d13O;
+    T.dip0 = start('day1b') - .05; T.qN = wend('day1b', 'one') - .02; G('qNS', T.qN + .05, 'snap', .3, 1); /* r3: NBC's answer only after "Day one?" */
+    T.cN = T.qN + .2;
     G('spk', after('day1b'), 'crack', .4, 1.4);
     T.dip1 = start('cut') + .1;
     /* r2: the rack plate steps aside wherever a camera move would run it under the caption band */
     T.pb = at('cut', 'xbox') - .3; T.pc0 = start('still1') - .05; T.pc1 = start('still1') + .8;
     /* cut: the shutdown card; the camera pushes onto the shelf; plugs out in the pause, a power-down, the old consoles sink */
-    T.d21 = G('d21S', start('cut') - .3, 'thock', .3, 1.4) - .05; T.qNO = T.d21 - .3;
+    T.d21 = at('cut', '2021'); G('d21S', T.d21, 'thock', .35, 1.4); T.qNO = T.d21 + .15; /* r3: NBC holds until the 2021 card lands on "2021" */
     T.yank = G('yank', after('cut'), 'pop', .35, 1.6); G('yank2', T.yank + .14, 'pop', .2, 1.6);
-    G('pdn', T.yank + .26, 'pdown', .25, 1);
     T.sink = T.yank + .55;
-    T.d21O = start('still1') - .05;
+    T.d21O = lastw('cut') + .02; /* r3: the card and credit rip off at the end of "versions.": the unplug plays on a bare shot */
     /* still1: newer boxes rise and plug in; the year rolls with no label */
     T.nIn = at('still1', 'kept') - .3; T.nPlug = T.nIn + .45; T.tN = T.nIn + .3;
-    T.yr = start('still1') + .2; T.yrL = start('still') - .06; T.yrK = T.yrL;
+    T.yr = at('still1', 'kept') - .1; T.yrL = start('still') - .06; T.yrK = T.yrL;
     G('yrS', after('still1'), 'thock', .2, 1.2);
+    /* r3: one accelerating tick per year as the card rolls 2013 -> 2026 */
+    (function () { var prev = 2013, a = T.yr + .15, b = T.yrL; for (var q = 0; q <= 240; q++) { var tt = lerp(a, b, q / 240), y = Math.round(lerp(2013, 2026, eio(seg(tt, a, b)))); if (y !== prev) { EV.push({ t: tt, type: 'tick', g: 2.2, id: 'yt' + y }); prev = y; } } })();
     G('nP', T.nPlug + .3, 'click', .3, 1.2);
     /* still: the stamp in the pause */
     T.stR = G('stR', after('still'), 'stamp', .45, 2.2);
     /* zel: the rack moves left, Zelnick's sentence on the right; torn off before the vote */
-    T.qZ = start('still') + .1; G('qZS', T.qZ + .05, 'snap', .3, 1);
-    T.qZO = G('trZ', after('zel'), 'tear', .2, 1.2) - .04; /* r2: torn off in the pause after "supporting it.", before the vote tags */
-    T.stRO = T.qZO; T.yrO = T.qZO;
+    T.qZ = start('zel') - .2; /* r4: his sentence comes in on "Take-Two's" */ /* r3: the stamp lands alone, then his sentence slides in just before his line */ G('qZS', T.qZ + .05, 'snap', .3, 1);
+    T.qZO = G('trZ', start('end') - .35, 'tear', .2, 1.2) - .04; /* r2: torn off in the pause after "supporting it.", before the vote tags */
+    T.stRO = Math.max(T.stR + 2.5, T.qZ + .1); T.yrO = T.stRO; T.yrLO = T.qZ + .3; T.tNO = T.stR + .45;
     /* end: two identical tags, spread wide */
     T.a6 = G('tA', T.qZO + .36, 'slap', .15, .8) - .12; T.aO = G('tB', T.a6 + .12 + .28, 'slap', .15, .8) - .12;
     G('seam', T.seamC - .12, 'swish', .3, 1.8);
     /* camera keys: [time, value, duration] */
-    T.Z = [[2.6, 1.02, 3], [T.dip0, 1.2, 1.0], [start('cut') - .2, 1.0, .7], [at('cut', 'shut'), 1.3, 2.2], [T.yank + .02, 1.33, .12], [T.yank + .2, 1.3, .3], [start('still1') + .05, 1.0, .9], [start('still') - .1, .85, 1.0], [T.qZO + .1, 1.0, .7]];
+    T.Z = [[2.6, 1.02, 3], [T.d13, 1.07, 4.4], [T.dip0, 1.2, 1.0], [start('cut') - .2, 1.0, .7], [at('cut', 'shut'), 1.26, 2.2], [T.yank + .02, 1.28, .12], [T.yank + .2, 1.26, .3], [start('still1') + .05, 1.0, .9], [start('still') - .1, .85, 1.0], [start('zel'), .9, 3.2], [T.qZO + .1, 1.0, .7]];
     T.SY = [[T.dip0, 1440, 1.0], [start('cut') - .2, 1400, .7], [at('cut', 'shut'), 1230, 2.2], [start('still1') + .05, 1400, .9]];
-    T.OX = [[start('still') - .1, -160, 1.0], [T.qZO + .1, 0, .7]];
+    T.OX = [[T.qZ - .1, -160, .8], [T.qZO + .1, 0, .7]];
     T.BL = [[T.d13 - .08, 1, .3], [T.d13O, 0, .4]];
     T.PG = [[1.3, -70, 3], [start('warn'), 30, 3], [T.dip0, -30, 2], [start('cut'), 70, 3], [start('still'), -50, 4], [start('zel'), 20, 4]];
-    STRESS = [['hook', 'outlived'], ['servers', 'clock'], ['warn', 'temperamental'], ['day1b', 'outages'], ['cut', 'shut'], ['still', 'running'], ['zel', 'every'], ['end', 'longer']].map(function (p) { return at(p[0], p[1]); });
+    STRESS = [['hook', 'outlived'], ['servers', 'clock'], ['warn', 'shaky'], ['day1b', 'outages'], ['cut', 'shut'], ['still', 'running'], ['zel', 'believe'], ['end', 'longer']].map(function (p) { return at(p[0], p[1]); });
     CAPS[0].s = -1;
     EV.sort(function (a, b) { return a.t - b.t; });
   }
@@ -758,7 +777,7 @@
     function pdown(t, g) { var o = osc2('sine', 560, t, t + .42, [[t, 0], [t + .01, .3 * g], [t + .2, .18 * g], [t + .38, 0]]); o.frequency.exponentialRampToValueAtTime(70, t + .38); var o2 = osc2('triangle', 1120, t, t + .3, [[t, 0], [t + .01, .06 * g], [t + .25, 0]]); o2.frequency.exponentialRampToValueAtTime(140, t + .25); }
     function caseT(t, g) { tick(t, .9 * g, 1500); thump(t, .14 * g, 360); }
     var LEVEL = { stamp: 1, slam: 1, crack: 4, click: 4, swish: 22, tear: 18, thock: 5, pop: 11, clank: 6, slap: 3, pin: 4, riffle: 6, snap: 4, tick: 6, pdown: 1 };
-    var TRIM = window.SFX_TRIM || { yank: 6, yank2: 8, pdn: 25 }; /* r2: the unplug is the hero sound (pops to about -8.5 dBFS, an audible power-down) */
+    var TRIM = window.SFX_TRIM || { yank: 9, yank2: 11, stR: 4 }; /* r2: the unplug is the hero sound (pops to about -8.5 dBFS, an audible power-down) */
     var TYPE_DB = window.SFX_TYPE_DB || { stamp: -16.5, slam: -6, crack: -14, click: -10.5, swish: -17.5, tear: -24, pop: -29.5, clank: -16, thock: -24.5, slap: -14, pin: -16, riffle: -16, snap: -24.5, tick: -20, pdown: -20 };
     EV.forEach(function (e) {
       var g = (e.g == null ? 1 : e.g) * (LEVEL[e.type] || 1) * Math.pow(10, ((TRIM[e.id] || 0) + (TYPE_DB[e.type] || 0)) / 20);
@@ -782,7 +801,7 @@
     var MUSIC = false;
     if (MUSIC) { /* intentionally empty */ }
     (function () { var o = bus(1), lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 600; lp.Q.value = .5;
-      var n = noise(0, DUR); n.connect(lp); lp.connect(o); o.gain.value = window.ROOM_GAIN || .03; })();
+      var n = noise(0, DUR); n.connect(lp); lp.connect(o); o.gain.value = window.ROOM_GAIN || .012; })();
   }
 
   /* ---------- boot ---------- */
@@ -795,14 +814,14 @@
     for (var i = 0; i < id.data.length; i += 4) { var v = 120 + r() * 135; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; }
     ng.putImageData(id, 0, 0);
     var fonts = ['900 84px Archivo', '800 84px Archivo', '700 46px Archivo', '800 58px "Geist Mono"'];
-    return Promise.all(fonts.map(function (f) { return document.fonts.load(f, 'Aa0%°×−≈≠µ“”’·→…#?‹|~$+—½@&!'); })).then(function () { return document.fonts.ready; }).then(function () {
+    return Promise.all([CLIP.load('clips.json')].concat(fonts.map(function (f) { return document.fonts.load(f, 'Aa0%°×−≈≠µ“”’·→…#?‹|~$+—½@&!'); }))).then(function () { return document.fonts.ready; }).then(function () {
       buildTextures();
       window.READY = true;
     });
   }
 
   window.FILM = { bare: function () { ctx.setTransform(1, 0, 0, 1, 0, 0); stage(ctx); }, W: W, H: H, DUR: DUR, POSTER: 0, SLUG: 'gta-online', SHOTS: [], init: init, render: render, frame: frame, LIVE: LIVE, LIVE2: LIVE2, T: T, GT: GT };
-  var _bt = buildTextures; buildTextures = function () { _bt(); EV.length = 0; initTimes(); window.FILM.POSTER = Math.round((T.stR + .7) * 30) / 30 + 1 / 60;
+  var _bt = buildTextures; buildTextures = function () { _bt(); EV.length = 0; initTimes(); window.FILM.POSTER = Math.round((T.stR + .6) * 30) / 30 + 1 / 60;
     window.FILM.SHOTS = [{ id: 'hook', name: 'Outlived', t0: 0, t1: start('servers') }, { id: 'pre', name: 'Before launch', t0: start('servers'), t1: start('day1') }, { id: 'day1', name: 'Day one', t0: start('day1'), t1: start('cut') }, { id: 'cut', name: '2021 shutdown', t0: start('cut'), t1: start('still1') }, { id: 'still', name: 'Still running', t0: start('still1'), t1: start('zel') }, { id: 'zel', name: 'Take-Two', t0: start('zel'), t1: start('end') }, { id: 'end', name: 'Which lasts', t0: start('end'), t1: DUR }]; };
 
   window.BOUNDS_RUN = function (step) {
