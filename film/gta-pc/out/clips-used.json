@@ -1,86 +1,95 @@
 {
- "DUR": 37.6,
+ "DUR": 36.02,
  "uses": [
   {
    "clip": "drive",
    "t0": 0,
-   "t1": 4.05,
+   "t1": 3.6999999999999997,
    "from": 0,
-   "srcTo": 3.95,
-   "note": "frame 0: GTA 6 gameplay (Trailer 2) under GTA 6 ON PC?, then the PS5 / XBOX ticks and NOT LISTED on PC",
+   "srcTo": 3.6999999999999997,
+   "note": "frame 0: GTA 6 gameplay (Trailer 2) under GTA 6 and our platform stack, NOT LISTED on PC",
    "plate": false
   },
   {
    "clip": "polish",
-   "t0": 3.7,
-   "t1": 7.3500000000000005,
+   "t0": 3.6999999999999997,
+   "t1": 7.95,
    "from": 0,
    "srcTo": 2.85,
-   "note": "background plate",
+   "note": "background plate, credited",
    "plate": true
   },
   {
    "clip": "window",
-   "t0": 7.3500000000000005,
-   "t1": 11.4,
+   "t0": 7.95,
+   "t1": 10.56,
    "from": 0,
-   "srcTo": 3.75,
-   "note": "background plate",
+   "srcTo": 2.6100000000000003,
+   "note": "background plate, credited",
    "plate": true
   },
   {
    "clip": "gym",
-   "t0": 13.399999999999999,
-   "t1": 17.349999999999998,
+   "t0": 13.47,
+   "t1": 17.41,
    "from": 0,
    "srcTo": 3.0500000000000003,
-   "note": "background plate",
+   "note": "background plate, credited",
    "plate": true
   },
   {
    "clip": "v5jump",
-   "t0": 17.349999999999998,
-   "t1": 21,
+   "t0": 17.41,
+   "t1": 19.74,
    "from": 0,
-   "srcTo": 2.35,
-   "note": "background plate",
+   "srcTo": 2.3299999999999983,
+   "note": "background plate, credited; framed above the 2013 video's burned-in subtitles",
    "plate": true
   },
   {
    "clip": "v5heli",
-   "t0": 22.2,
-   "t1": 25.25,
+   "t0": 19.74,
+   "t1": 22.31,
    "from": 0,
    "srcTo": 1.75,
-   "note": "background plate",
+   "note": "background plate, credited; framed above the 2013 video's burned-in subtitles",
+   "plate": true
+  },
+  {
+   "clip": "v5grove",
+   "t0": 22.31,
+   "t1": 25.169999999999998,
+   "from": 0,
+   "srcTo": 2.8599999999999994,
+   "note": "background plate, credited; framed above the 2013 video's burned-in subtitles",
    "plate": true
   },
   {
    "clip": "shop",
-   "t0": 25.25,
-   "t1": 28.7,
+   "t0": 28.549999999999997,
+   "t1": 32.65,
    "from": 0,
    "srcTo": 2.95,
-   "note": "background plate",
-   "plate": true
-  },
-  {
-   "clip": "tower",
-   "t0": 28.7,
-   "t1": 30.75,
-   "from": 0,
-   "srcTo": 1.65,
-   "note": "background plate",
+   "note": "background plate, credited",
    "plate": true
   },
   {
    "clip": "drive2",
-   "t0": 33.6,
-   "t1": 37.620000000000005,
+   "t0": 32.65,
+   "t1": 34.335,
    "from": 0,
-   "srcTo": 2.85,
-   "note": "end: the game on the screen above the PS5 / XBOX boxes, vote WAIT or BUY A CONSOLE over it",
+   "srcTo": 1.6850000000000023,
+   "note": "end: GTA 6 gameplay under the vote WAIT or BUY A CONSOLE and the platform stack",
    "plate": false
+  },
+  {
+   "clip": "lot",
+   "t0": 34.335,
+   "t1": 36.040000000000006,
+   "from": 0,
+   "srcTo": 1.7050000000000054,
+   "note": "end: background plate under the vote and the platform stack, credited",
+   "plate": true
   }
  ]
 }
