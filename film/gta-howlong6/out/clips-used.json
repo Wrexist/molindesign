@@ -1,0 +1,86 @@
+{
+ "DUR": 26.1,
+ "uses": [
+  {
+   "clip": "sky",
+   "t0": 0,
+   "t1": 1.78,
+   "from": 0,
+   "srcTo": 1.75,
+   "note": "hook: An Extended Look 9:31-9:33, a rooftop over Vice City, slowed; HOW LONG IS GTA 6? over it, the tape case with ? beside it runs out to 51½ by 1.9 s",
+   "plate": false
+  },
+  {
+   "clip": "walk",
+   "t0": 1.78,
+   "t1": 5.529999999999999,
+   "from": 0.2,
+   "srcTo": 3.9499999999999993,
+   "note": "background plate",
+   "plate": true
+  },
+  {
+   "clip": "pwide",
+   "t0": 5.529999999999999,
+   "t1": 8.165,
+   "from": 0,
+   "srcTo": 2.635,
+   "note": "background plate",
+   "plate": true
+  },
+  {
+   "clip": "pwide2",
+   "t0": 8.165,
+   "t1": 10.8,
+   "from": 0,
+   "srcTo": 2.6350000000000016,
+   "note": "background plate",
+   "plate": true
+  },
+  {
+   "clip": "v5ski",
+   "t0": 10.8,
+   "t1": 12.9,
+   "from": 0,
+   "srcTo": 1.2999999999999998,
+   "note": "GTA V Gameplay Video 0:32-0:34: a lake at sunset; GTA 5 chip, source clock, the GTA 5 tape runs out under it",
+   "plate": false
+  },
+  {
+   "clip": "v5sun",
+   "t0": 12.9,
+   "t1": 14.65,
+   "from": 0,
+   "srcTo": 1.3000000000000005,
+   "note": "GTA V Gameplay Video 2:47-2:49: a man raises his arms at sunset; GTA 5 chip, 3,415 PLAYERS, the GTA 5 tape lands on 32",
+   "plate": false
+  },
+  {
+   "clip": "bar",
+   "t0": 17.4,
+   "t1": 18.700000000000003,
+   "from": 0,
+   "srcTo": 1.3000000000000043,
+   "note": "An Extended Look 10:09-10:12: a rooftop bar; GTA 6 chip, source clock, +19½ HOURS bracket on the tapes",
+   "plate": false
+  },
+  {
+   "clip": "ptable",
+   "t0": 22.25,
+   "t1": 25.700000000000003,
+   "from": 0,
+   "srcTo": 3.450000000000003,
+   "note": "background plate",
+   "plate": true
+  },
+  {
+   "clip": "sky",
+   "t0": 25.700000000000003,
+   "t1": 26.12,
+   "from": 0,
+   "srcTo": 0,
+   "note": "loop seam: the frame-0 layout returns (first frame of the hook clip)",
+   "plate": false
+  }
+ ]
+}

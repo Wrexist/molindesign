@@ -388,7 +388,8 @@ def wer(ref, hyp):
     # Whisper writes a spoken range "three to nine percent" as "3-9%": read a dash between two numbers as "to" when the script says "to"
     if any(norm(w) == '2' for w in ref):
         hyp = re.sub(r'(\d)\s*[-‑–]\s*(?=\d)', r'\1 to ', ' '.join(hyp)).split()
-    r, h = split(ref), split(hyp)
+    half = lambda ws: re.sub(r'\b(\d+) and a half\b', r'\1.5', ' '.join(ws), flags=re.I).split()   # Whisper writes "fifty-one and a half" as 51.5 one pass and "51 and a half" the next (gta-howlong6)
+    r, h = split(half(ref)), split(half(hyp))
     # Whisper writes a spoken "number three" as a list mark ("3.") or "No. 1": read "no" before a number as "number",
     # and don't count a "number" it dropped in front of a number it did hear (gta-ranked)
     h = ['number' if w == 'no' and i + 1 < len(h) and h[i + 1].isdigit() else w for i, w in enumerate(h)]
@@ -403,12 +404,13 @@ def wer(ref, hyp):
     if any('$' in w for w in list(ref) + list(hyp)):
         r, h = [w for w in r if w not in ('dollars', 'dollar')], [w for w in h if w not in ('dollars', 'dollar')]
     # Whisper spells some compounds shut ("datacenters" for "data centers"): split a heard word that is two script words joined
-    pairs = {r[i] + r[i + 1]: [r[i], r[i + 1]] for i in range(len(r) - 1)}
+    pairs = {''.join(r[i:i + n]): r[i:i + n] for n in (4, 3, 2) for i in range(len(r) - n + 1)}   # up to 4 joined: "HowLongIsGTA" for "How long is GTA" (gta-howlong6)
     h = [p for w in h for p in pairs.get(w, [w])]
     # ...and splits some open ("line up" for "lineup"): rejoin two heard words that make one script word
     rs, hh, i = set(r), [], 0
     while i < len(h):
-        if i + 2 < len(h) and h[i] + h[i + 1] + h[i + 2] in rs and h[i] not in rs: hh.append(h[i] + h[i + 1] + h[i + 2]); i += 3   # "Race 'n 'Chase" for "Race'n'Chase" (gta-origin)
+        if i + 3 < len(h) and ''.join('to' if x == '2' else x for x in h[i:i + 4]) in rs and h[i] not in rs: hh.append(''.join('to' if x == '2' else x for x in h[i:i + 4])); i += 4   # "how long to beat" for "HowLongToBeat" (gta-howlong6; norm maps "to" to 2)
+        elif i + 2 < len(h) and h[i] + h[i + 1] + h[i + 2] in rs and h[i] not in rs: hh.append(h[i] + h[i + 1] + h[i + 2]); i += 3   # "Race 'n 'Chase" for "Race'n'Chase" (gta-origin)
         elif i + 1 < len(h) and h[i] + h[i + 1] in rs and h[i] not in rs: hh.append(h[i] + h[i + 1]); i += 2
         else: hh.append(h[i]); i += 1
     h = hh
