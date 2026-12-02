@@ -161,7 +161,7 @@
     g.restore();
     /* map lettering (art, large) */
     g.save(); g.fillStyle = 'rgba(43,47,56,.22)'; cond(g, 'condensed'); font(g, 150, 900); ls(g, 30); g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText('USA', 470, 1125); font(g, 44, 900); ls(g, 4); g.fillStyle = 'rgba(43,47,56,.55)'; g.textAlign = 'left'; g.fillText('DUNDEE', DUNDEE[0] + 24, DUNDEE[1] + 30); g.fillText('LONDON', LONDON[0] + 22, LONDON[1] + 44); g.textAlign = 'center'; font(g, 70, 900); ls(g, 22); g.fillStyle = 'rgba(43,47,56,.2)'; g.fillText('ATLANTIC', 1460, 1000); g.fillText('OCEAN', 1460, 1080); unst(g); ls(g, 0); g.restore();
+    font(g, 44, 900); ls(g, 4); g.fillStyle = 'rgba(43,47,56,.55)'; g.textAlign = 'left'; g.fillText('LONDON', LONDON[0] + 22, LONDON[1] + 44); unst(g); ls(g, 0); g.restore();
     /* compass rose */
     g.save(); g.translate(1460, 1250); g.strokeStyle = 'rgba(43,47,56,.35)'; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 56, 0, TAU); g.stroke();
     for (var q = 0; q < 4; q++) { g.rotate(Math.PI / 2); g.beginPath(); g.moveTo(0, -78); g.lineTo(12, 0); g.lineTo(-12, 0); g.closePath(); g.fillStyle = q === 3 ? 'rgba(226,55,42,.6)' : 'rgba(43,47,56,.35)'; g.fill(); }
@@ -355,17 +355,17 @@
     g.restore(); NOREC = nr;
   }
   /* the quote card: Houser's own words, verbatim substrings, left-aligned under the badge */
-  var Q1 = ['“THE GAME WAS SO', 'MUCH ABOUT AMERICA,'], Q2 = ['POSSIBLY FROM AN', 'OUTSIDER’S PERSPECTIVE.”'];
+  var Q1 = ['“…IT JUST FELT LIKE', 'THE GAME WAS SO MUCH', 'ABOUT AMERICA,'], Q2 = ['POSSIBLY FROM AN', 'OUTSIDER’S PERSPECTIVE.”'];
   function quoteCard(g, t, k, k2, out) {
     if (k <= 0 || out >= 1) return; var nr = NOREC; NOREC = nr || k < .999 || out > 0;
-    var px = 74, lh = 86, n = 2 + 2 * eio(k2), h = 64 + n * lh, w = 780, x = CX + 10, y0 = 505;
+    var px = 64, lh = 76, n = Q1.length + Q2.length * eio(k2), h = 56 + n * lh, w = 800, x = CX + 10, y0 = 500;
     g.save(); g.translate(-eio(out) * 1100 + (1 - eo(k)) * -900, 0); g.rotate(-.012);
     rr(g, x - w / 2 + 8, y0 + 14, w, h, 14); g.fillStyle = 'rgba(0,0,0,.5)'; g.fill();
     rr(g, x - w / 2, y0, w, h, 14); g.fillStyle = CREAM; g.fill();
     g.fillStyle = CORAL; g.fillRect(x - w / 2, y0, 14, h);
     g.save(); rr(g, x - w / 2, y0, w, h, 14); g.clip();
-    Q1.forEach(function (s, i) { var a = clamp((k - .2 - i * .15) * 4, 0, 1); T2(g, s, x - w / 2 + 46, y0 + 72 + i * lh, px, { col: INK, align: 'left', a: a, max: w - 90 }); });
-    if (k2 > 0) Q2.forEach(function (s, i) { var a = clamp((k2 - .25 - i * .2) * 4, 0, 1); T2(g, s, x - w / 2 + 46, y0 + 72 + (2 + i) * lh, px, { col: INK, align: 'left', a: a, max: w - 90 }); });
+    Q1.forEach(function (s, i) { var a = clamp((k - .2 - i * .15) * 4, 0, 1); T2(g, s, x - w / 2 + 46, y0 + 66 + i * lh, px, { col: INK, align: 'left', a: a, max: w - 90 }); });
+    if (k2 > 0) Q2.forEach(function (s, i) { var a = clamp((k2 - .25 - i * .2) * 4, 0, 1); T2(g, s, x - w / 2 + 46, y0 + 66 + (Q1.length + i) * lh, px, { col: INK, align: 'left', a: a, max: w - 90 }); });
     g.restore();
     chip(g, 'LEX FRIDMAN PODCAST · 2025', x + 60, y0 + h + 36, 38, INK, CREAM, { rot: .015, edge: 'rgba(243,234,214,.35)' });
     g.restore(); NOREC = nr;
@@ -386,7 +386,7 @@
     g.restore();
   }
   /* the British spyglass: its lens is a window onto GTA V's America (official trailer, our ring and tube) */
-  var LENS = { x: 360, y: 1200, r: 200 };
+  var LENS = { x: 380, y: 1270, r: 235 };
   function spyLens(g, t, k, ext, out) {
     if (k <= 0 || out >= 1) return;
     var u = U.lens, nr = NOREC; NOREC = nr || k < .999 || out > 0;
@@ -485,7 +485,7 @@
   function usPlate(g, t) {
     var u = CLIP.activePlate(t); if (!u || !MASK[u.clip]) return;
     var k = t < 1 ? 1 : seg(t, u.t0, u.t0 + .15) * (1 - seg(t, u.t1 - .2, u.t1)); if (t > DUR - .3) k = 1;
-    g.save(); poly(g, US, usP); g.clip(); g.globalAlpha *= k; CLIP.plate(g, t, 20, 845, 1000, 540, { dim: .45 }); g.restore();
+    g.save(); poly(g, US, usP); g.clip(); g.globalAlpha *= k; CLIP.plate(g, t, 20, 845, 1000, 540, { dim: .35 }); g.restore();
     g.save(); poly(g, US, usP); g.lineWidth = 6; g.lineJoin = 'round'; g.strokeStyle = LINE; g.stroke(); g.restore();
   }
   function mapLayer(g, t, C, f) {
@@ -498,9 +498,11 @@
     usPlate(g, t);
     route(g, t);
     pin(g, DUNDEE[0], DUNDEE[1], seg(t, T.madeW - .05, T.madeW + .3), CORAL);
+    var dl = seg(t, T.madeW + .1, T.madeW + .3) * (1 - seg(t, T.g60 - .1, T.g60 + .1));
+    if (dl > 0) { g.save(); g.globalAlpha *= dl; cond(g, 'condensed'); font(g, 44, 900); ls(g, 4); g.fillStyle = 'rgba(43,47,56,.7)'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('DUNDEE', DUNDEE[0] + 30, DUNDEE[1] + 6); unst(g); ls(g, 0); g.restore(); }
     pin(g, LONDON[0], LONDON[1], seg(t, T.lonW - .05, T.lonW + .3), GOLD);
     var p1 = seg(t, T.whip1 - .15, T.whip1 + .35) * (1 - seg(t, T.drive0 - .1, T.drive0 + .25));
-    var p2 = seg(t, T.lonW, T.lonW + .4);
+    var p2 = seg(t, T.lonW, T.lonW + .4) * (1 - seg(t, T.scot0 - .1, T.scot0 + .3));
     skyline(g, LONDON[0] - 20, LONDON[1] + 16, t < T.hou0 ? p1 : p2, t);
     var b = busAt(t);
     var bsc = t < T.whip0 || t >= T.drive1 ? 1 : t < T.whip1 ? lerp(1, .8, eio(seg(t, T.whip0, T.whip1))) : t < T.drive0 ? .8 : lerp(.8, 1, eio(seg(t, T.drive0, T.drive1)));
@@ -543,11 +545,8 @@
       g.restore();
       var pk = seg(t, T.endIn + .25, T.endIn + .5) * (1 - out);
       if (pk > 0) {
-        var lit = t >= T.turnE ? 1 : 0, b1 = 1 + (.03 + .05 * lit) * Math.sin(TAU * (t - T.endIn) / .9), b2 = 1 + .02 * Math.sin(TAU * (t - T.endIn) / 1.1 + Math.PI);
-        g.save(); g.globalAlpha *= clamp(pk * 3, 0, 1); g.translate(700, 1345); g.scale(lerp(.5, 1, eo(pk)) * b1, lerp(.5, 1, eo(pk)) * b1);
-        if (lit) { g.save(); g.globalAlpha *= .35 + .25 * Math.sin(t * 9); rr(g, -150, -66, 300, 132, 40); g.fillStyle = GOLD; g.fill(); g.restore(); }
-        chip(g, 'YES →', 0, 0, 74, CORAL, CREAM, { rot: -.04 }); g.restore();
-        g.save(); g.globalAlpha *= clamp(pk * 3, 0, 1) * (1 - .4 * lit); g.translate(300, 1345); g.scale(lerp(.5, 1, eo(pk)) * b2, lerp(.5, 1, eo(pk)) * b2); chip(g, '← NO', 0, 0, 74, CREAM, INK, { rot: .04 }); g.restore();
+        var bb = lerp(.5, 1, eo(pk)) * (1 + .03 * Math.sin(TAU * (t - T.endIn) / 1.0));
+        [[370, 'YES', -.03], [710, 'NO', .03]].forEach(function (p) { g.save(); g.globalAlpha *= clamp(pk * 3, 0, 1); g.translate(p[0], 760); g.scale(bb, bb); chip(g, p[1], 0, 0, 80, CREAM, INK, { rot: p[2], edge: CORAL }); g.restore(); });
       }
     }
     NOREC = nr;
@@ -570,7 +569,7 @@
       var up = eio(seg(t, T.saidW - .25, T.saidW + .15)), bo = seg(t, T.hou0 - .15, T.hou0 + .15);
       g.save(); g.globalAlpha *= 1 - bo; badge(g, t, CX, lerp(640, 395, up), seg(t, T.badge, T.badge + .25), seg(t, T.danW - .05, T.danW + .2), lerp(1, .75, up)); g.restore();
     }
-    if (t >= T.saidW - .1 && t < T.scot0 + .5) quoteCard(g, t, seg(t, T.saidW, T.saidW + .6), seg(t, T.possW - .1, T.possW + .6), seg(t, T.scot0, T.scot0 + .4));
+    if (t >= T.saidW - .1 && t < T.lonW + 1) quoteCard(g, t, seg(t, T.saidW, T.saidW + .6), seg(t, T.possW - .1, T.possW + .6), seg(t, T.lonW + .65, T.lonW + .95));
     if (t >= T.am0 && t < T.out0 + .3) { var mo = seg(t, T.out0 - .2, T.out0 + .2); g.save(); g.translate(mo * 800, 0); mic(g, t, 720, 1190, seg(t, T.am0 + .1, T.am0 + .5)); g.restore(); }
     /* outsider: the spyglass, America in its lens */
     if (t >= T.out0 - .1 && t < T.hou0 + .4) spyLens(g, t, seg(t, T.out0, T.out0 + .4), eio(seg(t, T.outW - .1, T.outW + .4)), seg(t, T.hou0, T.hou0 + .35));
@@ -591,7 +590,7 @@
   }
 
   /* CAPTIONS: cream tape near the top, phrase by phrase; hook, london, america, outsider and end carry their own boards */
-  var SKIPCAP = { hook: 1, london: 1, america: 1, outsider: 1, end: 1 };
+  var SKIPCAP = { hook: 1, london: 1, america: 1, outsider: 1, houser: 1, end: 1 };
   var CAPS = (function () {
     var outc = [];
     VO.lines.forEach(function (l) {
@@ -652,7 +651,8 @@
   function plateLayer(g, t) {
     var u = CLIP.activePlate(t); if (!u || MASK[u.clip]) return;
     var k = seg(t, u.t0, u.t0 + .15) * (1 - seg(t, u.t1 - .15, u.t1));
-    g.save(); g.globalAlpha = k; CLIP.plate(g, t, 0, 0, W, H, { dim: .55, blur: 3 }); g.restore();
+    var gta6 = u.clip === 'eneon' || u.clip === 'ecarpet';
+    g.save(); g.globalAlpha = k; CLIP.plate(g, t, 0, 0, W, H, { dim: gta6 ? .4 : .55, blur: gta6 ? 2 : 3 }); g.restore();
   }
   function frame(g, t) {
     g.setTransform(1, 0, 0, 1, 0, 0);
@@ -685,7 +685,7 @@
     Tx('free', 'FREE PC · 1999', T.freeW + .1, T.rip + .1); Tx('addon', 'ADD-ON', T.addW + .1, T.rip);
     Tx('main', 'MAIN SERIES', T.mainW + .1, T.am0 + .05);
     Tx('cofo', 'ROCKSTAR CO-FOUNDER', T.badge + .1, T.hou0); Tx('dan', 'DAN HOUSER', T.danW + .1, T.hou0);
-    Tx('q1', Q1.join(' '), T.saidW + .3, T.scot0); Tx('q2', Q2.join(' '), T.possW + .15, T.scot0); Tx('src', 'LEX FRIDMAN PODCAST · 2025', T.saidW + .3, T.scot0);
+    Tx('q1', Q1.join(' '), T.saidW + .3, T.lonW + .65); Tx('q2', Q2.join(' '), T.possW + .15, T.lonW + .65); Tx('src', 'LEX FRIDMAN PODCAST · 2025', T.saidW + .3, T.lonW + .65);
     Tx('dma', 'DMA DESIGN', T.firstW + .2, T.g60 + .1);
     Tx('vcusa', 'VICE CITY, USA', T.viceIn + .2, T.end0 + .1);
     Tx('vote', 'BACK TO LONDON?', T.endIn + .1, T.seam); Tx('yn', 'YES NO', T.endIn + .35, T.seam);
@@ -715,15 +715,15 @@
     FOLDK = [{ t: T.whyQ, d: .3, open: false }, { t: T.hou0, d: .35, open: true }, { t: T.g60, d: .3, open: false }, { t: T.end0, d: .35, open: true }];
     CLIP.reset();
     function plate(name, t0, t1, o) { return CLIP.use(name, t0, t1, { plate: true, from: o.from || 0, speed: o.speed, zoom: o.zoom || [1.12, 1.0], focus: o.focus || [.5, .5], note: o.note }); }
-    U.hookP = plate('vliquor', 0, T.whip0 + .45, { speed: Math.min(1, 1.5 / (T.whip0 + .45)), zoom: [1.0, 1.06], note: 'PLATE inside our US outline, dimmed 45 %: GTA V Trailer (2011) sunset street, under GTA WENT TO LONDON ONCE (credit from 1.0 s, frame 0 keeps the 5-word cap)' });
-    plate('vcar', T.seam, DUR, { speed: 1, zoom: [1.06, 1.0], note: 'PLATE inside our US outline, dimmed 45 %: GTA V Trailer (2011) street with a red convertible, the loop seam back to frame 0' });
+    U.hookP = plate('vliquor', 0, T.whip0 + .45, { speed: Math.min(1, 1.5 / (T.whip0 + .45)), zoom: [1.0, 1.06], note: 'PLATE inside our US outline, dimmed 35 %: GTA V Trailer (2011) sunset street, under GTA WENT TO LONDON ONCE (credit from 1.0 s, frame 0 keeps the 5-word cap)' });
+    plate('vcar', T.seam, DUR, { speed: 1, zoom: [1.06, 1.0], note: 'PLATE inside our US outline, dimmed 35 %: GTA V Trailer (2011) street with a red convertible, the loop seam back to frame 0' });
     var vp0 = T.whyQ - .05, vp1 = T.am0 + .5;
     plate('vpark', vp0, vp1, { speed: Math.min(1, 1.45 / (vp1 - vp0)), note: 'PLATE, dimmed 55 % + blur: GTA V Trailer (2011) park with a city skyline behind the big "?" on "Why?"' });
     plate('vpalm', vp1, T.out0 + .1, { speed: 1.4 / (T.out0 + .15 - vp1), focus: [.5, .4], note: 'PLATE, dimmed 55 % + blur: GTA V Trailer (2011) palm-lined pier behind Houser\'s badge, quote card and our podcast mic' });
     U.lens = CLIP.use('vstreet', T.out0, T.hou0 + .35, { speed: Math.min(1, 2.6 / (T.hou0 + .35 - T.out0)), zoom: [1.5, 1.6], focus: [.5, .55], note: 'GTA V Trailer (2011) city street seen inside the lens of our drawn British spyglass on "an outsider\'s perspective": America through a British eye; brass ring, tube and credit are ours' });
     var mid = T.g60 + .3 + (T.end0 + .35 - T.g60 - .3) / 2;
-    plate('eneon', T.g60 + .3, mid, { speed: 1, note: 'PLATE, dimmed 55 % + blur: GTA VI An Extended Look (2026) neon sidewalk behind our VICE CITY, USA postcard' });
-    plate('ecarpet', mid, T.end0 + .35, { speed: 1, note: 'PLATE, dimmed 55 % + blur: GTA VI An Extended Look (2026) red-carpet steps behind our VICE CITY, USA postcard' });
+    plate('eneon', T.g60 + .3, mid, { speed: 1, note: 'PLATE, dimmed 40 % + light blur: GTA VI An Extended Look (2026) neon sidewalk behind our VICE CITY, USA postcard' });
+    plate('ecarpet', mid, T.end0 + .35, { speed: 1, note: 'PLATE, dimmed 40 % + light blur: GTA VI An Extended Look (2026) red-carpet steps behind our VICE CITY, USA postcard' });
     /* sound (hits in pauses kept well under the voice) */
     G('hornA', .02, 'horn', .1, .5);
     G('whip', T.whip0, 'whip', .3, 1); G('card', T.card, 'thud', .25, .8);
