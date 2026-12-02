@@ -254,7 +254,8 @@ Read 2026-11-04 05:50 UTC; Nov 6–11 rows added 2026-11-11 05:50 UTC. YT = YouT
 | rice (SPcupM4VnXI) | Nov 24 18:00 | 38 s | 7.0 r1 → 7.5 r2 + polish | 168 (5.5 d) | – | 6 | Apple support myth-buster ("could allow small particles of rice to damage"), tap/airflow/don't charge wet, Liquid Detected check; Tue 1 PM ET slot, a day late (PC off Nov 23) |
 | findableoff (CKhIhY0bs5Y) | Nov 25 18:00 | 38 s | 7.0 r1 → 7.4 r2 + polish | 52 (4.5 d) | – | 6 | "Turned off? Still findable" myth-buster with Apple scope chip; comment pinned only on day 5 (PC offline), so the end question had no early pin |
 | stolendevice (LrQFVWiqcF8) | Nov 30 18:00 | 37 s | 7.4 r1 → 7.7 r2 + polish | 13 (1 d) | – | 6 | "a thief who knows your passcode" threat + Security Delay hour + "might be on by default" check; Mon 1 PM ET slot (Sun slot missed, PC off); pinned at 25 min |
-| publicwifi (h-_IrvzkkMQ) | Dec 1 18:00 | 34 s | 7.4 + polish | 6 (3.4 h) | – | – | "real or fake?" bank-domain quiz (lumembank.example) on FTC public Wi-Fi advice; pinned at 25 min (1 view), answer reply posted at 3.4 h |
+| publicwifi (h-_IrvzkkMQ) | Dec 1 18:00 | 34 s | 7.4 + polish | 12 (15.5 h) | – | – | "real or fake?" bank-domain quiz (lumembank.example) on FTC public Wi-Fi advice; pinned at 25 min (1 view), answer reply posted at 3.4 h |
+| waterproof (a9Z_1BURXDw) | Dec 2 00:00 | 37 s | 7.3 r1 → 7.7 r2 + polish | 545 (8 h) | – | – | "Your iPhone isn't waterproof" myth-buster (Apple: avoid showers, 30 min lab rating, no warranty for liquid); 7 PM ET slot; 0 views at 25 min, then 545 by 8 h: best start in weeks. A universal-device myth with a short title ("Your iPhone Isn't Waterproof 😮") beat the scam/privacy titles around it |
 | Parked, never posted | | | | | | | temperature, password, gpus, wifi, math |
 
 ## Delta
@@ -401,7 +402,7 @@ Read 2026-11-04 05:50 UTC; Nov 6–11 rows added 2026-11-11 05:50 UTC. YT = YouT
 - Wow: the 5G status tile (the film's thread since frame 0) rides the coral chart line from SLOW through the crossing to FAST.
 - Tooling: the container restarted mid-fix and the resumed director was lost. A fresh director told "some fixes may be half-applied, read film.js first" picked it up cleanly. Save fix lists to a file so they survive.
 
-### giftcardscam (#47), jury r1 7.2 / Truth 8.5 → r2 7.3 / Truth 9.0, r2 polish applied; scheduled Sat Dec 5 13:00 ET
+### giftcardscam (#47), jury r1 7.2 / Truth 8.5 → r2 7.3 / Truth 9.0, r2 polish applied; scheduled Sat Dec 5 13:00 ET (n5y-bv31VTc)
 - Space same-type topics: a second scam film 3 days after deliverytext. The jury read the shape (EXAMPLE tags, maker quote cards, coral stamp, "who needs to see this" ask) as a template even with new props. Vary the end ask and at least one structural move per film.
 - Credit chips are claims too: maker credits at 18–22 px are unreadable at phone size. Every credit that carries a "who says this" is ≥ 36 px.
 - Flying props crossed a hedge word again (MIGHT BE SPENT) one film after photolocation's lesson. Route props by a path check, not by eye: no prop may cross a scope or hedge label on any frame.
