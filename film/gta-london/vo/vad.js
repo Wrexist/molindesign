@@ -1,0 +1,2 @@
+/* SFX gate input: where the voice track (out/vo/vo.wav) is actually sounding, from its energy (10 ms frames within 40 dB of the loudest), as [start, end]. */
+window.VAD = [[0.14, 1.64], [2.06, 3.72], [4.33, 5.28], [5.65, 7.11], [7.51, 8.14], [8.36, 10.48], [10.61, 11.05], [11.49, 15.03], [15.73, 18.23], [18.68, 19.76], [20.44, 22.64], [23.31, 24.58], [24.84, 25.52], [25.66, 26.17], [26.88, 28.86]];
