@@ -1,2 +1,2 @@
-/home/user/molindesign/film/smarttv/out/smarttv-vo.mp4: 35.7 s, 0 hard cuts (0.0/10 s), motion 0-1 s 0.617, 0-3 s 0.416, median 0.269, still frames 1.9 %
+/home/user/molindesign/film/smarttv/out/smarttv-vo.mp4: 35.7 s, 0 hard cuts (0.0/10 s), motion 0-1 s 0.606, 0-3 s 0.407, median 0.264, still frames 1.9 %
 OK    no frozen stretches, opening moves

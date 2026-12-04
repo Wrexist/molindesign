@@ -91,7 +91,7 @@
     norec: ['“PLEASE NOTE THAT', 'SAMSUNG DOES NOT', 'RECORD OR WATCH ANY', 'OF THE CONTENT', 'DISPLAYED ON YOUR', 'SMART TV.”'],            /* S3, the whole sentence */
     sup: 'SAMSUNG SUPPORT',
     rokuName: 'SMART TV EXPERIENCE', rokuTV: 'ROKU TV',                                  /* R8/R9 */
-    roku: ['“…COLLECT INFORMATION', 'ABOUT WHAT YOU WATCH…', 'ON DEVICES LIKE MEDIA', 'PLAYERS AND CABLE BOXES', 'CONNECTED TO THE HDMI', 'OR AV INPUTS.”'],   /* R9, two cuts marked */
+    roku: ['“…CABLE BOXES', 'CONNECTED TO THE', 'HDMI OR AV INPUTS.”'],   /* R9, two cuts marked */
     rokuCred: 'ROKU TV USER GUIDE · US',
     vizio: ['“…VIZIO ALSO LICENSES', 'VIEWING DATA TO', 'ADVERTISERS…”'], vizioCred: 'VIZIO PRIVACY POLICY',   /* V15, two cuts marked */
     vizioFine: ['NOT IDENTIFIABLE', 'TO YOU, VIZIO SAYS'], vizioFine2: ['UNLESS YOU AGREE', 'SEPARATELY'],          /* V16 scope (brief §3b rule 5) */
@@ -105,11 +105,11 @@
       { who: 'VIZIO', name: ['VIEWING DATA'], path: ['ALL SETTINGS ›', 'PRIVACY & LEGAL ›', 'VIEWING DATA', '\n', 'OLDER TVs:', 'ADMIN & PRIVACY'], lines: 3, cred: 'VIZIO PRIVACY POLICY' }   /* V17 */
     ]
   };
-  var EX = { rows: [['NEWS', '15 MIN'], ['GAME', '1 H 10 MIN'], ['CARTOONS', '25 MIN']], r0: ['COOKING SHOW', '42 MIN'] };   /* made up */
+  var EX = { rows: [['NEWS', '15 MIN'], ['GAME', '1 H 10 MIN'], ['CARTOONS', '25 MIN']], r0: ['COOKING', '42 MIN'] };   /* made up */
   var OURS = {
     head: ['YOUR TV', 'KNOWS'], query: 'IS MY SMART TV TRACKING ME?', recreated: 'RE-CREATED', madeup: 'MADE-UP', setupDay: 'SETUP DAY', agree: 'AGREE',
     example: 'MADE-UP EXAMPLE', cable: 'CABLE BOX', player: 'MEDIA PLAYER', stamp: 'DIDN\'T\nASK', stamp2: 'FTC SAID',
-    menus: 'MENUS VARY BY MODEL AND YEAR · RE-CREATED', tonight: 'TONIGHT', does: ['DOES', 'YOURS?']
+    menus: 'MENUS VARY BY MODEL AND YEAR · RE-CREATED', tonight: 'TONIGHT', does: ['DOES IT', 'KNOW?']
   };
 
   var K = {
@@ -501,6 +501,7 @@
   function slotPt(T) { var sx = T.slot == null ? 127 : T.slot; return { x: T.x + sx * T.s, y: T.y + 236 * T.s }; }
   /* the show on the screen: a cut-paper sun over hills (our drawing), loop-periodic in st */
   function showScreen(g, x0, y0, w, h, st, tint) {
+    if (!tint) { cookScreen(g, x0, y0, w, h, st); return; }
     var sky = g.createLinearGradient(0, y0, 0, y0 + h); sky.addColorStop(0, tint ? '#c7b48f' : '#8fb9cf'); sky.addColorStop(1, tint ? '#e6d2a6' : '#e9dcb6');
     g.fillStyle = sky; g.fillRect(x0, y0, w, h);
     var sx = -170 + 70 * Math.sin(st * .55), sy = -86 + 14 * Math.sin(st * .8 + 1);
@@ -520,6 +521,33 @@
     g.stroke();
   }
   /* the re-created setup screen (local units): paper, fine-print scribbles, an AGREE button (o.agree 0..1 shown, o.press) */
+  /* the made-up cooking show: tiled wall, a counter, a red pot with steam, a chef's hat on a hook, a pan; loop-periodic in st */
+  function cookScreen(g, x0, y0, w, h, st) {
+    g.fillStyle = '#e8cf9f'; g.fillRect(x0, y0, w, h);
+    g.strokeStyle = 'rgba(120,90,50,.22)'; g.lineWidth = 3;
+    for (var i = 1; i < 6; i++) { g.beginPath(); g.moveTo(x0, y0 + i * 50); g.lineTo(x0 + w, y0 + i * 50); g.stroke(); }
+    for (var j = 1; j < 10; j++) { g.beginPath(); g.moveTo(x0 + j * 72, y0); g.lineTo(x0 + j * 72, y0 + 280); g.stroke(); }
+    g.fillStyle = '#7a4c32'; g.fillRect(x0, y0 + 280, w, h - 280); g.fillStyle = '#a56d47'; g.fillRect(x0, y0 + 272, w, 22);
+    /* chef's hat on a hook, left */
+    g.fillStyle = '#5d4a3a'; g.fillRect(-262, -170, 8, 30);
+    g.fillStyle = '#f6f0e4'; rr(g, -300, -110, 84, 56, 8); g.fill(); el(g, -282, -122, 30, 26); el(g, -234, -122, 30, 26); el(g, -258, -146, 34, 30);
+    /* the pot */
+    var bob = 2 * Math.sin(st * 2.2);
+    g.fillStyle = 'rgba(0,0,0,.25)'; el(g, 6, 92, 150, 16);
+    g.fillStyle = '#b8452f'; rr(g, -130, -10 + bob, 260, 104, 18); g.fill();
+    g.fillStyle = '#8f3424'; rr(g, -150, 4 + bob, 26, 16, 6); g.fill(); rr(g, 124, 4 + bob, 26, 16, 6); g.fill();
+    g.fillStyle = '#d65a40'; el(g, 0, -10 + bob, 136, 16);
+    g.fillStyle = '#3a2b22'; el(g, 0, -10 + bob, 120, 11);
+    /* steam: three rising wisps */
+    g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 10; g.lineCap = 'round';
+    for (var k = 0; k < 3; k++) { var ph = (st * .7 + k / 3) % 1, sx = -60 + k * 60; g.globalAlpha = Math.sin(Math.PI * ph); g.beginPath();
+      for (var q = 0; q <= 8; q++) { var yy = -30 - ph * 60 - q * 14, xx = sx + 14 * Math.sin(q * .9 + st * 3 + k); if (q === 0) g.moveTo(xx, yy); else g.lineTo(xx, yy); } g.stroke(); }
+    g.globalAlpha = 1;
+    /* a pan and a spoon, right */
+    g.fillStyle = '#2b2f36'; el(g, 248, 60, 70, 18); g.fillRect(310, 54, 90, 12);
+    g.fillStyle = '#c9a46a'; g.save(); g.translate(-230, 40); g.rotate(-.5); rr(g, -8, -60, 16, 110, 8); g.fill(); el(g, 0, -66, 20, 26); g.restore();
+    g.fillStyle = 'rgba(255,255,255,.06)'; for (var r = 0; r < 6; r++) g.fillRect(x0, y0 + r * h / 6 + ((st * 40) % (h / 6)), w, 3);
+  }
   function setupScreen(g, x0, y0, w, h, o) {
     g.fillStyle = '#ebe5d8'; g.fillRect(x0, y0, w, h);
     g.beginPath(); g.rect(x0, y0, w, h); grainIn(g, x0, y0, w, h, 9020, .6);
@@ -833,8 +861,8 @@
     /* frame 0's headline; it peels for the search bar */
     searchCard(g, 510, 494, t, 1.4, seg(t, K.name - .2, K.name - .02));
     /* MADE-UP beside frame 0's row while it is on screen */
-    var mA = seg(t, .3, .4) * (1 - seg(t, 1.0, 1.15));
-    if (mA > 0) { var ry = S0.y + feedAB(t) - R0.p - RH / 2; quiet(function () { onprop(function () { tag(g, OURS.madeup, 384, 1100, mA, -.02, 240, CREAM, 'rgba(16,22,28,.95)', 34); }); }, true); }
+    var mA = 1 - seg(t, 1.65, 1.8);
+    if (mA > 0) { var ry = S0.y + feedAB(t) - R0.p - RH / 2; quiet(function () { onprop(function () { tag(g, OURS.madeup, 384, 1100, mA, -.02, 240, CREAM, 'rgba(16,22,28,.95)', 34); }); }, mA < 1); }
     scopeChip(g, 272, 1316, seg(t, .78, .86), lerp(1.25, 1, eout(seg(t, .78, .95))) * (1 + .03 * Math.sin(t * 1.7)), seg(t, K.logs - .5, K.logs - .3));
     /* SETUP DAY: a time card on the TV's top-left corner */
     var na = seg(tq(t), K.AG - .06, K.AG), nOut = seg(t, K.name - .2, K.name + .05);
@@ -907,7 +935,7 @@
     /* Roku: the name chip, then the guide's words */
     var ra = seg(tq(t), K.rokuW - .06, K.rokuW), rOut = seg(t, K.vizio - .1, K.vizio + .1);
     if (ra > 0 && rOut < 1) quiet(function () { chip2(g, ['SMART TV', 'EXPERIENCE'], 744, 546 + 3 * Math.sin(t * 2), { px: 50, w: 336, bg: CREAM, line: INK, sub: [SRC.rokuTV], a: ra * (1 - rOut), s: lerp(1.2, 1, eout(seg(t, K.rokuW - .06, K.rokuW + .12))), rot: .015 }); }, ra < 1 || rOut > 0);
-    plate(g, 432, 1000, 490, SRC.roku, 38, [SRC.rokuCred], 9803, seg(t, K.rokuW - .14, K.rokuW - .02), seg(t, K.vizio - .1, K.vizio + .08));
+    plate(g, 432, 1000, 490, SRC.roku, 44, [SRC.rokuCred], 9803, seg(t, K.rokuW - .14, K.rokuW - .02), seg(t, K.vizio - .1, K.vizio + .08));
     /* Vizio: its words on top, the fine print at the bottom */
     plate(g, 448, 468, 472, SRC.vizio, 46, [SRC.vizioCred], 9804, seg(t, K.vizioW - .08, K.vizioW + .04), 0);
   }
@@ -921,11 +949,11 @@
     if (LAYER === 'over') return;
     if (LAYER === 'bg') { paperBg(g, t, TC); return; }
     var E0 = S('y2017').t0, ex = EXITING; if (t < E0 + .05) EXITING = true;
-    var push = 1 + .12 * eio(seg(t, K.FT - .02, K.FT + .38)), PX = 510, PY = 1420;
-    var S0 = slotPt(TVD), fD = 70 + 210 * Math.max(0, t - (E0 - .4));
+    var push = (1 + .05 * eio(seg(t, K.y2017, K.FT))) * (1 + .08 * eio(seg(t, K.FT - .02, K.FT + .38))), PX = 510, PY = 1420;
+    var S0 = slotPt(TVD), fD = 70 + 210 * Math.max(0, t - (E0 - .4)) + 330 * eio(seg(t, K.didnt - .05, K.didnt + .55));
     g.save(); g.translate(PX, PY); g.scale(push, push); g.translate(-PX, -PY);
     quiet(function () {
-      tv(g, TVD.x, TVD.y, TVD.s, { body: '#2e2a2a', screen: function (g2, x0, y0, w, h) { showScreen(g2, x0, y0, w, h, t + 7, true); var u2 = eio(seg(t, K.y2017 - .12, K.y2017 + .2)); if (u2 > 0) { g2.save(); g2.translate(0, h * (1 - u2)); setupScreen(g2, x0, y0, w, h, { agree: 0 }); g2.strokeStyle = '#8f877b'; g2.lineWidth = 5; g2.setLineDash([14, 10]); rr(g2, x0 + w - 250, y0 + h - 96, 210, 68, 34); g2.stroke(); g2.setLineDash([]); g2.restore(); } }, name: 'tv' });
+      tv(g, TVD.x, TVD.y, TVD.s, { body: '#2e2a2a', screen: function (g2, x0, y0, w, h) { showScreen(g2, x0, y0, w, h, t + 7, true); var u2 = eio(seg(t, K.y2017 - .12, K.y2017 + .2)); if (u2 > 0) { g2.save(); g2.translate(0, h * (1 - u2)); setupScreen(g2, x0, y0, w, h, { agree: 0 }); var vz2 = seg(t, K.vizio2 - .1, K.vizio2 + .1); g2.strokeStyle = vz2 > .5 ? HOT : '#8f877b'; g2.lineWidth = 5 + 4 * vz2; g2.setLineDash([14, 10]); g2.lineDashOffset = -40 * t; rr(g2, x0 + w - 250, y0 + h - 96, 210, 68, 34); g2.stroke(); g2.setLineDash([]); g2.restore(); } }, name: 'tv' });
       receipt(g, S0.x, S0.y, 250, fD, RB / push + PY * (1 - 1 / push), t, { name: 'receipt' });
     }, t < E0 + .05 || push > 1);
     /* the hero stamp: inked on "didn't", carrying its own scope (FTC SAID) */
@@ -988,11 +1016,11 @@
     var na = 0;
     if (na > 0 && outK < 1) quiet(function () { g.save(); peelT(g, 700, 520, eio(outK)); var s2 = lerp(1.2, 1, eout(seg(t, K.tonight - .06, K.tonight + .1))); g.translate(800, 470); g.scale(s2, s2); note(g, [OURS.tonight], 0, 0, 1, .05, 250); g.restore(); }, na < 1 || outK > 0);
     /* DOES / YOURS?: the question, lower right; it lifts before the camera reaches frame 0 */
-    var wa = seg(tq(t), K.end - .3, K.end - .22), wo = seg(t, TEND - .43, TEND - .31);
+    var wa = seg(tq(t), K.end - .42, K.end - .34), wo = seg(t, TEND - .43, TEND - .31);
     if (wa > 0 && wo < 1) quiet(function () {
-      g.save(); g.translate(740, 1340 + 3 * Math.sin(t * 2.4) - 40 * wo); var s2 = lerp(1.15, 1, eout(seg(t, K.end - .3, K.end - .1))) * (1 + .05 * bump(t, K.does - .02, .3)); g.scale(s2, s2); g.globalAlpha *= wa * (1 - wo);
-      txt(g, OURS.does[0], 3, -48 + 5, 100, 'rgba(0,0,0,.4)', 'center', 900, DISP, 360, 1, 64, 'extra-condensed'); txt(g, OURS.does[1], 3, 48 + 5, 100, 'rgba(0,0,0,.4)', 'center', 900, DISP, 360, 1, 64, 'extra-condensed');
-      txt(g, OURS.does[0], 0, -48, 100, CREAM, 'center', 900, DISP, 360, 1, 64, 'extra-condensed'); txt(g, OURS.does[1], 0, 48, 100, CREAM, 'center', 900, DISP, 360, 1, 64, 'extra-condensed');
+      g.save(); g.translate(740, 1349 + 3 * Math.sin(t * 2.4) - 40 * wo); var s2 = lerp(1.15, 1, eout(seg(t, K.end - .42, K.end - .22))) * (1 + .05 * bump(t, K.does - .02, .3)); g.scale(s2, s2); g.globalAlpha *= wa * (1 - wo);
+      txt(g, OURS.does[0], 3, -50 + 5, 112, 'rgba(0,0,0,.4)', 'center', 900, DISP, 360, 1, 64, 'extra-condensed'); txt(g, OURS.does[1], 3, 50 + 5, 112, 'rgba(0,0,0,.4)', 'center', 900, DISP, 360, 1, 64, 'extra-condensed');
+      txt(g, OURS.does[0], 0, -50, 112, CREAM, 'center', 900, DISP, 360, 1, 64, 'extra-condensed'); txt(g, OURS.does[1], 0, 50, 112, CREAM, 'center', 900, DISP, 360, 1, 64, 'extra-condensed');
       g.restore();
     }, wa < 1 || wo > 0);
     /* frame 0 again: the TV drops back in from the top with its stub; the headline returns; the camera pushes to frame 0 */
@@ -1001,6 +1029,8 @@
       g.save(); camT(g, zk); g.translate(0, -rise);
       quiet(function () { tvSetA(g, t, F0 + 40 * (1 - eout(seg(t, K.does + .2, TEND - .3))), t - TEND); }, rise > 0);
       g.restore();
+      var mE = seg(t, TEND - .5, TEND - .36);   /* MADE-UP returns with frame 0 */
+      if (mE > 0) quiet(function () { onprop(function () { tag(g, OURS.madeup, 384, 1100, mE, -.02, 240, CREAM, 'rgba(16,22,28,.95)', 34); }); }, mE < 1);
     }
   }
 
@@ -1157,7 +1187,7 @@
     });
     return best;
   }
-  var GAIN = { f0: 0.0139, sl: 0.0071, ag: 0.0087, qk: 0.0095, nm: 0.0081, lg: 0.0161, sc: 0.0070, rk: 0.0081, vz: 0.0062, ft: 0.0048, of: 0.0181, lk: 0.0087, en: 0.0118 };   /* relative only: render.mjs peak-normalizes the stem; voiceover.py sets the voice from duck.smr_db against the room bed. Level on the jury meter (r1/jmeter.py) */   /* relative only: render.mjs peak-normalizes the stem; voiceover.py sets the voice from duck.smr_db against the room bed. Levelled on the jury meter (r1/jmeter.py) */
+  var GAIN = { f0: 0.0139, sl: 0.0071, ag: 0.0087, qk: 0.0095, nm: 0.0081, lg: 0.0161, sc: 0.0070, rk: 0.0081, vz: 0.0062, ft: 0.0046, of: 0.0262, lk: 0.0087, en: 0.0118 };   /* relative only: render.mjs peak-normalizes the stem; voiceover.py sets the voice from duck.smr_db against the room bed. Level on the jury meter (r1/jmeter.py) */   /* relative only: render.mjs peak-normalizes the stem; voiceover.py sets the voice from duck.smr_db against the room bed. Levelled on the jury meter (r1/jmeter.py) */
   var TYPE = { f0: 'tick', sl: 'slap', ag: 'pop', qk: 'knock', nm: 'tick', lg: 'pop', sc: 'knock', rk: 'tick', vz: 'slap', ft: 'thump', of: 'click', lk: 'pop', en: 'tick' };
   function initTimes() {
     Object.keys(TYPE).forEach(function (n) { if (GT[n] != null) EV.push({ t: +GT[n].toFixed(3), type: TYPE[n], g: GAIN[n], id: n, t1: +(GT[n] + BODY[TYPE[n]]).toFixed(3) }); });

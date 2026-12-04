@@ -1,0 +1,112 @@
+{
+ "title": "Is my smart TV tracking me? Your TV knows what you watch",
+ "caption": "Is my smart TV tracking me? Your TV knows what you watch, if you said yes at setup.\nSamsung, Roku and Vizio each call it something different.\nWhich TV do you have, and did you find it on?",
+ "hashtags": [
+  "#techexplained",
+  "#smarttv",
+  "#privacy",
+  "#samsungtv",
+  "#techtips"
+ ],
+ "keywords": [
+  "is my smart tv tracking me",
+  "smart tv tracking",
+  "turn off acr on samsung tv",
+  "samsung viewing information services",
+  "turn off acr roku tv",
+  "turn off acr on vizio tv",
+  "vizio viewing data",
+  "smart tv acr settings"
+ ],
+ "cover_text": "Your TV knows",
+ "cover_time": 0.0,
+ "cover_note": "Frame 0 is the loop frame: the paper TV with the receipt stub out of its side (COOKING SHOW · 42 MIN), headline YOUR TV KNOWS. If YouTube Studio's picker is used, the best alternative is the screenshot frame at about 32-34 s: three re-created settings cards side by side with VIEWING INFORMATION SERVICES, SMART TV EXPERIENCE and VIEWING DATA, and MENUS VARY BY MODEL AND YEAR. Never the DIDN'T ASK · FTC SAID stamp alone (it reads as today's Vizio, and it's a 2017 charge).",
+ "pinned_comment": "Which TV do you have, and did you find it on? Just the brand and \"on\" or \"off,\" please: no photos of your screen. The fact behind it: Samsung says ACR \"only runs if you opted in by consenting to the Viewing Information Services notice when you set up your TV.\" On a Roku TV it's Settings › Privacy › Smart TV experience; on a Vizio, All Settings › Privacy & Legal › Viewing Data.",
+ "pinned_backups": [
+  {
+   "if": "My TV is watching or recording me (camera, microphone)",
+   "reply": "We didn't say that, and the pages we read don't either. Samsung: \"Samsung does not record or watch any of the content displayed on your Smart TV.\" ACR matches what's on screen; it's opt-in at setup on all three TVs we covered."
+  },
+  {
+   "if": "I never said yes to anything",
+   "reply": "Setup screens move fast. Samsung says ACR also runs if \"you enabled it in your TV's Settings menu after initial setup,\" and Roku TVs ask \"the first time you select live TV, an HDMI input, or AV input.\" The only way to know is to open Settings and look."
+  },
+  {
+   "if": "Does turning it off delete what it already logged?",
+   "reply": "Depends on the maker. Roku's guide: \"previously collected information is retained and not deleted.\" Vizio says turning Viewing Data off \"will trigger the deletion of historical logs of Viewing Data.\" Samsung's page doesn't say."
+  },
+  {
+   "if": "What about LG / Sony / TCL / Hisense / Google TV?",
+   "reply": "We only covered the three makers whose own pages we could read today: Samsung, Roku TV and Vizio. Others use similar features under their own names; check your TV's privacy settings and the maker's own support page."
+  },
+  {
+   "if": "I have a Roku stick, not a Roku TV",
+   "reply": "Our source is Roku's TV user guide, which covers TVs running Roku's software, so we didn't say anything about sticks or players."
+  },
+  {
+   "if": "Will my TV work worse if I turn it off?",
+   "reply": "Vizio says turning it off \"will not affect the performance of your VIZIO OS product or any online services.\" Samsung and Roku's pages we read don't say either way."
+  },
+  {
+   "if": "What did the FTC say in 2017?",
+   "reply": "In February 2017 the FTC announced a settlement with Vizio over charges that its TVs collected viewing data without asking first. The press release is linked in the description. It's about Vizio TVs back then; Vizio's current policy says each TV gives a notice and a choice."
+  }
+ ],
+ "pending_comments": {
+  "smarttv": {
+   "text": "Which TV do you have, and did you find it on? Just the brand and \"on\" or \"off,\" please: no photos of your screen. The fact behind it: Samsung says ACR \"only runs if you opted in by consenting to the Viewing Information Services notice when you set up your TV.\" On a Roku TV it's Settings › Privacy › Smart TV experience; on a Vizio, All Settings › Privacy & Legal › Viewing Data.",
+   "post_after_utc": "2026-12-06 00:00",
+   "pin": true,
+   "note": "Comments can't be posted before a scheduled video is live; the PC posts and pins this after the slot."
+  }
+ },
+ "post_time_et": "YouTube Shorts: 19:00 ET (EST) Sat Dec 5, 2026 = 00:00 UTC Sun Dec 6. Note: Dec 5, 2026 is a Saturday (the request said Friday; the UTC moment is the one asked for). Why: the US evening, when people are on the couch in front of the TV, in the first weekend after Black Friday while new TVs are being set up. Same ET day as giftcardscam (13:00 ET), 6 h apart; different topic (living-room device, not a scam). Gate run 2026-12-04: python3 factory/repost.py check smarttv --channel tech --platform youtube --at \"2026-12-06 00:00\": PASS R1 (no smarttv post within 7 days on tech/youtube), PASS R6 (1 post already on 2026-12-05 ET on tech/youtube, max 3), OK to schedule (Sat 19:00 ET). Fallback: 13:00 ET Sun Dec 6 = 18:00 UTC Sun Dec 6, same gate: PASS R1, PASS R6 (0 posts), OK to schedule (Sun 13:00 ET). Pick the time from YouTube Studio's dropdown and check the saved UTC time. TikTok: on hold.",
+ "post_time_stockholm": "01:00 Sun Dec 6 (CET, 6 h ahead of EST). Fallback: 19:00 Sun Dec 6.",
+ "slot_utc": "2026-12-06 00:00",
+ "fallback_utc": "2026-12-06 18:00",
+ "sounds": [],
+ "sound_note": "None: YouTube Shorts only, TikTok is on hold, and this film has no music by design (BRIEF). YouTube goes out with the film's own mix. When TikTok resumes, out/smarttv-voice-only.mp4 is the cut to lay a US-trending sound under; pick it that week with tiktok_music_trending, never from this note.",
+ "youtube_title": "Your TV Knows What You Watch 😱",
+ "youtube_title_alternatives": [
+  "Your Smart TV Knows What You Watch 😱",
+  "Is Your Smart TV Tracking You? 🤔"
+ ],
+ "youtube_title_check": "Google US suggestions checked Dec 4, 2026 (suggestqueries, gl=us, hl=en): \"is my smart tv\" completes to \"…spying on me\", \"…listening to me\", \"…watching me\", \"…recording me\", \"…tracking me\"; \"smart tv tracking\" to \"…tracking you\", \"samsung smart tv tracking\", \"lg smart tv tracking\"; \"how to turn off acr\" to \"…on samsung tv\", \"…on lg tv\", \"…on vizio tv\", \"…on roku tv\"; \"samsung viewing information services\", \"roku smart tv experience\" (\"should i agree to roku smart tv experience\") and \"vizio viewing data\" (\"…decline\", \"should i accept vizio viewing data\") are their own completions; \"smart tv acr\" to \"…settings\", \"…data\". Chosen: \"Your TV Knows What You Watch 😱\" (6 words, 30 chars): \"Your TV\" in words 1-2, consequence verb \"Knows\", the spoken hook and frame 0, 😱 for a privacy threat; true as scoped by the description's first line (\"if you said yes at setup\") and the film's IF YOU SAID YES AT SETUP chip. \"spying\", \"watching me\" and \"recording me\" are searched more but are never used (BRIEF truth stance); the pinned replies answer them.",
+ "youtube_description": "Does your smart TV know what you watch? It can, if you said yes at setup: Samsung, Roku and Vizio each ask first, each call it something different, and each says you can switch it off in Settings.\n\nThe tech is called automatic content recognition (ACR). It's opt-in at setup on all three TVs we read about.\n\nSamsung calls it Viewing Information Services. Samsung Support: \"ACR is optional and only runs if you opted in by consenting to the Viewing Information Services notice when you set up your TV.\" It can also be turned on later \"in your TV's Settings menu after initial setup.\" What it may collect: \"Smart TV viewing history, such as programs viewed and the amount of time spent watching them.\" And: \"Please note that Samsung does not record or watch any of the content displayed on your Smart TV.\"\n\nRoku TVs call it Smart TV experience. The Roku TV User Guide (US, version 14.5): it \"uses automatic content recognition (ACR) and other technology to collect information about what you watch on live TV, and on devices like media players and cable boxes connected to the HDMI or AV inputs.\" Your TV offers it \"the first time you select live TV, an HDMI input, or AV input.\" This is for TVs running Roku's software, not Roku streaming sticks.\n\nVizio calls it Viewing Data. Vizio's policy says each device gets a notice and \"an opportunity to choose whether to turn on Viewing Data,\" and that \"VIZIO also licenses Viewing Data to advertisers, ad agencies, analytics companies, media companies, and other ad technology companies who measure ad effectiveness or aid with the personalization of ads.\" Vizio says those partners may not make the data identifiable to individual people unless you give them separate permission.\n\nBack in 2017: in February 2017 the FTC announced a settlement with Vizio over charges that its TVs collected viewing data without asking viewers first. That's about Vizio TVs back then, not Vizio's current setup screen.\n\nHow to switch it off (menus vary by model and year):\n- Samsung: Samsung says \"simply go to the Settings menu on your Smart TV and adjust your preferences\" and look for Viewing Information Services. Samsung's page doesn't print a menu path, so we don't either.\n- Roku TV: Settings › Privacy › Smart TV experience, then clear the check box for Use info from TV inputs. Roku notes \"previously collected information is retained and not deleted.\"\n- Vizio: All Settings › Privacy & Legal › Viewing Data (older TVs: All Settings › Admin & Privacy › Viewing Data). Vizio says turning it off \"will trigger the deletion of historical logs of Viewing Data\" and \"will not affect the performance\" of the TV. It also says this doesn't stop its separate \"Activity Data\" collection.\n\nFine print: The TV, remote, cable box, receipt, setup screen and settings cards are re-created by hand as examples. The shows and minutes on the receipt are made up. The TV is a generic drawing with no logo, not a real model or real menu screen. We only cover Samsung, Roku TV and Vizio, the three makers whose own pages we read. Not affiliated with Samsung, Roku, Vizio or the FTC.\n\nSources (read Dec 3, 2026):\n- Samsung US Support, \"Samsung Smart TV Automatic Content Recognition (ACR) Feature\": https://www.samsung.com/us/support/answer/ANS10010616/\n- Roku TV User Guide, version 14.5, US (April 2025), \"Opting in to Smart TV experience,\" pp. 39-40: https://image.roku.com/c3VwcG9ydC1B/Roku-TV-User-Guide---14-5---US.pdf\n- VIZIO, \"Viewing Data Supplement to the VIZIO Privacy Policy\": https://www.vizio.com/en/terms/privacy-policy/viewing-data-privacy-policy\n- FTC press release, Feb 6, 2017: https://www.ftc.gov/news-events/news/press-releases/2017/02/vizio-pay-22-million-ftc-state-new-jersey-settle-charges-it-collected-viewing-histories-11-million\n\n#techexplained #smarttv #privacy\n\nHow tech works, part 31.",
+ "youtube_tags": [
+  "is my smart tv tracking me",
+  "smart tv tracking",
+  "samsung smart tv tracking",
+  "turn off acr on samsung tv",
+  "turn off acr roku tv",
+  "turn off acr on vizio tv",
+  "how to turn off acr",
+  "smart tv acr",
+  "samsung viewing information services",
+  "roku smart tv experience",
+  "vizio viewing data",
+  "automatic content recognition",
+  "smart tv acr settings",
+  "turn off acr on smart tv",
+  "smart tv privacy",
+  "how tech works",
+  "tech explained"
+ ],
+ "youtube_tags_chars": 397,
+ "youtube_playlist": "How tech works",
+ "youtube_altered_content": "No",
+ "series": "How tech works, part 31",
+ "disclosure": "None in any copy, per Isac's rule of 2026-11-03: no AI tag, no voice or narration line, no AI hashtag. YouTube Altered content: No (hand-made paper TV, remote, cable box, receipt, setup screen and settings cards, tagged RE-CREATED or MADE-UP EXAMPLE; no people, no real person's voice, no realistic footage, no real UI screenshot, no maker logo). The fine print's re-created/made-up/not-affiliated notes are picture and brand notes, not an AI disclosure. TikTok's is_aigc toggle per factory/TIKTOK-PLAYBOOK.md row 14, handled by the orchestrator when TikTok resumes.",
+ "claims_check": "Samsung, Roku and Vizio quotes are copied from BRIEF §3a (curl reads of Dec 3, 2026, re-checked by jury r2 on Dec 4). Opt-in at setup said in the title's scope line, caption and pinned comment; never 'always on', 'spying' or 'watching you' in any copy or tag (asserted). Samsung's page prints no menu path, so none is given; Roku and Vizio paths are their own, with › (no angle brackets, asserted). Roku scoped to Roku TVs. Vizio licensing shown with its own non-identifiable scope. Off-and-delete kept per maker (Roku retains, Vizio deletes, Samsung silent). FTC: read via WebFetch only (curl blocked), so no numbers and no quotes from it in the title, description body or pinned comment; only 'February 2017', 'settlement' and 'charges' in our own words. The FTC URL slug carries the numbers; that's the link, not our text. LG, Sony, TCL, Hisense, Google TV are named only in a ready reply, to say we didn't cover them.",
+ "packaging_score": {
+  "score": 5,
+  "of": 6,
+  "mine": "1: the TV in the viewer's living room; new TVs from Black Friday are being set up this week.",
+  "myth_threat": "1: belief broken ('my TV just shows things'); threat, scoped: it can log what you watch if you said yes at setup; also turns 'is my smart tv recording me' (Samsung: does not record).",
+  "frame0_test": "0: the check (Settings menu) takes longer than the first second.",
+  "takeaway": "1: open Settings, look for your maker's name for it (Viewing Information Services, Smart TV experience, Viewing Data), switch it off.",
+  "title": "1: 'Your TV Knows What You Watch 😱': the thing in words 1-2, consequence verb, 6 words, one emoji.",
+  "searched": "1: 'is my smart tv tracking me', 'smart tv tracking', 'how to turn off acr on samsung tv', 'samsung viewing information services', 'vizio viewing data' are Google US completions (Dec 4, 2026). Volume not measured."
+ },
+ "jury": "Passed r2: 7.5 overall, Truth 9.0, verdict post. Film out/smarttv-vo.mp4, about 35.7 s; end card DOES IT KNOW? (r2 polish 5)."
+}
