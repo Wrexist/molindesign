@@ -2,7 +2,16 @@
  "DUR": 39.5,
  "uses": [
   {
-   "clip": "sky",
+   "clip": "open",
+   "t0": 0,
+   "t1": 1.6,
+   "from": 0,
+   "srcTo": 1.6,
+   "note": "PLATE: GTA V Gameplay Video (2013) behind the closet on the hook",
+   "plate": true
+  },
+  {
+   "clip": "bmx",
    "t0": 9.73,
    "t1": 11.68,
    "from": 0,
@@ -13,16 +22,16 @@
   {
    "clip": "river",
    "t0": 11.68,
-   "t1": 13.58,
+   "t1": 13.98,
    "from": 0,
-   "srcTo": 1.9000000000000004,
+   "srcTo": 2.3000000000000007,
    "note": "PLATE: GTA V Gameplay Video (2013) behind OCT 1, 2013 / WENT LIVE · PS3 · XBOX 360",
    "plate": true
   },
   {
    "clip": "street",
-   "t0": 13.58,
-   "t1": 14.93,
+   "t0": 13.98,
+   "t1": 15.33,
    "from": 0,
    "srcTo": 1.3499999999999996,
    "note": "PLATE: GTA V Gameplay Video (2013) behind OCT 1, 2013 / WENT LIVE · PS3 · XBOX 360",

@@ -1,2 +1,2 @@
-/home/user/molindesign/film/gta-online/out/gta-online-vo.mp4: 39.5 s, 1 hard cuts (0.3/10 s), motion 0-1 s 0.757, 0-3 s 0.472, median 0.312, still frames 2.0 %
+/home/user/molindesign/film/gta-online/out/gta-online-vo.mp4: 39.5 s, 0 hard cuts (0.0/10 s), motion 0-1 s 1.331, 0-3 s 0.844, median 0.379, still frames 1.9 %
 OK    no frozen stretches, opening moves
