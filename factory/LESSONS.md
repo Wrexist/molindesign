@@ -255,8 +255,9 @@ Read 2026-11-04 05:50 UTC; Nov 6–11 rows added 2026-11-11 05:50 UTC. YT = YouT
 | findableoff (CKhIhY0bs5Y) | Nov 25 18:00 | 38 s | 7.0 r1 → 7.4 r2 + polish | 52 (4.5 d) | – | 6 | "Turned off? Still findable" myth-buster with Apple scope chip; comment pinned only on day 5 (PC offline), so the end question had no early pin |
 | stolendevice (LrQFVWiqcF8) | Nov 30 18:00 | 37 s | 7.4 r1 → 7.7 r2 + polish | 13 (1 d) | – | 6 | "a thief who knows your passcode" threat + Security Delay hour + "might be on by default" check; Mon 1 PM ET slot (Sun slot missed, PC off); pinned at 25 min |
 | publicwifi (h-_IrvzkkMQ) | Dec 1 18:00 | 34 s | 7.4 + polish | 17 (1 d) | – | – | "real or fake?" bank-domain quiz (lumembank.example) on FTC public Wi-Fi advice; pinned at 25 min (1 view), answer reply posted at 3.4 h |
-| waterproof (a9Z_1BURXDw) | Dec 2 00:00 | 37 s | 7.3 r1 → 7.7 r2 + polish | 545 (8 h) → 1,168 (19 h) | – | – | "Your iPhone isn't waterproof" myth-buster (Apple: avoid showers, 30 min lab rating, no warranty for liquid); 7 PM ET slot; 0 views at 25 min, then 545 by 8 h: best start in weeks. A universal-device myth with a short title ("Your iPhone Isn't Waterproof 😮") beat the scam/privacy titles around it |
-| deliverytext (IAmEF6bZd_0) | Dec 2 18:00 | – | – | 4 (25 min) | – | – | USPS "package on hold" text scam; "deliverytext" comment pinned at 25 min, 0 comments before |
+| waterproof (a9Z_1BURXDw) | Dec 2 00:00 | 37 s | 7.3 r1 → 7.7 r2 + polish | 545 (8 h) → 1,168 (19 h) → 1,189 (2.8 d, stalled) | – | – | "Your iPhone isn't waterproof" myth-buster (Apple: avoid showers, 30 min lab rating, no warranty for liquid); 7 PM ET slot; 0 views at 25 min, then 545 by 8 h: best start in weeks. A universal-device myth with a short title ("Your iPhone Isn't Waterproof 😮") beat the scam/privacy titles around it |
+| deliverytext (IAmEF6bZd_0) | Dec 2 18:00 | – | – | 4 (25 min) → 5 (2 d) | – | – | USPS "package on hold" text scam; "deliverytext" comment pinned at 25 min, 0 comments before |
+| photolocation (MejkKgRI578) | Dec 3 18:00 | 36 s | 7.6 | 13 (1.1 d) | – | – | "do your photos show where you took them"; comment pinned late at 1.1 d (PC check slipped a day); 1 PM ET slot |
 | Parked, never posted | | | | | | | temperature, password, gpus, wifi, math |
 
 ## Delta
@@ -402,6 +403,14 @@ Read 2026-11-04 05:50 UTC; Nov 6–11 rows added 2026-11-11 05:50 UTC. YT = YouT
 - Craft (repeat): with the bench at y 1150 the lower third went empty for 3 s. An empty dashed slot that the tape later prints into fills it and builds anticipation.
 - Wow: the 5G status tile (the film's thread since frame 0) rides the coral chart line from SLOW through the crossing to FAST.
 - Tooling: the container restarted mid-fix and the resumed director was lost. A fresh director told "some fixes may be half-applied, read film.js first" picked it up cleanly. Save fix lists to a file so they survive.
+
+### smarttv (#48), jury r1 7.1 / Truth 8.0 → r2 7.5 / Truth 9.0, r2 polish applied; YouTube Sat Dec 5 19:00 ET (Eism2jaobFo)
+- r1 Truth miss was an on-screen card, not the voice: "NOT IDENTIFIABLE TO YOU, VIZIO SAYS" summarised a partner-only clause and left out that Vizio combines Viewing Data with broker data. A reassurance card is a claim too: quote it in the maker's scope or cut it.
+- Truncated maker quotes need the closing "…" (repeat mistake from earlier films). Check every quote card against the source text before render.
+- ftc.gov, the FTC complaint PDF and CourtListener all refuse curl from the container (403/404). A summarising fetch (WebFetch) confirmed the Feb 6 2017 wording, but that's not a raw read: keep numbers out of voice and screen, attribute as "the FTC said", and soften absolutes ("never asked" → "didn't ask").
+- The thump can only land where the voice detector finds a gap; ask for the stamp on the gap, not on a fixed time. Lengthening the pause after the low-point line (1.0 → 1.6 s) gave the stamp readcheck time, but the jury then flagged a 2.1 s still stretch: anything over 1 s of hold needs a push or a moving element.
+- Frame 0 must match its own label: a COOKING SHOW receipt beside a sun-and-hills TV picture read as a mismatch. Draw the thing the text names.
+- A subagent hit the weekly usage limit mid round 2 and the run slipped a day (Dec 3 → Dec 4). Commit WIP film files to the branch as soon as the first render exists, so a stalled run loses nothing.
 
 ### giftcardscam (#47), jury r1 7.2 / Truth 8.5 → r2 7.3 / Truth 9.0, r2 polish applied; scheduled Sat Dec 5 13:00 ET (n5y-bv31VTc)
 - Space same-type topics: a second scam film 3 days after deliverytext. The jury read the shape (EXAMPLE tags, maker quote cards, coral stamp, "who needs to see this" ask) as a template even with new props. Vary the end ask and at least one structural move per film.
