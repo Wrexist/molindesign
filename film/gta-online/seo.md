@@ -1,7 +1,7 @@
 GTA Online (Delta, GTA history). A narrated Short: GTA Online launched rough on October 1, 2013, Rockstar shut its PS3 and Xbox 360 versions in 2021, and it is still running thirteen years later. Our own paper graphics with short muted background clips from Rockstar's GTA V Gameplay Video (2013), no music. Upload file: gta-online-vo-upload.mp4 if present, else gta-online-vo.mp4.
 
 ## YouTube Shorts title
-GTA Online Outlived Its Launch Consoles 😮
+GTA Online Outlived Its Consoles. Will GTA 6? 😮
 
 ## Cover text
 STILL RUNNING
@@ -23,7 +23,7 @@ Sources:
 - Worthplaying, GTA Online weekly update (Nov 5, 2026): https://worthplaying.com/article/2026/11/5/news/151367-grand-theft-auto-online-update-adds-2x-gta-on-original-heists-return-of-the-panther-statue-and-more/
 - Insider Gaming, GTA Online support will seemingly continue after GTA 6 launch (Feb 4, 2026): https://insider-gaming.com/gta-online-support-will-seemingly-continue-after-gta-6-launch/
 - Rockstar Games, GTA VI: https://www.rockstargames.com/VI
-- Rockstar Games, Grand Theft Auto V Gameplay Video (July 2013), background clips on the launch-day card: https://www.rockstargames.com/videos/ra124rca
+- Rockstar Games, Grand Theft Auto V Gameplay Video (July 2013), background clips on the opening and the launch-day card: https://www.rockstargames.com/videos/ra124rca
 
 The 13 years is our own arithmetic from October 2013 to November 2026.
 
