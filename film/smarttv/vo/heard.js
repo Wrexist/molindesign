@@ -1,0 +1,3 @@
+/* the SFX gate inputs, written by the gate script from the finished mix: EDGES = every word start and end heard by unhinted faster-whisper base.en and small.en on the whole mix; VOICED = every stretch where the voice-only track is at or above -40 dBFS of its loudest 10 ms. A hit keeps clear of both. */
+window.HEARD_EDGES = [];
+window.VOICED = [{"t0": 0.3, "t1": 1.88}, {"t0": 2.44, "t1": 4.0}, {"t0": 4.57, "t1": 5.82}, {"t0": 6.54, "t1": 8.92}, {"t0": 9.57, "t1": 10.88}, {"t0": 11.3, "t1": 12.6}, {"t0": 13.06, "t1": 15.52}, {"t0": 16.16, "t1": 18.83}, {"t0": 19.42, "t1": 22.34}, {"t0": 22.83, "t1": 24.18}, {"t0": 24.36, "t1": 26.45}, {"t0": 28.24, "t1": 30.6}, {"t0": 31.13, "t1": 33.0}, {"t0": 33.54, "t1": 34.44}, {"t0": 34.76, "t1": 35.24}];

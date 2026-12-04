@@ -1,0 +1,120 @@
+{
+ "about": "Is your smart TV tracking what you watch. Factory backlog row 54, slug smarttv. One hard idea: smart TVs can recognise what is on screen (ACR) if you said yes at setup; Samsung calls it Viewing Information Services and says it captures 'programs viewed and the amount of time spent watching them' but 'does not record or watch any of the content'; Roku TV's Smart TV experience covers 'cable boxes connected to the HDMI or AV inputs'; Vizio 'licenses Viewing Data to advertisers'; all three say you can turn it off in Settings. Sources read 2026-12-03, see BRIEF.md.",
+ "engine": "ming",
+ "ming": {
+  "voice": "US_James",
+  "seed": 7
+ },
+ "lang": "en-us",
+ "speed": 1,
+ "pace": {
+  "max": 3.5
+ },
+ "names": [
+  "Samsung",
+  "Roku",
+  "Vizio",
+  "FTC",
+  "Viewing Information Services"
+ ],
+ "pronounce": {},
+ "chain": {
+  "room": 0.25
+ },
+ "duck": {
+  "db": -6,
+  "score_db": 0,
+  "smr_db": 33.0
+ },
+ "dur": 35.67,
+ "tail": 0.4,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Your TV knows what you watch.",
+   "pause": 0.45,
+   "at": 0.2
+  },
+  {
+   "id": "setup",
+   "text": "If you said yes at setup.",
+   "pause": 0.35,
+   "at": 2.36
+  },
+  {
+   "id": "ask",
+   "text": "So what did you agree to?",
+   "pause": 0.35,
+   "at": 4.43
+  },
+  {
+   "id": "name",
+   "text": "Samsung calls it Viewing Information Services.",
+   "pause": 0.35,
+   "at": 6.49
+  },
+  {
+   "id": "logs",
+   "text": "It can log the shows,",
+   "pause": 0.3,
+   "at": 9.56
+  },
+  {
+   "id": "logs2",
+   "text": "and how long you watched.",
+   "pause": 0.35,
+   "at": 11.22
+  },
+  {
+   "id": "screen",
+   "text": "But Samsung says it doesn't record what's on screen.",
+   "pause": 0.45,
+   "at": 12.99
+  },
+  {
+   "id": "roku",
+   "text": "On Roku TVs, it covers your cable box too.",
+   "pause": 0.35,
+   "at": 16.02,
+   "say": "On Roku T-Vs, it covers your cable box too."
+  },
+  {
+   "id": "vizio",
+   "text": "And Vizio says it licenses that data to advertisers.",
+   "pause": 0.45,
+   "at": 19.33,
+   "say": "And Veezio says it licenses that data to advertisers."
+  },
+  {
+   "id": "ftc",
+   "text": "Back in 2017, the FTC said Vizio didn't ask.",
+   "pause": 1.6,
+   "at": 22.81,
+   "say": "Back in twenty seventeen, the F-T-C said Veezio didn't ask.",
+   "tail_fade": 0.3
+  },
+  {
+   "id": "off",
+   "text": "Now, all three say you can switch it off.",
+   "pause": 0.35,
+   "at": 28.12
+  },
+  {
+   "id": "look",
+   "text": "Open Settings and look for those names.",
+   "pause": 0.45,
+   "at": 31.04
+  },
+  {
+   "id": "end",
+   "text": "Check yours tonight. Does it know?",
+   "pause": 0,
+   "at": 33.49,
+   "tail_fade": 0.15
+  }
+ ],
+ "fit": {
+  "min": 0.85,
+  "max": 1.1
+ }
+}
