@@ -404,7 +404,7 @@ Read 2026-11-04 05:50 UTC; Nov 6–11 rows added 2026-11-11 05:50 UTC. YT = YouT
 - Wow: the 5G status tile (the film's thread since frame 0) rides the coral chart line from SLOW through the crossing to FAST.
 - Tooling: the container restarted mid-fix and the resumed director was lost. A fresh director told "some fixes may be half-applied, read film.js first" picked it up cleanly. Save fix lists to a file so they survive.
 
-### smarttv (#48), jury r1 7.1 / Truth 8.0 → r2 7.5 / Truth 9.0, r2 polish applied; YouTube Sat Dec 5 19:00 ET
+### smarttv (#48), jury r1 7.1 / Truth 8.0 → r2 7.5 / Truth 9.0, r2 polish applied; YouTube Sat Dec 5 19:00 ET (Eism2jaobFo)
 - r1 Truth miss was an on-screen card, not the voice: "NOT IDENTIFIABLE TO YOU, VIZIO SAYS" summarised a partner-only clause and left out that Vizio combines Viewing Data with broker data. A reassurance card is a claim too: quote it in the maker's scope or cut it.
 - Truncated maker quotes need the closing "…" (repeat mistake from earlier films). Check every quote card against the source text before render.
 - ftc.gov, the FTC complaint PDF and CourtListener all refuse curl from the container (403/404). A summarising fetch (WebFetch) confirmed the Feb 6 2017 wording, but that's not a raw read: keep numbers out of voice and screen, attribute as "the FTC said", and soften absolutes ("never asked" → "didn't ask").
