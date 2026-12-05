@@ -255,9 +255,10 @@ Read 2026-11-04 05:50 UTC; Nov 6–11 rows added 2026-11-11 05:50 UTC. YT = YouT
 | findableoff (CKhIhY0bs5Y) | Nov 25 18:00 | 38 s | 7.0 r1 → 7.4 r2 + polish | 52 (4.5 d) | – | 6 | "Turned off? Still findable" myth-buster with Apple scope chip; comment pinned only on day 5 (PC offline), so the end question had no early pin |
 | stolendevice (LrQFVWiqcF8) | Nov 30 18:00 | 37 s | 7.4 r1 → 7.7 r2 + polish | 13 (1 d) | – | 6 | "a thief who knows your passcode" threat + Security Delay hour + "might be on by default" check; Mon 1 PM ET slot (Sun slot missed, PC off); pinned at 25 min |
 | publicwifi (h-_IrvzkkMQ) | Dec 1 18:00 | 34 s | 7.4 + polish | 17 (1 d) | – | – | "real or fake?" bank-domain quiz (lumembank.example) on FTC public Wi-Fi advice; pinned at 25 min (1 view), answer reply posted at 3.4 h |
-| waterproof (a9Z_1BURXDw) | Dec 2 00:00 | 37 s | 7.3 r1 → 7.7 r2 + polish | 545 (8 h) → 1,168 (19 h) → 1,189 (2.8 d, stalled) | – | – | "Your iPhone isn't waterproof" myth-buster (Apple: avoid showers, 30 min lab rating, no warranty for liquid); 7 PM ET slot; 0 views at 25 min, then 545 by 8 h: best start in weeks. A universal-device myth with a short title ("Your iPhone Isn't Waterproof 😮") beat the scam/privacy titles around it |
+| waterproof (a9Z_1BURXDw) | Dec 2 00:00 | 37 s | 7.3 r1 → 7.7 r2 + polish | 545 (8 h) → 1,168 (19 h) → 1,202 (3.8 d, stalled) | – | – | "Your iPhone isn't waterproof" myth-buster (Apple: avoid showers, 30 min lab rating, no warranty for liquid); 7 PM ET slot; 0 views at 25 min, then 545 by 8 h: best start in weeks. A universal-device myth with a short title ("Your iPhone Isn't Waterproof 😮") beat the scam/privacy titles around it |
 | deliverytext (IAmEF6bZd_0) | Dec 2 18:00 | – | – | 4 (25 min) → 5 (2 d) | – | – | USPS "package on hold" text scam; "deliverytext" comment pinned at 25 min, 0 comments before |
-| photolocation (MejkKgRI578) | Dec 3 18:00 | 36 s | 7.6 | 13 (1.1 d) | – | – | "do your photos show where you took them"; comment pinned late at 1.1 d (PC check slipped a day); 1 PM ET slot |
+| photolocation (MejkKgRI578) | Dec 3 18:00 | 36 s | 7.6 | 13 (1.1 d) → 16 (2 d) | – | – | "do your photos show where you took them"; comment pinned late at 1.1 d (PC check slipped a day); 1 PM ET slot |
+| giftcardscam (n5y-bv31VTc) | Dec 5 18:00 | 34 s | 7.3 | 3 (20 min) | – | – | "the code is the money" gift card scam; comment pinned at 20 min, 0 comments before; 1 PM ET Saturday slot |
 | Parked, never posted | | | | | | | temperature, password, gpus, wifi, math |
 
 ## Delta
