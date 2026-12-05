@@ -1,0 +1,43 @@
+{
+ "film": "gta-skyline",
+ "sources": {
+  "v5": {
+   "key": "generic-v4-ra124rca-flv-en-us-720p-mp4",
+   "url": "https://videos-rockstargames-com.akamaized.net/v4/ra124rca/flv/en-us-720p.mp4",
+   "title": "en-us-720p",
+   "uploader": null,
+   "verdict": "OFFICIAL",
+   "checked": null,
+   "credit": "Rockstar Games · GTA V Gameplay Video"
+  },
+  "el": {
+   "key": "generic-v4-rk721912-flv-en-us-1080p-mp4",
+   "url": "https://videos-rockstargames-com.akamaized.net/v4/rk721912/flv/en-us-1080p.mp4",
+   "title": "en-us-1080p",
+   "uploader": null,
+   "verdict": "OFFICIAL",
+   "checked": null,
+   "credit": "Rockstar Games · An Extended Look"
+  }
+ },
+ "clips": {
+  "v5sky": {
+   "src": "v5",
+   "in": 6.05,
+   "out": 8.0,
+   "fps": 30,
+   "frames": 59,
+   "w": 1280,
+   "crop": "1280:720:0:0"
+  },
+  "elsky": {
+   "src": "el",
+   "in": 1569.95,
+   "out": 1572.75,
+   "fps": 30,
+   "frames": 84,
+   "w": 1920,
+   "crop": "1920:1062:0:0"
+  }
+ }
+}

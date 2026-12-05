@@ -1,0 +1,106 @@
+{
+ "about": "GTA 5 vs GTA 6, same picture 13 years apart (Delta, slug gta-skyline). Rockstar's 'Grand Theft Auto V - Gameplay Video' (first GTA V gameplay video, July 9 2013) opens, after the ESRB card, on a downtown skyline against a low sun behind palm trees, a blimp beside the towers (ra124rca 6.0-8.05 s). Rockstar's 'Grand Theft Auto VI: An Extended Look' (Aug 27 2026) shows a downtown skyline against a low sun at 26:09.9-26:12.8 (1569.9-1572.8 s): a helicopter and a plane in the sky, one tower's lit facade showing a US flag. Read on full-res frames 2026-12-05. Jury r1 cut (2026-12-05): sky claims scoped to the two shots ('The GTA 5 shot has a blimp'). Never says sunset or sunrise, never names the cities. Sources in BRIEF.md.",
+ "engine": "ming",
+ "ming": {
+  "voice": "US_James",
+  "seed": 7
+ },
+ "lang": "en-us",
+ "speed": 1,
+ "pace": {
+  "max": 3.5
+ },
+ "names": [
+  "GTA",
+  "GTA 5",
+  "GTA 6",
+  "Rockstar",
+  "Extended Look"
+ ],
+ "pronounce": {},
+ "chain": {
+  "room": 0.25
+ },
+ "duck": {
+  "db": -6,
+  "score_db": 0,
+  "smr_db": 18
+ },
+ "tail": 0.2,
+ "fit": {
+  "min": 0.9,
+  "max": 1.0
+ },
+ "dur": 23.15,
+ "lines": [
+  {
+   "id": "hook",
+   "at": 0.15,
+   "text": "Which skyline is GTA 6?",
+   "say": "Which skyline is G T A six?",
+   "pause": 0.3,
+   "tail_fade": 0.15
+  },
+  {
+   "id": "srcA",
+   "at": 2.2,
+   "text": "Top: the first GTA 5 gameplay video.",
+   "say": "Top, the first G T A five gameplay video.",
+   "pause": 0.35,
+   "tail_fade": 0.15
+  },
+  {
+   "id": "srcB",
+   "at": 5.45,
+   "text": "Bottom: GTA 6's Extended Look.",
+   "say": "Bottom, G T A six's Extended Look.",
+   "pause": 0.4,
+   "tail_fade": 0.15,
+   "take": 2
+  },
+  {
+   "id": "sky",
+   "at": 8.1,
+   "text": "Now look at the sky.",
+   "pause": 0.35,
+   "tail_fade": 0.15
+  },
+  {
+   "id": "blimp",
+   "at": 9.6,
+   "text": "The GTA 5 shot has a blimp.",
+   "say": "The G T A five shot has a blimp.",
+   "pause": 0.35,
+   "tail_fade": 0.15
+  },
+  {
+   "id": "heli",
+   "at": 12.45,
+   "text": "The GTA 6 shot has a helicopter and a plane.",
+   "say": "The G T A six shot has a helicopter and a plane.",
+   "pause": 0.45,
+   "tail_fade": 0.15
+  },
+  {
+   "id": "flag",
+   "at": 15.9,
+   "text": "And one tower shows an American flag.",
+   "pause": 0.5,
+   "tail_fade": 0.3
+  },
+  {
+   "id": "recap",
+   "at": 18.75,
+   "text": "Thirteen years apart.",
+   "pause": 0.4,
+   "tail_fade": 0.15
+  },
+  {
+   "id": "end",
+   "at": 20.2,
+   "text": "Which skyline wins? Five or six?",
+   "pause": 0,
+   "tail_fade": 0.15
+  }
+ ]
+}
