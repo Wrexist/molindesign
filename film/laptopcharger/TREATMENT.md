@@ -27,17 +27,20 @@ The brick turns over about its horizontal axis like a coin (lift and shadow incl
 |---|---|---|
 | hook | Your laptop charger works on iPhone. | Frame 0 set; plug in, screen on, 96W inks, scope chip at 0.8 s. |
 | fear | Scared your MacBook charger will fry it? | Search bar slap (RE-CREATED), typed; coral ? over the plug on "fry", pops in the gap. |
-| ask | So why doesn't the extra power hurt? | 96W swells, the phone dims; coral ? fills the phone (knock). |
+| ask | So where does the extra power go? | 96W swells; the battery stays green and fills a notch; coral ? on the phone above it (knock). |
 | apple | Apple says you can use a higher-watt adapter, | Wipe; A3 whole; IPHONE 15 AND LATER on "use"; earlier-iPhone fine print. |
 | mac | like the one that came with your Mac. | "LIKE THE ONE THAT CAME WITH YOUR MAC LAPTOP" underlined; paper laptop seats (tick). |
-| faster | And it can charge faster. | Battery fills a notch; FASTER CHARGING · APPLE stamp (slap). |
-| why | Because the phone only takes the power it needs. | U9 · USB-IF; dials rise; phone needle stops on "needs" (pop). |
+| faster | And it can charge faster. | Laptop out, phone back; FOR FASTER CHARGING underlined in A3; the battery jumps (slap). No stamp, so no second source shares the USB-IF frame. |
+| why | Because the phone only takes the power it needs. | U9 · USB-IF; the brick and phone drop out; two hero dials (~428 px each, staggered) rise: the charger's sweeps to 96, the phone's stops on "needs" (pop) with a 1.06× push. |
 | catch | But that's for chargers built to the USB-C standard. | A2 · APPLE; USB-C STANDARD tag clips on (click). |
 | offstd | Apple says others might not work as expected. | Wipe; A5 whole; grey brick slides in; grey ? on "might"; thump + push in the pause. |
 | flip | Now flip your charger over. | Wipe; YOUR DESK; the flip, lands face down (slap). |
 | watts | The watts are printed on the top or bottom. | Zoom to the label; coral ring round 96W (tick); TOP OR BOTTOM · APPLE. |
 | twenty | Look for twenty watts or more. | 20W OR MORE · FASTER CHARGING · APPLE; ruler marker past 20 (pop). |
-| end | How many watts is yours? | HOW MANY WATTS?; flip back to a blank face, coral underline; frame 0 returns (tick). |
+| end | How many watts is yours? | 20W strip peels on "many"; flip back to a blank face, coral underline, no headline (the caption asks); frame 0 returns (tick). |
 
 ## Sound (no music)
 One hit per voice gap, placed from the voice track's own energy (vo/heard.js): tick (frame 0), slap (search bar), pop (?), knock (? on the phone), tick (laptop), slap (FASTER CHARGING), pop (needle), click (tag), the loudest thump (grey ? + push), slap (flip lands), tick (ring), pop (marker), tick (frame 0 again). Every hit carries a 1–3 kHz paper layer and sits ≥ 3 dB under the voice on the jury meter.
+
+## Jury r1 changes
+Frame 0 now prints 96W + EXAMPLE on the brick, which glides 250 px with a quarter-turn tease; the search bar lands fully typed. Line 3 re-voiced as "So where does the extra power go?". Scene B: bigger brick and phone, a laptop slides in on "Mac", the stamp is gone, the dials are the hero. EXAMPLE stays on the flipped label; OUR EXAMPLE on the grey brick's chip; fine print and dial captions are 44–46 px. HOW MANY WATTS? was dropped: inked on "How", it could not stay up for the readcheck minimum before the loop.

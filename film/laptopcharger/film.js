@@ -100,14 +100,14 @@
   };
   var OURS = {
     head: 'LAPTOP CHARGER ON IPHONE?', query: ['CAN I CHARGE MY IPHONE', 'WITH A MACBOOK CHARGER?'], recreated: 'RE-CREATED',
-    w96: '96W', example: 'EXAMPLE', illus: 'OUR ILLUSTRATION', offers: ['CHARGER OFFERS', 'UP TO 96W'], takes: ['PHONE TAKES', 'WHAT IT NEEDS'],
+    w96: '96W', example: 'EXAMPLE', ourex: 'OUR EXAMPLE', illus: 'OUR ILLUSTRATION', offers: ['CHARGER OFFERS', 'UP TO 96W'], takes: ['PHONE TAKES', 'WHAT IT NEEDS'],
     badge: 'USB-C STANDARD', desk: 'YOUR DESK', how: ['HOW MANY', 'WATTS?']
   };
 
   var K = {
     hook: start('hook'), works: at('hook', 'works'), hookEnd: lend('hook'),
     fear: start('fear'), macbook: at('fear', 'MacBook'), fry: at('fear', 'fry'), fearEnd: lend('fear'),
-    ask: start('ask'), extra: at('ask', 'extra'), hurt: at('ask', 'hurt?'), askEnd: lend('ask'),
+    ask: start('ask'), extra: at('ask', 'extra'), go: at('ask', 'go?'), askEnd: lend('ask'),
     apple: start('apple'), use: at('apple', 'use'), higher: at('apple', 'higher-watt'), adapter: at('apple', 'adapter,'), appleEnd: lend('apple'),
     mac: start('mac'), like: at('mac', 'like'), macW: at('mac', 'Mac.'), macEnd: lend('mac'),
     faster: start('faster'), charge: at('faster', 'charge'), fasterW: at('faster', 'faster.'), fasterEnd: lend('faster'),
@@ -122,11 +122,11 @@
   /* the hits: each one sits in a voice gap and lands on a visible beat */
   (function () {
     placeV('f0', 'tick', .02, 0, K.hook - .02);                                    /* frame 0: the plug starts up */
-    placeV('sl', 'slap', K.fear - .08, K.hookEnd, K.fear + .04);               /* the search bar lands */
+    placeV('sl', 'slap', K.fear - .14, K.hookEnd, K.fear + .04);               /* the search bar lands */
     placeV('qp', 'pop', K.fearEnd + .1, K.fearEnd, K.ask + .04);                  /* the coral ? over the plug */
     placeV('qk', 'knock', K.askEnd + .12, K.askEnd, K.apple - .3);                /* the big ? on the phone */
     placeV('lp', 'tick', K.macEnd + .1, K.macEnd, K.faster + .04);                /* the laptop seats */
-    placeV('st', 'slap', K.fasterEnd + .12, K.fasterEnd, K.why + .04);            /* FASTER CHARGING stamp */
+    placeV('st', 'slap', K.fasterEnd + .1, K.fasterEnd, K.why - .2);             /* the battery jumps, FASTER CHARGING underlined */
     placeV('nd', 'pop', K.whyEnd + .12, K.whyEnd, K.catch + .04);                 /* the phone's needle stops */
     placeV('bd', 'click', K.catchEnd + .1, K.catchEnd, K.offstd - .3);            /* the USB-C STANDARD badge clips on */
     place('th', 'thump', K.offEnd + .12, .2, K.offEnd, K.flip - .45);             /* the grey ? + the push */
@@ -454,7 +454,7 @@
   }
   /* a two-line cream chip (our tags), centre (x, y) */
   function chip2(g, L, x, y, o) {
-    o = o || {}; var px = o.px || 46, w = o.w || 250, SB = o.sub ? [].concat(o.sub) : [], h = 22 + L.length * px * 1.08 + (SB.length ? 14 + 40 * SB.length : 0), a = o.a == null ? 1 : o.a; if (a <= 0) return;
+    o = o || {}; var px = o.px || 46, w = o.w || 250, SB = o.sub ? [].concat(o.sub) : [], sp = o.subpx || 36, sh = sp + 4, h = 22 + L.length * px * 1.08 + (SB.length ? 14 + sh * SB.length : 0), a = o.a == null ? 1 : o.a; if (a <= 0) return;
     g.save(); g.translate(x, y); if (o.rot) g.rotate(o.rot); if (o.s) g.scale(o.s, o.s); g.globalAlpha *= a;
     recBox(g, -w / 2, -h / 2, w / 2, h / 2, '[chip2] ' + L.join(' '));
     g.fillStyle = 'rgba(0,0,0,.35)'; rr(g, -w / 2 + 6, -h / 2 + 9, w, h, 14); g.fill();
@@ -462,7 +462,7 @@
     if (o.line) { g.strokeStyle = o.line; g.lineWidth = 4; rr(g, -w / 2, -h / 2, w, h, 14); g.stroke(); }
     var cb = LBL ? xbox(g, -w / 2, -h / 2, w / 2, h / 2) : null;
     L.forEach(function (s, i) { CHIPBOX = cb; txt(g, s, 0, -h / 2 + 11 + px * 1.08 * (i + .5), px, o.fg || INK, 'center', 900, DISP, w - 24, 1, 36, o.st || 'condensed'); CHIPBOX = null; });
-    if (SB.length) { var sy = h / 2 - 12 - 40 * SB.length; g.fillStyle = 'rgba(33,29,38,.25)'; g.fillRect(-w / 2 + 14, sy - 4, w - 28, 3); SB.forEach(function (s2, j) { CHIPBOX = cb; txt(g, s2, 0, sy + 22 + 40 * j, 36, o.fg || INK, 'center', 900, DISP, w - 20, 1, 36, 'extra-condensed'); CHIPBOX = null; }); }
+    if (SB.length) { var sy = h / 2 - 12 - sh * SB.length; g.fillStyle = 'rgba(33,29,38,.25)'; g.fillRect(-w / 2 + 14, sy - 4, w - 28, 3); SB.forEach(function (s2, j) { CHIPBOX = cb; txt(g, s2, 0, sy + sh / 2 + 2 + sh * j, sp, o.fg || INK, 'center', 900, DISP, w - 20, 1, 36, o.subst || 'extra-condensed'); CHIPBOX = null; }); }
     g.restore();
   }
   /* a paper envelope; `flapK` 0 open (flap up) .. 1 shut; `inner` draws what is inside (clipped to the pocket) */
@@ -527,9 +527,9 @@
         var k = eout(clamp(o.label, 0, 1)), ls2 = lerp(1.35, 1, k) * (o.lp || 1);
         g.save(); g.translate(0, -20); g.scale(ls2, ls2); g.globalAlpha *= clamp(o.label * 3, 0, 1);
         var nr = NOREC; if (o.label < 1) NOREC = true;
-        txt(g, OURS.w96, 0, 0, 168, INK, 'center', 900, DISP, 0, 1, 100, 'extra-condensed');
+        txt(g, OURS.w96, 0, 0, 212, INK, 'center', 900, DISP, 0, 1, 100, 'extra-condensed');
         NOREC = nr; g.restore();
-        if (o.ex > 0) tag(g, OURS.example, 0, 118, o.ex, -.01, 300, INK, 'rgba(236,230,218,.95)', 38);
+        if (o.ex > 0) tag(g, OURS.example, 0, 146, o.ex, -.01, 300, INK, 'rgba(236,230,218,.95)', 44);
       });
       if (o.cursor > 0) { g.save(); g.globalAlpha *= clamp(o.cursor, 0, 1) * (Math.floor((o.ct || 0) * 2.4) % 2 ? .35 : 1); g.fillStyle = HOT; rr(g, -120, 40, 240, 18, 9); g.fill(); g.restore(); }
     } else {
@@ -540,7 +540,7 @@
       g.strokeStyle = 'rgba(33,29,38,.5)'; g.lineWidth = 4; rr(g, -172, -118, 344, 300, 18); g.stroke();
       for (var i = 0; i < 3; i++) scribble(g, -148, -88 + i * 26, i === 2 ? 180 : 296, 9520 + i, 4, '#6a6256');
       for (var j = 0; j < 3; j++) scribble(g, -148, 112 + j * 24, j === 2 ? 150 : 296, 9530 + j, 4, '#6a6256');
-      onprop(function () { txt(g, OURS.w96, 0, 18, 132, INK, 'center', 900, DISP, 0, 1, 100, 'extra-condensed'); });
+      onprop(function () { txt(g, OURS.w96, 0, 18, 132, INK, 'center', 900, DISP, 0, 1, 100, 'extra-condensed'); if (o.ex > 0) tag(g, OURS.example, 0, 146, o.ex, -.01, 300, INK, 'rgba(236,230,218,.97)', 44); });
       if (o.circle > 0) {
         var ck = clamp(o.circle, 0, 1);
         g.save(); g.strokeStyle = HOT; g.lineWidth = 12; g.lineCap = 'round'; g.beginPath();
@@ -590,7 +590,7 @@
     }
     g.fillStyle = '#050608'; el(g, 0, -PH / 2 + 44, 14, 14);
     g.fillStyle = '#14171c'; rr(g, -34, PH / 2 - 10, 68, 10, 5); g.fill();
-    if (o.q > 0) qmark(g, 0, -40, 330, HOT, clamp(o.q * 4, 0, 1), .05, lerp(1.5, 1, eout(clamp(o.q, 0, 1))) * (1 + .06 * (o.qp || 0)));
+    if (o.q > 0) qmark(g, 0, -196, 210, HOT, clamp(o.q * 4, 0, 1), .05, lerp(1.5, 1, eout(clamp(o.q, 0, 1))) * (1 + .06 * (o.qp || 0)));
     g.restore();
   }
   /* the cable: white USB-C, from the brick's port (B) to a plug under the phone's port (P), the plug `off` px below it */
@@ -671,7 +671,7 @@
      under the phone's port, LAPTOP CHARGER ON IPHONE? above. In the first second the plug rides 300 px up into the
      port, the brick settles, the screen wakes and charges, 96W inks on the brick.
      ===================================================================================================== */
-  var BA = { x: 306, y: 900, s: 1, rot: -.12 }, PA = { x: 735, y: 1006, s: 1 };
+  var BA = { x: 306, y: 1150, s: 1, rot: -.12 }, PA = { x: 735, y: 1006, s: 1 };
   function plugOff(t) { return 300 * (1 - eout(seg(t, 1 / 30, .85))); }
   /* the frame-0 set at progress u (0 = frame 0 exactly), the brick at pose B */
   function f0Set(g, t, u, B, o) {
@@ -679,7 +679,7 @@
     var P = o.P || PA;
     cable(g, B, P, o.off == null ? plugOff(t) : o.off, 190, 1);
     phone(g, P, { on: o.on == null ? seg(t, .8, .98) : o.on, batt: o.batt == null ? .32 : o.batt, bolt: o.bolt == null ? seg(t, .9, 1.05) : o.bolt, dim: o.dim, q: o.q, qp: o.qp });
-    brick(g, B, { label: o.label == null ? seg(tq(t), .42, .52) : o.label, ex: o.ex == null ? seg(tq(t), .78, .86) : o.ex, lp: o.lp, cursor: o.cursor, ct: t });
+    brick(g, B, { flip: o.flip, label: o.label == null ? 1 : o.label, ex: o.ex == null ? 1 : o.ex, lp: o.lp, cursor: o.cursor, ct: t });
   }
   function banner(g, a, out, drop) {
     if (a <= 0 || out >= 1) return;
@@ -716,7 +716,7 @@
   /* the re-created search bar: two lines, typed in from t0 */
   function searchCard(g, x, y, t, t0, out) {
     var a = seg(t, t0 - .12, t0); if (a <= 0 || out >= 1) return;
-    var w = 820, h = 150, eo = eio(out), drop = 1 - eout(seg(t, t0 - .12, t0 + .05));
+    var w = 820, h = 150, eo = eio(out), drop = 2.4 * (1 - eout(seg(t, t0 - .12, t0 + .05)));
     g.save(); var ex = EXITING; if (a < 1 || eo > 0 || drop > 0) EXITING = true;
     g.translate(x, y - 50 * drop); if (eo > 0) { g.translate(0, -70 * eo); g.globalAlpha *= 1 - eo; }
     var press = bump(t, t0, .2); g.scale(1 - .02 * press, 1 - .04 * press);
@@ -727,7 +727,7 @@
     prop(g, 'search bar', -w / 2, -h / 2, w / 2, h / 2);
     g.strokeStyle = INK; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.arc(-w / 2 + 46, -32, 15, 0, 6.283); g.stroke(); g.beginPath(); g.moveTo(-w / 2 + 56, -22); g.lineTo(-w / 2 + 68, -10); g.stroke();
     onprop(function () { tag(g, OURS.recreated, w / 2 - 136, h / 2 + 2, 1, .02, 240, INK, PAPER, 36); });
-    var L = OURS.query, all = L[0].length + L[1].length, n = Math.floor(all * clamp(seg(tq(t), t0, t0 + .8), 0, 1)), nr = NOREC;
+    var L = OURS.query, all = L[0].length + L[1].length, n = all, nr = NOREC;
     var n0 = Math.min(n, L[0].length), n1 = Math.max(0, n - L[0].length);
     NOREC = n < all || nr;
     onprop(function () {
@@ -741,10 +741,12 @@
   function deskScene(g, t) {
     if (LAYER === 'over') return;
     if (LAYER === 'bg') { paperBg(g, t, TS); return; }
-    var rot = lerp(BA.rot, 0, eio(seg(t, 1 / 30, 1.8))), B = { x: BA.x, y: BA.y + 3 * Math.sin(t * 1.3) * seg(t, 1, 2), s: BA.s, rot: rot };
-    var inflate = 1 + .22 * eio(seg(t, K.extra - .05, K.power + .15)), dim = eio(seg(t, K.extra - .05, K.power + .15));
+    /* the brick glides 250 px up into place over the first second, with a quarter-turn tease that shows its edge */
+    var rot = lerp(BA.rot, 0, eio(seg(t, 1 / 30, 1.8))), B = { x: BA.x + 40 * Math.sin(Math.PI * seg(t, 1 / 30, 1.2)), y: lerp(BA.y, 900, eout(seg(t, 1 / 30, 1.05))) + 3 * Math.sin(t * 1.3) * seg(t, 1, 2), s: BA.s, rot: rot };
+    var tease = .3 * Math.sin(Math.PI * eio(seg(t, .5, 1.6)));
+    var inflate = 1 + .08 * eio(seg(t, K.extra - .05, K.askEnd)) * (1 - .5 * eio(seg(t, K.askEnd, K.askEnd + .5)));
     var qOn = seg(t, K.QK - .1, K.QK), qp = bump(t, K.QK - .02, .3);
-    quiet(function () { f0Set(g, t, 0, B, { lp: inflate, dim: dim, q: qOn, qp: qp, batt: .32 + .14 * eio(seg(t, 1.0, 3.2)) }); }, t < 1.85);
+    quiet(function () { f0Set(g, t, 0, B, { flip: tease, lp: inflate, q: qOn, qp: qp, batt: .32 + .14 * eio(seg(t, 1.0, 3.2)) + .12 * eio(seg(t, K.go - .2, K.QK)) }); }, t < 1.85);
     /* frame 0's headline; the search bar slaps it off */
     banner(g, 1, seg(t, K.SL - .1, K.SL + .04));
     searchCard(g, 510, 530, t, K.SL, 0);
@@ -760,7 +762,7 @@
      CHARGING stamped in the gap; then the two dials (OUR ILLUSTRATION) under USB-IF's words; the USB-C STANDARD tag
      clips onto the brick under Apple's A2 words.
      ===================================================================================================== */
-  var BB = { x: 250, y: 1252, s: .55, rot: 0 }, PB = { x: 745, y: 1240, s: .5 }, PB2 = { x: 745, y: 1270, s: .42 };
+  var BB = { x: 280, y: 1225, s: .8, rot: 0 }, PB = { x: 760, y: 1225, s: .5 };
   /* a plate whose underlines can run over several lines: ul = [[line, fromChar, toChar, k], …] */
   function plateU(g, x0, y0, w, lines, px, credit, seed, inn, out, uls) {
     var h = plate(g, x0, y0, w, lines, px, credit, seed, inn, out);
@@ -781,51 +783,52 @@
     if (LAYER === 'over') return;
     if (LAYER === 'bg') { paperBg(g, t, TT); return; }
     var E0 = S('apple').t0, ex = EXITING; if (t < E0 + .05) EXITING = true;
-    var mv = eio(seg(t, K.why - .3, K.why + .2)), P = { x: PB.x, y: lerp(PB.y, PB2.y, mv), s: lerp(PB.s, PB2.s, mv) };
-    var bob = 3 * Math.sin(t * 1.4), B = { x: BB.x, y: BB.y + bob, s: BB.s, rot: 0 };
-    /* the laptop slides in behind the brick on "came" and seats on the tick; it leaves on "Because" */
-    var li = eout(seg(t, K.like + .3, K.LP)), lo = eio(seg(t, K.why - .2, K.why + .25));
-    if (li > 0 && lo < 1) quiet(function () { laptop(g, lerp(-300, 270, li) - 700 * lo, 1176 + 6 * bump(t, K.LP, .2), .7); }, li < 1 || lo > 0);
-    var batt = .46 + .26 * eio(seg(t, K.charge - .05, K.ST));
-    quiet(function () {
-      cable(g, B, P, 0, 150, 1);
-      phone(g, P, { on: 1, batt: batt, bolt: 1 });
-      brick(g, B, { label: 1, ex: 1, badge: seg(t, K.BD - .14, K.BD) });
-    }, t < E0 + .05 || (mv > 0 && mv < 1));
+    /* the brick and the phone leave downwards on "Because" (the dials take the frame); the brick alone comes back big on
+       "built" for the USB-C STANDARD tag */
+    var gone = eio(seg(t, K.why - .35, K.why + .05)), back = eout(seg(t, K.built - .25, K.built + .2));
+    /* on "like … Mac" the phone slides out right and a laptop slides in (the brick came with it); on "faster" they swap back */
+    var lin = eout(seg(t, K.like - .1, K.like + .45)), lout = eio(seg(t, K.faster - .1, K.faster + .3)), lap = lin * (1 - lout);
+    var bob = 3 * Math.sin(t * 1.4), B = { x: BB.x, y: BB.y + bob + 700 * gone, s: BB.s, rot: 0 };
+    var P = { x: PB.x + 520 * lap, y: PB.y + 700 * gone, s: PB.s };
+    if (lap > 0) quiet(function () { laptop(g, lerp(1320, 676, lap), 1205 + 6 * bump(t, K.LP, .2), 1.0); }, lap < 1);
+    var batt = .46 + .14 * eio(seg(t, K.charge - .05, K.fasterW)) + .16 * eout(seg(t, K.ST - .04, K.ST + .08)), bolt = 1;
+    if (gone < 1) quiet(function () {
+      if (lap < 1) cable(g, B, P, 0, 150, 1 - lap);
+      if (lap < 1) phone(g, P, { on: 1, batt: batt, bolt: bolt });
+      brick(g, B, { label: 1, ex: 1 });
+    }, t < E0 + .05 || gone > 0 || (lap > 0 && lap < 1));
+    if (back > 0) quiet(function () { brick(g, { x: 510, y: 1180 + 500 * (1 - back) + bob, s: .98, rot: -.02 }, { label: 1, ex: 1, badge: seg(t, K.BD - .14, K.BD) }); }, back < 1);
     EXITING = ex;
-    /* Apple's sentence; Mac laptop underlined on "like … Mac" */
-    var ulA = eio(seg(t, K.like, K.macW - .1)), ulB = eio(seg(t, K.macW - .25, K.macW + .2));
-    plateU(g, 100, 462, 820, SRC.a3, 46, [SRC.sup], 9801, 1, seg(t, K.why - .2, K.why + .05), [[2, SRC.a3[2].indexOf('LIKE'), SRC.a3[2].length, ulA], [3, 0, SRC.a3[3].indexOf('—'), ulB]]);
+    /* Apple's sentence; Mac laptop underlined on "like … Mac", FASTER CHARGING on "faster" */
+    var ulA = eio(seg(t, K.like, K.macW - .1)), ulB = eio(seg(t, K.macW - .25, K.macW + .2)), ulC = eio(seg(t, K.charge, K.fasterW + .2));
+    plateU(g, 100, 462, 820, SRC.a3, 42, [SRC.sup], 9801, 1, seg(t, K.why - .2, K.why + .05), [[2, SRC.a3[2].indexOf('LIKE'), SRC.a3[2].length, ulA], [3, 0, SRC.a3[3].indexOf('—'), ulB], [5, SRC.a3[5].indexOf('FASTER'), SRC.a3[5].length - 2, ulC]]);
     var ca = seg(tq(t), K.use - .06, K.use), cOut = seg(t, K.why - .2, K.why + .05);
-    if (ca > 0 && cOut < 1) quiet(function () { g.save(); peelT(g, 300, 960, eio(cOut)); chip(g, SRC.i15, 510, 936, { px: 46, wt: 900, st: 'condensed', bg: CREAM, fg: INK, line: INK, lw: 4, r: 10, rot: -.01, a: ca, s: lerp(1.2, 1, eout(seg(t, K.use - .06, K.use + .1))), maxw: 820 }); g.restore(); }, ca < 1 || cOut > 0);
+    if (ca > 0 && cOut < 1) quiet(function () { g.save(); peelT(g, 300, 930, eio(cOut)); chip(g, SRC.i15, 510, 902, { px: 46, wt: 900, st: 'condensed', bg: CREAM, fg: INK, line: INK, lw: 4, r: 10, rot: -.01, a: ca, s: lerp(1.2, 1, eout(seg(t, K.use - .06, K.use + .1))), maxw: 820 }); g.restore(); }, ca < 1 || cOut > 0);
     var fa = seg(tq(t), K.higher - .1, K.higher);
-    if (fa > 0 && cOut < 1) quiet(function () { g.save(); peelT(g, 300, 1000, eio(cOut)); txt(g, SRC.early[0], 510, 994, 38, CREAM, 'center', 800, DISP, 820, fa, 36, 'condensed'); txt(g, SRC.early[1], 510, 1036, 38, CREAM, 'center', 800, DISP, 820, fa, 36, 'condensed'); g.restore(); }, fa < 1 || cOut > 0);
-    /* FASTER CHARGING · APPLE, stamped in the gap after "faster" */
-    var sOut = seg(t, K.needs - .2, K.needs);
-    if (t >= K.ST - .08 && sOut < 1) quiet(function () {
-      g.save(); peelT(g, 400, 1220, eio(sOut)); var ss = 1 + .05 * bump(t, K.ST - .02, .2); g.translate(550, 1140); g.scale(ss, ss);
-      onprop(function () { stamp(g, SRC.faster, 0, 0, t, K.ST - .08, 76, HL, -.06, .8, 'rgba(20,39,32,.92)'); });
-      g.restore();
-      chip(g, SRC.apple, 550, 1262, { px: 40, wt: 900, st: 'condensed', bg: INK, fg: CREAM, r: 10, rot: -.03, a: seg(t, K.ST, K.ST + .06) * (1 - eio(sOut)) });
-    }, sOut > 0 || t < K.ST + .06);
+    if (fa > 0 && cOut < 1) quiet(function () { g.save(); peelT(g, 300, 1000, eio(cOut)); txt(g, SRC.early[0], 510, 958, 44, CREAM, 'center', 800, DISP, 820, fa, 40, 'condensed'); txt(g, SRC.early[1], 510, 1004, 44, CREAM, 'center', 800, DISP, 820, fa, 40, 'condensed'); g.restore(); }, fa < 1 || cOut > 0);
     /* USB-IF's words, then Apple's A2 */
     plate(g, 100, 462, 820, SRC.u9, 50, [SRC.usbif], 9802, seg(t, K.why - .2, K.why - .06), seg(t, K.catch - .04, K.catch + .12));
     plate(g, 100, 462, 820, SRC.a2, 50, [SRC.sup], 9803, seg(t, K.catch + .04, K.catch + .16), 0);
-    var ia = seg(tq(t), K.phoneW - .06, K.phoneW);
-    if (ia > 0) onprop(function () { tag(g, OURS.illus, 510, 800, ia, -.01, 520, CREAM, 'rgba(16,22,28,.92)', 38); });
-    /* the dials: they rise on "Because"; the phone's needle climbs on "takes" and stops on "needs" */
-    var di = eout(seg(t, K.why - .1, K.why + .3));
-    if (di > 0) quiet(function () {
-      var dy = 260 * (1 - di);
-      dial(g, 300, 990 + dy, 130, .985 + .01 * Math.sin(t * 9), 1, 'dial charger', 9811);
-      var nk = .42 * eio(seg(t, K.only, K.ND)) + .02 * Math.sin(t * 5) * seg(t, K.ND, K.ND + .3) * (1 - seg(t, K.ND + .3, K.ND + 1.5)) * 0;
-      dial(g, 720, 990 + dy, 130, nk, nk, 'dial phone', 9812);
-      var la = seg(tq(t), K.needs - .02, K.needs + .06);
-      if (la > 0) {
-        txt(g, OURS.offers[0], 300, 1040, 40, CREAM, 'center', 900, DISP, 360, la, 36, 'condensed'); txt(g, OURS.offers[1] + ' · ' + OURS.example, 300, 1084, 36, '#d9d1c2', 'center', 900, DISP, 380, la, 36, 'condensed');
-        txt(g, OURS.takes[0], 720, 1040, 40, CREAM, 'center', 900, DISP, 360, la, 36, 'condensed'); txt(g, OURS.takes[1], 720, 1084, 40, CREAM, 'center', 900, DISP, 360, la, 36, 'condensed');
-      }
-    }, di < 1);
+    /* the dials are the hero (OUR ILLUSTRATION): they rise on "Because"; the charger's needle sweeps to 96, the phone's
+       climbs on "only" and stops on "needs" with a tick and a push; they drop out after "But" */
+    var di = eout(seg(t, K.why - .1, K.why + .3)), dOut = eio(seg(t, K.catch + .15, K.built - .1));
+    var ia = seg(tq(t), K.why - .06, K.why) * (1 - dOut);
+    if (ia > 0) onprop(function () { tag(g, OURS.illus, 510, 780, ia, -.01, 520, CREAM, 'rgba(16,22,28,.92)', 40); });
+    if (di > 0 && dOut < 1) quiet(function () {
+      var push = (1 + .06 * eio(seg(t, K.ND - .06, K.ND + .5))) * (1 + .025 * bump(t, K.ND - .02, .25)), dy = 300 * (1 - di) + 900 * dOut;
+      g.save(); g.translate(0, dy);
+      g.save(); g.translate(510, 1060); g.scale(push, push); g.translate(-510, -1060);
+      var ck = .96 * eio(seg(t, K.why - .05, K.only)) + .006 * Math.sin(t * 9) * seg(t, K.only, K.only + .2);
+      dial(g, 340, 1050, 198, ck, ck, 'dial charger', 9811);
+      var nk = .42 * eio(seg(t, K.only, K.ND));
+      dial(g, 680, 1290, 198, nk, nk, 'dial phone', 9812);
+      g.restore();
+      txt(g, OURS.offers[0], 735, 910, 46, CREAM, 'center', 900, DISP, 320, di, 40, 'condensed'); txt(g, OURS.offers[1], 735, 960, 46, CREAM, 'center', 900, DISP, 320, di, 40, 'condensed');
+      onprop(function () { tag(g, OURS.example, 735, 1016, di, .01, 300, CREAM, 'rgba(16,22,28,.92)', 40); });
+      var la = seg(tq(t), K.only - .06, K.only);
+      if (la > 0) { txt(g, OURS.takes[0], 290, 1190, 46, CREAM, 'center', 900, DISP, 320, la, 40, 'condensed'); txt(g, OURS.takes[1], 290, 1240, 46, CREAM, 'center', 900, DISP, 320, la, 40, 'condensed'); }
+      g.restore();
+    }, di < 1 || dOut > 0);
   }
 
   /* =====================================================================================================
@@ -836,16 +839,16 @@
     if (LAYER === 'over') return;
     if (LAYER === 'bg') { paperBg(g, t, TC); return; }
     var E0 = S('off').t0, ex = EXITING; if (t < E0 + .05) EXITING = true;
-    var push = 1 + .08 * eio(seg(t, K.TH - .1, K.TH + .7)), PX = 510, PY = 1100;
+    var push = 1 + .08 * eio(seg(t, K.TH - .1, K.TH + .7)), PX = 510, PY = 1120;
     var ui = eout(seg(t, K.others - .25, K.others + .15)), bob = 3 * Math.sin(t * 1.5);
     g.save(); g.translate(PX, PY); g.scale(push, push); g.translate(-PX, -PY);
     quiet(function () {
-      brick(g, { x: 290, y: 1080 + bob, s: .68, rot: -.03 }, { label: 1, ex: 1, badge: 1, name: 'brick' });
-      if (ui > 0) quiet(function () { brick(g, { x: lerp(1300, 730, ui), y: 1082 - bob, s: .68, rot: .04 }, { grey: true, name: 'grey brick' }); }, ui < 1);
+      brick(g, { x: 290, y: 1040 + bob, s: .68, rot: -.03 }, { label: 1, ex: 1, badge: 1, name: 'brick' });
+      if (ui > 0) quiet(function () { brick(g, { x: lerp(1300, 730, ui), y: 1040 - bob, s: .68, rot: .04 }, { grey: true, name: 'grey brick' }); }, ui < 1);
       var qa = seg(t, K.might - .05, K.might + .08);
-      if (qa > 0) qmark(g, 730, 1060 - bob, 230, '#cfc8bb', qa, .06, lerp(1.25, 1, eout(seg(t, K.might - .05, K.might + .15))) * (1 + .18 * bump(t, K.TH - .02, .26)));
+      if (qa > 0) qmark(g, 730, 1018 - bob, 230, '#cfc8bb', qa, .06, lerp(1.25, 1, eout(seg(t, K.might - .05, K.might + .15))) * (1 + .18 * bump(t, K.TH - .02, .26)));
       var na = seg(tq(t), K.others + .08, K.others + .16);
-      if (na > 0) chip2(g, ['NOT USB-C', 'COMPLIANT'], 730, 1322, { px: 46, w: 300, bg: '#cfc8bb', line: INK, a: na, s: lerp(1.2, 1, eout(seg(t, K.others + .08, K.others + .25))), rot: -.015 });
+      if (na > 0) chip2(g, ['NOT USB-C', 'COMPLIANT'], 720, 1316, { px: 44, w: 320, sub: [OURS.ourex], subpx: 44, subst: 'condensed', bg: '#cfc8bb', line: INK, a: na, s: lerp(1.2, 1, eout(seg(t, K.others + .08, K.others + .25))), rot: -.015 });
     }, t < E0 + .05);
     g.restore();
     EXITING = ex;
@@ -876,7 +879,7 @@
     if (LAYER === 'bg') { paperBg(g, Math.min(t, TEND - .1) - TEND + .1, TS); var dk0 = 1 - zOut(t); if (dk0 > 0) desk(g, t, dk0); return; }
     var E0 = S('flip').t0, ex = EXITING; if (t < E0 + .05) EXITING = true;
     var f1 = eio(seg(t, K.flipW - .02, K.FL)), f2 = eio(seg(t, K.end - .05, K.many + .3)), fl = f1 + f2;
-    var zw = eio(seg(t, K.watts, K.printed + .25)), zt = eio(seg(t, K.twentyW - .1, K.twentyW + .4)), zk = zOut(t);
+    var zw = eio(seg(t, K.watts, K.printed + .25)), zt = eio(seg(t, K.twenty - .3, K.twenty + .1)), zk = zOut(t);
     var s = 1.1 + .45 * zw - .55 * zt, y = 900 - 36 * zw - 44 * zt;
     var lift = Math.sin(Math.PI * clamp(f1, 0, 1)) + Math.sin(Math.PI * clamp(f2, 0, 1));
     s *= 1 + .1 * lift; y -= 60 * lift;
@@ -887,7 +890,7 @@
     var pin = eout(seg(t, TEND - .55, TEND - .12)), P = { x: lerp(1320, PA.x, pin), y: PA.y, s: PA.s };
     quiet(function () {
       if (pin > 0) { cable(g, B, P, 300, 190, 1); phone(g, P, { on: 0 }); }
-      brick(g, B, { flip: fl, label: fl < 1.5 ? 1 : 0, ex: fl < 1.5 ? 1 : 0, circle: circ, cursor: cur, ct: t, lp: 1 });
+      brick(g, B, { flip: fl, label: fl < 1.5 ? 1 : seg(t, TEND - .46, TEND - .3), ex: 1, circle: circ, cursor: cur, ct: t, lp: 1 });
     }, t < E0 + .05 || lift > .01 || (zw > 0 && zw < 1) || (zt > 0 && zt < 1) || zk > 0);
     /* the circle pulses on the tick */
     EXITING = ex;
@@ -895,21 +898,21 @@
     var na = seg(tq(t), E0 - .3, E0 - .2), nOut = seg(t, K.watts - .05, K.watts + .12);
     if (na > 0 && nOut < 1) quiet(function () { g.save(); peelT(g, 160, 560, eio(nOut)); g.translate(250, 520); note(g, [OURS.desk], 0, 0, 1, -.05, 300); g.restore(); }, na < 1 || nOut > 0);
     /* Apple's scope for the label: APPLE ADAPTERS: TOP OR BOTTOM */
-    var ba = seg(tq(t), K.printed - .06, K.printed), bOut = seg(t, K.twentyW - .1, K.twentyW + .08);
-    if (ba > 0 && bOut < 1) quiet(function () { g.save(); peelT(g, 300, 1400, eio(bOut)); chip2(g, SRC.b6, 510, 1346 + 1.5 * Math.sin(t * 2), { px: 46, w: 560, bg: CREAM, line: INK, sub: [SRC.apple], s: lerp(1.15, 1, eout(seg(t, K.printed - .06, K.printed + .12))) * (1 + .04 * bump(t, K.CR - .02, .24)), rot: .012 }); g.restore(); }, ba < 1 || bOut > 0);
+    var ba = seg(tq(t), K.watts - .2, K.watts - .14), bOut = seg(t, K.twenty - .45, K.twenty - .31);
+    if (ba > 0 && bOut < 1) quiet(function () { g.save(); peelT(g, 300, 1400, eio(bOut)); chip2(g, SRC.b6, 510, 1346 + 1.5 * Math.sin(t * 2), { px: 46, w: 560, bg: CREAM, line: INK, sub: [SRC.apple], s: lerp(1.15, 1, eout(seg(t, K.watts - .2, K.watts - .02))) * (1 + .04 * bump(t, K.CR - .02, .24)), rot: .012 }); g.restore(); }, ba < 1 || bOut > 0);
     /* 20W OR MORE · FASTER CHARGING · APPLE, and the ruler: the marker runs 0 → 96 past the 20 line */
-    var ta = seg(tq(t), K.twentyW - .06, K.twentyW), tOut = seg(t, K.yours - .12, K.yours + .05);
-    if (ta > 0 && tOut < 1) quiet(function () { g.save(); peelT(g, 300, 1250, eio(tOut)); chip2(g, ['20W OR MORE', 'FASTER CHARGING'], 510, 1163, { px: 46, w: 540, bg: CREAM, line: INK, sub: [SRC.apple], s: lerp(1.15, 1, eout(seg(t, K.twentyW - .06, K.twentyW + .12))), rot: -.01 }); g.restore(); }, ta < 1 || tOut > 0);
-    var ra = seg(t, K.twentyW + .02, K.twentyW + .16), rOut = seg(t, K.many + .15, K.many + .35), mv = 96 * eio(seg(t, K.twentyW + .1, K.TW));
+    var ta = seg(tq(t), K.twenty - .35, K.twenty - .27), tOut = seg(t, K.many + .03, K.many + .15);
+    if (ta > 0 && tOut < 1) quiet(function () { g.save(); peelT(g, 300, 1410, eio(tOut)); chip2(g, ['20W OR MORE', 'FASTER CHARGING'], 510, 1326, { px: 46, w: 540, bg: CREAM, line: INK, sub: [SRC.apple], s: lerp(1.08, 1, eout(seg(t, K.twenty - .35, K.twenty - .15))), rot: -.01 }); g.restore(); }, ta < 1 || tOut > 0);
+    var ra = seg(t, K.twenty + .02, K.twenty + .16), rOut = seg(t, K.many - .02, K.many + .14), mv = 96 * eio(seg(t, K.twentyW, K.TW));
     if (ra > 0 && rOut < 1) quiet(function () {
       g.save(); g.translate(0, 120 * (1 - eout(ra)) + 160 * eio(rOut)); g.globalAlpha *= 1 - rOut;
-      ruler(g, 110, 1330, 800, mv, seg(mv, 18, 24) + 0, 1);
+      ruler(g, 110, 1150, 800, mv, seg(mv, 18, 24) + 0, 1);
       g.restore();
     }, ra < 1 || rOut > 0);
     /* HOW MANY WATTS?: from "more", on one line; it lifts as frame 0's headline drops back */
-    var qa = seg(tq(t), K.more - .06, K.more + .02), qo = seg(t, TEND - .46, TEND - .32);
-    if (qa > 0 && qo < 1) quiet(function () {
-      g.save(); g.translate(510, 520 - 60 * eio(qo)); var s2 = lerp(1.15, 1, eout(seg(t, K.more - .06, K.more + .14))) * (1 + .05 * bump(t, K.yours - .02, .3)); g.scale(s2, s2); g.globalAlpha *= qa * (1 - qo);
+    var qa = seg(tq(t), K.end - .02, K.end + .06), qo = seg(t, TEND - .46, TEND - .32);
+    if (false && qa > 0 && qo < 1) quiet(function () {
+      g.save(); g.translate(510, 520 - 60 * eio(qo)); var s2 = lerp(1.15, 1, eout(seg(t, K.end - .02, K.end + .18))) * (1 + .05 * bump(t, K.yours - .02, .3)); g.scale(s2, s2); g.globalAlpha *= qa * (1 - qo);
       font(g, 98, 900, DISP, 'extra-condensed'); var w1 = g.measureText(OURS.how[0] + ' ').width, w2 = g.measureText(OURS.how[1]).width, x = -(w1 + w2) / 2;
       txt(g, OURS.how[0], x + 4, 6, 98, 'rgba(0,0,0,.4)', 'left', 900, DISP, 0, 1, 100, 'extra-condensed'); txt(g, OURS.how[1], x + w1 + 4, 6, 98, 'rgba(0,0,0,.4)', 'left', 900, DISP, 0, 1, 100, 'extra-condensed');
       txt(g, OURS.how[0], x, 0, 98, CREAM, 'left', 900, DISP, 0, 1, 100, 'extra-condensed'); txt(g, OURS.how[1], x + w1, 0, 98, CREAM, 'left', 900, DISP, 0, 1, 100, 'extra-condensed');
@@ -926,7 +929,7 @@
     G.forEach(function (card0) { var n = card0.reduce(function (a, b) { return a + b; }, 0), ws = l.words.slice(i, i + n); i += n; CAPS.push({ t0: ws[0].t0, t1: ws[ws.length - 1].t1, words: ws, split: card0 }); });
     if (i !== l.words.length) throw new Error('caption groups for ' + l.id + ' cover ' + i + ' of ' + l.words.length + ' words');
   });
-  var STRESS = [['hook', 'works'], ['fear', 'fry'], ['ask', 'hurt?'], ['apple', 'higher-watt'], ['mac', 'Mac.'], ['faster', 'faster.'], ['why', 'needs.'], ['catch', 'standard.'], ['offstd', 'might'], ['flip', 'flip'], ['watts', 'bottom.'], ['twenty', 'twenty'], ['end', 'yours?']]
+  var STRESS = [['hook', 'works'], ['fear', 'fry'], ['ask', 'go?'], ['apple', 'higher-watt'], ['mac', 'Mac.'], ['faster', 'faster.'], ['why', 'needs.'], ['catch', 'standard.'], ['offstd', 'might'], ['flip', 'flip'], ['watts', 'bottom.'], ['twenty', 'twenty'], ['end', 'yours?']]
     .map(function (p) { return at(p[0], p[1]); });
 
   function stressed(w) { for (var i = 0; i < STRESS.length; i++) if (Math.abs(STRESS[i] - w.t0) < .02) return true; return false; }
@@ -1168,7 +1171,7 @@
   var HOLD = { t0: K.bottom + .05, t1: K.twentyW - .1 };
   SC.forEach(function (s, i) { s.t1 = i + 1 < SC.length ? SC[i + 1].t0 : DUR; });
   SHOTS = SC.map(function (s) { return { id: s.id, name: s.name, t0: s.t0, t1: s.t1 }; });
-  window.FILM = { POSTERPX: function () { return POSTERPX; }, bare: function () { ctx.setTransform(1, 0, 0, 1, 0, 0); stage(ctx); }, W: W, H: H, DUR: DUR, TEND: TEND, POSTER: Math.round((K.CR + .2) * 30) / 30 + 1 / 60, SLUG: 'laptopcharger', SHOTS: SHOTS, init: init, render: render, frame: frame, LIVE: LIVE, K: K, GT: GT, HOLD: HOLD, SC: SC, CAPMIN: function () { return CAPMIN; } };
+  window.FILM = { POSTERPX: function () { return POSTERPX; }, bare: function () { ctx.setTransform(1, 0, 0, 1, 0, 0); stage(ctx); }, W: W, H: H, DUR: DUR, TEND: TEND, POSTER: Math.round((K.bottom + .35) * 30) / 30 + 1 / 60, SLUG: 'laptopcharger', SHOTS: SHOTS, init: init, render: render, frame: frame, LIVE: LIVE, K: K, GT: GT, HOLD: HOLD, SC: SC, CAPMIN: function () { return CAPMIN; } };
   window.BOUNDS_RUN = function (step) {
     BOUNDS = []; var out = {};
     for (var t = 0; t <= DUR + 1e-6; t += step || 1 / 15) { CURT = t; POSTERMODE = false; frame(ctx, t); }

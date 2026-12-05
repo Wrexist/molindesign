@@ -1,0 +1,112 @@
+{
+ "title": "Can I charge my iPhone with a MacBook charger?",
+ "caption": "Can I charge my iPhone with a MacBook charger? Apple says a higher-watt USB-C adapter, like the one from your Mac, can be used for faster charging.\nThe catch: it has to meet the USB-C standard.\nTurn yours over: how many watts is yours?",
+ "hashtags": [
+  "#techexplained",
+  "#iphone",
+  "#iphonetips",
+  "#usbc",
+  "#charger"
+ ],
+ "keywords": [
+  "can i charge my iphone with a macbook charger",
+  "can i use my laptop charger for my iphone",
+  "laptop charger on iphone",
+  "will a higher watt charger damage my phone",
+  "can i use 96w charger for iphone",
+  "usb c charger iphone",
+  "higher wattage charger iphone",
+  "iphone fast charging"
+ ],
+ "cover_text": "Laptop charger on iPhone?",
+ "cover_time": 0.0,
+ "cover_note": "Frame 0 is the loop frame: the paper laptop brick plugged into the paper phone, headline LAPTOP CHARGER ON IPHONE? (jury fix 1 puts 96W on the brick from frame 0). If YouTube Studio's picker is used, the best alternative is the screenshot frame at about 26-28 s: the flipped label with the coral ring round 96W, but only if the r2 cut shows EXAMPLE under it (jury fix 5). Never a frame with the off-standard grey brick alone (it reads as a warning about a real charger).",
+ "pinned_comment": "Turn your charger over: how many watts is yours? Just the number on the label is plenty (20W, 30W, 96W…). The fact behind it: Apple says a 20W or higher-wattage USB-C power adapter \"like the one that came with your Mac laptop\" can be used with iPhone \"for faster charging,\" as long as it complies with the USB-C standard.",
+ "pinned_backups": [
+  {
+   "if": "Won't the big charger damage / fry my battery?",
+   "reply": "We didn't say \"can't damage,\" and Apple's page doesn't either. What Apple says is that a 20W or higher-wattage USB-C power adapter \"like the one that came with your Mac laptop\" can be used \"with your iPhone for faster charging,\" with a charger that \"complies with the USB-C standard.\" USB-IF says USB Power Delivery lets \"each device to take only the power it requires.\""
+  },
+  {
+   "if": "My laptop charger is HP / Dell / Lenovo",
+   "reply": "Apple's condition is the standard, not the brand: \"a power adapter that complies with the USB-C standard. This includes USB Power Delivery,\" and Apple says these are \"available from Apple and other manufacturers.\" If yours has a USB-C plug and meets the standard, that's the case Apple describes. We didn't test any brand."
+  },
+  {
+   "if": "I have an older iPhone with Lightning",
+   "reply": "Apple's fast-charge page: \"use a USB-C to Lightning cable with an earlier iPhone model,\" with an \"Apple 18W or greater USB-C Power Adapter\" or \"A comparable third-party USB-C power adapter that supports USB-PD.\""
+  },
+  {
+   "if": "What about Android / Samsung / Pixel?",
+   "reply": "This one is iPhone only: we only used Apple's own pages. We didn't read an Android maker's page on charger wattage for this video, so we're not saying anything about them."
+  },
+  {
+   "if": "Can I just plug it into my laptop's USB-C port?",
+   "reply": "Yes, per Apple: \"You can also charge your iPhone by connecting it to the USB-C port on your computer.\" Apple ties \"faster charging\" to a 20W or higher-wattage power adapter."
+  },
+  {
+   "if": "Will 96W charge it faster than 20W?",
+   "reply": "Apple's page says 20W or higher-wattage for \"faster charging\" and doesn't promise more speed from more watts. Its fine print: \"Charge time varies with adapter, settings, usage, and environmental factors; actual results will vary.\" The phone takes what it needs."
+  },
+  {
+   "if": "What about cheap gas-station chargers?",
+   "reply": "Apple's wording: \"Devices and cables that aren't compliant with the USB-C standard might not work as expected.\" That's all we're quoting; we don't have a source for more than that."
+  },
+  {
+   "if": "Is this AI?",
+   "reply": "Every quote is linked in the description, Apple and USB-IF, read Dec 5, 2026. The chargers, phone and labels are paper props we made by hand."
+  }
+ ],
+ "pending_comments": {
+  "laptopcharger": {
+   "text": "Turn your charger over: how many watts is yours? Just the number on the label is plenty (20W, 30W, 96W…). The fact behind it: Apple says a 20W or higher-wattage USB-C power adapter \"like the one that came with your Mac laptop\" can be used with iPhone \"for faster charging,\" as long as it complies with the USB-C standard.",
+   "post_after_utc": "2026-12-06 18:00",
+   "pin": true,
+   "note": "Comments can't be posted before a scheduled video is live; the PC posts and pins this after the slot. If the fallback slot is used, post_after_utc is 2026-12-07 18:00."
+  }
+ },
+ "post_time_et": "YouTube Shorts: 13:00 ET (EST) Sun Dec 6, 2026 = 18:00 UTC Sun Dec 6. Why: a Sunday-afternoon desk moment, when people are home with their chargers, in the 13:00 ET YouTube slot (LESSONS: YouTube keeps 13:00 and 19:00 ET); the weekend after Black Friday, when new iPhones and chargers are being unboxed. Gate run 2026-12-05: python3 factory/repost.py check laptopcharger --channel tech --platform youtube --at \"2026-12-06 18:00\": PASS R1 (no laptopcharger post within 7 days on tech/youtube), PASS R6 (0 posts already on 2026-12-06 ET on tech/youtube, max 3), OK to schedule (Sun 13:00 ET). Note: smarttv's fallback was this same moment; if smarttv moved to its fallback, take this film's fallback. Fallback: 13:00 ET Mon Dec 7 = 18:00 UTC Mon Dec 7, same gate: PASS R1, PASS R6 (0 posts on 2026-12-07 ET), OK to schedule (Mon 13:00 ET). Pick the time from YouTube Studio's dropdown and check the saved UTC time. TikTok: on hold.",
+ "post_time_stockholm": "19:00 Sun Dec 6 (CET, 6 h ahead of EST). Fallback: 19:00 Mon Dec 7.",
+ "slot_utc": "2026-12-06 18:00",
+ "fallback_utc": "2026-12-07 18:00",
+ "sounds": [],
+ "sound_note": "None: YouTube Shorts only, TikTok is on hold, and this film has no music by design (BRIEF). YouTube goes out with the film's own mix. When TikTok resumes, out/laptopcharger-voice-only.mp4 is the cut to lay a US-trending sound under; pick it that week with tiktok_music_trending, never from this note.",
+ "youtube_title": "Your Laptop Charger Works on iPhone 😮",
+ "youtube_title_alternatives": [
+  "Your Mac Charger Works on iPhone 😮",
+  "Can Your Laptop Charger Charge iPhone? 🤔"
+ ],
+ "youtube_title_check": "Google US suggestions checked Dec 5, 2026 (suggestqueries, gl=us, hl=en): \"can i charge my iphone with a macbook charger\" completes to \"…iphone 17/16/15…\", \"…macbook pro charger\", \"…30w/61w/96w/140w macbook charger\"; \"can i use my laptop charger for my iphone\" to \"…iphone 17/16/15\", \"should i use a laptop charger for my iphone\", \"…hp/lenovo/dell laptop charger…\"; \"laptop charger on iphone\" to \"…bad\", \"using laptop charger on iphone\", \"65w laptop charger on iphone\"; \"will a higher watt charger damage my phone\" to \"is it bad to use a higher watt charger for my phone\", \"what happens if you use a higher watt charger\"; \"can i use 96w charger for iphone\" and \"usb c charger iphone\" are their own completions. Chosen: \"Your Laptop Charger Works on iPhone 😮\" (6 words, 37 characters with the emoji): \"Your Laptop Charger\" in words 1-3, verb \"Works\", the spoken hook and frame 0, 😮 for the surprise. It stays inside Apple's \"you can use it with your iPhone\", scoped by the description's first line (USB-C standard, iPhone 15 and later). Not used: \"Won't Fry\", \"Safe\", \"Any Charger\" (BRIEF truth stance; no source says a charger can't damage a phone).",
+ "youtube_description": "Can you charge your iPhone with your laptop charger? Apple says yes for a higher-wattage USB-C power adapter, like the one that came with your Mac laptop, as long as it's built to the USB-C standard. This is about iPhone 15 and later (USB-C).\n\nWhat Apple says. Apple Support, \"Charge and connect with the USB-C connector on your iPhone\": \"If you have a 20W USB-C power adapter or higher-wattage USB-C power adapter—like the one that came with your Mac laptop—you can use it with your iPhone for faster charging.\"\n\nThe condition, same page: \"You can charge your iPhone with a USB-C cable and a power adapter that complies with the USB-C standard. This includes USB Power Delivery, like the cable that comes with your iPhone.\" And: \"Devices and cables that aren't compliant with the USB-C standard might not work as expected.\"\n\nSo where does the extra power go? The phone takes only what it needs. USB-IF, the group behind USB, says USB Power Delivery works by \"allowing each device to take only the power it requires, and to get more power when required for a given application.\"\n\nCheck yours: Apple's \"Fast charge your iPhone\" page says \"If you're not sure which Apple Power Adapter you have, check the wattage on the top or bottom of the adapter.\" Look for 20W or more for faster charging.\n\nOlder iPhone? Apple: \"use a USB-C to Lightning cable with an earlier iPhone model,\" with an \"Apple 18W or greater USB-C Power Adapter\" or \"A comparable third-party USB-C power adapter that supports USB-PD.\" Apple also says \"You can also charge your iPhone by connecting it to the USB-C port on your computer.\"\n\nFine print: \"Charge time varies with adapter, settings, usage, and environmental factors; actual results will vary.\" (Apple). The chargers, phone, laptop, dials and labels are drawn by hand; 96W is an example number, not a real product. The off-standard charger is our example, not one Apple names. We only cover iPhone, from Apple's own pages; we didn't read any Android maker's page for this video. Not affiliated with Apple or USB-IF.\n\nSources (read Dec 5, 2026):\n- Apple Support, \"Charge and connect with the USB-C connector on your iPhone\" (published Oct 22, 2026): https://support.apple.com/en-us/105099\n- Apple Support, \"Fast charge your iPhone\" (published Oct 22, 2026): https://support.apple.com/en-us/102574\n- USB-IF, \"USB Charger (USB Power Delivery)\": https://www.usb.org/usb-charger-pd\n\n#techexplained #iphone #usbc\n\nHow tech works, part 32.",
+ "youtube_tags": [
+  "can i charge my iphone with a macbook charger",
+  "can i use my laptop charger for my iphone",
+  "laptop charger on iphone",
+  "macbook charger iphone",
+  "higher watt charger damage phone",
+  "higher wattage charger iphone",
+  "96w charger iphone",
+  "usb c charger iphone",
+  "iphone fast charging",
+  "usb power delivery",
+  "iphone charger watts",
+  "how tech works",
+  "tech explained"
+ ],
+ "youtube_tags_chars": 341,
+ "youtube_playlist": "How tech works",
+ "youtube_altered_content": "No",
+ "series": "How tech works, part 32",
+ "disclosure": "None in any copy, per Isac's rule of 2026-11-03: no AI tag, no voice or narration line, no AI hashtag. YouTube Altered content: No (hand-made paper chargers, phone, laptop, dials and labels; no people, no real person's voice, no realistic footage, no real product photo, no logo). The fine print's hand-drawn/example/not-affiliated notes are picture and brand notes, not an AI disclosure. TikTok's is_aigc toggle per factory/TIKTOK-PLAYBOOK.md row 14, handled by the orchestrator when TikTok resumes.",
+ "claims_check": "Every quote re-read by curl on Dec 5, 2026 (all HTTP 200, tags stripped, matched word for word): Apple 105099 (\"Charge and connect with the USB-C connector on your iPhone\", Published Date: October 22, 2026), Apple 102574 (\"Fast charge your iPhone\", Published Date: October 22, 2026), USB-IF usb-charger-pd (\"USB Charger (USB Power Delivery)\"). Apple's em dash kept inside its own quote only. No \"won't fry\", \"can't damage\", \"safe\", \"any charger\" or \"100 %\" in title, caption, description, tags or pinned comment (asserted); the one tag with \"damage\" (\"higher watt charger damage phone\") is the searched question, and the copy never answers it with a guarantee. \"The phone takes only what it needs\" in the description is our plain-words gloss of USB-IF's \"take only the power it requires\", matching the re-voiced line 3 \"So where does the extra power go?\" (jury r1 fix 3). Scoped to iPhone 15 and later; earlier iPhones only with Apple's own Lightning wording. 96W tagged as an example. No Android claim; HP/Dell/Lenovo named only in a ready reply, without a claim about any brand. No < or > anywhere in the description (asserted).",
+ "packaging_score": {
+  "score": 6,
+  "of": 6,
+  "mine": "1: everyone has a drawer of chargers; the laptop brick sits next to the phone on every desk.",
+  "myth_threat": "1: belief broken: 'a bigger charger will fry my phone'; the fear is its own US completion ('will a higher watt charger damage my phone').",
+  "frame0_test": "1, if jury fix 1 lands: the brick's big W label on frame 0, and the viewer can turn their own brick over in a second. On the r1 cut it is 0 (96W inks at about 1.0 s).",
+  "takeaway": "1: turn your charger over, read the watts (Apple: 'top or bottom of the adapter'), 20W or more, built to the USB-C standard.",
+  "title": "1: 'Your Laptop Charger Works on iPhone 😮': the thing in words 1-3, verb, 6 words, one emoji.",
+  "searched": "1: 'can i charge my iphone with a macbook charger', 'can i use my laptop charger for my iphone', 'laptop charger on iphone', 'will a higher watt charger damage my phone', 'can i use 96w charger for iphone' are Google US completions (Dec 5, 2026). Volume not measured."
+ },
+ "jury": "Drafted on jury r1: 7.1 overall, Truth 8.5, verdict fix then post. Line 3 re-voiced to \"So where does the extra power go?\" (r1 fix 3). Post only if r2 passes the gate (7.0+, Truth 8.5+). Film out/laptopcharger-vo.mp4, about 32-34 s, end card HOW MANY WATTS?."
+}
