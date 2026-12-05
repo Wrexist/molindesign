@@ -1,0 +1,77 @@
+{
+ "DUR": 20.17,
+ "uses": [
+  {
+   "clip": "prompts",
+   "t0": 0,
+   "t1": 2.24,
+   "from": 0,
+   "srcTo": 0.42560000000000003,
+   "note": "hook: An Extended Look 6:05.0-6:05.43 in slow motion (rate printed on the tag, no freeze), 980 px wide: Jason at the red car with the two real HUD prompts, SLIM JIM and SMASH WINDOW; the camera pushes in from 0.3 s until the prompts fill the card and a ring lands on them on \"take\"; under SLIM JIM OR SMASH? and the GTA 6 chip; credit and time tag in at 0.35 s",
+   "plate": false
+  },
+  {
+   "clip": "pc",
+   "t0": 2.24,
+   "t1": 4.79,
+   "from": 0,
+   "srcTo": 2.55,
+   "note": "background plate",
+   "plate": true
+  },
+  {
+   "clip": "lit",
+   "t0": 4.79,
+   "t1": 7.41,
+   "from": 0,
+   "srcTo": 0,
+   "note": "choice: FREEZE 6:06.4 (one frame, 366.38, BRIEF F2b), full width: the SLIM JIM line has greyed out while SMASH WINDOW stays white; ring and GREYS OUT on the grey line, our SLIM JIM and SMASH WINDOW chips with leaders to each real prompt line; nothing says a button was pressed",
+   "plate": false
+  },
+  {
+   "clip": "fz1",
+   "t0": 7.75,
+   "t1": 8.73,
+   "from": 0,
+   "srcTo": 0,
+   "note": "edge: FREEZE 6:06.9 (one frame), full width, uncovered by the steel wipe with ring and WINDOW EDGE already in: his hands at the top edge of the driver window; cropped so the R icon stays out",
+   "plate": false
+  },
+  {
+   "clip": "fz2",
+   "t0": 8.73,
+   "t1": 10.049999999999999,
+   "from": 0,
+   "srcTo": 0,
+   "note": "edge: FREEZE 6:07.3 (one frame), full width, slow push 1.0-1.15x toward the hands, ringed, WINDOW EDGE chip on \"edge\"; cropped so the R icon stays out",
+   "plate": false
+  },
+  {
+   "clip": "door",
+   "t0": 10.049999999999999,
+   "t1": 12.379999999999999,
+   "from": 0.05,
+   "srcTo": 0.45,
+   "note": "door: An Extended Look 6:08.6-6:09.0 in slow motion (rate printed on the chip, frames blended), full width: the door swings open with the window glass whole; NOT BROKEN on the glass",
+   "plate": false
+  },
+  {
+   "clip": "pb",
+   "t0": 17.18,
+   "t1": 19.759999999999998,
+   "from": 0,
+   "srcTo": 2.5799999999999983,
+   "note": "background plate",
+   "plate": true
+  },
+  {
+   "clip": "prompts",
+   "t0": 19.92,
+   "t1": 20.19,
+   "from": 0,
+   "srcTo": 0,
+   "note": "loop seam: the frame-0 prompt frame (6:05.0) returns under SLIM JIM OR SMASH?",
+   "plate": false
+  }
+ ]
+}

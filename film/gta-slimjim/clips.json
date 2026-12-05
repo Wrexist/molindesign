@@ -1,0 +1,79 @@
+{
+ "film": "gta-slimjim",
+ "sources": {
+  "el": {
+   "key": "generic-v4-rk721912-flv-en-us-1080p-mp4",
+   "url": "https://videos-rockstargames-com.akamaized.net/v4/rk721912/flv/en-us-1080p.mp4",
+   "title": "en-us-1080p",
+   "uploader": null,
+   "verdict": "OFFICIAL",
+   "checked": null,
+   "credit": "Rockstar Games · An Extended Look"
+  }
+ },
+ "clips": {
+  "prompts": {
+   "src": "el",
+   "in": 365.0,
+   "out": 365.45,
+   "fps": 30,
+   "frames": 14,
+   "w": 1920,
+   "crop": "1920:1080:0:0"
+  },
+  "door": {
+   "src": "el",
+   "in": 368.55,
+   "out": 369.0,
+   "fps": 30,
+   "frames": 14,
+   "w": 1920,
+   "crop": "1920:1080:0:0"
+  },
+  "fz1": {
+   "src": "el",
+   "in": 366.9,
+   "out": 366.95,
+   "fps": 30,
+   "frames": 2,
+   "w": 1920,
+   "crop": "1920:1080:0:0"
+  },
+  "fz2": {
+   "src": "el",
+   "in": 367.3,
+   "out": 367.35,
+   "fps": 30,
+   "frames": 2,
+   "w": 1920,
+   "crop": "1920:1080:0:0"
+  },
+  "pb": {
+   "src": "el",
+   "in": 1008.0,
+   "out": 1010.6,
+   "fps": 30,
+   "frames": 78,
+   "w": 1280,
+   "crop": "1920:1080:0:0"
+  },
+  "pc": {
+   "src": "el",
+   "in": 1016.8,
+   "out": 1019.6,
+   "fps": 30,
+   "frames": 84,
+   "w": 1280,
+   "crop": "1920:1080:0:0"
+  },
+  "lit": {
+   "src": "el",
+   "in": 366.38,
+   "out": 366.41,
+   "fps": 30,
+   "frames": 1,
+   "w": 1920,
+   "crop": "1920:1080:0:0"
+  }
+ }
+}

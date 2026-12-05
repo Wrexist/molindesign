@@ -1,0 +1,2 @@
+/home/user/molindesign/film/gta-slimjim/out/gta-slimjim-vo.mp4: 20.2 s, 1 hard cuts (0.5/10 s), motion 0-1 s 1.459, 0-3 s 1.505, median 0.747, still frames 0.2 %
+OK    no frozen stretches, opening moves
