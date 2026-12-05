@@ -582,3 +582,10 @@ Read 2026-11-04 05:50 UTC; Nov 6–11 rows added 2026-11-11 05:50 UTC. YT = YouT
 - In an A-or-B film, the neutral coin must not rest on one face beside the shot under test. The flip-wipe coin showed its CUTSCENE face next to the test shot at 14.5 s; wipe coins now spin with blank brass faces (no icon, no word), and only the coins inside our own beats carry the two faces.
 - Silent transitions: a G() gate with a 0.3 s body finds no gap at a wipe that sits between two lines, so the wipe plays silent. Give each wipe a short (≤ 0.15 s) hit pushed directly (`under: true`) and measure it under the words (flicks here 20+ dB under, peaks 14+ dB under).
 - Every word on frame 0 counts: "TRAILER 2: HOW MUCH GAMEPLAY?" (5 words) says what "gameplay" refers to; the GTA 6 · TRAILER 2 chip stays at 0.35 s so frame 0 holds 5 words. Size GAMEPLAY? from the stamp beside it (measure both, shrink to fit) instead of a fixed size, or the payoff stamp covers the question.
+
+### gta-elevator (Delta), jury r1 6.6 / Truth 7.0 → r2 6.7 / Truth 8.0, HELD after 2 rounds
+- Never roll a dated counter, timestamps included: an LED that counted 20:00 → 21:32 printed times with no source (r1, −1 Truth). Slam the final value with a hit.
+- A "we skip N s" or "one take" ruler must account for every second the film leaves out or speeds up, and must be scene-checked to the real end of the take, not just the window the film uses (r1: "WE SKIP 4 S" missed three other gaps and a 1.3x hook; r2: the take runs to ~22:54, not 21:58).
+- Words like "empty" must hold for the whole take the film calls continuous: the same take later walks into a room with people in it.
+- A statement hook ("HE STAYS ON") fails the frame-0 rule literally; use a ≤5-word question or number, and put the real payoff (here the black doorway) on screen by 2.0 s as a flash-forward.
+- Labels placed at the bottom of a footage card cover the CLIP · ROCKSTAR credit; keep stamps above the credit line.
