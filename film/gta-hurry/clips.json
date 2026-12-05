@@ -1,0 +1,79 @@
+{
+ "film": "gta-hurry",
+ "sources": {
+  "el": {
+   "key": "generic-v4-rk721912-flv-en-us-1080p-mp4",
+   "url": "https://videos-rockstargames-com.akamaized.net/v4/rk721912/flv/en-us-1080p.mp4",
+   "title": "en-us-1080p",
+   "uploader": null,
+   "verdict": "OFFICIAL",
+   "checked": null,
+   "credit": "Rockstar Games · An Extended Look"
+  }
+ },
+ "clips": {
+  "door": {
+   "src": "el",
+   "in": 424.8,
+   "out": 429.9,
+   "fps": 30,
+   "frames": 153,
+   "w": 1920,
+   "crop": "1920:1080:0:0"
+  },
+  "tank": {
+   "src": "el",
+   "in": 386.5,
+   "out": 389.0,
+   "fps": 30,
+   "frames": 75,
+   "w": 1280,
+   "crop": "1920:1080:0:0"
+  },
+  "shirt": {
+   "src": "el",
+   "in": 412.0,
+   "out": 417.5,
+   "fps": 30,
+   "frames": 165,
+   "w": 1280,
+   "crop": "1920:1080:0:0"
+  },
+  "hangers": {
+   "src": "el",
+   "in": 405.0,
+   "out": 411.0,
+   "fps": 30,
+   "frames": 180,
+   "w": 1280,
+   "crop": "1920:1080:0:0"
+  },
+  "bed": {
+   "src": "el",
+   "in": 395.0,
+   "out": 399.0,
+   "fps": 30,
+   "frames": 120,
+   "w": 1280,
+   "crop": "1920:1080:0:0"
+  },
+  "hall": {
+   "src": "el",
+   "in": 420.3,
+   "out": 424.3,
+   "fps": 30,
+   "frames": 120,
+   "w": 1280,
+   "crop": "1920:1080:0:0"
+  },
+  "dress": {
+   "src": "el",
+   "in": 418.3,
+   "out": 420.0,
+   "fps": 30,
+   "frames": 51,
+   "w": 1280,
+   "crop": "1920:1080:0:0"
+  }
+ }
+}

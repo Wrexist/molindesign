@@ -1,0 +1,25 @@
+{
+ "engine": "ming",
+ "ming": {"voice": "US_James", "seed": 7},
+ "lang": "en-us",
+ "speed": 1,
+ "pace": {"max": 3.5},
+ "chain": {"room": 0.25},
+ "duck": {"db": -6, "score_db": 0, "smr_db": 20.0},
+ "tail": 0.2,
+ "fit": {"min": 0.9, "max": 1.0},
+ "about": "Extended Look detail (Delta, slug gta-hurry): in Rockstar's GTA VI: An Extended Look (Aug 27 2026), Lucia's apartment 6:23-7:10; while Lucia holds up clothes, Jason (in a black shirt over a white undershirt at 6:52, after a white tank top at 6:27) waits by a doorway and the HUD shows HURRY (circle) above LUCIA (L2), HURRY from 7:06.6 to 7:08.2. Rockstar hasn't said what either prompt does. Sources in BRIEF.md.",
+ "names": ["GTA", "GTA 6", "Rockstar", "Lucia", "Jason"],
+ "dur": 22.4,
+ "lines": [
+  {"id": "hook", "at": 0.15, "text": "GTA 6 has a hurry button.", "say": "G T A six has a hurry button.", "pause": 0.35},
+  {"id": "shown", "at": 2.3, "text": "Rockstar showed it in the Extended Look, at 7:06.", "say": "Rockstar showed it in the Extended Look, at seven oh six.", "pause": 0.35},
+  {"id": "ready", "at": 5.6, "text": "Lucia is getting ready.", "pause": 0.3},
+  {"id": "changed", "at": 7.3, "text": "Jason put a black shirt on.", "pause": 0.3},
+  {"id": "picking", "at": 9.75, "text": "She's still picking.", "pause": 0.4},
+  {"id": "door", "at": 11.2, "text": "He waits by the door, and the screen says: hurry.", "pause": 0.4},
+  {"id": "l2", "at": 14.45, "text": "Right under it: Lucia, on L2.", "say": "Right under it: Lucia, on L two.", "pause": 0.35},
+  {"id": "unknown", "at": 17.3, "text": "Rockstar hasn't said what either one does.", "pause": 0.4},
+  {"id": "end", "at": 20.2, "text": "Would you press it?", "pause": 0}
+ ]
+}
