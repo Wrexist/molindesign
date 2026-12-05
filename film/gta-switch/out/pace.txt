@@ -1,0 +1,2 @@
+gta-switch-vo.mp4: 32.8 s, 18 hard cuts (5.5/10 s), motion 0-1 s 2.149, 0-3 s 3.161, median 0.882, still frames 2.2 %
+OK    no frozen stretches, opening moves
