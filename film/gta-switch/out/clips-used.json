@@ -1,0 +1,185 @@
+{
+ "DUR": 32.75,
+ "uses": [
+  {
+   "clip": "v5up",
+   "t0": 0,
+   "t1": 1.5999999999999999,
+   "from": 1.4,
+   "srcTo": 2.84,
+   "note": "frame 0: GTA V Gameplay Video 2:23, the camera rises out of the driveway toward the satellite view; tagged 2013 · GTA 5, reticle + altitude tape climbing under GTA 6 KEPT THIS",
+   "plate": false
+  },
+  {
+   "clip": "v5up",
+   "t0": 1.4,
+   "t1": 2.85,
+   "from": 3.42,
+   "srcTo": 3.768,
+   "note": "hook split top: GTA V 2013 satellite view (2:25, after the flash), chips 2013 GTA 5, tape UP, CHARACTER SWITCH on the seam",
+   "plate": false
+  },
+  {
+   "clip": "elchute",
+   "t0": 1.4,
+   "t1": 2.85,
+   "from": 1,
+   "srcTo": 1.29,
+   "note": "hook split bottom: GTA VI 2026 satellite view (18:59), chips 2026 GTA 6, tape UP",
+   "plate": false
+  },
+  {
+   "clip": "v5up",
+   "t0": 5.609999999999999,
+   "t1": 7.6,
+   "from": 0.3,
+   "srcTo": 2.1905,
+   "note": "GTA V 2:22 driveway, then the camera climbs to the satellite view; full width, ring on the man, log DRIVEWAY → SKY, clock",
+   "plate": false
+  },
+  {
+   "clip": "v5down",
+   "t0": 7.949999999999999,
+   "t1": 8.9,
+   "from": 0.6,
+   "srcTo": 1.5500000000000012,
+   "note": "GTA V 2:26 the satellite view drops toward the desert; tape DOWN",
+   "plate": false
+  },
+  {
+   "clip": "v5down",
+   "t0": 8.950000000000001,
+   "t1": 10.16,
+   "from": 2.35,
+   "srcTo": 3.2799999999999994,
+   "note": "GTA V 2:28 the pickup and police on the desert road; ring + log CHASE",
+   "plate": false
+  },
+  {
+   "clip": "t2house",
+   "t0": 10.16,
+   "t1": 12.76,
+   "from": 0,
+   "srcTo": 2.5999999999999996,
+   "note": "background plate, dimmed, under our cards: Trailer 2, a room; pushes in under the ? tile",
+   "plate": true
+  },
+  {
+   "clip": "t2heli",
+   "t0": 12.76,
+   "t1": 14.66,
+   "from": 0,
+   "srcTo": 1.9000000000000004,
+   "note": "background plate, dimmed, under our cards: Trailer 2, a helicopter over the swamp",
+   "plate": true
+  },
+  {
+   "clip": "eltower",
+   "t0": 14.66,
+   "t1": 16.24,
+   "from": 0,
+   "srcTo": 1.5799999999999983,
+   "note": "background plate, dimmed, under our cards: An Extended Look, a tower at night",
+   "plate": true
+  },
+  {
+   "clip": "elchute",
+   "t0": 16.86,
+   "t1": 20.16,
+   "from": 0,
+   "srcTo": 0.4,
+   "note": "GTA VI 18:58 a parachutist over the city, slowed with a frame blend; full width, ring on the jumper, log PARACHUTE, clock",
+   "plate": false
+  },
+  {
+   "clip": "elchute",
+   "t0": 20.52,
+   "t1": 21.540000000000003,
+   "from": 0.72,
+   "srcTo": 1.33,
+   "note": "GTA VI 18:58 out of the flash into the satellite view; tape UP, log SKY",
+   "plate": false
+  },
+  {
+   "clip": "v5down",
+   "t0": 21.540000000000003,
+   "t1": 22.36,
+   "from": 0,
+   "srcTo": 1,
+   "note": "the wow, top: GTA V 2:25-2:26 steps down in lockstep with GTA VI below; its flash lands with the GTA VI landing",
+   "plate": false
+  },
+  {
+   "clip": "v5down",
+   "t0": 22.36,
+   "t1": 23.009999999999998,
+   "from": 1,
+   "srcTo": 1.6499999999999986,
+   "note": "the wow, top: GTA V 2:26 after the shared flash, the lower satellite view",
+   "plate": false
+  },
+  {
+   "clip": "elcouch",
+   "t0": 22.36,
+   "t1": 23.009999999999998,
+   "from": 0,
+   "srcTo": 0.6499999999999986,
+   "note": "the wow, bottom: GTA VI 19:03 lands on the couch on the same beat as GTA V above (nobody named)",
+   "plate": false
+  },
+  {
+   "clip": "elcouch",
+   "t0": 23.009999999999998,
+   "t1": 23.849999999999998,
+   "from": 0.6499999999999986,
+   "srcTo": 1.4899999999999984,
+   "note": "GTA VI 19:04 the couch, full width; stamp SAME CAMERA TRIP, log COUCH",
+   "plate": false
+  },
+  {
+   "clip": "lgym",
+   "t0": 23.849999999999998,
+   "t1": 25.95,
+   "from": 0,
+   "srcTo": 2.1000000000000014,
+   "note": "background plate, dimmed, under our cards: Launch Trailer",
+   "plate": true
+  },
+  {
+   "clip": "v5plate",
+   "t0": 25.95,
+   "t1": 27.709999999999997,
+   "from": 0,
+   "srcTo": 1.759999999999998,
+   "note": "background plate, dimmed, under our cards: GTA V Gameplay Video, a mission",
+   "plate": true
+  },
+  {
+   "clip": "v5up",
+   "t0": 27.709999999999997,
+   "t1": 29.61,
+   "from": 2.7,
+   "srcTo": 3.0800000000000005,
+   "note": "end split top: GTA V 2013 satellite view (2:24), full width, trip log, 13 YEARS APART",
+   "plate": false
+  },
+  {
+   "clip": "elchute",
+   "t0": 27.709999999999997,
+   "t1": 29.61,
+   "from": 1.05,
+   "srcTo": 1.3160000000000003,
+   "note": "end split bottom: GTA VI 2026 satellite view, full width, trip log",
+   "plate": false
+  },
+  {
+   "clip": "v5up",
+   "t0": 32.45,
+   "t1": 32.77,
+   "from": 1.1300000000000026,
+   "srcTo": 1.4180000000000028,
+   "note": "loop seam: the frame-0 layout returns, tagged 2013 · GTA 5",
+   "plate": false
+  }
+ ]
+}

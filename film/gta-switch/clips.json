@@ -1,0 +1,124 @@
+{
+ "film": "gta-switch",
+ "sources": {
+  "v5": {
+   "key": "generic-v4-ra124rca-flv-en-us-720p-mp4",
+   "url": "https://videos-rockstargames-com.akamaized.net/v4/ra124rca/flv/en-us-720p.mp4",
+   "title": "en-us-720p",
+   "uploader": null,
+   "verdict": "OFFICIAL",
+   "checked": null,
+   "credit": "Rockstar · GTA V Gameplay Video"
+  },
+  "el": {
+   "key": "generic-v4-rk721912-flv-en-us-1080p-mp4",
+   "url": "https://videos-rockstargames-com.akamaized.net/v4/rk721912/flv/en-us-1080p.mp4",
+   "title": "en-us-1080p",
+   "uploader": null,
+   "verdict": "OFFICIAL",
+   "checked": null,
+   "credit": "Rockstar · An Extended Look"
+  },
+  "t2": {
+   "key": "twitter-1919733318217576448",
+   "url": "https://x.com/RockstarGames/status/1919746311382851812",
+   "title": "Rockstar Games - Watch Grand Theft Auto VI Trailer 2 Now  Explore Vice City and beyond at",
+   "uploader": "Rockstar Games",
+   "verdict": "OFFICIAL",
+   "checked": null,
+   "credit": "Rockstar Games · Trailer 2"
+  },
+  "lt": {
+   "key": "twitter-2110704990339678208",
+   "url": "https://x.com/RockstarGames/status/2110717537964953810",
+   "title": "Rockstar Games - Watch the Grand Theft Auto VI Launch Trailer, featuring the debut of ...",
+   "uploader": "Rockstar Games",
+   "verdict": "OFFICIAL",
+   "checked": null,
+   "credit": "Rockstar · Launch Trailer"
+  }
+ },
+ "clips": {
+  "v5up": {
+   "src": "v5",
+   "in": 141.6,
+   "out": 145.4,
+   "fps": 30,
+   "frames": 114,
+   "w": 1280,
+   "crop": "1280:720:0:0"
+  },
+  "v5down": {
+   "src": "v5",
+   "in": 145.4,
+   "out": 148.7,
+   "fps": 30,
+   "frames": 99,
+   "w": 1280,
+   "crop": "1280:720:0:0"
+  },
+  "v5plate": {
+   "src": "v5",
+   "in": 103.0,
+   "out": 105.8,
+   "fps": 30,
+   "frames": 84,
+   "w": 1280,
+   "crop": "1280:720:0:0"
+  },
+  "elchute": {
+   "src": "el",
+   "in": 1137.85,
+   "out": 1139.2,
+   "fps": 30,
+   "frames": 41,
+   "w": 1280,
+   "crop": "1920:1080:0:0"
+  },
+  "elcouch": {
+   "src": "el",
+   "in": 1143.9,
+   "out": 1147.2,
+   "fps": 30,
+   "frames": 99,
+   "w": 1280,
+   "crop": "1920:1080:0:0"
+  },
+  "eltower": {
+   "src": "el",
+   "in": 1214.0,
+   "out": 1215.9,
+   "fps": 30,
+   "frames": 57,
+   "w": 1280,
+   "crop": "1920:1072:0:0"
+  },
+  "t2house": {
+   "src": "t2",
+   "in": 134.6,
+   "out": 137.3,
+   "fps": 30,
+   "frames": 81,
+   "w": 1280,
+   "crop": "1920:864:0:108"
+  },
+  "t2heli": {
+   "src": "t2",
+   "in": 138.0,
+   "out": 139.95,
+   "fps": 30,
+   "frames": 59,
+   "w": 1280,
+   "crop": "1920:864:0:108"
+  },
+  "lgym": {
+   "src": "lt",
+   "in": 56.5,
+   "out": 59.4,
+   "fps": 30,
+   "frames": 87,
+   "w": 1280,
+   "crop": "1920:960:0:60"
+  }
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "about": "Delta Short, slug gta-halfgameplay. One idea: Rockstar's own X post (May 7 2025, x.com/RockstarGames/status/1920181314092765494, read 2026-12-05) says 'Grand Theft Auto VI Trailer 2 was captured entirely in-game from a PlayStation 5, comprised of equal parts gameplay and cutscenes.' The post does not say which shots are which, so the film never labels a shot as gameplay or cutscene. Hero footage: one Trailer 2 shot (2:22.15-2:23.55, a man on a motorcycle as a seaplane swoops over), nobody named. Sources in BRIEF.md.",
+ "engine": "ming",
+ "ming": {
+  "voice": "US_James",
+  "seed": 7
+ },
+ "lang": "en-us",
+ "speed": 1,
+ "pace": {
+  "max": 3.5
+ },
+ "names": [
+  "GTA",
+  "GTA 6",
+  "Rockstar",
+  "PlayStation 5"
+ ],
+ "pronounce": {},
+ "chain": {
+  "room": 0.25
+ },
+ "duck": {
+  "db": -6,
+  "score_db": 0,
+  "smr_db": 24.0
+ },
+ "dur": 20.3,
+ "tail": 0.2,
+ "lines": [
+  {
+   "id": "hook",
+   "at": 0.15,
+   "text": "GTA 6, Trailer 2.",
+   "say": "G T A six, Trailer two.",
+   "pause": 0.2,
+   "tail_fade": 0.1
+  },
+  {
+   "id": "half",
+   "at": 2.2,
+   "text": "Half of it was gameplay.",
+   "pause": 0.45
+  },
+  {
+   "id": "post",
+   "at": 3.85,
+   "text": "That's from Rockstar's own post.",
+   "pause": 0.25,
+   "tail_fade": 0.15
+  },
+  {
+   "id": "quote",
+   "at": 5.9,
+   "text": "Captured entirely in-game, from a PlayStation 5.",
+   "say": "Captured entirely in-game, from a PlayStation five.",
+   "pause": 0.3,
+   "tail_fade": 0.15
+  },
+  {
+   "id": "equal",
+   "at": 9.4,
+   "text": "Equal parts gameplay and cutscenes.",
+   "pause": 0.6,
+   "tail_fade": 0.2
+  },
+  {
+   "id": "dip",
+   "at": 11.8,
+   "text": "But it never says which half is which.",
+   "pause": 0.55,
+   "tail_fade": 0.2
+  },
+  {
+   "id": "shot",
+   "at": 14.3,
+   "text": "So take this shot.",
+   "pause": 0.3,
+   "tail_fade": 0.15
+  },
+  {
+   "id": "ctrl",
+   "at": 15.95,
+   "text": "Is a player holding the controller here?",
+   "pause": 0.45,
+   "tail_fade": 0.2
+  },
+  {
+   "id": "end",
+   "at": 18.15,
+   "text": "Gameplay, or cutscene?",
+   "pause": 0,
+   "tail_fade": 0.3
+  }
+ ],
+ "fit": {
+  "min": 0.9,
+  "max": 1.0
+ }
+}

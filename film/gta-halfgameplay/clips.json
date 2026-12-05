@@ -1,0 +1,61 @@
+{
+ "film": "gta-halfgameplay",
+ "sources": {
+  "t2": {
+   "key": "twitter-1919733318217576448",
+   "url": "https://x.com/RockstarGames/status/1919746311382851812",
+   "title": "Rockstar Games - Watch Grand Theft Auto VI Trailer 2 Now  Explore Vice City and beyond at",
+   "uploader": "Rockstar Games",
+   "verdict": "OFFICIAL",
+   "checked": null,
+   "credit": "Rockstar Games \u00b7 Trailer 2"
+  }
+ },
+ "clips": {
+  "bikeA": {
+   "src": "t2",
+   "in": 142.15,
+   "out": 142.85,
+   "fps": 30,
+   "frames": 21,
+   "w": 1920,
+   "crop": "1920:864:0:108"
+  },
+  "bikeB": {
+   "src": "t2",
+   "in": 142.9,
+   "out": 143.55,
+   "fps": 30,
+   "frames": 20,
+   "w": 1920,
+   "crop": "1920:864:0:108"
+  },
+  "porch": {
+   "src": "t2",
+   "in": 23.35,
+   "out": 26.6,
+   "fps": 30,
+   "frames": 98,
+   "w": 1280,
+   "crop": "1920:864:0:108"
+  },
+  "boat": {
+   "src": "t2",
+   "in": 147.35,
+   "out": 148.1,
+   "fps": 30,
+   "frames": 23,
+   "w": 1280,
+   "crop": "1920:864:0:108"
+  },
+  "tower": {
+   "src": "t2",
+   "in": 50.1,
+   "out": 51.6,
+   "fps": 30,
+   "frames": 45,
+   "w": 1280,
+   "crop": "1920:864:0:108"
+  }
+ }
+}

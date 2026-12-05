@@ -1,0 +1,109 @@
+{
+ "engine": "ming",
+ "ming": {
+  "voice": "US_James",
+  "seed": 7
+ },
+ "lang": "en-us",
+ "speed": 1,
+ "pace": {
+  "max": 3.5
+ },
+ "chain": {
+  "room": 0.25
+ },
+ "duck": {
+  "db": -6,
+  "score_db": 0,
+  "smr_db": 26.1
+ },
+ "tail": 0.2,
+ "fit": {
+  "min": 0.9,
+  "max": 1.0
+ },
+ "about": "GTA 5 vs GTA 6, same thing side by side (Delta, slug gta-switch): the character-switch sky camera. GTA V Gameplay Video (Rockstar, July 9 2013) 2:22-2:28 (141.6-148.7 s): from a mansion driveway the camera climbs to a satellite view and drops onto a pickup chased by police on a desert road. GTA VI: An Extended Look (Rockstar, Aug 27 2026) 18:58-19:04 (1137.9-1144.6 s): from a parachutist under an orange canopy the camera flashes up to a satellite view, steps down twice and lands on two men on a couch. Rockstar North's Rob Nelson (Famitsu, Aug 28 2026, translated): you can switch control to Jason or Lucia; switching is restricted by story progress, and 'like GTA V' it is restricted in scenes meant for one character's view. Rockstar never labels the 18:58 transition a switch; the film says the camera does the same trip and states the switching fact from the interview. Sources in BRIEF.md.",
+ "names": [
+  "GTA",
+  "GTA 5",
+  "GTA 6",
+  "Rockstar",
+  "Extended Look",
+  "Jason",
+  "Lucia"
+ ],
+ "dur": 32.75,
+ "lines": [
+  {
+   "id": "hook",
+   "at": 0.2,
+   "text": "GTA 6 kept this from 5.",
+   "say": "G T A six kept this from five.",
+   "pause": 0.4
+  },
+  {
+   "id": "name",
+   "at": 3.0,
+   "text": "The character switch.",
+   "pause": 0.45
+  },
+  {
+   "id": "v5",
+   "at": 4.76,
+   "text": "2013: up from a driveway to satellite view,",
+   "say": "Twenty thirteen: up from a driveway to satellite view,",
+   "pause": 0.25
+  },
+  {
+   "id": "v5b",
+   "at": 7.85,
+   "text": "then down onto a desert car chase.",
+   "pause": 0.45
+  },
+  {
+   "id": "ask",
+   "at": 10.3,
+   "text": "So is it in GTA 6?",
+   "say": "So is it in G T A six?",
+   "pause": 0.45
+  },
+  {
+   "id": "fact",
+   "at": 12.78,
+   "text": "Rockstar says you can switch between Jason and Lucia.",
+   "pause": 0.55
+  },
+  {
+   "id": "v6",
+   "at": 16.38,
+   "text": "Rockstar's Extended Look: a parachute over the city.",
+   "pause": 0.5
+  },
+  {
+   "id": "v6b",
+   "at": 20.26,
+   "text": "Flash. Satellite view. Down onto a couch.",
+   "pause": 1.0
+  },
+  {
+   "id": "dip",
+   "at": 23.9,
+   "text": "But just like GTA 5, the story can lock you in.",
+   "pause": 0.8,
+   "say": "But just like G T A five, the story can lock you in."
+  },
+  {
+   "id": "end",
+   "at": 27.88,
+   "text": "Same sky trip, thirteen years apart.",
+   "pause": 0.35
+  },
+  {
+   "id": "spot",
+   "at": 30.17,
+   "text": "Have you seen it in your game?",
+   "pause": 0,
+   "say": "Have you seen it... in your game?"
+  }
+ ]
+}
