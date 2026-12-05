@@ -1,0 +1,84 @@
+{
+ "engine": "ming",
+ "ming": {
+  "voice": "US_James",
+  "seed": 7
+ },
+ "lang": "en-us",
+ "speed": 1,
+ "pace": {
+  "max": 3.5
+ },
+ "chain": {
+  "room": 0.25
+ },
+ "duck": {
+  "db": -6,
+  "score_db": 0,
+  "smr_db": 24.0
+ },
+ "tail": 0.2,
+ "fit": {
+  "min": 0.9,
+  "max": 1.0
+ },
+ "about": "Extended Look detail (Delta, slug gta-elevator): in Rockstar's GTA VI: An Extended Look (Aug 27 2026), one unbroken shot from 21:32.0 (1292.03 s, shot list) to past 21:58: an elevator full of party guests empties onto a party floor while the man in the dark suit stays on; at 21:39.2-21:39.9 he reaches out and presses a button on the panel; the doors close (21:41.3-21:43.0), stay shut until about 21:51.1, then open on a dark, empty floor and he walks out (21:53.5+). Read on full-res frames. Nobody is named; no mission, floor number, playability or loading is claimed. Sources in BRIEF.md.",
+ "names": [
+  "GTA",
+  "GTA 6",
+  "Rockstar"
+ ],
+ "dur": 23.5,
+ "lines": [
+  {
+   "id": "hook",
+   "at": 0.15,
+   "text": "In GTA 6, the whole party gets off. He stays on.",
+   "say": "In G T A six, the whole party gets off. He stays on.",
+   "pause": 0.35
+  },
+  {
+   "id": "shown",
+   "at": 3.75,
+   "text": "Rockstar showed it in the Extended Look, at 21:32.",
+   "say": "Rockstar showed it in the Extended Look, at twenty-one thirty-two.",
+   "pause": 0.35
+  },
+  {
+   "id": "press",
+   "at": 7.35,
+   "text": "He presses a button himself.",
+   "pause": 0.3
+  },
+  {
+   "id": "shut",
+   "at": 9.05,
+   "text": "The doors close. He's alone.",
+   "pause": 0.35
+  },
+  {
+   "id": "wait",
+   "at": 11.35,
+   "text": "Then they stay shut for about eight seconds.",
+   "pause": 0.3
+  },
+  {
+   "id": "nocut",
+   "at": 14.2,
+   "text": "Rockstar's camera never cuts away.",
+   "pause": 0.4
+  },
+  {
+   "id": "open",
+   "at": 17.3,
+   "text": "They open on a different floor. Dark and empty.",
+   "pause": 0.45
+  },
+  {
+   "id": "end",
+   "at": 20.9,
+   "text": "Party floor, or the dark one?",
+   "pause": 0
+  }
+ ]
+}

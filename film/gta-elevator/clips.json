@@ -1,0 +1,52 @@
+{
+ "film": "gta-elevator",
+ "sources": {
+  "el": {
+   "key": "generic-v4-rk721912-flv-en-us-1080p-mp4",
+   "url": "https://videos-rockstargames-com.akamaized.net/v4/rk721912/flv/en-us-1080p.mp4",
+   "title": "en-us-1080p",
+   "uploader": null,
+   "verdict": "OFFICIAL",
+   "checked": null,
+   "credit": "Rockstar Games · An Extended Look"
+  }
+ },
+ "clips": {
+  "off": {
+   "src": "el",
+   "in": 1293.8,
+   "out": 1297.6,
+   "fps": 30,
+   "frames": 114,
+   "w": 1920,
+   "crop": "1920:1080:0:0"
+  },
+  "shut": {
+   "src": "el",
+   "in": 1301.2,
+   "out": 1305.9,
+   "fps": 30,
+   "frames": 141,
+   "w": 1920,
+   "crop": "1920:1080:0:0"
+  },
+  "open": {
+   "src": "el",
+   "in": 1310.1,
+   "out": 1314.9,
+   "fps": 30,
+   "frames": 144,
+   "w": 1920,
+   "crop": "1920:1080:0:0"
+  },
+  "ride": {
+   "src": "el",
+   "in": 1298.3,
+   "out": 1303.4,
+   "fps": 30,
+   "frames": 153,
+   "w": 1920,
+   "crop": "1920:1080:0:0"
+  }
+ }
+}
