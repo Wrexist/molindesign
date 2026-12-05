@@ -1,0 +1,81 @@
+{
+ "engine": "ming",
+ "ming": {
+  "voice": "US_James",
+  "seed": 7
+ },
+ "lang": "en-us",
+ "speed": 1,
+ "pace": {
+  "max": 3.5
+ },
+ "chain": {
+  "room": 0.25
+ },
+ "duck": {
+  "db": -6,
+  "score_db": 0,
+  "smr_db": 22.0
+ },
+ "tail": 0.2,
+ "fit": {
+  "min": 0.9,
+  "max": 1.0
+ },
+ "about": "Extended Look detail (Delta, slug gta-slimjim): in Rockstar's GTA VI: An Extended Look (Aug 27 2026) 6:05-6:09, Jason at a red car gets two HUD prompts, SLIM JIM and SMASH WINDOW; he works at the top edge of the window and the door opens with the glass whole. A slim jim is a thin metal strip that unlocks car doors without a key. Sources in BRIEF.md.",
+ "names": [
+  "GTA",
+  "GTA 6",
+  "Rockstar",
+  "Jason",
+  "slim jim"
+ ],
+ "dur": 20.17,
+ "lines": [
+  {
+   "id": "hook",
+   "at": 0.12,
+   "text": "GTA 6: how do you take this car?",
+   "say": "G T A six: how do you take this car?",
+   "pause": 0.25
+  },
+  {
+   "id": "shown",
+   "at": 2.62,
+   "text": "Extended Look, 6:05 in.",
+   "say": "Extended Look, six oh five in.",
+   "pause": 0.3
+  },
+  {
+   "id": "choice",
+   "at": 4.84,
+   "text": "Two options: slim jim, or smash window.",
+   "pause": 0.4
+  },
+  {
+   "id": "edge",
+   "at": 7.77,
+   "text": "Jason goes for the edge of the window.",
+   "pause": 0.3
+  },
+  {
+   "id": "door",
+   "at": 10.27,
+   "text": "No glass breaks. The door opens.",
+   "pause": 0.4
+  },
+  {
+   "id": "fact",
+   "at": 12.92,
+   "text": "A slim jim is a thin metal strip. It opens a car door without a key.",
+   "pause": 0.4
+  },
+  {
+   "id": "end",
+   "at": 17.72,
+   "text": "So which one are you picking?",
+   "pause": 0,
+   "say": "So... which one are you picking?"
+  }
+ ]
+}
