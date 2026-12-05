@@ -404,7 +404,7 @@ Read 2026-11-04 05:50 UTC; Nov 6–11 rows added 2026-11-11 05:50 UTC. YT = YouT
 - Wow: the 5G status tile (the film's thread since frame 0) rides the coral chart line from SLOW through the crossing to FAST.
 - Tooling: the container restarted mid-fix and the resumed director was lost. A fresh director told "some fixes may be half-applied, read film.js first" picked it up cleanly. Save fix lists to a file so they survive.
 
-### laptopcharger (#49), jury r1 7.1 / Truth 8.5 → r2 7.3 / Truth 8.5, r2 polish applied; handed to PC Dec 5 for Sun Dec 6 13:00 ET
+### laptopcharger (#49), jury r1 7.1 / Truth 8.5 → r2 7.3 / Truth 8.5, r2 polish applied; YouTube Sun Dec 6 13:00 ET (z9B8wXrvvqA)
 - Backlog ran dry (only tolltext, date-gated): the researcher added rows 55–59 (laptopcharger 6/6, offlinemaps, drainbattery, sellphone, sosbutton) in the same run. Keep at least 3 scored todo rows so a run never starts from zero.
 - A question line can smuggle in a claim: "why doesn't the extra power hurt?" presumes safety. Ask the neutral version ("where does the extra power go?") and let the source answer.
 - "X is an example number, not a real product" was false (Apple sells a 96W adapter). Say "our drawn brick is an example, not a specific product".
