@@ -1,0 +1,121 @@
+{
+ "about": "Can you charge your phone with a laptop charger. Factory backlog row 55, slug laptopcharger. One hard idea: Apple's own USB-C page says a 20W or higher-wattage USB-C power adapter, 'like the one that came with your Mac laptop', can be used with iPhone 'for faster charging', because USB Power Delivery lets 'each device to take only the power it requires' (USB-IF); the condition is a charger that 'complies with the USB-C standard'. Sources read by curl 2026-12-05, see BRIEF.md.",
+ "engine": "ming",
+ "ming": {
+  "voice": "US_James",
+  "seed": 7
+ },
+ "lang": "en-us",
+ "speed": 1,
+ "pace": {
+  "max": 3.5
+ },
+ "names": [
+  "Apple",
+  "MacBook",
+  "Mac",
+  "USB-C",
+  "iPhone",
+  "USB-IF",
+  "watts"
+ ],
+ "pronounce": {},
+ "chain": {
+  "room": 0.25
+ },
+ "duck": {
+  "db": -6,
+  "score_db": 0,
+  "smr_db": 27.0
+ },
+ "dur": 32.37,
+ "tail": 0.4,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Your laptop charger works on iPhone.",
+   "pause": 0.45,
+   "at": 0.2
+  },
+  {
+   "id": "fear",
+   "text": "Scared your MacBook charger will fry it?",
+   "pause": 0.35,
+   "at": 2.44
+  },
+  {
+   "id": "ask",
+   "text": "So where does the extra power go?",
+   "pause": 0.4,
+   "at": 4.87
+  },
+  {
+   "id": "apple",
+   "text": "Apple says you can use a higher-watt adapter,",
+   "pause": 0.25,
+   "at": 7.27,
+   "say": "Apple says you can use a higher watt adapter,"
+  },
+  {
+   "id": "mac",
+   "text": "like the one that came with your Mac.",
+   "pause": 0.35,
+   "at": 10.04
+  },
+  {
+   "id": "faster",
+   "text": "And it can charge faster.",
+   "pause": 0.45,
+   "at": 12.28
+  },
+  {
+   "id": "why",
+   "text": "Because the phone only takes the power it needs.",
+   "pause": 0.45,
+   "at": 14.16
+  },
+  {
+   "id": "catch",
+   "text": "But that's for chargers built to the USB-C standard.",
+   "pause": 0.35,
+   "at": 17.18,
+   "say": "But that's for chargers built to the U-S-B C standard."
+  },
+  {
+   "id": "offstd",
+   "text": "Apple says others might not work as expected.",
+   "pause": 0.9,
+   "at": 20.59,
+   "tail_fade": 0.3
+  },
+  {
+   "id": "flip",
+   "text": "Now flip your charger over.",
+   "pause": 0.35,
+   "at": 23.96
+  },
+  {
+   "id": "watts",
+   "text": "The watts are printed on the top or bottom.",
+   "pause": 0.35,
+   "at": 25.74
+  },
+  {
+   "id": "twenty",
+   "text": "Look for twenty watts or more.",
+   "pause": 0.35,
+   "at": 28.66
+  },
+  {
+   "id": "end",
+   "text": "How many watts is yours?",
+   "pause": 0,
+   "at": 30.72,
+   "tail_fade": 0.15
+  }
+ ],
+ "fit": {
+  "min": 0.8,
+  "max": 1.1
+ }
+}
