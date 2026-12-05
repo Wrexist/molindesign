@@ -1,0 +1,2 @@
+/home/user/molindesign/film/laptopcharger/out/laptopcharger-vo.mp4: 32.4 s, 0 hard cuts (0.0/10 s), motion 0-1 s 0.345, 0-3 s 0.27, median 0.1, still frames 13.0 %
+WARN  motion over 0-3 s is 0.27 (< 0.3); every Short over 300 views had 0.24+, most 0.30+

@@ -16,7 +16,8 @@
   "Mac",
   "USB-C",
   "iPhone",
-  "USB-IF"
+  "USB-IF",
+  "watts"
  ],
  "pronounce": {},
  "chain": {
@@ -24,9 +25,10 @@
  },
  "duck": {
   "db": -6,
-  "score_db": 0
+  "score_db": 0,
+  "smr_db": 27.0
  },
- "dur": 39.21,
+ "dur": 32.37,
  "tail": 0.4,
  "lines": [
   {
@@ -39,81 +41,81 @@
    "id": "fear",
    "text": "Scared your MacBook charger will fry it?",
    "pause": 0.35,
-   "at": 2.79
+   "at": 2.44
   },
   {
    "id": "ask",
    "text": "So why doesn't the extra power hurt?",
    "pause": 0.4,
-   "at": 5.69
+   "at": 4.87
   },
   {
    "id": "apple",
    "text": "Apple says you can use a higher-watt adapter,",
    "pause": 0.25,
-   "at": 8.59,
+   "at": 7.27,
    "say": "Apple says you can use a higher watt adapter,"
   },
   {
    "id": "mac",
    "text": "like the one that came with your Mac.",
    "pause": 0.35,
-   "at": 11.85
+   "at": 10.04
   },
   {
    "id": "faster",
    "text": "And it can charge faster.",
    "pause": 0.45,
-   "at": 15.11
+   "at": 12.28
   },
   {
    "id": "why",
    "text": "Because the phone only takes the power it needs.",
    "pause": 0.45,
-   "at": 17.34
+   "at": 14.16
   },
   {
    "id": "catch",
    "text": "But that's for chargers built to the USB-C standard.",
    "pause": 0.35,
-   "at": 21.01,
+   "at": 17.18,
    "say": "But that's for chargers built to the U-S-B C standard."
   },
   {
    "id": "offstd",
    "text": "Apple says others might not work as expected.",
-   "pause": 1.2,
-   "at": 24.62,
+   "pause": 0.9,
+   "at": 20.59,
    "tail_fade": 0.3
   },
   {
    "id": "flip",
    "text": "Now flip your charger over.",
    "pause": 0.35,
-   "at": 28.68
+   "at": 23.96
   },
   {
    "id": "watts",
    "text": "The watts are printed on the top or bottom.",
    "pause": 0.35,
-   "at": 30.86
+   "at": 25.74
   },
   {
    "id": "twenty",
    "text": "Look for twenty watts or more.",
    "pause": 0.35,
-   "at": 34.48
+   "at": 28.66
   },
   {
    "id": "end",
    "text": "How many watts is yours?",
    "pause": 0,
-   "at": 37.02,
+   "at": 30.72,
    "tail_fade": 0.15
   }
  ],
  "fit": {
-  "min": 0.85,
+  "min": 0.8,
   "max": 1.1
  }
 }
