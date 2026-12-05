@@ -1,0 +1,2 @@
+/home/user/molindesign/film/gta-roof/out/gta-roof-vo.mp4: 21.6 s, 2 hard cuts (0.9/10 s), motion 0-1 s 2.353, 0-3 s 2.588, median 1.483, still frames 0.2 %
+OK    no frozen stretches, opening moves

@@ -1,0 +1,95 @@
+{
+ "DUR": 21.55,
+ "uses": [
+  {
+   "clip": "fold",
+   "t0": 0,
+   "t1": 2.35,
+   "from": 2.1999999999999886,
+   "srcTo": 4.549999999999988,
+   "note": "hook: An Extended Look 8:26.2-8:28.55 at real speed, 980 px wide: the red convertible pulls out with its top up and the roof lifts while it moves (from 8:26.45, on screen at 0.25 s); a yellow ring on the roof, under ROOF DOWN? and the GTA 6 chip; credit in at 0.35 s so frame 0 holds 3 words",
+   "plate": false
+  },
+  {
+   "clip": "pa",
+   "t0": 2.4999999999999996,
+   "t1": 3.8,
+   "from": 0,
+   "srcTo": 1.3000000000000003,
+   "note": "background plate",
+   "plate": true
+  },
+  {
+   "clip": "pb",
+   "t0": 3.8,
+   "t1": 5.6,
+   "from": 0,
+   "srcTo": 1.7999999999999998,
+   "note": "background plate",
+   "plate": true
+  },
+  {
+   "clip": "getin",
+   "t0": 5.6,
+   "t1": 6.4,
+   "from": 3.75,
+   "srcTo": 4.550000000000001,
+   "note": "up: An Extended Look 8:17.75-8:18.55: Jason gets into the red convertible, soft top up; roof ringed, tagged 8:18",
+   "plate": false
+  },
+  {
+   "clip": "fold",
+   "t0": 8.1,
+   "t1": 10.899999999999999,
+   "from": 0,
+   "srcTo": 2.799999999999999,
+   "note": "pull-out: An Extended Look 8:24.0-8:26.8 at real speed, full width, from \"He pulls out\": the car leaves the carport top up, and the roof starts to lift at 8:26.45 while it moves; ring on the roof (pulses on \"moving\" and at the lift), tagged 8:24-8:26.8 REAL SPEED",
+   "plate": false
+  },
+  {
+   "clip": "fold",
+   "t0": 11.6,
+   "t1": 14.8,
+   "from": 4.300000000000011,
+   "srcTo": 5.900000000000012,
+   "note": "fold: An Extended Look 8:28.3-8:29.9 at 0.5x (labelled 0.5x SLOW-MO, frames blended), full width, on \"tips back, and folds away\": the roof tips back and folds into the back while the car turns into the street; ring on the roof, TIPS BACK / FOLDING stickers, tagged 8:28.3-8:29.9",
+   "plate": false
+  },
+  {
+   "clip": "downa",
+   "t0": 14.8,
+   "t1": 16,
+   "from": 0,
+   "srcTo": 1.1999999999999993,
+   "note": "down: An Extended Look 8:45.0-8:46.0: top down, out into traffic; ring on the open cabin, DOWN sticker, tagged 8:45",
+   "plate": false
+  },
+  {
+   "clip": "downb",
+   "t0": 16,
+   "t1": 18.85,
+   "from": 0,
+   "srcTo": 2.8500000000000014,
+   "note": "background plate",
+   "plate": true
+  },
+  {
+   "clip": "downb",
+   "t0": 18.85,
+   "t1": 20.1,
+   "from": 2.9500000000000015,
+   "srcTo": 4.200000000000001,
+   "note": "background plate",
+   "plate": true
+  },
+  {
+   "clip": "fold",
+   "t0": 21.3,
+   "t1": 21.57,
+   "from": 2.1999999999999886,
+   "srcTo": 2.1999999999999886,
+   "note": "loop seam: the frame-0 shot (8:26.2, top up) returns under ROOF DOWN?",
+   "plate": false
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "DUR": 22.4,
+ "uses": [
+  {
+   "clip": "door",
+   "t0": 0,
+   "t1": 1.5,
+   "from": 1.95,
+   "srcTo": 3.1500000000000004,
+   "note": "hook: An Extended Look 7:06.75-7:07.95 at 0.8x, the HUD cropped and zoomed about 5x on the HURRY prompt (LUCIA row kept out of frame 0), pink ring, credit in at 0.35 s (frame 0 stays at 5 words); next to our RE-DRAWN prompt",
+   "plate": false
+  },
+  {
+   "clip": "hall",
+   "t0": 0,
+   "t1": 1.5,
+   "from": 0,
+   "srcTo": 1.5,
+   "note": "background plate",
+   "plate": true
+  },
+  {
+   "clip": "door",
+   "t0": 1.5,
+   "t1": 2.45,
+   "from": 2.1,
+   "srcTo": 2.1,
+   "note": "payoff by 2.0 s: An Extended Look 7:06.9 held, Jason at the door, the HURRY prompt ringed, with a 6x zoom of the prompt docked under it",
+   "plate": false
+  },
+  {
+   "clip": "door",
+   "t0": 3.65,
+   "t1": 5,
+   "from": 2.1,
+   "srcTo": 2.1,
+   "note": "attribution card: the same 7:06.9 frame grows out of the drawn playhead at 26.5 %, pushes 1.1x onto the HUD (HURRY ringed), stamped 7:06, folds back",
+   "plate": false
+  },
+  {
+   "clip": "hangers",
+   "t0": 5.55,
+   "t1": 6.65,
+   "from": 1,
+   "srcTo": 2.1000000000000005,
+   "note": "ready: An Extended Look 6:46.0-6:47.1: Lucia holds up a mint dress and a black sequin dress, Jason in the black shirt at frame right; tagged 6:46 · IN THIS CUT under \"Lucia is getting ready\"",
+   "plate": false
+  },
+  {
+   "clip": "tank",
+   "t0": 7.15,
+   "t1": 9.9,
+   "from": 1,
+   "srcTo": 1,
+   "note": "pair, left: An Extended Look 6:27.5 held, Jason in a white tank top, tagged 6:27, TANK TOP, IN THIS CUT, beside the 6:52 frame",
+   "plate": false
+  },
+  {
+   "clip": "shirt",
+   "t0": 7.15,
+   "t1": 9.9,
+   "from": 0.6,
+   "srcTo": 0.6,
+   "note": "pair, right: An Extended Look 6:52.6 held, Jason in an open black shirt over a white undershirt by the lit mirror, a pink ring on \"black\", tagged 6:52, BLACK SHIRT ON TOP",
+   "plate": false
+  },
+  {
+   "clip": "dress",
+   "t0": 9.9,
+   "t1": 10.6,
+   "from": 0,
+   "srcTo": 0.6999999999999993,
+   "note": "picking: An Extended Look 6:58.3-6:59.05: Lucia holds up a red dress, Jason in the black shirt in the foreground; tagged 6:58 under \"She's still picking\"",
+   "plate": false
+  },
+  {
+   "clip": "door",
+   "t0": 12.1,
+   "t1": 14.45,
+   "from": 1.3,
+   "srcTo": 3.1500000000000004,
+   "note": "door: An Extended Look 7:06.1-7:07.95 at real speed: Jason waits at the door, the HURRY prompt comes up (ringed, 2x inset), then the camera pushes into the HUD corner on the held 7:07.95 frame: HURRY ringed above LUCIA (L2)",
+   "plate": false
+  },
+  {
+   "clip": "bed",
+   "t0": 16.849999999999998,
+   "t1": 19.95,
+   "from": 0.3,
+   "srcTo": 3.4000000000000012,
+   "note": "background plate",
+   "plate": true
+  },
+  {
+   "clip": "hall",
+   "t0": 19.95,
+   "t1": 22.419999999999998,
+   "from": 1.4,
+   "srcTo": 3.8699999999999988,
+   "note": "background plate",
+   "plate": true
+  },
+  {
+   "clip": "door",
+   "t0": 22.099999999999998,
+   "t1": 22.419999999999998,
+   "from": 1.95,
+   "srcTo": 1.95,
+   "note": "loop seam: the frame-0 HUD crop returns",
+   "plate": false
+  }
+ ]
+}
