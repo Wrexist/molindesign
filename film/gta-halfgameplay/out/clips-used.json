@@ -1,0 +1,59 @@
+{
+ "DUR": 20.3,
+ "uses": [
+  {
+   "clip": "bikeA",
+   "t0": 0,
+   "t1": 3.75,
+   "from": 0,
+   "srcTo": 0.66,
+   "note": "hook: Trailer 2 2:22.15-2:22.81 slowed: a man on a motorcycle, a seaplane coming in; under it HOW MUCH WAS GAMEPLAY?, GTA 6 · TRAILER 2 chip, HALF stamp",
+   "plate": false
+  },
+  {
+   "clip": "porch",
+   "t0": 3.75,
+   "t1": 6.95,
+   "from": 0,
+   "srcTo": 3.2,
+   "note": "background plate, dimmed under our coin / card / balance",
+   "plate": true
+  },
+  {
+   "clip": "tower",
+   "t0": 6.95,
+   "t1": 9.85,
+   "from": 0,
+   "srcTo": 1.4499999999999997,
+   "note": "background plate, dimmed under our coin / card / balance",
+   "plate": true
+  },
+  {
+   "clip": "boat",
+   "t0": 9.85,
+   "t1": 11.75,
+   "from": 0,
+   "srcTo": 0.72,
+   "note": "background plate, dimmed under our coin / card / balance",
+   "plate": true
+  },
+  {
+   "clip": "bikeB",
+   "t0": 14.45,
+   "t1": 17.75,
+   "from": 0,
+   "srcTo": 0.62,
+   "note": "the test shot: Trailer 2 2:22.90-2:23.52 slowed: the seaplane swoops over him; IS A PLAYER HOLDING THE CONTROLLER HERE?, then GAMEPLAY OR CUTSCENE tiles; no label on the shot says which",
+   "plate": false
+  },
+  {
+   "clip": "bikeA",
+   "t0": 20.2,
+   "t1": 20.32,
+   "from": 0,
+   "srcTo": 0.00600000000000005,
+   "note": "loop seam: the frame-0 layout returns",
+   "plate": false
+  }
+ ]
+}
