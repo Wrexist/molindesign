@@ -29,7 +29,7 @@ Pick the time from YouTube Studio's dropdown and check the saved UTC time. Switc
 
 **Description:**
 
-Can you charge your iPhone with your laptop charger? Apple says yes for a higher-wattage USB-C power adapter, like the one that came with your Mac laptop, as long as it's built to the USB-C standard. This is about iPhone 15 and later (USB-C).
+Can you charge your iPhone with your laptop charger? Apple says yes for a higher-wattage USB-C power adapter, like the one that came with your Mac laptop. Apple's condition: a power adapter that complies with the USB-C standard. This is about iPhone 15 and later (USB-C).
 
 What Apple says. Apple Support, "Charge and connect with the USB-C connector on your iPhone": "If you have a 20W USB-C power adapter or higher-wattage USB-C power adapter—like the one that came with your Mac laptop—you can use it with your iPhone for faster charging."
 
@@ -41,7 +41,7 @@ Check yours: Apple's "Fast charge your iPhone" page says "If you're not sure whi
 
 Older iPhone? Apple: "use a USB-C to Lightning cable with an earlier iPhone model," with an "Apple 18W or greater USB-C Power Adapter" or "A comparable third-party USB-C power adapter that supports USB-PD." Apple also says "You can also charge your iPhone by connecting it to the USB-C port on your computer."
 
-Fine print: "Charge time varies with adapter, settings, usage, and environmental factors; actual results will vary." (Apple). The chargers, phone, laptop, dials and labels are drawn by hand; 96W is an example number, not a real product. The off-standard charger is our example, not one Apple names. We only cover iPhone, from Apple's own pages; we didn't read any Android maker's page for this video. Not affiliated with Apple or USB-IF.
+Fine print: "Charge time varies with adapter, settings, usage, and environmental factors; actual results will vary." (Apple). The chargers, phone, laptop, dials and labels are drawn by hand; our drawn 96W brick is an example, not a specific product. The off-standard charger is our example, not one Apple names. We only cover iPhone, from Apple's own pages; we didn't read any Android maker's page for this video. Not affiliated with Apple or USB-IF.
 
 Sources (read Dec 5, 2026):
 - Apple Support, "Charge and connect with the USB-C connector on your iPhone" (published Oct 22, 2026): https://support.apple.com/en-us/105099
@@ -55,7 +55,7 @@ How tech works, part 32.
 **Tags** (341 characters joined with ", "; cap 480): can i charge my iphone with a macbook charger, can i use my laptop charger for my iphone, laptop charger on iphone, macbook charger iphone, higher watt charger damage phone, higher wattage charger iphone, 96w charger iphone, usb c charger iphone, iphone fast charging, usb power delivery, iphone charger watts, how tech works, tech explained
 
 ## Pinned comment (pin it right after the post goes live)
-Turn your charger over: how many watts is yours? Just the number on the label is plenty (20W, 30W, 96W…). The fact behind it: Apple says a 20W or higher-wattage USB-C power adapter "like the one that came with your Mac laptop" can be used with iPhone "for faster charging," as long as it complies with the USB-C standard.
+Turn your charger over: how many watts is yours? Just the number on the label is plenty (20W, 30W, 96W…). The fact behind it: Apple says a 20W or higher-wattage USB-C power adapter "like the one that came with your Mac laptop" can be used with iPhone "for faster charging." Apple's condition: an adapter that "complies with the USB-C standard."
 
 Pending-comments entry, key `laptopcharger`: the text above, post and pin after 18:00 UTC Dec 6 (or 18:00 UTC Dec 7 on the fallback); comments can't go on a scheduled video before it's live.
 
