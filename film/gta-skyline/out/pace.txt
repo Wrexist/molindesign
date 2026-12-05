@@ -1,0 +1,2 @@
+/home/user/molindesign/film/gta-skyline/out/gta-skyline-vo.mp4: 23.2 s, 8 hard cuts (3.5/10 s), motion 0-1 s 0.458, 0-3 s 1.672, median 0.325, still frames 0.1 %
+OK    no frozen stretches, opening moves
