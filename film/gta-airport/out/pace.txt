@@ -1,0 +1,2 @@
+/home/user/molindesign/film/gta-airport/out/gta-airport-vo.mp4: 24.5 s, 3 hard cuts (1.2/10 s), motion 0-1 s 1.257, 0-3 s 1.273, median 0.67, still frames 1.5 %
+OK    no frozen stretches, opening moves

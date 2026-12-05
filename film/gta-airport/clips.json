@@ -1,0 +1,52 @@
+{
+ "film": "gta-airport",
+ "sources": {
+  "el": {
+   "key": "generic-v4-rk721912-flv-en-us-1080p-mp4",
+   "url": "https://videos-rockstargames-com.akamaized.net/v4/rk721912/flv/en-us-1080p.mp4",
+   "title": "en-us-1080p",
+   "uploader": null,
+   "verdict": "OFFICIAL",
+   "checked": null,
+   "credit": "Rockstar Games \u00b7 An Extended Look"
+  }
+ },
+ "clips": {
+  "plane": {
+   "src": "el",
+   "in": 1170.25,
+   "out": 1173.7,
+   "fps": 30,
+   "frames": 104,
+   "w": 1920,
+   "crop": "1920:1080:0:0"
+  },
+  "lounge": {
+   "src": "el",
+   "in": 1156.05,
+   "out": 1158.6,
+   "fps": 30,
+   "frames": 77,
+   "w": 1920,
+   "crop": "1920:1080:0:0"
+  },
+  "pshow": {
+   "src": "el",
+   "in": 1147.4,
+   "out": 1150.9,
+   "fps": 30,
+   "frames": 105,
+   "w": 1280,
+   "crop": "1920:1080:0:0"
+  },
+  "pend": {
+   "src": "el",
+   "in": 1151.1,
+   "out": 1155.1,
+   "fps": 30,
+   "frames": 120,
+   "w": 1280,
+   "crop": "1920:1080:0:0"
+  }
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "engine": "ming",
+ "ming": {
+  "voice": "US_James",
+  "seed": 7
+ },
+ "lang": "en-us",
+ "speed": 1,
+ "pace": {
+  "max": 3.5
+ },
+ "chain": {
+  "room": 0.25
+ },
+ "duck": {
+  "db": -6,
+  "score_db": 0,
+  "smr_db": 24.0
+ },
+ "tail": 0.2,
+ "fit": {
+  "min": 0.9,
+  "max": 1.0
+ },
+ "about": "Extended Look detail (Delta, slug gta-airport): in Rockstar's GTA VI: An Extended Look (Aug 27 2026), 19:30.25-19:33.7 (1170.25-1173.7 s), a close shot of a woman in a sunny airport lounge; through the windows behind her a large airliner with a dark blue and red tail rolls left to right, nose first, while a small dark jet and the terminal buildings stay put (read on full-res frames). The lounge has full-height windows onto an airfield, with jets outside (1147-1169 s). People are not named; no mission, airport name, flying or playability is claimed. Sources in BRIEF.md.",
+ "names": [
+  "GTA",
+  "GTA 6",
+  "Rockstar"
+ ],
+ "dur": 24.5,
+ "lines": [
+  {
+   "id": "hook",
+   "at": 0.15,
+   "text": "In GTA 6, watch this window.",
+   "say": "In G T A six watch this window.",
+   "pause": 0.3,
+   "take": 2
+  },
+  {
+   "id": "moving",
+   "at": 2.35,
+   "text": "That plane is moving.",
+   "pause": 0.5
+  },
+  {
+   "id": "shown",
+   "at": 3.95,
+   "text": "Rockstar showed it in the Extended Look, at 19:30.",
+   "say": "Rockstar showed it in the Extended Look, at nineteen thirty.",
+   "pause": 0.35
+  },
+  {
+   "id": "lounge",
+   "at": 7.15,
+   "text": "A sunny lounge with glass walls and jets outside.",
+   "pause": 0.35
+  },
+  {
+   "id": "watch",
+   "at": 10.4,
+   "text": "Now look past her.",
+   "pause": 0.4
+  },
+  {
+   "id": "track",
+   "at": 11.8,
+   "text": "A big airliner rolls by, left to right.",
+   "pause": 0.35
+  },
+  {
+   "id": "proof",
+   "at": 14.7,
+   "text": "The small jet stays put. The gap to the airliner grows.",
+   "pause": 0.5
+  },
+  {
+   "id": "scope",
+   "at": 18.75,
+   "text": "So it's not just the camera. The plane really moves.",
+   "pause": 0.4
+  },
+  {
+   "id": "end",
+   "at": 21.7,
+   "text": "Did you catch it the first time?",
+   "pause": 0,
+   "say": "Did you catch it, the first time?"
+  }
+ ]
+}
