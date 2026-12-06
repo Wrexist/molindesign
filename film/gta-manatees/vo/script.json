@@ -1,0 +1,103 @@
+{
+ "engine": "ming",
+ "ming": {
+  "voice": "US_James",
+  "seed": 7
+ },
+ "lang": "en-us",
+ "speed": 1,
+ "pace": {
+  "max": 3.5
+ },
+ "chain": {
+  "room": 0.25
+ },
+ "duck": {
+  "db": -6,
+  "score_db": 0,
+  "smr_db": 30.0
+ },
+ "tail": 0.2,
+ "fit": {
+  "min": 0.9,
+  "max": 1.0
+ },
+ "about": "Trailer 2 detail (Delta, slug gta-manatees): in Rockstar's GTA VI Trailer 2 at 1:59 a man next to Jason wears a football jersey that reads MANATEES. Real Miami has the Dolphins, and Florida Statutes s. 15.038 (1975) names both: the manatee (sea cow) state marine mammal, the dolphin state saltwater mammal. Rockstar hasn't explained the name. Sources in BRIEF.md.",
+ "names": [
+  "GTA",
+  "GTA 6",
+  "Rockstar",
+  "Manatees",
+  "Jason",
+  "Dolphins",
+  "Florida",
+  "sea cow",
+  "manatee"
+ ],
+ "dur": 29.35,
+ "lines": [
+  {
+   "id": "hook",
+   "at": 0.12,
+   "text": "GTA 6's football team? The jersey says Manatees.",
+   "say": "G T A six's football team? The jersey says Manatees.",
+   "pause": 0.3
+  },
+  {
+   "id": "shown",
+   "at": 3.8,
+   "text": "This jersey is in Rockstar's second trailer, right next to Jason.",
+   "pause": 0.3
+  },
+  {
+   "id": "miami",
+   "at": 8.0,
+   "text": "Real Miami has the Dolphins.",
+   "pause": 0.3
+  },
+  {
+   "id": "twist",
+   "at": 10.1,
+   "text": "Here's the twist.",
+   "pause": 0.45
+  },
+  {
+   "id": "twist2",
+   "at": 11.71,
+   "text": "One Florida law names both animals.",
+   "pause": 0.3
+  },
+  {
+   "id": "law",
+   "at": 14.51,
+   "text": "The manatee, or sea cow, is the state marine mammal.",
+   "pause": 0.3
+  },
+  {
+   "id": "law2",
+   "at": 17.62,
+   "text": "The dolphin is the state saltwater mammal. Same law, 1975.",
+   "say": "The dolphin is the state saltwater mammal. Same law, nineteen seventy-five.",
+   "pause": 0.5
+  },
+  {
+   "id": "why",
+   "at": 23.11,
+   "text": "Rockstar hasn't explained the name.",
+   "pause": 0.5
+  },
+  {
+   "id": "why2",
+   "at": 25.41,
+   "text": "We only see the jersey.",
+   "pause": 0.3
+  },
+  {
+   "id": "end",
+   "at": 27.14,
+   "text": "Would you wear it?",
+   "pause": 0,
+   "say": "Would you... wear it?"
+  }
+ ]
+}
