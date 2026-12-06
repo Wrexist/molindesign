@@ -1,0 +1,70 @@
+{
+ "film": "gta-effluvia",
+ "sources": {
+  "el": {
+   "key": "generic-v4-rk721912-flv-en-us-1080p-mp4",
+   "url": "https://videos-rockstargames-com.akamaized.net/v4/rk721912/flv/en-us-1080p.mp4",
+   "title": "en-us-1080p",
+   "uploader": null,
+   "verdict": "OFFICIAL",
+   "checked": null,
+   "credit": "Rockstar Games · An Extended Look"
+  }
+ },
+ "clips": {
+  "sign": {
+   "src": "el",
+   "in": 639.3,
+   "out": 642.2,
+   "fps": 30,
+   "frames": 87,
+   "w": 1920,
+   "crop": "1920:1080:0:0"
+  },
+  "walkup": {
+   "src": "el",
+   "in": 612.3,
+   "out": 616.5,
+   "fps": 30,
+   "frames": 126,
+   "w": 1920,
+   "crop": "1920:1080:0:0"
+  },
+  "bar": {
+   "src": "el",
+   "in": 616.5,
+   "out": 619.6,
+   "fps": 30,
+   "frames": 93,
+   "w": 1920,
+   "crop": "1920:1080:0:0"
+  },
+  "view": {
+   "src": "el",
+   "in": 642.3,
+   "out": 645.0,
+   "fps": 30,
+   "frames": 81,
+   "w": 1920,
+   "crop": "1920:1080:0:0"
+  },
+  "canopy": {
+   "src": "el",
+   "in": 649.6,
+   "out": 650.55,
+   "fps": 30,
+   "frames": 29,
+   "w": 1920,
+   "crop": "1920:1080:0:0"
+  },
+  "railing": {
+   "src": "el",
+   "in": 680.0,
+   "out": 685.9,
+   "fps": 30,
+   "frames": 177,
+   "w": 1920,
+   "crop": "1920:1080:0:0"
+  }
+ }
+}

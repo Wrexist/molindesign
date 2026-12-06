@@ -1,0 +1,77 @@
+{
+ "DUR": 26.5,
+ "uses": [
+  {
+   "clip": "sign",
+   "t0": 0,
+   "t1": 4.17,
+   "from": 0.05,
+   "srcTo": 2.8439,
+   "note": "hook: An Extended Look 10:39.35 slowed (rate on the tag): the EFFLUVIA sign on the green wall; \"Efflu\" ringed and an EFFLUVIA chip on \"GTA 6\", EFFLUVIA = A BAD SMELL (MERRIAM-WEBSTER) by 2.0 s, under WORST BAR NAME?",
+   "plate": false
+  },
+  {
+   "clip": "bar",
+   "t0": 4.17,
+   "t1": 6.670000000000001,
+   "from": 0,
+   "srcTo": 2.500000000000001,
+   "note": "background plate: the bar (10:16.5), dimmed .55 under our menu page",
+   "plate": true
+  },
+  {
+   "clip": "walkup",
+   "t0": 6.670000000000001,
+   "t1": 10.54,
+   "from": 0,
+   "srcTo": 3.8699999999999983,
+   "note": "sign + meet: Jason walks up to the bar (10:12.3); \"Efflu\" on the back bar ringed on \"sign\", then a pan to Jason and Brian, JASON / BRIAN chips by each on his name",
+   "plate": false
+  },
+  {
+   "clip": "canopy",
+   "t0": 16.990000000000002,
+   "t1": 18.47,
+   "from": 0,
+   "srcTo": 0.9175999999999981,
+   "note": "fancy: Brian's table (10:49.6), the cocktails ringed on \"cocktails\", EFFLUVIA on the canopy behind ringed teal",
+   "plate": false
+  },
+  {
+   "clip": "view",
+   "t0": 18.47,
+   "t1": 19.27,
+   "from": 0.5,
+   "srcTo": 1.3000000000000007,
+   "note": "fancy: the bar from behind the counter, the rooftop and ocean (10:42.8), ticked ROOFTOP on \"rooftop\"",
+   "plate": false
+  },
+  {
+   "clip": "railing",
+   "t0": 19.27,
+   "t1": 20.67,
+   "from": 0,
+   "srcTo": 1.4000000000000021,
+   "note": "fancy: Jason and Brian at the railing over the skyline (11:20.0), ticked SKYLINE VIEW on \"skyline\"",
+   "plate": false
+  },
+  {
+   "clip": "railing",
+   "t0": 20.67,
+   "t1": 24,
+   "from": 1.6,
+   "srcTo": 4.929999999999998,
+   "note": "background plate: Jason and Brian smoke at the railing (11:21.6), dimmed .55 under our napkin",
+   "plate": true
+  },
+  {
+   "clip": "sign",
+   "t0": 26.2,
+   "t1": 26.52,
+   "from": 0.05,
+   "srcTo": 0.05,
+   "note": "loop seam: the frame-0 frame of the sign returns under WORST BAR NAME?",
+   "plate": false
+  }
+ ]
+}
