@@ -88,7 +88,7 @@
     g6: 'NOT AVAILABLE IN SOME COUNTRIES · GOOGLE',                                                /* G6, fine print */
     guide: ['CAN GUIDE YOU'],                                                                       /* G4 "…can guide you…" */
     unav: ['UNAVAILABLE OFFLINE'], unavSub: 'WALKING · BIKING · TRANSIT · GOOGLE',                  /* G5 */
-    notoff: 'NOT OFFLINE',                                                                          /* G5 "you can't get traffic info or alternate routes" */
+    cant: ['CAN’T GET', 'OFFLINE'],                                                                          /* G5 "you can't get traffic info or alternate routes" */
     traffic: 'TRAFFIC', alt: 'ALTERNATE ROUTES',
     g4: ['“…AS LONG AS THE ENTIRE ROUTE', 'IS WITHIN THE OFFLINE MAP.”'],                            /* G4, cut at the front */
     ui: { offline: 'Offline maps', select: 'Select your own map', download: 'Download' }            /* G3, the app's own names */
@@ -106,11 +106,11 @@
     pick: start('pick'), own: at('pick', 'own'), mapW: at('pick', 'map.'), download: at('pick', 'Download.'), pickEnd: lend('pick'),
     guide: start('guide'), guideW: at('guide', 'guide'), noW: at('guide', 'no'), guideEnd: lend('guide'),
     walk: start('walk'), biking: at('walk', 'biking'), transit: at('walk', 'transit'), unav: at('walk', 'unavailable.'), walkEnd: lend('walk'),
-    drive: start('drive'), withW: at('drive', 'with'), noD: at('drive', 'no'), traffic: at('drive', 'traffic'), alt: at('drive', 'alternate'), driveEnd: lend('drive'),
+    drive: start('drive'), gets: at('drive', 'gets'), noD: at('drive', 'no'), traffic: at('drive', 'traffic'), alt: at('drive', 'alternate'), driveEnd: lend('drive'),
     catch: start('catch'), entire: at('catch', 'entire'), fit: at('catch', 'fit'), mapC: at('catch', 'map.'), catchEnd: lend('catch'),
     edge: start('edge'), edgeW: at('edge', 'edge,'), promise: at('edge', 'promise'), edgeEnd: lend('edge'),
     look: start('look'), back: at('look', 'back'), lookEnd: lend('look'),
-    answer: start('answer'), runs: at('answer', 'runs'), off: at('answer', 'off'), answerEnd: lend('answer'),
+    answer: start('answer'), runs: at('answer', 'runs'), past: at('answer', 'past'), answerEnd: lend('answer'),
     end: start('end'), trip: at('end', 'trip'), endEnd: lend('end')
   };
   /* the hits: each one sits in a voice gap and lands on a visible beat */
@@ -138,7 +138,7 @@
     { id: 'test', fn: 'testScene', name: 'The test', t0: 0 },
     { id: 'phone', fn: 'phoneScene', name: 'Save the area', t0: K.tap - .02, tw: .36 },
     { id: 'modes', fn: 'modesScene', name: 'Offline limits', t0: K.walk - .02, tw: .36, dir: -1 },
-    { id: 'edge', fn: 'edgeScene', name: 'The edge', t0: K.catch + .2, tw: .36 }
+    { id: 'edge', fn: 'edgeScene', name: 'The edge', t0: K.catch + .2, tw: .001 }
   ];
 
   var SHOTS;
@@ -353,15 +353,37 @@
       g.restore();
     });
     /* a quiet floor under the safe box (y 1452 down, where TikTok's caption sits): a darker torn paper band, faint lines */
-    if (!FLOORP) { var fr = mulberry(41); FLOORP = [[-60, H + 60]]; for (var fx = -60; fx <= W + 60; fx += 36) FLOORP.push([fx, 1456 + (fr() - .5) * 12]); FLOORP.push([W + 60, H + 60]); }
-    g.save(); g.translate(4 * Math.sin(ct * .35), 0); g.fillStyle = 'rgba(0,0,0,.15)'; poly(g, FLOORP); g.fill();
-    g.strokeStyle = 'rgba(244,237,224,.06)'; g.lineWidth = 4;
-    for (var fl = 0; fl < 3; fl++) { var fy = 1560 + fl * 118, fo = (ct * (14 + fl * 5) + fl * 211) % 360; g.beginPath(); for (var lx = -360 + fo; lx < W + 40; lx += 360) { g.moveTo(lx, fy); g.lineTo(lx + 210, fy); } g.stroke(); }
-    g.restore();
     scraps(g, T);
+    desk(g, ct);
     g.drawImage(GRAIN, -150, -150);
   }
   var FLOORP = null;
+  /* the desk under the stage (y 1452 down, under TikTok's caption): kraft board, wood lines, a pencil rolling, all
+     loop-periodic in ct so the seam and the wipes stay continuous */
+  function desk(g, ct) {
+    var ph = 6.2832 * ct / TEND;
+    if (!FLOORP) { var fr = mulberry(41); FLOORP = [[-60, H + 60]]; for (var fx = -60; fx <= W + 60; fx += 30) FLOORP.push([fx, 1452 + (fr() - .5) * 10]); FLOORP.push([W + 60, H + 60]); }
+    g.save();
+    g.save(); g.translate(0, -8); g.fillStyle = 'rgba(0,0,0,.35)'; poly(g, FLOORP); g.fill(); g.restore();
+    g.fillStyle = '#7a6347'; poly(g, FLOORP); g.fill();
+    g.save(); poly(g, FLOORP); g.clip();
+    var r = mulberry(4242);
+    for (var i = 0; i < 16; i++) { var y = 1480 + i * 28 + r() * 10, amp = 3 + r() * 5, k = .004 + r() * .006, o = r() * 6;
+      g.strokeStyle = i % 3 ? 'rgba(52,38,24,.28)' : 'rgba(210,180,140,.16)'; g.lineWidth = 2 + r() * 3; g.beginPath();
+      for (var x = -20; x <= W + 20; x += 30) { var yy = y + amp * Math.sin(x * k + o + .3 * Math.sin(ph + i)); if (x < -10) g.moveTo(x, yy); else g.lineTo(x, yy); } g.stroke(); }
+    g.beginPath(); g.rect(0, 1452, W, H - 1452); grainIn(g, 0, 1452, W, H - 1452, 4343, 1.1);
+    /* a pencil, rolling a little on the desk */
+    var px = 700 + 26 * Math.sin(ph), rot = -.18 + .03 * Math.sin(ph);
+    g.save(); g.translate(px, 1640); g.rotate(rot);
+    g.fillStyle = 'rgba(0,0,0,.3)'; rr(g, -150 + 6, -12 + 9, 300, 24, 4); g.fill();
+    g.fillStyle = '#d9a441'; g.fillRect(-150, -12, 260, 24);
+    g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(-150, 2, 260, 10);
+    g.fillStyle = '#e8d3b0'; poly(g, [[110, -12], [150, 0], [110, 12]]); g.fill();
+    g.fillStyle = INK; poly(g, [[140, -4], [152, 0], [140, 4]]); g.fill();
+    g.fillStyle = '#b9b1a3'; g.fillRect(-170, -12, 22, 24); g.fillStyle = '#c96f5c'; g.fillRect(-190, -12, 22, 24);
+    g.restore();
+    g.restore(); g.restore();
+  }
 
   /* a clipping with per-line alpha, bullets and underlines: L = [{s, a, ind, dot, ul: [from, to, k]}]; `inn`/`out` like qplate */
   function clip2(g, x0, y0, w, L, px, credit, seed, inn, out, hk) {
@@ -497,9 +519,9 @@
      ===================================================================================================== */
   var MO = { x: 130, y: 610 }, MW = 760, MH = 800;
   var RV = [130, 340, 450, 670], RH = [110, 270, 450, 640];
-  var BOXD = { x0: 45, y0: 40, x1: 510, y1: 540 };
-  var RT = [[130, 500], [130, 450], [340, 450], [340, 270], [450, 270], [450, 110], [650, 110]];
-  var RT2 = [[130, 500], [130, 450], [340, 450], [340, 270], [450, 270], [450, 150]];
+  var BOXD = { x0: 45, y0: 40, x1: 510, y1: 500 };
+  var RT = [[130, 470], [130, 450], [340, 450], [340, 270], [450, 270], [450, 110], [650, 110]];
+  var RT2 = [[130, 470], [130, 450], [340, 450], [340, 270], [450, 270], [450, 150]];
   function cum(P) { var L = [0]; for (var i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); return L; }
   var RTL = cum(RT), RT2L = cum(RT2), RLEN = RTL[RTL.length - 1], R2LEN = RT2L[RT2L.length - 1];
   var DCROSS = RTL[5] + (BOXD.x1 - 450);   /* where the route crosses the box line: 85 % of the way */
@@ -539,11 +561,11 @@
     g.restore();
   }
   /* the nav arrow (a car on the route, seen from above) */
-  function navArrow(g, x, y, ang, s) {
+  function navArrow(g, x, y, ang, s, gk) {
     g.save(); g.translate(x, y); g.rotate(ang + Math.PI / 2); g.scale(s, s);
     g.fillStyle = 'rgba(0,0,0,.3)'; poly(g, [[3, -24], [21, 22], [3, 12], [-15, 22]]); g.fill();
-    g.fillStyle = CREAM; poly(g, [[0, -28], [18, 18], [0, 8], [-18, 18]]); g.fill();
-    g.strokeStyle = OUTB; g.lineWidth = 5; g.lineJoin = 'round'; g.stroke();
+    g.fillStyle = gk > 0 ? mixc(hex(CREAM), hex('#a39b8e'), gk) : CREAM; poly(g, [[0, -28], [18, 18], [0, 8], [-18, 18]]); g.fill();
+    g.strokeStyle = gk > 0 ? mixc(hex(OUTB), hex('#6f6a62'), gk) : OUTB; g.lineWidth = 5; g.lineJoin = 'round'; g.stroke();
     g.restore();
   }
   /* the whole map in design coordinates. o: base, box (alpha), shade, pulse, marq (0..1 draws the box as a marquee),
@@ -577,7 +599,8 @@
       g.save(); g.globalAlpha *= ba; var pw = 1 + .7 * (o.pulse || 0);
       g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = 9 * ls2 * pw; g.setLineDash([24 * ls2, 14 * ls2]); g.lineDashOffset = antsOff() * ls2; g.translate(3, 4); boxPath(g, o.marq); g.stroke(); g.translate(-3, -4);
       g.strokeStyle = INK; boxPath(g, o.marq); g.stroke(); g.setLineDash([]);
-      if (o.pulse > 0) { g.strokeStyle = 'rgba(243,213,140,' + (.8 * o.pulse) + ')'; g.lineWidth = 22 * ls2; g.globalAlpha *= .5; boxPath(g, 1); g.stroke(); }
+      if (o.pulse > 0) { g.save(); g.strokeStyle = 'rgba(243,213,140,' + (.8 * o.pulse) + ')'; g.lineWidth = 22 * ls2; g.globalAlpha *= .5; boxPath(g, 1); g.stroke(); g.restore(); }
+      if (o.edgeHL > 0) { g.strokeStyle = 'rgba(243,213,140,' + (.9 * clamp(o.edgeHL, 0, 1)) + ')'; g.lineWidth = 30 * ls2; g.lineCap = 'round'; g.beginPath(); g.moveTo(B.x1, B.y0); g.lineTo(B.x1, B.y1); g.stroke(); g.strokeStyle = INK; g.lineWidth = 9 * ls2; g.setLineDash([24 * ls2, 14 * ls2]); g.lineDashOffset = antsOff() * ls2; g.stroke(); g.setLineDash([]); }
       g.restore();
     }
     /* the route */
@@ -605,12 +628,14 @@
       if (rk >= .999) pin(g, RT[RT.length - 1][0], RT[RT.length - 1][1], gr > 0 ? mixc(hex(HOT), hex(GREYR), gr) : HOT, ls2 * 1.15);
       g.restore();
     }
+    if (o.arrow != null && (o.arrowA == null || o.arrowA > 0)) { var ap = ptAt(RT, RTL, o.arrow); g.save(); g.globalAlpha *= o.arrowA == null ? 1 : o.arrowA; navArrow(g, ap[0], ap[1], ap[2], 1.5 * ls2, o.arrowG || 0); g.restore(); }
     if (o.dot != null && lift < 1) { var dp = ptAt(RT, RTL, o.dot); locDot(g, dp[0], dp[1], ls2, (o.dotA == null ? 1 : o.dotA) * (1 - lift)); }
   }
   /* the big paper map: a torn sheet, the map on it; drawn at MO, scale 1 */
   function bigMap(g, o) {
-    sheet(g, MO.x - 10, MO.y - 10, MO.x + MW + 10, MO.y + MH + 10, 7301, MAPBASE, 'map');
-    g.save(); g.beginPath(); g.rect(MO.x, MO.y, MW, MH); g.clip(); g.translate(MO.x, MO.y); drawMap(g, o); g.restore();
+    var mh = o.mh || MH;
+    sheet(g, MO.x - 10, MO.y - 10, MO.x + MW + 10, MO.y + mh + 10, 7301, MAPBASE, 'map');
+    g.save(); g.beginPath(); g.rect(MO.x, MO.y, MW, mh); g.clip(); g.translate(MO.x, MO.y); drawMap(g, o); g.restore();
   }
   function mapXY(x, y) { return [MO.x + x, MO.y + y]; }
 
@@ -656,7 +681,6 @@
     g.strokeStyle = CREAM; g.lineWidth = 9; g.lineCap = 'round'; g.lineJoin = 'round';
     g.beginPath(); g.moveTo(sx0 + 64, sy0 + 150); g.lineTo(sx0 + 64, sy0 + 112); g.lineTo(sx0 + 98, sy0 + 112); g.stroke();
     g.fillStyle = CREAM; poly(g, [[sx0 + 96, sy0 + 98], [sx0 + 116, sy0 + 112], [sx0 + 96, sy0 + 126]]); g.fill();
-    g.fillStyle = 'rgba(244,237,224,.75)'; rr(g, sx0 + 140, sy0 + 100, 120, 12, 6); g.fill(); rr(g, sx0 + 140, sy0 + 124, 80, 12, 6); g.fill();
   }
   /* a coral tap ring: grows and settles on t0, fades by t1 */
   function tapRing(g, x, y, t, t0, t1, r) {
@@ -685,42 +709,64 @@
     g.beginPath(); g.moveTo(0, -2); g.lineTo(0, 24); g.moveTo(-9, 15); g.lineTo(0, 25); g.lineTo(9, 15); g.stroke();
     g.restore();
   }
-  /* ---------- the mode icons (no figures: walking is a pair of footprints) ---------- */
-  function icon(g, kind, col) {
-    g.fillStyle = col; g.strokeStyle = col; g.lineCap = 'round'; g.lineJoin = 'round';
-    if (kind === 'feet') {
-      [[-20, 18, -.25], [22, -14, .2]].forEach(function (f) {
-        g.save(); g.translate(f[0], f[1]); g.rotate(f[2]);
-        el(g, 0, 4, 15, 26); el(g, 0, 40, 12, 12);
-        [[-11, -30, 5], [-3, -34, 5], [5, -34, 5], [12, -29, 4.5], [17, -22, 4]].forEach(function (d) { el(g, d[0], d[1], d[2], d[2]); });
-        g.restore();
-      });
-    } else if (kind === 'bike') {
-      g.lineWidth = 8; g.beginPath(); g.arc(-34, 18, 26, 0, 6.283); g.stroke(); g.beginPath(); g.arc(36, 18, 26, 0, 6.283); g.stroke();
-      g.lineWidth = 7; g.beginPath(); g.moveTo(-34, 18); g.lineTo(-8, -18); g.lineTo(24, -18); g.lineTo(2, 18); g.closePath(); g.moveTo(24, -18); g.lineTo(36, 18); g.moveTo(-12, -26); g.lineTo(-2, -26); g.moveTo(20, -30); g.lineTo(32, -32); g.stroke();
-    } else if (kind === 'bus') {
-      rr(g, -46, -46, 92, 82, 14); g.fill();
-      g.fillStyle = 'rgba(244,237,224,.85)'; rr(g, -36, -36, 72, 30, 6); g.fill();
-      g.fillStyle = col; el(g, -28, 42, 9, 9); el(g, 28, 42, 9, 9);
-      g.fillStyle = 'rgba(244,237,224,.85)'; el(g, -26, 18, 6, 6); el(g, 26, 18, 6, 6);
-    } else if (kind === 'car') {
-      poly(g, [[-52, 10], [-40, -12], [-24, -32], [22, -32], [40, -12], [54, 0], [54, 26], [-52, 26]]); g.fill();
-      g.fillStyle = 'rgba(244,237,224,.85)'; poly(g, [[-30, -12], [-18, -26], [-2, -26], [-2, -12]]); g.fill(); poly(g, [[6, -12], [6, -26], [20, -26], [32, -12]]); g.fill();
-      g.fillStyle = col; el(g, -28, 28, 13, 13); el(g, 30, 28, 13, 13); g.fillStyle = 'rgba(244,237,224,.85)'; el(g, -28, 28, 5, 5); el(g, 30, 28, 5, 5);
-    }
+  /* ---------- the mode props, cut paper (no figures: walking is a pair of sneakers). gk 0..1 greys them ---------- */
+  var GREYP = hex('#8d877d');
+  function gcol(c, gk) { return gk > 0 ? mixc(hex(c), GREYP, .85 * gk) : c; }
+  function sneakers(g, gk) {
+    [[-34, -14, '#b98a52', .92], [26, 18, '#d4a466', 1]].forEach(function (S2, i) {
+      g.save(); g.translate(S2[0], S2[1]); g.scale(S2[3], S2[3]);
+      g.fillStyle = 'rgba(0,0,0,.3)'; rr(g, -88 + 6, 30 + 8, 186, 26, 12); g.fill();
+      g.fillStyle = gcol('#f1e9da', gk); rr(g, -88, 28, 186, 28, 12); g.fill();                                   /* the sole */
+      g.fillStyle = gcol(S2[2], gk); poly(g, [[-84, 30], [-80, -22], [-56, -40], [-20, -36], [4, -6], [60, 2], [92, 14], [98, 30]]); g.fill();
+      g.fillStyle = gcol('#f1e9da', gk); poly(g, [[60, 2], [92, 14], [98, 30], [62, 30]]); g.fill();           /* toe cap */
+      g.strokeStyle = gcol(INK, gk); g.lineWidth = 5; g.lineCap = 'round';
+      for (var k = 0; k < 4; k++) { g.beginPath(); g.moveTo(-14 + k * 14, -24 + k * 7); g.lineTo(-2 + k * 14, -14 + k * 7); g.stroke(); }
+      g.fillStyle = gcol(INK, gk); rr(g, -86, -36, 16, 34, 6); g.fill();                                          /* heel tab */
+      g.beginPath(); g.rect(-90, -44, 192, 100); grainIn(g, -90, -44, 192, 100, 6500 + i, .8);
+      g.restore();
+    });
   }
-  /* a mode tile: drops in on `a`, greys on `gk` */
-  function tile(g, kind, x, y, a, gk, seed) {
+  function bikeP(g, gk) {
+    [[-66, 26], [70, 26]].forEach(function (wv) {
+      g.save(); g.translate(wv[0], wv[1]); g.rotate(CURT * 1.2);
+      g.strokeStyle = 'rgba(0,0,0,.3)'; g.lineWidth = 13; g.beginPath(); g.arc(4, 5, 50, 0, 6.283); g.stroke();
+      g.strokeStyle = gcol(INK, gk); g.beginPath(); g.arc(0, 0, 50, 0, 6.283); g.stroke();
+      g.strokeStyle = gcol('#d8cfbf', gk); g.lineWidth = 3; for (var k = 0; k < 6; k++) { g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(k * 1.047) * 44, Math.sin(k * 1.047) * 44); g.stroke(); }
+      g.fillStyle = gcol('#d8cfbf', gk); el(g, 0, 0, 8, 8);
+      g.restore();
+    });
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    g.strokeStyle = gcol('#3f7478', gk); g.lineWidth = 15;
+    g.beginPath(); g.moveTo(-66, 26); g.lineTo(-18, -36); g.lineTo(42, -36); g.lineTo(2, 26); g.closePath(); g.moveTo(42, -36); g.lineTo(70, 26); g.stroke();
+    g.strokeStyle = gcol(INK, gk); g.lineWidth = 9; g.beginPath(); g.moveTo(-18, -36); g.lineTo(-26, -56); g.moveTo(42, -36); g.lineTo(36, -62); g.lineTo(56, -66); g.stroke();
+    g.fillStyle = gcol(INK, gk); rr(g, -48, -66, 44, 14, 7); g.fill();
+    g.fillStyle = gcol('#c96f5c', gk); el(g, 2, 26, 12, 12);
+  }
+  function busP(g, gk) {
+    g.fillStyle = 'rgba(0,0,0,.32)'; rr(g, -104, -66, 220, 138, 20); g.fill();
+    g.fillStyle = gcol('#e2b65a', gk); rr(g, -110, -74, 220, 134, 20); g.fill();
+    g.beginPath(); g.rect(-110, -74, 220, 134); grainIn(g, -110, -74, 220, 134, 6601, .9);
+    g.fillStyle = gcol('#f3ecdf', gk); for (var k = 0; k < 4; k++) { rr(g, -96 + k * 44, -58, 34, 38, 6); g.fill(); }
+    rr(g, 84, -58, 16, 84, 5); g.fill();
+    g.fillStyle = gcol(INK, gk); rr(g, -110, 6, 220, 8, 3); g.fill();
+    el(g, -62, 62, 20, 20); el(g, 62, 62, 20, 20); g.fillStyle = gcol('#d8cfbf', gk); el(g, -62, 62, 7, 7); el(g, 62, 62, 7, 7);
+    g.fillStyle = gcol(HL, gk); rr(g, 98, 26, 14, 12, 4); g.fill();
+  }
+  /* a mode prop: drops in on `a`; on `gk` it greys and a torn grey paper strip is slapped across it */
+  function modeProp(g, kind, x, y, a, gk, seed) {
     if (a <= 0) return;
     var e = eout(clamp(a, 0, 1)), ex = EXITING; if (a < 1) EXITING = true;
-    g.save(); g.translate(x, y - 300 * (1 - e) + 4 * lp(CURT, 9, seed * .1)); g.rotate((seed % 2 ? .03 : -.03) + .015 * lp(CURT, 7, seed * .2)); g.globalAlpha *= seg(e, 0, .5);
-    var w = 176, h = 176, gk2 = clamp(gk || 0, 0, 1);
-    g.fillStyle = 'rgba(0,0,0,.38)'; rr(g, -w / 2 + 7, -h / 2 + 10, w, h, 22); g.fill();
-    g.fillStyle = mixc(hex('#f1e9da'), hex('#8a847a'), gk2); rr(g, -w / 2, -h / 2, w, h, 22); g.fill();
-    rr(g, -w / 2, -h / 2, w, h, 22); grainIn(g, -w / 2, -h / 2, w, h, 6100 + seed, .8);
-    prop(g, 'tile ' + kind, -w / 2, -h / 2, w / 2, h / 2);
-    g.save(); g.scale(1.15, 1.15); icon(g, kind, mixc(hex(INK), hex('#5f5a52'), gk2)); g.restore();
-    if (gk2 > 0) { g.strokeStyle = 'rgba(60,56,50,' + (.8 * gk2) + ')'; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(-w / 2 + 26, h / 2 - 26); g.lineTo(-w / 2 + 26 + (w - 52) * gk2, h / 2 - 26 - (h - 52) * gk2); g.stroke(); }
+    g.save(); g.translate(x, y - 320 * (1 - e) + 4 * lp(CURT, 9, seed * .1)); g.rotate((seed % 2 ? .03 : -.03) + .015 * lp(CURT, 7, seed * .2)); g.globalAlpha *= seg(e, 0, .5);
+    var gk2 = clamp(gk || 0, 0, 1);
+    prop(g, 'prop ' + kind, -118, -90, 118, 90);
+    if (kind === 'feet') sneakers(g, gk2); else if (kind === 'bike') bikeP(g, gk2); else busP(g, gk2);
+    if (gk2 > 0) {
+      var sk = eout(seg(gk2, 0, .7));
+      g.save(); g.rotate(-.32); g.translate(-150 + 150 * sk, 0); g.globalAlpha *= seg(gk2, 0, .3);
+      g.fillStyle = 'rgba(0,0,0,.35)'; cut(g, [[-130 + 6, -26 + 8], [130 + 6, -26 + 8], [130 + 6, 26 + 8], [-130 + 6, 26 + 8]], mulberry(6700 + seed), 7);
+      g.fillStyle = '#6f6a62'; cut(g, [[-130, -26], [130, -26], [130, 26], [-130, 26]], mulberry(6700 + seed), 7);
+      g.restore();
+    }
     g.restore(); EXITING = ex;
   }
   /* the paper car, side view, wheels turning by distance travelled */
@@ -741,7 +787,7 @@
     });
     g.restore();
   }
-  /* an empty feature slot (TRAFFIC / ALTERNATE ROUTES): NOT OFFLINE prints into it on its word */
+  /* an empty feature slot (TRAFFIC / ALTERNATE ROUTES): CAN’T GET / OFFLINE prints into it on its word */
   function slot(g, title, x, y, w, h, a, pk, seed) {
     if (a <= 0) return;
     var e = eout(clamp(a, 0, 1)), ex = EXITING; if (a < 1) EXITING = true;
@@ -755,9 +801,11 @@
       g.strokeStyle = 'rgba(244,237,224,.35)'; g.lineWidth = 4; g.setLineDash([16, 12]); rr(g, -w / 2 + 22, -h / 2 + 78, w - 44, h - 98, 12); g.stroke(); g.setLineDash([]);
       if (pk > 0) {
         var k = eout(clamp(pk, 0, 1)), s2 = lerp(1.35, 1, k), nr = NOREC; if (pk < 1) NOREC = true;
-        g.save(); g.translate(0, -h / 2 + 78 + (h - 98) / 2); g.rotate(-.05); g.scale(s2, s2); g.globalAlpha *= clamp(pk * 3, 0, 1);
-        g.strokeStyle = '#a69e91'; g.lineWidth = 5; rr(g, -140, -36, 280, 72, 10); g.stroke();
-        txt(g, SRC.notoff, 0, 2, 54, '#bcb4a7', 'center', 900, DISP, 260, 1, 44, 'extra-condensed');
+        g.save(); g.translate(0, -h / 2 + 78 + (h - 98) / 2 + 4); g.rotate(-.04); g.scale(s2, s2); g.globalAlpha *= clamp(pk * 3, 0, 1);
+        g.fillStyle = 'rgba(244,237,224,.1)'; rr(g, -150, -58, 300, 116, 12); g.fill();
+        g.strokeStyle = '#c9c1b4'; g.lineWidth = 5; rr(g, -150, -58, 300, 116, 12); g.stroke();
+        txt(g, SRC.cant[0], 0, -24, 48, '#e6dfd2', 'center', 900, DISP, 270, 1, 40, 'condensed');
+        txt(g, SRC.cant[1], 0, 28, 48, '#e6dfd2', 'center', 900, DISP, 270, 1, 40, 'condensed');
         g.restore(); NOREC = nr;
       }
     });
@@ -800,12 +848,12 @@
     g.restore(); EXITING = ex;
   }
   /* the re-created search bar: two lines, from t0 */
-  function searchCard(g, x, y, t, t0, out) {
+  function searchCard(g, x, y, t, t0, out, tp) {
     var a = seg(t, t0 - .12, t0); if (a <= 0 || out >= 1) return;
     var w = 820, h = 150, eo = eio(out), drop = 2.4 * (1 - eout(seg(t, t0 - .12, t0 + .05)));
     g.save(); var ex = EXITING; if (a < 1 || eo > 0 || drop > 0) EXITING = true;
     g.translate(x, y - 50 * drop); if (eo > 0) { g.translate(0, -70 * eo); g.globalAlpha *= 1 - eo; }
-    var press = bump(t, t0, .2); g.scale(1 - .02 * press, 1 - .04 * press);
+    var press = bump(t, t0, .2) + (tp ? .8 * bump(t, tp - .02, .24) : 0); g.scale(1 - .02 * press, 1 - .04 * press);
     g.globalAlpha *= a;
     g.fillStyle = 'rgba(0,0,0,.38)'; rr(g, -w / 2 + 8, -h / 2 + 11, w, h, 40); g.fill();
     g.fillStyle = PAPER; rr(g, -w / 2, -h / 2, w, h, 40); g.fill();
@@ -831,38 +879,77 @@
   }
 
   /* =====================================================================================================
-     ACT A: THE TEST (hook → ask). Frame 0: the paper map with the saved box and the example route poking past it,
-     WILL THIS ROUTE WORK? above, a phone rising 300 px from below in the lower right with four empty bars.
+     ACT A: THE TEST (hook → ask). Frame 0: the paper map (cropped to 540 tall) with the saved box and the example route
+     poking past it, WILL THIS ROUTE WORK? above, and a landscape phone (612 px wide) under it showing four empty bars.
+     In the first 1.3 s the map settles from 1.05×, the phone glides 90 px into place; NO SIGNAL pops at 0.3 s.
      ===================================================================================================== */
-  var PA = { x: 790, y: 1215, s: .55 };
-  function riseA(t) { return 300 * (1 - eout(seg(t, 0, 1.5))); }
-  function scrA(dot) {
-    return function (g, sx0, sy0, sw, sh) {
-      scrMap(g, sx0, sy0, sw, sh, .62, 380, 250, { box: 1, ls: 1.2, route: 1 });
-      var p = ptAt(RT, RTL, dot); g.save(); g.translate(sx0 + sw / 2, sy0 + sh / 2 + 30); g.scale(.62, .62); g.translate(-380, -250); navArrow(g, p[0], p[1], p[2], 1.6); g.restore();
-      navBanner(g, sx0, sy0, sw);
-    };
+  var PL = { x: 510, y: 1268, s: .85 }, MHA = 540;
+  function f0k(t) { return eout(seg(t, 0, 1.3)); }
+  function f0Phone(t) { var e = f0k(t); return { x: PL.x + 90 * (1 - e), y: PL.y + 6 * (1 - e), s: PL.s, rot: -.05 * (1 - e) }; }
+  function f0Map(t) { return 1 + .05 * (1 - f0k(t)); }
+  /* the landscape phone: body 720 × 360, screen 688 × 328; a nav map on the left, a turn panel on the right; the
+     status bar carries NO SIGNAL (o.ns 0..1) and four hollow bars (o.flash) */
+  function phoneL(g, P, o) {
+    o = o || {};
+    g.save(); g.translate(P.x, P.y); g.rotate(P.rot || 0); g.scale(P.s, P.s);
+    g.fillStyle = 'rgba(0,0,0,.42)'; rr(g, -360 + 14, -180 + 16, 720, 360, 60); g.fill();
+    g.fillStyle = '#2a2f38'; rr(g, -360, -180, 720, 360, 60); g.fill();
+    rr(g, -360, -180, 720, 360, 60); grainIn(g, -360, -180, 720, 360, 9602, .8);
+    g.strokeStyle = 'rgba(244,237,224,.35)'; g.lineWidth = 4; rr(g, -360, -180, 720, 360, 60); g.stroke();
+    prop(g, 'phone', -360, -180, 360, 180);
+    var sx0 = -344, sy0 = -164, sw = 688, sh = 328;
+    g.fillStyle = '#0c0f13'; rr(g, sx0, sy0, sw, sh, 46); g.fill();
+    g.save(); rr(g, sx0, sy0, sw, sh, 46); g.clip();
+    onprop(function () {
+      /* the nav map */
+      g.save(); g.translate(sx0 + 210, sy0 + sh / 2 + 34); g.scale(.62, .62); g.translate(-470, -270);
+      drawMap(g, { base: true, box: 1, route: 1, ls: 1.2 });
+      var ap = ptAt(RT, RTL, o.arrow || 0); navArrow(g, ap[0], ap[1], ap[2], 1.7);
+      g.restore();
+      g.fillStyle = OUTB; g.fillRect(sx0 + 440, sy0, sw - 440, sh);
+      g.strokeStyle = CREAM; g.lineWidth = 14; g.lineCap = 'round'; g.lineJoin = 'round';
+      g.beginPath(); g.moveTo(sx0 + 520, sy0 + 270); g.lineTo(sx0 + 520, sy0 + 170); g.lineTo(sx0 + 600, sy0 + 170); g.stroke();
+      g.fillStyle = CREAM; poly(g, [[sx0 + 596, sy0 + 140], [sx0 + 640, sy0 + 170], [sx0 + 596, sy0 + 200]]); g.fill();
+      /* the status bar */
+      g.fillStyle = 'rgba(12,15,19,.82)'; g.fillRect(sx0, sy0, sw, 76);
+      var fl = clamp(o.flash || 0, 0, 1), bc = fl > 0 ? mixc(hex(CREAM), hex(HL), fl) : CREAM;
+      for (var i = 0; i < 4; i++) { var bx = sx0 + sw - 150 + i * 30, bh = 18 + i * 12, by = sy0 + 64; g.strokeStyle = bc; g.lineWidth = 5 + 2 * fl; g.strokeRect(bx, by - bh, 18, bh); }
+      if (o.ns > 0) {
+        var k = eout(clamp(o.ns, 0, 1)), nr = NOREC; if (o.ns < 1) NOREC = true;
+        chip(g, 'NO SIGNAL', sx0 + 150, sy0 + 40, { px: 58, wt: 900, st: 'condensed', bg: CREAM, fg: INK, r: 12, shadow: false, s: lerp(1.3, 1, k) * (1 + .06 * (o.nsp || 0)), a: clamp(o.ns * 3, 0, 1) });
+        NOREC = nr;
+      }
+    });
+    g.restore();
+    g.fillStyle = '#050608'; el(g, -322, 0, 13, 13);
+    g.restore();
   }
   function dotA(t) { return (DCROSS - 60) * eio(seg(t, 0, 5.4)); }
+  /* the map at the frame-0 framing: the map scaled by `sc` about (510, 880) */
+  function mapAt(g, sc, fn) { g.save(); g.translate(510, 880); g.scale(sc, sc); g.translate(-510, -880); fn(); g.restore(); }
   function testScene(g, t) {
     if (LAYER === 'over') return;
     if (LAYER === 'bg') { paperBg(g, t, TS); return; }
     var shade = eio(seg(t, K.saved - .05, K.area + .1));
     var trace = RLEN * eio(seg(t, K.would - .05, K.work + .1)), tA = 1 - seg(t, K.QK + .3, K.QK + .8);
     quiet(function () {
-      bigMap(g, { shade: shade, route: 1, dot: dotA(t), trace: trace * tA });
-      onprop(function () { tag(g, OURS.example, 370, 1196, seg(tq(t), .78, .86), -.01, 300, INK, 'rgba(236,230,218,.95)', 40); });
-    }, t < .9);
-    quiet(function () { scopeChip(g, 320 - 380 * Math.pow(1 - eout(seg(t, .78, 1.3)), 2), 1318, seg(tq(t), .78, .86), lerp(1.12, 1, eout(seg(t, .78, .95))) * (1 + .02 * Math.sin(t * 1.7)), seg(t, K.ask - .2, K.ask + .05)); }, t < 1.3);
-    var rise = riseA(t);
-    quiet(function () { phone(g, { x: PA.x, y: PA.y + rise + 3 * Math.sin(t * 1.4) * seg(t, 1.5, 2.5), s: PA.s }, { screen: scrA(dotA(t)), bars: 0, wifi: 0, flash: bump(t, .22, .36) + bump(t, K.signal - .05, .3) }); }, t < 1.55);
-    /* frame 0's headline; the search bar slaps it off; it comes back on "would" */
-    var back = seg(t, K.would - .14, K.would);
-    banner(g, 1, seg(t, K.SL - .04, K.SL + .08) * (1 - back), back > 0 && back < 1 ? 1 - eout(back) : 0);
-    searchCard(g, 510, 530, t, K.SL, seg(t, K.would - .2, K.would - .06));
-    /* the ? lands beside the tip on the knock */
+      mapAt(g, f0Map(t), function () {
+        bigMap(g, { shade: shade, route: 1, dot: dotA(t), trace: trace * tA, mh: MHA });
+        onprop(function () {
+          tag(g, 'SAVED AREA', 407, 650, seg(tq(t), .78, .86), -.01, 340, INK, 'rgba(243,213,140,.97)', 40);
+          tag(g, OURS.example, 770, 1040, seg(tq(t), 1.0, 1.08), .01, 300, INK, 'rgba(236,230,218,.95)', 40);
+        });
+      });
+    }, t < 1.35);
+    quiet(function () { phoneL(g, f0Phone(t), { arrow: dotA(t), ns: seg(t, .3, .42), nsp: bump(t, K.signal - .02, .3), flash: bump(t, .2, .3) + bump(t, K.signal - .05, .3) }); }, t < 1.35);
+    /* IF YOU SAVED THE AREA · GOOGLE MAPS HELP from 0.8 s, laid over the phone's right side */
+    quiet(function () { scopeChip(g, 700 + 260 * Math.pow(1 - eout(seg(t, .78, 1.2)), 2), 1262, seg(tq(t), .78, .86), lerp(1.12, 1, eout(seg(t, .78, .95))) * (1 + .02 * Math.sin(t * 1.7)), seg(t, K.ask - .2, K.ask + .05)); }, t < 1.25);
+    /* frame 0's headline; the search bar lands fully typed on "works"; the headline comes back on "would" */
+    var back = seg(t, K.would - .14, K.would), SB = K.works - .1;
+    banner(g, 1, seg(t, SB - .04, SB + .08) * (1 - back), back > 0 && back < 1 ? 1 - eout(back) : 0);
+    searchCard(g, 510, 530, t, SB, seg(t, K.would - .2, K.would - .06), K.SL);
     var qa = seg(t, K.QK - .1, K.QK);
-    if (qa > 0) qmark(g, 846, 820 + 5 * Math.sin(t * 3), 170, INK, qa, .1 + .04 * Math.sin(t * 2.2), lerp(1.4, 1, eout(seg(t, K.QK - .1, K.QK + .1))) * (1 + .1 * bump(t, K.QK, .26)));
+    if (qa > 0) qmark(g, 852, 820 + 5 * Math.sin(t * 3), 170, INK, qa, .1 + .04 * Math.sin(t * 2.2), lerp(1.4, 1, eout(seg(t, K.QK - .1, K.QK + .1))) * (1 + .1 * bump(t, K.QK, .26)));
   }
 
   /* =====================================================================================================
@@ -870,7 +957,7 @@
      the Offline maps row, Select your own map, the marquee draws the box, Download fills. ON THE ROAD, NO BARS: Wi-Fi
      off, the car arrow drives a route inside the box. Every screen is RE-CREATED.
      ===================================================================================================== */
-  var PB = { x: 510, y: 1010, s: 1.05 };
+  var PB = { x: 500, y: 1003, s: 1.05 };
   function scrHome(t) {
     return function (g, sx0, sy0, sw, sh) {
       scrMap(g, sx0, sy0, sw, sh, .9, 300 + 10 * lp(CURT, 3, .2), 420, { box: 0, route: 0, ls: 1 });
@@ -933,6 +1020,21 @@
       navBanner(g, sx0, sy0, sw);
     };
   }
+  function miniTest(g, x, y, a, sc, t) {
+    var w = 200, h = 236;
+    g.save(); g.translate(x + 260 * (1 - a), y); g.rotate(.05 + .015 * lp(CURT, 5, .3)); g.scale(sc, sc); g.globalAlpha *= clamp(a * 2, 0, 1);
+    g.fillStyle = 'rgba(0,0,0,.38)'; g.fillRect(-w / 2 + 8, -h / 2 + 11, w, h);
+    g.fillStyle = PAPER; cut(g, [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]], mulberry(7711), 1.3);
+    prop(g, 'mini test', -w / 2, -h / 2, w / 2, h / 2);
+    g.save(); g.beginPath(); g.rect(-w / 2 + 12, -h / 2 + 12, w - 24, h - 24); g.clip();
+    g.translate(-w / 2 + 12, -h / 2 + 12); g.scale((w - 24) / 700, (w - 24) / 700); g.translate(10, -10);
+    drawMap(g, { base: true, box: 1, shade: 1, route: 1, ls: 2.6 });
+    g.restore();
+    g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(-w / 2 + 12, -h / 2 + 12, 1, 1);
+    g.restore();
+    var qa = seg(t, K.guide - .05, K.guide + .15) * a;
+    if (qa > 0) qmark(g, x + 50 + 260 * (1 - a), y - 96, 120, HOT, qa, .12 + .04 * Math.sin(t * 2.4), sc * lerp(1.3, 1, eout(seg(t, K.guide - .05, K.guide + .2))));
+  }
   function phoneScene(g, t) {
     if (LAYER === 'over') return;
     if (LAYER === 'bg') { paperBg(g, t, TT); return; }
@@ -960,115 +1062,139 @@
     txt(g, SRC.g6, 510, 1414, 36, CREAM, 'center', 800, DISP, 820, seg(tq(t), E0 - .3, E0 - .2) * .95 + .05, 36, 'condensed');
     /* CAN GUIDE YOU · GOOGLE MAPS HELP, on "guide" */
     var ga = seg(tq(t), K.guide - .04, K.guide + .04);
-    if (ga > 0) quiet(function () { onprop(function () { chip2(g, SRC.guide, 510, 1262, { px: 62, w: 520, sub: [SRC.help], subpx: 38, subst: 'condensed', bg: CREAM, line: INK, a: ga, s: lerp(1.2, 1, eout(seg(t, K.guide - .04, K.guide + .14))) * (1 + .05 * bump(t, K.GD - .02, .26)), rot: -.02 }); }); }, ga < 1);
+    /* the re-hook: frame 0's test, small, pinned to the right — the box, the tip past it, a ? (no words) */
+    var rk = seg(t, K.guide - .2, K.guide + .1), rko = seg(t, K.walk - .3, K.walk - .1);
+    if (rk > 0 && rko < 1) quiet(function () { miniTest(g, 810, 760, eout(rk) * (1 - rko), 1 + .08 * bump(t, K.GD - .02, .3) + .05 * bump(t, K.noW - .02, .3), t); }, rk < 1 || rko > 0);
+    if (ga > 0) quiet(function () { onprop(function () { chip2(g, SRC.guide, 500, 1262, { px: 62, w: 520, sub: [SRC.help], subpx: 38, subst: 'condensed', bg: CREAM, line: INK, a: ga, s: lerp(1.2, 1, eout(seg(t, K.guide - .04, K.guide + .14))) * (1 + .05 * bump(t, K.GD - .02, .26)), rot: -.02 }); }); }, ga < 1);
   }
 
   /* =====================================================================================================
-     ACT C: OFFLINE LIMITS (walk → drive). Footprints, bike and bus tiles drop on their words and grey out on
-     "Unavailable"; the car tile stays cream; the paper car drives the paper road; TRAFFIC and ALTERNATE ROUTES print
-     NOT OFFLINE on their words.
+     ACT C: OFFLINE LIMITS (walk → drive). Cut-paper sneakers, bike and bus drop on their words; on "unavailable" each
+     greys and a torn grey strip is slapped across it. The paper car rolls the paper road on "Driving"; TRAFFIC and
+     ALTERNATE ROUTES sit low (y 1160–1370) and CAN'T GET / OFFLINE prints into them on "no" and "traffic".
      ===================================================================================================== */
-  var TX = [195, 395, 595, 805], TY = 650;
+  var TX = [222, 510, 798], TY = 625;
   function modesScene(g, t) {
     if (LAYER === 'over') return;
     if (LAYER === 'bg') { paperBg(g, t, TC); return; }
     var E0 = S('modes').t0, ex = EXITING; if (t < E0 + .05) EXITING = true;
-    var lands = [E0 + .02, K.biking, K.transit, K.drive];
+    var lands = [E0 + .02, K.biking, K.transit];
     quiet(function () {
-      ['feet', 'bike', 'bus', 'car'].forEach(function (kind, i) {
-        var a = seg(t, lands[i] - .26, lands[i]), gk = i < 3 ? eio(seg(t, K.unav - .05 + i * .07, K.unav + .14 + i * .07)) : 0;
-        var pulse = i < 3 ? bump(t, K.WK - .02, .24) : bump(t, K.drive + .05, .3);
+      ['feet', 'bike', 'bus'].forEach(function (kind, i) {
+        var a = seg(t, lands[i] - .26, lands[i]), gk = eio(seg(t, K.unav - .05 + i * .07, K.unav + .14 + i * .07));
+        var pulse = bump(t, K.WK - .02, .24);
         g.save(); g.translate(TX[i], TY); g.scale(1 + .06 * pulse, 1 + .06 * pulse); g.translate(-TX[i], -TY);
-        tile(g, kind, TX[i], TY, a, gk, i + 1);
+        modeProp(g, kind, TX[i], TY, a, gk, i + 1);
         g.restore();
       });
       /* the paper road and the car: parked, then rolling on "Driving" */
-      sheet(g, 100, 960, 920, 1084, 6401, '#cfc3aa', 'road');
-      g.save(); g.beginPath(); g.rect(100, 960, 820, 124); g.clip();
-      g.strokeStyle = 'rgba(33,29,38,.55)'; g.lineWidth = 8; g.setLineDash([46, 34]); g.lineDashOffset = -80 * Math.round(TEND * 1.5) * CURT / TEND * (80 / 80); g.beginPath(); g.moveTo(90, 1024); g.lineTo(930, 1024); g.stroke(); g.setLineDash([]);
+      sheet(g, 100, 985, 920, 1105, 6401, '#cfc3aa', 'road');
+      g.save(); g.beginPath(); g.rect(100, 985, 820, 120); g.clip();
+      g.strokeStyle = 'rgba(33,29,38,.55)'; g.lineWidth = 8; g.setLineDash([46, 34]); g.lineDashOffset = -80 * Math.round(TEND * 1.5) * CURT / TEND; g.beginPath(); g.moveTo(90, 1066); g.lineTo(930, 1066); g.stroke(); g.setLineDash([]);
       g.restore();
       var drv = eio(seg(t, K.drive - .05, K.driveEnd + .3)), cx = 270 + 400 * drv + 40 * seg(t, K.driveEnd + .3, K.catch + .2);
-      carSide(g, cx, 958 + 2 * Math.sin(t * 9) * seg(t, K.drive - .1, K.drive + .2), .9, cx * 1.1);
+      carSide(g, cx, 990 + 2 * Math.sin(t * 9) * seg(t, K.drive - .1, K.drive + .2), .9, cx * 1.1);
     }, t < E0 + .05);
     EXITING = ex;
     /* UNAVAILABLE OFFLINE · GOOGLE MAPS HELP under the three */
     var ua = seg(tq(t), K.unav - .04, K.unav + .04);
-    if (ua > 0) quiet(function () { chip2(g, SRC.unav, 410, 826, { px: 52, w: 560, sub: [SRC.help], subpx: 38, subst: 'condensed', bg: '#cfc8bb', line: INK, a: ua, s: lerp(1.2, 1, eout(seg(t, K.unav - .04, K.unav + .12))) * (1 + .04 * bump(t, K.WK - .02, .24)), rot: -.012 }); }, ua < 1);
-    /* the two slots rise on "with"; NOT OFFLINE prints on "traffic" and "alternate" */
+    if (ua > 0) quiet(function () { chip2(g, SRC.unav, 510, 832, { px: 52, w: 560, sub: [SRC.help], subpx: 38, subst: 'condensed', bg: '#cfc8bb', line: INK, a: ua, s: lerp(1.2, 1, eout(seg(t, K.unav - .04, K.unav + .12))) * (1 + .04 * bump(t, K.WK - .02, .24)), rot: -.012 }); }, ua < 1);
+    /* the two slots rise on "Driving"; CAN'T GET / OFFLINE prints on "no" and "traffic" */
     var sa = seg(t, K.drive - .1, K.drive + .25);
     quiet(function () {
-      slot(g, SRC.traffic, 300, 1255, 380, 200, sa, seg(t, K.withW - .02, K.withW + .1), 1);
-      slot(g, SRC.alt, 720, 1255, 380, 200, seg(t, K.drive - .02, K.drive + .33), seg(t, K.noD + .1, K.noD + .22), 2);
+      slot(g, SRC.traffic, 300, 1262, 380, 210, sa, seg(t, K.noD - .02, K.noD + .1), 1);
+      slot(g, SRC.alt, 720, 1262, 380, 210, seg(t, K.drive - .02, K.drive + .33), seg(t, K.traffic - .02, K.traffic + .1), 2);
     }, sa < 1);
-    var ca = seg(tq(t), K.noD + .1, K.noD + .18);
+    var ca = seg(tq(t), K.traffic + .1, K.traffic + .18);
     if (ca > 0) quiet(function () { chip(g, SRC.help, 510, 1404, { px: 38, wt: 900, st: 'condensed', bg: CREAM, fg: INK, line: INK, lw: 3, r: 10, a: ca, s: 1 + .05 * bump(t, K.DR - .02, .24), maxw: 820 }); }, ca < 1);
   }
 
   /* =====================================================================================================
-     ACT D: THE EDGE (catch → end). The frame-0 map again; Google's G4 words underlined as spoken; the box pulses; the
-     part past the line goes grey and dotted; a loupe on the crossing. "Look back": the headline returns; the coral circle
-     round the tip and the hero stamp. "Does your trip fit?": the route lifts away, the box is blank; frame 0 returns.
+     ACT D: THE EDGE (catch → end). A hard cut back to the map, scaling up from 0.6×: Google's G4 words underlined as
+     spoken; the box pulses; on "edge" its right side flares and a loupe opens on the crossing (the tip stays coral).
+     "Look back": the clipping peels, the headline returns, a paper car arrow drives the route and stalls on the dashed
+     line. "It runs past your saved map": the camera pushes 1.15× into the crossing, the tip greys, the coral ring, the
+     stamp; the arrow greys on the thump. The stamp peels before "Does"; the route lifts, the box is blank; frame 0 returns.
      ===================================================================================================== */
+  var PUSHC = [640, 720];
   function edgeScene(g, t) {
     if (LAYER === 'over') return;
     if (LAYER === 'bg') { paperBg(g, t - TEND, TS); return; }
-    var E0 = S('edge').t0, ex = EXITING; if (t < E0 + .05) EXITING = true;
-    var back = eio(seg(t, TEND - .5, TEND - .12)), lift = eio(seg(t, K.end - .05, K.end + .35)) * (1 - back);
-    var grey = back > 0 ? 0 : eio(seg(t, K.edgeW - .1, K.edgeW + .25));
+    var E0 = S('edge').t0, ex = EXITING;
+    var back = eio(seg(t, TEND - .55, TEND - 1 / 60)), lift = eio(seg(t, K.end - .05, K.end + .35)) * (1 - back);
+    var grey = back > 0 ? 0 : eio(seg(t, K.past - .1, K.past + .3)) * (1 - lift);
     var pulse = bump(t, K.fit - .05, .3) + bump(t, K.CT - .02, .3);
-    var dotK = seg(t, K.look - .05, K.LK), dot = back > 0 ? 0 : (DCROSS - 14) * eio(dotK), dotA = back > 0 ? seg(t, TEND - .5, TEND - .2) : seg(t, K.look - .1, K.look + .05) * (1 - seg(t, K.end - .05, K.end + .1));
-    var punch = 1 + .015 * bump(t, K.AN - .02, .3);
-    var circ = eio(seg(t, K.off - .1, K.AN));
-    g.save(); g.translate(510, 1015); g.scale(punch, punch); g.translate(-510, -1015);
+    var edgeHL = bump(t, K.edgeW - .08, .7) + .6 * bump(t, K.TH - .02, .3);
+    /* the car arrow: parked at the start; drives on "look", reaches the line on the tick, stalls (a small shudder), greys on the thump */
+    var drive = eio(seg(t, K.look - .05, K.LK)), stall = seg(t, K.LK, K.AN), arrowD = (DCROSS - 10) * drive + (stall > 0 && stall < 1 ? 3 * Math.sin(t * 52) * (1 - stall) : 0);
+    var arrowG = eio(seg(t, K.AN - .03, K.AN + .12)), arrowA = (1 - lift) * (1 - back);
+    var scIn = lerp(.6, 1, eout(seg(t, E0, E0 + .38)));
+    var push = 1 + .15 * eio(seg(t, K.answer - .05, K.AN)) * (1 - eio(seg(t, K.end - .35, K.end + .3)));
+    var mh = lerp(MH, 690, eio(seg(t, K.look - .2, K.look + .4))), bk = 0;
+    if (back > 0) { mh = lerp(690, MHA, back); bk = back; }
+    var msc = lerp(1, f0Map(1 / 60), bk);
+    var circ = eio(seg(t, K.past - .1, K.AN));
+    var moving = t < E0 + .4 || push > 1.0005 || lift > 0 || back > 0;
+    g.save();
+    g.translate(510, 1010); g.scale(scIn, scIn); g.translate(-510, -1010);
+    g.translate(PUSHC[0], PUSHC[1]); g.scale(push, push); g.translate(-PUSHC[0], -PUSHC[1]);
     quiet(function () {
-      bigMap(g, { shade: 1 - back, pulse: pulse, route: 1, grey: grey, lift: lift, dot: dot, dotA: dotA });
-      /* the coral circle round the tip outside the box (lifts with the route) */
-      if (circ > 0 && lift < 1 && back <= 0) {
-        var c = mapXY(600, 85);
-        g.save(); g.globalAlpha *= 1 - eio(lift); g.translate(0, -90 * eio(lift)); g.strokeStyle = HOT; g.lineWidth = 12; g.lineCap = 'round'; g.beginPath();
-        for (var q = 0; q <= 60 * circ; q++) { var a = -2.4 + q / 60 * 6.75, rx = 108 + 6 * Math.sin(q * .7), ry = 90 + 5 * Math.cos(q * .9); var px = c[0] + Math.cos(a) * rx, py = c[1] + Math.sin(a) * ry; if (q) g.lineTo(px, py); else g.moveTo(px, py); }
-        g.stroke(); g.restore();
-      }
-      onprop(function () { tag(g, OURS.example, 370, 1196, seg(tq(t), E0 - .3, E0 - .2) * (1 - seg(t, K.runs - .12, K.runs)), -.01, 300, INK, 'rgba(236,230,218,.95)', 40); });
-    }, t < E0 + .05 || lift > 0 || back > 0);
-    /* EXAMPLE leaves with the route on "Does" */
+      mapAt(g, msc, function () {
+        bigMap(g, { shade: 1 - back, pulse: pulse, edgeHL: edgeHL, route: 1, grey: grey, lift: lift, mh: mh, dot: back > 0 ? 0 : null, dotA: seg(t, TEND - .5, TEND - .2),
+          arrow: back > 0 ? null : arrowD, arrowG: arrowG, arrowA: arrowA });
+        /* the coral ring round the tip outside the box (lifts with the route) */
+        if (circ > 0 && lift < 1 && back <= 0) {
+          var c = mapXY(600, 85);
+          g.save(); g.globalAlpha *= 1 - eio(lift); g.translate(0, -90 * eio(lift)); g.strokeStyle = HOT; g.lineWidth = 12; g.lineCap = 'round'; g.beginPath();
+          for (var q = 0; q <= 60 * circ; q++) { var a = -2.4 + q / 60 * 6.75, rx = 108 + 6 * Math.sin(q * .7), ry = 90 + 5 * Math.cos(q * .9); var px = c[0] + Math.cos(a) * rx, py = c[1] + Math.sin(a) * ry; if (q) g.lineTo(px, py); else g.moveTo(px, py); }
+          g.stroke(); g.restore();
+        }
+        onprop(function () {
+          var ta = seg(tq(t), E0 + .3, E0 + .38);
+          tag(g, 'SAVED AREA', 407, 650, ta * (1 - seg(t, K.end - .1, K.end + .05)), -.01, 340, INK, 'rgba(243,213,140,.97)', 40);
+          tag(g, OURS.example, 770, 1040, ta * (1 - seg(t, K.end - .02, K.end + .12)), .01, 300, INK, 'rgba(236,230,218,.95)', 40);
+        });
+      });
+    }, moving);
     g.restore();
     EXITING = ex;
-    /* the loupe on the crossing: opens on the knock, leaves on "look" */
-    var lk = seg(t, K.TH - .04, K.TH + .26) * (1 - seg(t, K.look - .2, K.look));
+    /* the loupe on the crossing: opens on "edge", leaves on "look" (the tip in it stays coral) */
+    var lk = seg(t, K.edgeW - .06, K.edgeW + .3) * (1 - seg(t, K.look - .2, K.look));
     if (lk > 0) {
-      var cr = mapXY(BOXD.x1, 110), lx = 735, ly = 968;
+      var cr = mapXY(BOXD.x1, 110), lx = 735, ly = 1000, lp2 = 1 + .05 * bump(t, K.TH - .02, .26);
       g.save(); g.globalAlpha *= seg(lk, 0, .3); g.strokeStyle = INK; g.lineWidth = 6; g.setLineDash([2, 14]); g.lineCap = 'round'; g.beginPath(); g.moveTo(cr[0] + 10, cr[1] + 18); g.lineTo(lerp(cr[0] + 10, lx - 40, eout(lk)), lerp(cr[1] + 18, ly - 120, eout(lk))); g.stroke(); g.setLineDash([]); g.restore();
-      loupe(g, lx, ly, 132, lk, 2.1, BOXD.x1 + 30, 110, { shade: 1, route: 1, grey: grey, pulse: 0 });
+      g.save(); g.translate(lx, ly); g.scale(lp2, lp2); g.translate(-lx, -ly);
+      loupe(g, lx, ly, 132, lk, 2.1, BOXD.x1 + 30, 110, { shade: 1, route: 1, grey: 0, pulse: 0, edgeHL: edgeHL });
+      g.restore();
     }
     /* Google's words: G4, cut at the front; "the entire route is within the offline map" underlined as spoken */
-    var pin2 = seg(t, E0 - .25, E0 - .05), pout = seg(t, K.look - .2, K.look);
+    var pin2 = seg(tq(t), E0 + .06, E0 + .14), pout = seg(t, K.look - .2, K.look);
     var ul0 = eio(seg(t, K.entire - .08, K.fit + .1)), ul1 = eio(seg(t, K.fit + .05, K.mapC + .2));
     quiet(function () { plateU(g, 130, 1180, 760, SRC.g4, 48, [SRC.help], 9804, pin2, pout, [[0, SRC.g4[0].indexOf('THE ENTIRE'), SRC.g4[0].length, ul0], [1, 0, SRC.g4[1].length - 2, ul1]]); }, pin2 < 1 || pout > 0);
     /* the headline comes back on "look", leaves on "Does", drops back for frame 0 */
     var hb = seg(t, K.look - .12, K.look + .02), ho = seg(t, K.end - .1, K.end + .06), bd = seg(t, TEND - .34, TEND - .12);
     if (bd > 0) banner(g, bd, 0, 1 - eout(bd));
     else banner(g, hb, ho, hb < 1 ? 1 - eout(hb) : 0);
-    /* the hero stamp: on "runs", pulses on the thump, peels before the loop */
-    var so = eio(seg(t, TEND - .64, TEND - .5));
-    if (t >= K.runs && so < 1) quiet(function () {
-      g.save(); peelT(g, 300, 1360, so); var sp = 1 + .05 * bump(t, K.AN - .02, .26); g.translate(470, 1278); g.scale(sp, sp); g.translate(-470, -1278);
-      stamp(g, OURS.hero, 470, 1278, t, K.runs, 86, INK, -.05, .7, '#f6efe2'); g.restore();
+    /* the hero stamp: on "It", pulses on the thump, peeled before "Does" so the end card is clean */
+    var so = eio(seg(t, K.end - .5, K.end - .2));
+    if (t >= K.answer && so < 1) quiet(function () {
+      g.save(); peelT(g, 300, 1372, so); var sp = 1 + .05 * bump(t, K.AN - .02, .26); g.translate(470, 1290); g.scale(sp, sp); g.translate(-470, -1290);
+      stamp(g, OURS.hero, 470, 1290, t, K.answer, 86, INK, -.05, .7, '#f6efe2'); g.restore();
     }, so > 0);
-    /* the phone rises back into frame 0's place */
-    var pk = seg(t, TEND - .5, TEND - 1 / 60);
-    if (pk > 0) quiet(function () { phone(g, { x: PA.x, y: PA.y + lerp(620, riseA(1 / 60), pk), s: PA.s }, { screen: scrA(0), bars: 0, wifi: 0 }); }, true);
+    /* the phone flies back into frame 0's place */
+    var pk = seg(t, TEND - .55, TEND - 1 / 60);
+    if (pk > 0) quiet(function () { var P = f0Phone(1 / 60), e = eout(pk); phoneL(g, { x: P.x, y: P.y + 420 * (1 - e), s: P.s, rot: P.rot - .08 * (1 - e) }, { arrow: dotA(1 / 60), ns: 0, flash: 0 }); }, true);
   }
 
   /* ---------- captions ---------- */
-  var CAPGROUPS = { hook: [[2, 4]], yes: [[4], [3, 3]], ask: [[5]], tap: [[1, 4], [3]], pick: [[4, 1]], guide: [[4, 4]], walk: [[3, 2], [2]], drive: [[2], [3, 3]], catch: [[4, 5]], edge: [[3], [2, 3]], look: [[3, 3]], answer: [[5]], end: [[2, 2]] };
+  var CAPGROUPS = { hook: [[2, 4]], yes: [[4], [3, 3]], ask: [[5]], tap: [[1, 4], [3]], pick: [[4, 1]], guide: [[4, 4]], walk: [[3, 2], [2]], drive: [[3, 4]], catch: [[4, 5]], edge: [[3], [2, 3]], look: [[3, 3]], answer: [[3, 3]], end: [[2, 2]] };
   var CAPS = [];
   VO.lines.forEach(function (l) {
     var G = CAPGROUPS[l.id]; if (!G) return; var i = 0;
     G.forEach(function (card0) { var n = card0.reduce(function (a, b) { return a + b; }, 0), ws = l.words.slice(i, i + n); i += n; CAPS.push({ id: l.id, t0: ws[0].t0, t1: ws[ws.length - 1].t1, words: ws, split: card0 }); });
     if (i !== l.words.length) throw new Error('caption groups for ' + l.id + ' cover ' + i + ' of ' + l.words.length + ' words');
   });
-  var STRESS = [['hook', 'works.'], ['yes', 'save'], ['ask', 'route'], ['tap', 'Offline'], ['pick', 'Download.'], ['guide', 'signal.'], ['walk', 'unavailable.'], ['drive', 'traffic'], ['catch', 'entire'], ['edge', 'promise'], ['look', 'back'], ['answer', 'off'], ['end', 'fit?']]
+  var STRESS = [['hook', 'works.'], ['yes', 'save'], ['ask', 'route'], ['tap', 'Offline'], ['pick', 'Download.'], ['guide', 'signal.'], ['walk', 'unavailable.'], ['drive', 'traffic'], ['catch', 'entire'], ['edge', 'promise'], ['look', 'back'], ['answer', 'past'], ['end', 'fit?']]
     .map(function (p) { return at(p[0], p[1]); });
 
   function stressed(w) { for (var i = 0; i < STRESS.length; i++) if (Math.abs(STRESS[i] - w.t0) < .02) return true; return false; }
@@ -1214,7 +1340,7 @@
     });
     return best;
   }
-  var GAIN = { f0: 0.0163, sl: 0.00515, qk: 0.0088, om: 0.0228, dl: 0.0104, gd: 0.0089, wk: 0.00515, dr: 0.0228, ct: 0.0104, th: 0.0176, lk: 0.0228, an: 0.00546, en: 0.0134 };   /* relative only: render.mjs peak-normalizes the stem; voiceover.py sets the voice from duck.smr_db against the room bed. Levelled on the jury meter (r1/jmeter.py) */
+  var GAIN = { f0: 0.0163, sl: 0.00515, qk: 0.0088, om: 0.0228, dl: 0.0104, gd: 0.0089, wk: 0.00515, dr: 0.0228, ct: 0.0225, th: 0.0176, lk: 0.0228, an: 0.00546, en: 0.0134 };   /* relative only: render.mjs peak-normalizes the stem; voiceover.py sets the voice from duck.smr_db against the room bed. Levelled on the jury meter (r1/jmeter.py) */
   var TYPE = { f0: 'tick', sl: 'slap', qk: 'knock', om: 'tick', dl: 'click', gd: 'pop', wk: 'slap', dr: 'tick', ct: 'click', th: 'tick', lk: 'tick', an: 'thump', en: 'tick' };
   function initTimes() {
     Object.keys(TYPE).forEach(function (n) { if (GT[n] != null) EV.push({ t: +GT[n].toFixed(3), type: TYPE[n], g: GAIN[n], id: n, t1: +(GT[n] + BODY[TYPE[n]]).toFixed(3) }); });

@@ -1,2 +1,2 @@
-/home/user/molindesign/film/offlinemaps/out/offlinemaps-vo.mp4: 34.6 s, 0 hard cuts (0.0/10 s), motion 0-1 s 0.502, 0-3 s 0.34, median 0.101, still frames 4.3 %
+/home/user/molindesign/film/offlinemaps/out/offlinemaps-vo.mp4: 35.4 s, 0 hard cuts (0.0/10 s), motion 0-1 s 0.66, 0-3 s 0.388, median 0.095, still frames 9.8 %
 OK    no frozen stretches, opening moves

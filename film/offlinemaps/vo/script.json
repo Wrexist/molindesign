@@ -24,7 +24,7 @@
   "score_db": 0,
   "smr_db": 31.0
  },
- "dur": 34.56,
+ "dur": 35.37,
  "tail": 0.18,
  "lines": [
   {
@@ -71,7 +71,7 @@
   },
   {
    "id": "drive",
-   "text": "Driving works, with no traffic or alternate routes.",
+   "text": "Driving gets no traffic or alternate routes.",
    "pause": 0.3,
    "at": 20.37
   },
@@ -79,32 +79,32 @@
    "id": "catch",
    "text": "And the entire route must fit inside your map.",
    "pause": 0.35,
-   "at": 23.49
+   "at": 23.06
   },
   {
    "id": "edge",
    "text": "Beyond the edge, Google doesn't promise a route.",
    "pause": 0.55,
-   "at": 26.42,
+   "at": 25.99,
    "tail_fade": 0.3
   },
   {
    "id": "look",
    "text": "Now look back at this route.",
    "pause": 0.35,
-   "at": 29.39
+   "at": 28.96
   },
   {
    "id": "answer",
-   "text": "It runs off the map.",
-   "pause": 0.45,
-   "at": 31.4
+   "text": "It runs past your saved map.",
+   "pause": 1.3,
+   "at": 30.97
   },
   {
    "id": "end",
    "text": "Does your trip fit?",
    "pause": 0,
-   "at": 33.28,
+   "at": 34.09,
    "tail_fade": 0.15
   }
  ],
