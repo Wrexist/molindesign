@@ -1,0 +1,95 @@
+{
+ "DUR": 28.6,
+ "uses": [
+  {
+   "clip": "lasso",
+   "t0": 0,
+   "t1": 3.02,
+   "from": 0,
+   "srcTo": 2.0837999999999997,
+   "note": "hook: An Extended Look 7:55.00-7:57.1 slowed (rate on the tag): the finished stack, a lasso ties it; under 30,000 CALORIES? with GTA 6 chip",
+   "plate": false
+  },
+  {
+   "clip": "card",
+   "t0": 1.12,
+   "t1": 3.02,
+   "from": 0.9,
+   "srcTo": 0.9,
+   "note": "hook payoff: the ad's real end card frozen at 7:58.40, cropped to ONLY 30,000 CALORIES, the 30,000 ringed, tagged AD END CARD",
+   "plate": false
+  },
+  {
+   "clip": "home",
+   "t0": 3.02,
+   "t1": 5.6,
+   "from": 0,
+   "srcTo": 1.65,
+   "note": "background plate: Jason walks into his living room toward the TV (7:23.6), lightly dimmed under our order ticket",
+   "plate": true
+  },
+  {
+   "clip": "tvnature",
+   "t0": 5.3999999999999995,
+   "t1": 7.41,
+   "from": 0,
+   "srcTo": 2.0100000000000007,
+   "note": "Jason's TV in his living room (wallpaper, lamp, vase in frame) as the ad starts, 7:34.2: the nature-show opening on the in-game TV; JASON'S TV and NATURE SHOW? chips, push toward the screen",
+   "plate": false
+  },
+  {
+   "clip": "creatures",
+   "t0": 7.41,
+   "t1": 9.16,
+   "from": 0.33,
+   "srcTo": 2.08,
+   "note": "nature: deer and rabbits close up (7:47.9), DEER ringed + chip on \"deer\", both rabbits ringed + RABBITS chip on \"rabbits\"",
+   "plate": false
+  },
+  {
+   "clip": "river",
+   "t0": 9.16,
+   "t1": 9.82,
+   "from": 0.05,
+   "srcTo": 0.7100000000000002,
+   "note": "nature: \"a river\": the river on Jason's TV, out of the ad's order (7:41.5), water ringed, RIVER chip",
+   "plate": false
+  },
+  {
+   "clip": "stack",
+   "t0": 10.26,
+   "t1": 12.54,
+   "from": 0.35,
+   "srcTo": 2.6299999999999994,
+   "note": "stack: meat slices drop onto the bun (7:51.35); SLICE / AFTER / SLICE chips pile up on the stressed words",
+   "plate": false
+  },
+  {
+   "clip": "card",
+   "t0": 13.97,
+   "t1": 16.580000000000002,
+   "from": 0,
+   "srcTo": 0.72,
+   "note": "card: the ad's end card building (7:57.50), FREEZE at 7:58.22; BOX MEAL and 30,000 ringed; cropped left of the fries box",
+   "plate": false
+  },
+  {
+   "clip": "watch",
+   "t0": 18.52,
+   "t1": 23.07,
+   "from": 0,
+   "srcTo": 4.1,
+   "note": "background plate: Jason's living room, lamp, flamingo wallpaper and the edge of his TV before the ad (7:30), dimmed under our postcard",
+   "plate": true
+  },
+  {
+   "clip": "lasso",
+   "t0": 28.3,
+   "t1": 28.62,
+   "from": 0,
+   "srcTo": 0,
+   "note": "loop seam: the frame-0 frame of the stack returns under 30,000 CALORIES?",
+   "plate": false
+  }
+ ]
+}
