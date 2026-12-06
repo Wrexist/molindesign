@@ -95,7 +95,7 @@
   };
   var OURS = {
     head: ['WILL THIS', 'ROUTE WORK?'], query: ['DOES GOOGLE MAPS', 'WORK OFFLINE?'], recreated: 'RE-CREATED', example: 'EXAMPLE',
-    tonight: 'TONIGHT, ONLINE', road: ['ON THE ROAD,', 'NO BARS'], hero: 'NO PROMISE\nPAST THE EDGE'
+    tonight: 'TONIGHT, ONLINE', road: ['ON THE', 'ROAD,', 'NO BARS'], hero: 'NO PROMISE\nPAST THE EDGE'
   };
 
   var K = {
@@ -118,7 +118,7 @@
     placeV('f0', 'tick', .02, 0, K.hook - .02);                                    /* frame 0: the phone starts up */
     placeV('sl', 'slap', K.hookEnd + .1, K.hookEnd, K.yes + .04);                 /* the search bar lands */
     placeV('qk', 'knock', K.askEnd + .12, K.askEnd, K.tap - .3);                  /* the ? lands on the tip */
-    placeV('om', 'tick', K.tapEnd + .06, K.tapEnd, K.pick + .04);                 /* the Offline maps page opens */
+    place('om', 'tick', K.tapEnd + .1, .17, K.tapEnd, K.pick + .04);   /* dropped when Whisper's word edges leave no room */                 /* the Offline maps page opens */
     placeV('dl', 'click', K.pickEnd + .12, K.pickEnd, K.guide + .04);             /* the download bar completes */
     placeV('gd', 'pop', K.guideEnd + .1, K.guideEnd, K.walk - .3);                /* the car arrow reaches the pin */
     placeV('wk', 'slap', K.walkEnd + .1, K.walkEnd, K.drive + .04);               /* the three tiles settle grey */
@@ -644,7 +644,7 @@
      ===================================================================================================== */
   /* the phone: generic (a round punch-hole, no notch, no logo), local 360 × 720. o.screen(g, sx0, sy0, sw, sh) draws the
      screen; o.bars (0..4) filled signal bars, o.wifi 0..1 the Wi-Fi fan, o.flash 0..1 flashes the empty bars */
-  var PW = 360, PH = 720;
+  var PW = 400, PH = 720;
   function phone(g, P, o) {
     o = o || {};
     g.save(); g.translate(P.x, P.y); g.rotate(P.rot || 0); g.scale(P.s, P.s);
@@ -693,7 +693,7 @@
   }
   /* a pill button with the app's own words (RE-CREATED) */
   function pillBtn(g, text, cx, cy, w, h, filled, press, px) {
-    var s = 1 - .06 * press;
+    var s = 1 + .15 * press;
     g.save(); g.translate(cx, cy); g.scale(s, s);
     g.fillStyle = 'rgba(0,0,0,.18)'; rr(g, -w / 2 + 3, -h / 2 + 5, w, h, h / 2); g.fill();
     var on = filled || press > .5;
@@ -758,7 +758,9 @@
     var e = eout(clamp(a, 0, 1)), ex = EXITING; if (a < 1) EXITING = true;
     g.save(); g.translate(x, y - 320 * (1 - e) + 4 * lp(CURT, 9, seed * .1)); g.rotate((seed % 2 ? .03 : -.03) + .015 * lp(CURT, 7, seed * .2)); g.globalAlpha *= seg(e, 0, .5);
     var gk2 = clamp(gk || 0, 0, 1);
-    prop(g, 'prop ' + kind, -118, -90, 118, 90);
+    g.scale(PSC, PSC);
+    var PB2 = { feet: [-116, 125], bike: [-118, 122], bus: [-112, 114] }[kind];
+    prop(g, 'prop ' + kind, PB2[0], -80, PB2[1], 80);
     if (kind === 'feet') sneakers(g, gk2); else if (kind === 'bike') bikeP(g, gk2); else busP(g, gk2);
     if (gk2 > 0) {
       var sk = eout(seg(gk2, 0, .7));
@@ -911,12 +913,15 @@
       g.beginPath(); g.moveTo(sx0 + 520, sy0 + 270); g.lineTo(sx0 + 520, sy0 + 170); g.lineTo(sx0 + 600, sy0 + 170); g.stroke();
       g.fillStyle = CREAM; poly(g, [[sx0 + 596, sy0 + 140], [sx0 + 640, sy0 + 170], [sx0 + 596, sy0 + 200]]); g.fill();
       /* the status bar */
-      g.fillStyle = 'rgba(12,15,19,.82)'; g.fillRect(sx0, sy0, sw, 76);
+      g.fillStyle = 'rgba(12,15,19,.82)'; g.fillRect(sx0, sy0, sw, 96);
       var fl = clamp(o.flash || 0, 0, 1), bc = fl > 0 ? mixc(hex(CREAM), hex(HL), fl) : CREAM;
-      for (var i = 0; i < 4; i++) { var bx = sx0 + sw - 150 + i * 30, bh = 18 + i * 12, by = sy0 + 64; g.strokeStyle = bc; g.lineWidth = 5 + 2 * fl; g.strokeRect(bx, by - bh, 18, bh); }
+      for (var i = 0; i < 4; i++) { var bx = sx0 + sw - 176 + i * 34, bh = 26 + i * 16, by = sy0 + 86; g.strokeStyle = bc; g.lineWidth = 6 + 2 * fl; g.strokeRect(bx, by - bh, 22, bh); }
+      /* the coral slash across the empty bars (frame 0's stake, no words) */
+      g.strokeStyle = 'rgba(0,0,0,.4)'; g.lineWidth = 13; g.lineCap = 'round'; g.beginPath(); g.moveTo(sx0 + sw - 186 + 3, sy0 + 92 + 4); g.lineTo(sx0 + sw - 56 + 3, sy0 + 10 + 4); g.stroke();
+      g.strokeStyle = HOT; g.beginPath(); g.moveTo(sx0 + sw - 186, sy0 + 92); g.lineTo(sx0 + sw - 56, sy0 + 10); g.stroke();
       if (o.ns > 0) {
         var k = eout(clamp(o.ns, 0, 1)), nr = NOREC; if (o.ns < 1) NOREC = true;
-        chip(g, 'NO SIGNAL', sx0 + 150, sy0 + 40, { px: 58, wt: 900, st: 'condensed', bg: CREAM, fg: INK, r: 12, shadow: false, s: lerp(1.3, 1, k) * (1 + .06 * (o.nsp || 0)), a: clamp(o.ns * 3, 0, 1) });
+        chip(g, 'NO SIGNAL', sx0 + 150, sy0 + 48, { px: 58, wt: 900, st: 'condensed', bg: CREAM, fg: INK, r: 12, shadow: false, s: lerp(1.3, 1, k) * (1 + .06 * (o.nsp || 0)), a: clamp(o.ns * 3, 0, 1) });
         NOREC = nr;
       }
     });
@@ -936,14 +941,14 @@
       mapAt(g, f0Map(t), function () {
         bigMap(g, { shade: shade, route: 1, dot: dotA(t), trace: trace * tA, mh: MHA });
         onprop(function () {
-          tag(g, 'SAVED AREA', 407, 650, seg(tq(t), .78, .86), -.01, 340, INK, 'rgba(243,213,140,.97)', 40);
+          tag(g, 'SAVED AREA', 407, 650, seg(tq(t), .22, .3), -.01, 340, INK, 'rgba(243,213,140,.97)', 40);
           tag(g, OURS.example, 770, 1040, seg(tq(t), 1.0, 1.08), .01, 300, INK, 'rgba(236,230,218,.95)', 40);
         });
       });
     }, t < 1.35);
-    quiet(function () { phoneL(g, f0Phone(t), { arrow: dotA(t), ns: seg(t, .3, .42), nsp: bump(t, K.signal - .02, .3), flash: bump(t, .2, .3) + bump(t, K.signal - .05, .3) }); }, t < 1.35);
+    quiet(function () { phoneL(g, f0Phone(t), { arrow: dotA(t), ns: seg(t, .2, .3), nsp: bump(t, K.signal - .02, .3), flash: bump(t, .2, .3) + bump(t, K.signal - .05, .3) }); }, t < 1.35);
     /* IF YOU SAVED THE AREA · GOOGLE MAPS HELP from 0.8 s, laid over the phone's right side */
-    quiet(function () { scopeChip(g, 700 + 260 * Math.pow(1 - eout(seg(t, .78, 1.2)), 2), 1262, seg(tq(t), .78, .86), lerp(1.12, 1, eout(seg(t, .78, .95))) * (1 + .02 * Math.sin(t * 1.7)), seg(t, K.ask - .2, K.ask + .05)); }, t < 1.25);
+    quiet(function () { scopeChip(g, 700 + 260 * Math.pow(1 - eout(seg(t, .5, .8)), 2), 1262, seg(tq(t), .5, .58), lerp(1.12, 1, eout(seg(t, .5, .68))) * (1 + .02 * Math.sin(t * 1.7)), seg(t, K.ask - .2, K.ask + .05)); }, t < .82);
     /* frame 0's headline; the search bar lands fully typed on "works"; the headline comes back on "would" */
     var back = seg(t, K.would - .14, K.would), SB = K.works - .1;
     banner(g, 1, seg(t, SB - .04, SB + .08) * (1 - back), back > 0 && back < 1 ? 1 - eout(back) : 0);
@@ -957,7 +962,7 @@
      the Offline maps row, Select your own map, the marquee draws the box, Download fills. ON THE ROAD, NO BARS: Wi-Fi
      off, the car arrow drives a route inside the box. Every screen is RE-CREATED.
      ===================================================================================================== */
-  var PB = { x: 500, y: 1003, s: 1.05 };
+  var PB = { x: 600, y: 950, s: 1.2 };
   function scrHome(t) {
     return function (g, sx0, sy0, sw, sh) {
       scrMap(g, sx0, sy0, sw, sh, .9, 300 + 10 * lp(CURT, 3, .2), 420, { box: 0, route: 0, ls: 1 });
@@ -965,8 +970,9 @@
       g.fillStyle = PAPER; rr(g, sx0 + 18, sy0 + 74, sw - 36, 70, 35); g.fill();
       g.strokeStyle = INK; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.arc(sx0 + 56, sy0 + 104, 11, 0, 6.283); g.stroke(); g.beginPath(); g.moveTo(sx0 + 64, sy0 + 112); g.lineTo(sx0 + 73, sy0 + 121); g.stroke();
       var px = sx0 + sw - 56, py = sy0 + 109;
+      var pp = 1 + .15 * bump(t, K.profile - .02, .3); g.save(); g.translate(px, py); g.scale(pp, pp); g.translate(-px, -py);
       g.fillStyle = OUTB; el(g, px, py, 24, 24); g.strokeStyle = CREAM; g.lineWidth = 4; g.beginPath(); g.arc(px, py, 24, 0, 6.283); g.stroke();
-      g.fillStyle = CREAM; el(g, px, py - 5, 8, 8); g.beginPath(); g.arc(px, py + 16, 13, Math.PI, 0); g.fill();
+      g.fillStyle = CREAM; el(g, px, py - 5, 8, 8); g.beginPath(); g.arc(px, py + 16, 13, Math.PI, 0); g.fill(); g.restore();
       tapRing(g, px, py, t, K.profile, K.offl - .1, 36);
       /* the menu sheet slides up on "then": one row, Offline maps */
       var mk2 = eout(seg(t, K.then - .2, K.then + .15));
@@ -1022,7 +1028,7 @@
   }
   function miniTest(g, x, y, a, sc, t) {
     var w = 200, h = 236;
-    g.save(); g.translate(x + 260 * (1 - a), y); g.rotate(.05 + .015 * lp(CURT, 5, .3)); g.scale(sc, sc); g.globalAlpha *= clamp(a * 2, 0, 1);
+    g.save(); g.translate(x - 260 * (1 - a), y); g.rotate(-.05 + .015 * lp(CURT, 5, .3)); g.scale(sc, sc); g.globalAlpha *= clamp(a * 2, 0, 1);
     g.fillStyle = 'rgba(0,0,0,.38)'; g.fillRect(-w / 2 + 8, -h / 2 + 11, w, h);
     g.fillStyle = PAPER; cut(g, [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]], mulberry(7711), 1.3);
     prop(g, 'mini test', -w / 2, -h / 2, w / 2, h / 2);
@@ -1033,14 +1039,14 @@
     g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(-w / 2 + 12, -h / 2 + 12, 1, 1);
     g.restore();
     var qa = seg(t, K.guide - .05, K.guide + .15) * a;
-    if (qa > 0) qmark(g, x + 50 + 260 * (1 - a), y - 96, 120, HOT, qa, .12 + .04 * Math.sin(t * 2.4), sc * lerp(1.3, 1, eout(seg(t, K.guide - .05, K.guide + .2))));
+    if (qa > 0) qmark(g, x + 50 - 260 * (1 - a), y - 96, 120, HOT, qa, .12 + .04 * Math.sin(t * 2.4), sc * lerp(1.3, 1, eout(seg(t, K.guide - .05, K.guide + .2))));
   }
   function phoneScene(g, t) {
     if (LAYER === 'over') return;
     if (LAYER === 'bg') { paperBg(g, t, TT); return; }
     var E0 = S('phone').t0, ex = EXITING; if (t < E0 + .05) EXITING = true;
     var pg = eio(seg(t, K.offl + .24, K.offl + .5)), nav = eio(seg(t, K.guide - .16, K.guide + .14));
-    var push = 1 + .035 * eio(seg(t, K.own - .2, K.DL)) - .035 * nav, bob = 4 * Math.sin(t * 1.3);
+    var push = 1 + .015 * eio(seg(t, K.own - .2, K.DL)) - .015 * nav, bob = 4 * Math.sin(t * 1.3);
     var P = { x: PB.x, y: PB.y + bob, s: PB.s * push };
     var wifi = 1 - seg(t, K.guide - .1, K.guide + .12);
     quiet(function () {
@@ -1055,17 +1061,17 @@
     EXITING = ex;
     /* the time cards */
     var n1 = seg(tq(t), E0 - .3, E0 - .2), n1o = seg(t, K.guide - .14, K.guide);
-    if (n1 > 0 && n1o < 1) quiet(function () { g.save(); peelT(g, 120, 560, eio(n1o)); note(g, [OURS.tonight], 300, 530, 1, -.04, 400); g.restore(); }, n1 < 1 || n1o > 0);
+    if (n1 > 0 && n1o < 1) quiet(function () { g.save(); peelT(g, 100, 680, eio(n1o)); note(g, OURS.tonight.split(' '), 225, 600, 1, -.04, 250); g.restore(); }, n1 < 1 || n1o > 0);
     var n2 = seg(tq(t), K.guide - .06, K.guide + .02);
-    if (n2 > 0) quiet(function () { var k = eout(seg(t, K.guide - .06, K.guide + .12)); g.save(); g.translate(0, -40 * (1 - k)); note(g, OURS.road, 300, 556, n2, .03, 400); g.restore(); }, n2 < 1);
-    onprop(function () { tag(g, OURS.recreated, 784, 530, seg(tq(t), E0 - .3, E0 - .2), .02, 280, CREAM, 'rgba(16,22,28,.92)', 38); });
+    if (n2 > 0) quiet(function () { var k = eout(seg(t, K.guide - .06, K.guide + .12)); g.save(); g.translate(0, -40 * (1 - k)); note(g, OURS.road, 226, 620, n2, .03, 250); g.restore(); }, n2 < 1);
+    onprop(function () { tag(g, OURS.recreated, 225, 760, seg(tq(t), E0 - .3, E0 - .2), .02, 280, CREAM, 'rgba(16,22,28,.92)', 38); });
     txt(g, SRC.g6, 510, 1414, 36, CREAM, 'center', 800, DISP, 820, seg(tq(t), E0 - .3, E0 - .2) * .95 + .05, 36, 'condensed');
     /* CAN GUIDE YOU · GOOGLE MAPS HELP, on "guide" */
     var ga = seg(tq(t), K.guide - .04, K.guide + .04);
     /* the re-hook: frame 0's test, small, pinned to the right — the box, the tip past it, a ? (no words) */
     var rk = seg(t, K.guide - .2, K.guide + .1), rko = seg(t, K.walk - .3, K.walk - .1);
-    if (rk > 0 && rko < 1) quiet(function () { miniTest(g, 810, 760, eout(rk) * (1 - rko), 1 + .08 * bump(t, K.GD - .02, .3) + .05 * bump(t, K.noW - .02, .3), t); }, rk < 1 || rko > 0);
-    if (ga > 0) quiet(function () { onprop(function () { chip2(g, SRC.guide, 500, 1262, { px: 62, w: 520, sub: [SRC.help], subpx: 38, subst: 'condensed', bg: CREAM, line: INK, a: ga, s: lerp(1.2, 1, eout(seg(t, K.guide - .04, K.guide + .14))) * (1 + .05 * bump(t, K.GD - .02, .26)), rot: -.02 }); }); }, ga < 1);
+    if (rk > 0 && rko < 1) quiet(function () { miniTest(g, 222, 1010, eout(rk) * (1 - rko), 1 + .08 * bump(t, K.GD - .02, .3) + .05 * bump(t, K.noW - .02, .3), t); }, rk < 1 || rko > 0);
+    if (ga > 0) quiet(function () { onprop(function () { chip2(g, SRC.guide, 600, 1262, { px: 62, w: 520, sub: [SRC.help], subpx: 38, subst: 'condensed', bg: CREAM, line: INK, a: ga, s: lerp(1.2, 1, eout(seg(t, K.guide - .04, K.guide + .14))) * (1 + .05 * bump(t, K.GD - .02, .26)), rot: -.02 }); }); }, ga < 1);
   }
 
   /* =====================================================================================================
@@ -1073,7 +1079,7 @@
      greys and a torn grey strip is slapped across it. The paper car rolls the paper road on "Driving"; TRAFFIC and
      ALTERNATE ROUTES sit low (y 1160–1370) and CAN'T GET / OFFLINE prints into them on "no" and "traffic".
      ===================================================================================================== */
-  var TX = [222, 510, 798], TY = 625;
+  var TX = [234, 510, 788], TY = 625, PSC = 1.12;
   function modesScene(g, t) {
     if (LAYER === 'over') return;
     if (LAYER === 'bg') { paperBg(g, t, TC); return; }
@@ -1083,7 +1089,7 @@
       ['feet', 'bike', 'bus'].forEach(function (kind, i) {
         var a = seg(t, lands[i] - .26, lands[i]), gk = eio(seg(t, K.unav - .05 + i * .07, K.unav + .14 + i * .07));
         var pulse = bump(t, K.WK - .02, .24);
-        g.save(); g.translate(TX[i], TY); g.scale(1 + .06 * pulse, 1 + .06 * pulse); g.translate(-TX[i], -TY);
+        g.save(); g.translate(TX[i], TY); g.scale(1 + .03 * pulse, 1 + .03 * pulse); g.translate(-TX[i], -TY);
         modeProp(g, kind, TX[i], TY, a, gk, i + 1);
         g.restore();
       });
@@ -1129,11 +1135,11 @@
     var drive = eio(seg(t, K.look - .05, K.LK)), stall = seg(t, K.LK, K.AN), arrowD = (DCROSS - 10) * drive + (stall > 0 && stall < 1 ? 3 * Math.sin(t * 52) * (1 - stall) : 0);
     var arrowG = eio(seg(t, K.AN - .03, K.AN + .12)), arrowA = (1 - lift) * (1 - back);
     var scIn = lerp(.6, 1, eout(seg(t, E0, E0 + .38)));
-    var push = 1 + .15 * eio(seg(t, K.answer - .05, K.AN)) * (1 - eio(seg(t, K.end - .35, K.end + .3)));
+    var push = (1 + .06 * eio(seg(t, K.answer - .05, K.AN)) + .06 * eio(seg(t, K.AN, K.end - .3))) * (1 - eio(seg(t, K.end - .3, K.end + .3))) + eio(seg(t, K.end - .3, K.end + .3));
     var mh = lerp(MH, 690, eio(seg(t, K.look - .2, K.look + .4))), bk = 0;
     if (back > 0) { mh = lerp(690, MHA, back); bk = back; }
     var msc = lerp(1, f0Map(1 / 60), bk);
-    var circ = eio(seg(t, K.past - .1, K.AN));
+    var circ = eio(seg(t, K.runs - .05, K.past + .15));
     var moving = t < E0 + .4 || push > 1.0005 || lift > 0 || back > 0;
     g.save();
     g.translate(510, 1010); g.scale(scIn, scIn); g.translate(-510, -1010);
@@ -1176,7 +1182,7 @@
     if (bd > 0) banner(g, bd, 0, 1 - eout(bd));
     else banner(g, hb, ho, hb < 1 ? 1 - eout(hb) : 0);
     /* the hero stamp: on "It", pulses on the thump, peeled before "Does" so the end card is clean */
-    var so = eio(seg(t, K.end - .5, K.end - .2));
+    var so = eio(seg(t, K.end - .15, K.end + .02));
     if (t >= K.answer && so < 1) quiet(function () {
       g.save(); peelT(g, 300, 1372, so); var sp = 1 + .05 * bump(t, K.AN - .02, .26); g.translate(470, 1290); g.scale(sp, sp); g.translate(-470, -1290);
       stamp(g, OURS.hero, 470, 1290, t, K.answer, 86, INK, -.05, .7, '#f6efe2'); g.restore();
@@ -1206,7 +1212,7 @@
     if (!card0) return;
     var s = capStart(card0), nx = CAPS[ci + 1], ns = nx ? capStart(nx) : 1e9;
     var keep = nx && ns - card0.t1 < 2.4;
-    var o1 = !nx ? Math.min(card0.t1 + .2, TEND - .36) : keep ? ns - .04 : Math.min(card0.t1 + .5, ns - .04), o0 = o1 - .1;
+    var o1 = !nx ? Math.min(card0.t1 + .2, TEND - .36) : keep ? ns - (nx.id === 'end' ? .2 : .04) : Math.min(card0.t1 + .5, ns - (nx.id === 'end' ? .2 : .04)), o0 = o1 - .1;
     SC.forEach(function (Sc) { var tr = Sc.t0 - (Sc.tw || 0); if (tr > s + .3 && tr < ns && tr + .06 < o1) { o1 = tr + .06; o0 = o1 - .1; } });
     var fi = seg(t, s, s + .08), out = 1 - seg(t, o0, o1);
     if (fi * out <= 0) return;

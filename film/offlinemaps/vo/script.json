@@ -24,87 +24,88 @@
   "score_db": 0,
   "smr_db": 31.0
  },
- "dur": 35.37,
+ "dur": 35.47,
  "tail": 0.18,
  "lines": [
   {
    "id": "hook",
    "text": "No signal? Your map still works.",
    "pause": 0.35,
-   "at": 0.2
+   "at": 0.2,
+   "say": "No signal your map still works."
   },
   {
    "id": "yes",
    "text": "Google Maps works offline, if you save the area first.",
    "pause": 0.35,
-   "at": 3.02
+   "at": 2.52
   },
   {
    "id": "ask",
    "text": "But would this route work?",
    "pause": 0.45,
-   "at": 6.25
+   "at": 5.75
   },
   {
    "id": "tap",
    "text": "Online, tap your profile picture, then Offline maps.",
    "pause": 0.25,
-   "at": 8.13
+   "at": 7.63
   },
   {
    "id": "pick",
    "text": "Select your own map. Download.",
    "pause": 0.4,
-   "at": 11.68
+   "at": 11.18
   },
   {
    "id": "guide",
    "text": "Now it can guide you with no signal.",
    "pause": 0.45,
-   "at": 13.93
+   "at": 13.43
   },
   {
    "id": "walk",
    "text": "Walking, biking and transit directions are unavailable.",
    "pause": 0.35,
-   "at": 16.66
+   "at": 16.16
   },
   {
    "id": "drive",
    "text": "Driving gets no traffic or alternate routes.",
    "pause": 0.3,
-   "at": 20.37
+   "at": 19.87
   },
   {
    "id": "catch",
    "text": "And the entire route must fit inside your map.",
    "pause": 0.35,
-   "at": 23.06
+   "at": 22.56
   },
   {
    "id": "edge",
    "text": "Beyond the edge, Google doesn't promise a route.",
    "pause": 0.55,
-   "at": 25.99,
+   "at": 25.49,
    "tail_fade": 0.3
   },
   {
    "id": "look",
    "text": "Now look back at this route.",
    "pause": 0.35,
-   "at": 28.96
+   "at": 28.46
   },
   {
    "id": "answer",
    "text": "It runs past your saved map.",
-   "pause": 1.3,
-   "at": 30.97
+   "pause": 1.9,
+   "at": 30.47
   },
   {
    "id": "end",
    "text": "Does your trip fit?",
    "pause": 0,
-   "at": 34.09,
+   "at": 34.19,
    "tail_fade": 0.15
   }
  ],
