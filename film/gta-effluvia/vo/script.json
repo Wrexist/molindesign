@@ -1,0 +1,88 @@
+{
+ "engine": "ming",
+ "ming": {
+  "voice": "US_James",
+  "seed": 7
+ },
+ "lang": "en-us",
+ "speed": 1,
+ "pace": {
+  "max": 3.5
+ },
+ "chain": {
+  "room": 0.25
+ },
+ "duck": {
+  "db": -6,
+  "score_db": 0,
+  "smr_db": 17.0
+ },
+ "tail": 0.2,
+ "fit": {
+  "min": 0.9,
+  "max": 1.0
+ },
+ "about": "Extended Look detail (Delta, slug gta-effluvia): in Rockstar's GTA VI: An Extended Look 10:12-10:45 Jason meets Brian at a sunny rooftop bar whose sign reads EFFLUVIA; Merriam-Webster: effluvium (plural effluvia) is an offensive smell, or a by-product in the form of waste. Rockstar hasn't said why. Sources in BRIEF.md.",
+ "names": [
+  "GTA",
+  "GTA 6",
+  "Rockstar",
+  "Effluvia",
+  "Jason",
+  "Brian"
+ ],
+ "dur": 26.5,
+ "lines": [
+  {
+   "id": "hook",
+   "at": 0.12,
+   "text": "This GTA 6 rooftop bar's name means a bad smell.",
+   "say": "This G T A six rooftop bar's name means a bad smell.",
+   "pause": 0.3
+  },
+  {
+   "id": "shown",
+   "at": 4.25,
+   "text": "It's in Rockstar's Extended Look. The sign says Effluvia.",
+   "say": "It's in Rockstar's Extended Look. The sign says Effloovia.",
+   "pause": 0.3
+  },
+  {
+   "id": "meet",
+   "at": 8.25,
+   "text": "Jason comes here to meet Brian.",
+   "pause": 0.3
+  },
+  {
+   "id": "word",
+   "at": 10.6,
+   "text": "Look it up. Effluvia means an offensive smell.",
+   "say": "Look it up. Effloovia means an offensive smell.",
+   "pause": 0.3
+  },
+  {
+   "id": "waste",
+   "at": 14.2,
+   "text": "Or a by-product, in the form of waste.",
+   "pause": 0.3
+  },
+  {
+   "id": "fancy",
+   "at": 17.05,
+   "text": "Meanwhile: cocktails, a rooftop, and a skyline view.",
+   "pause": 0.3
+  },
+  {
+   "id": "why",
+   "at": 20.75,
+   "text": "Rockstar hasn't said why. We think it's the joke.",
+   "pause": 0.3
+  },
+  {
+   "id": "end",
+   "at": 24.6,
+   "text": "Would you drink here?",
+   "pause": 0
+  }
+ ]
+}
