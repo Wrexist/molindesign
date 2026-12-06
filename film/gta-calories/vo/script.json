@@ -1,0 +1,88 @@
+{
+ "engine": "ming",
+ "ming": {
+  "voice": "US_James",
+  "seed": 7
+ },
+ "lang": "en-us",
+ "speed": 1,
+ "pace": {
+  "max": 3.5
+ },
+ "chain": {
+  "room": 0.25
+ },
+ "duck": {
+  "db": -6,
+  "score_db": 0,
+  "smr_db": 17.0
+ },
+ "tail": 0.2,
+ "fit": {
+  "min": 0.9,
+  "max": 1.0
+ },
+ "about": "Extended Look detail (Delta, slug gta-calories): in Rockstar's GTA VI: An Extended Look 7:34-7:59 an in-game TV ad opens like a nature show, stacks meat on a bun and ends on THE PRAIRIE SANDWICH BOX MEAL, ONLY 30,000 CALORIES. Fans say its field is a Red Dead Redemption 2 spot (VGC Aug 28 2026; Rockstar hasn't said). FDA's 2,000-a-day guide makes it 15 days. Sources in BRIEF.md.",
+ "names": [
+  "GTA",
+  "GTA 6",
+  "Rockstar",
+  "Red Dead Redemption 2",
+  "Jason"
+ ],
+ "dur": 28.6,
+ "lines": [
+  {
+   "id": "hook",
+   "at": 0.12,
+   "text": "GTA 6 has a 30,000-calorie burger.",
+   "say": "G T A six has a thirty-thousand-calorie burger.",
+   "pause": 0.3
+  },
+  {
+   "id": "shown",
+   "at": 3.1,
+   "text": "It's an ad, playing on Jason's TV.",
+   "pause": 0.3
+  },
+  {
+   "id": "nature",
+   "at": 6.0,
+   "text": "It starts like a nature show. Deer, rabbits, a river.",
+   "pause": 0.3
+  },
+  {
+   "id": "stack",
+   "at": 9.9,
+   "text": "Then the meat. Slice after slice, from the open range.",
+   "pause": 0.3
+  },
+  {
+   "id": "card",
+   "at": 14.05,
+   "text": "The Prairie Sandwich Box Meal. Only 30,000 calories.",
+   "say": "The Prairie Sandwich Box Meal. Only thirty thousand calories.",
+   "pause": 0.4
+  },
+  {
+   "id": "rdr",
+   "at": 18.55,
+   "text": "Fans say that field is from Red Dead 2. Rockstar hasn't said.",
+   "say": "Fans say that field is from Red Dead two. Rockstar hasn't said.",
+   "pause": 0.4
+  },
+  {
+   "id": "math",
+   "at": 23.15,
+   "text": "At 2,000 a day, that's fifteen days of food.",
+   "say": "At two thousand a day, that's fifteen days of food.",
+   "pause": 0.3
+  },
+  {
+   "id": "end",
+   "at": 26.75,
+   "text": "Could you finish it?",
+   "pause": 0
+  }
+ ]
+}

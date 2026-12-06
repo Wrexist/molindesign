@@ -1,0 +1,2 @@
+/home/user/molindesign/film/gta-calories/out/gta-calories-vo.mp4: 28.6 s, 4 hard cuts (1.4/10 s), motion 0-1 s 0.502, 0-3 s 0.766, median 0.467, still frames 3.1 %
+OK    no frozen stretches, opening moves
