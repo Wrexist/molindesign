@@ -1,0 +1,36 @@
+{
+ "channel": "Delta (YouTube @deltaisac)",
+ "platforms": [
+  "youtube_shorts",
+  "tiktok"
+ ],
+ "upload_file": "out/gta-timebonus-vo.mp4",
+ "title": "GTA 6: Why Did This Clock Go Up? ⏱️",
+ "youtube_title": "GTA 6: Why Did This Clock Go Up? ⏱️",
+ "youtube_description": "GTA 6: why did this clock go up? In GTA VI: An Extended Look (August 2026), at 18:31, the player shoots at paper targets in a mock street. The HUD reads TARGETS REMAINING 8 / 12 over a countdown at 00:35.12, and the clock ticks down to 00:33.69. Then HIT and TIME BONUS pop up beside a target, and the clock jumps up to 00:38.64: about five seconds back.\n\nIt happens three times in under two seconds (33.69 to 38.64, 38.15 to 43.12, 42.02 to 46.98). After 3.3 seconds of play the clock reads 00:46.82, more time than it started with. So how long could you keep it going?\n\nSources (read Dec 6, 2026):\n- Grand Theft Auto VI: An Extended Look, Rockstar Games, August 27, 2026, 18:31 to 18:34: https://www.rockstargames.com/VI/an-extended-look\n\nWe read the HUD one frame at a time. We don't say that every hit adds time, that it is exactly five seconds, what INSTANT KNOCKDOWN or the 00:30.000 line means, or what this place is called. The target wall, the time tape, the tags and the sounds are our own.\n\nTrailer clips: Rockstar Games (Grand Theft Auto VI: An Extended Look), used for commentary. Not affiliated with Rockstar Games or Take-Two.\n\n#GTA6 #GTA6ExtendedLook #GTA6Gameplay #GrandTheftAuto #GTAVI",
+ "hashtags": [
+  "#GTA6",
+  "#GTA6ExtendedLook",
+  "#GTA6Gameplay",
+  "#GrandTheftAuto",
+  "#GTAVI"
+ ],
+ "pinned_comment": "How long do you think you could keep that clock going before it runs out?",
+ "playlist": "GTA 6 Facts",
+ "cover_text": "THE CLOCK WENT UP?",
+ "keywords": [
+  "gta 6 shooting range",
+  "gta 6 time bonus",
+  "gta 6 target practice",
+  "gta 6 extended look",
+  "gta 6 gameplay details",
+  "gta 6 details"
+ ],
+ "source_urls": [
+  "https://www.rockstargames.com/VI/an-extended-look"
+ ],
+ "altered_content": false,
+ "made_for_kids": false,
+ "language": "en-US",
+ "category": "Gaming"
+}

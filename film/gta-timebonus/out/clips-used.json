@@ -1,0 +1,95 @@
+{
+ "DUR": 24,
+ "uses": [
+  {
+   "clip": "jump1",
+   "t0": 0,
+   "t1": 2.67,
+   "from": 0.10666666666666667,
+   "srcTo": 0.3736666666666667,
+   "note": "hook: An Extended Look 18:32.66-18:32.92 at 0.10x (rate on the tag): the scene above, the HUD clock zoomed below; the clock ticks 33.77 -> 33.69, then jumps to 38.64 as HIT / TIME BONUS show by the target; under THE CLOCK WENT UP?; ring on the clock and on TIME BONUS, +4.95 S stamp",
+   "plate": false
+  },
+  {
+   "clip": "beach",
+   "t0": 2.67,
+   "t1": 5.07,
+   "from": 0,
+   "srcTo": 2.4000000000000004,
+   "note": "background plate",
+   "plate": true
+  },
+  {
+   "clip": "start",
+   "t0": 5.07,
+   "t1": 8.19,
+   "from": 0,
+   "srcTo": 0.5303999999999999,
+   "note": "course: 18:31.30-18:31.85 slowed (rate on the tag): the mock street with paper targets (ringed on \"targets\"); HUD zoom below with TARGETS REMAINING 8 / 12 (ring + 12 TARGETS chip on the 12) and the countdown 35.12 -> 34.6 (ring on \"countdown\")",
+   "plate": false
+  },
+  {
+   "clip": "drive",
+   "t0": 8.19,
+   "t1": 10.98,
+   "from": 0,
+   "srcTo": 2.790000000000001,
+   "note": "background plate",
+   "plate": true
+  },
+  {
+   "clip": "jump1",
+   "t0": 10.98,
+   "t1": 12.37,
+   "from": 0.21666666666666667,
+   "srcTo": 0.21666666666666667,
+   "note": "jump: FREEZE 18:32.75 (one frame, 00:33.69): HIT ringed on \"hit\"; the clock zoomed below",
+   "plate": false
+  },
+  {
+   "clip": "jump1",
+   "t0": 12.37,
+   "t1": 14.87,
+   "from": 0.23333333333333334,
+   "srcTo": 0.39583333333333337,
+   "note": "jump: the next frame on \"time\" (00:38.64, TIME BONUS ringed), then the shot creeps on slowed (rate on the tag); WAS 33.69 and +4.95 S beside the zoomed clock; tally box 1 checked",
+   "plate": false
+  },
+  {
+   "clip": "jump2",
+   "t0": 15.209999999999999,
+   "t1": 16.099999999999998,
+   "from": 0.05,
+   "srcTo": 0.1389999999999999,
+   "note": "again: jump 2 slowed (rate on the tag), the clock flips 38.15 -> 43.12 on \"times\", TIME BONUS / INSTANT KNOCKDOWN ringed, tally box 2",
+   "plate": false
+  },
+  {
+   "clip": "jump3",
+   "t0": 16.099999999999998,
+   "t1": 17.029999999999998,
+   "from": 0.08333333333333333,
+   "srcTo": 0.26933333333333326,
+   "note": "again: jump 3 slowed (rate on the tag), the clock flips 42.02 -> 46.98 on \"seconds\", TIME BONUS / INSTANT KNOCKDOWN ringed, tally box 3",
+   "plate": false
+  },
+  {
+   "clip": "lounge",
+   "t0": 17.029999999999998,
+   "t1": 20.229999999999997,
+   "from": 0,
+   "srcTo": 3.1999999999999993,
+   "note": "background plate",
+   "plate": true
+  },
+  {
+   "clip": "jump1",
+   "t0": 23.7,
+   "t1": 24.02,
+   "from": 0.10666666666666667,
+   "srcTo": 0.10666666666666667,
+   "note": "loop seam: the frame-0 frame (00:33.77) returns under THE CLOCK WENT UP?",
+   "plate": false
+  }
+ ]
+}
