@@ -77,3 +77,39 @@ Fresh jury (2026-12-05). This round did not read any earlier review before scori
 7. **Wow: 12.1–14.45 s.** This is the film's best real moment: the HUD prompt appears on screen, and LUCIA's icon greys out with a ring at the same instant (426.6 s in the source). Show that. Play 426.3–426.9 in the 2× zoom with a click on the frame HURRY pops in, then freeze-hold for 0.4 s with a pink outline drawing around both prompts. That gives the share frame a real reveal, not a redraw.
 8. **10.0 s, IN THIS CUT tag over the drawn door.** Fade the IN THIS CUT tag and the 6:58 chip out before the drawn door covers the footage. Our drawing must never sit under a Rockstar-cut label.
 9. **Voice, l2 line.** Re-voice "Right under it: Lucia, on L2." so it ends falling ("…Lucia. On L two."), as two short phrases with a 0.3 s gap. Don't speed it up.
+
+## Round 3
+
+2026-12-06 · fresh jury (scored cold, before reading earlier rounds) · render `out/gta-hurry-vo.mp4`, 22.07 s, 1080x1920, 662 frames.
+
+Checked myself: frames every 0.5 s plus 0.033 s and the last frame; source *An Extended Look* (src.mp4, 1608.07 s = 26:48) crops 1620,930 300x150 at 424.9–430.2 and full frames 384–426.9; ebur128 −14.0 LUFS, true peak −2.6 dBFS; no black frames; pacecheck 0–1 s 0.98, 0–3 s 1.07, no frozen stretch; voice vs SFX stem RMS in 0.1 s windows; bright-pixel scan of x 931–1080 on every frame.
+
+Source checks that hold: HURRY (circle) appears between 426.5 and 426.7 (7:06.6) and is gone by 428.3; LUCIA (L2) from ~425.0 to before 430.2; HURRY sits directly above LUCIA with a hairline between; 7:06 marker at 26.5 % of 26:48 is right; 6:27 tank top (he holds a black garment), 6:46 hangers, 6:52 black shirt by the mirror, 6:58 Lucia with a red dress all match.
+
+| Criterion | Score | Why |
+|---|---|---|
+| Hook | 7.0 | Frame 0 passes the rule (GTA 6 · HURRY BUTTON? · HURRY ◎ = 5 words, a question) and the 6× zoom with the ring is on screen by 2.0 s; motion strong. But frame 0 as a still is a blurry ~5× upscale of a HUD crop on a dark silhouette with the bottom 45 % black, and the joke (she's choosing clothes, he gets a HURRY button) isn't in it. At 1.5 s the full door frame shows the HUD at ~15 px. |
+| Retention | 6.5 | 22 s is right and the first 6 s change every ~1 s. Then the tank/shirt pair is two held stills for 2.75 s (6.15–8.9, only a ring changes), 13.45–19.3 is 5.9 s of our RE-DRAWN boards over dim plates with no foreground footage, and the end card sits still and silent 20.4–21.7. |
+| Clarity | 7.5 | One idea a 14-year-old gets. The LUCIA / L2 beat (13.45–16.3) is a second, unexplained prompt that dilutes it, and "7:06" is insider furniture before the story starts. |
+| Truth | 8.0 | Voice lines are scoped and every timecode checks out. But the coral NOT EXPLAINED stamp and the DOES ? slot (16.8–19.3) are unscoped absolutes about a game that has been out since Nov 19: BRIEF F5 only checked the Extended Look page, and anyone who owns the game can press it. Also the RE-DRAWN board draws LUCIA with a normal L2 glyph next to HURRY; in the source, while HURRY shows, the L2 glyph is greyed inside a white ring (426.7, 428.1) — a "re-drawn" that isn't what the HUD shows. "He waits by the door" is a reading of a 2 s walk-up (minor). |
+| Motion & design craft | 6.5 | The vanity-bulb set is coherent and the credits are clean. Repeat of the LESSONS fill rule (energy r2, gta-songs r2): frame 0 empty from y 1085 to 1450, the L2 board beat empty under y ~1300 (−1). Rounded neon pill boxes on purple read as a UI template. The L2 glyph crosses x 930 for 3 frames (16.47–16.53). |
+| Voice & sound | 6.5 | "GTA 6 has a hurry button" in the first words; US_James is steady and WER 0. Hits land at 2.1 (−15 dB) and 11.7 (HURRY pop, −17), but the hero press at 19.2–19.3 measures about −39 dB RMS (inaudible on a phone; LESSONS wifi r2 / whatif-password r2 repeat), and the HUD push at 13.45, the curtain at 6.0 (−36) and the YES/WAIT pop are silent or near it. |
+| Loop & ending | 6.5 | "Would you press it?" → "GTA 6 has a hurry button" loops and frame 0 returns cleanly at 21.75. But 1.33 s of silence after the last word (20.38 → 21.71) repeats the wifi r2 "end within 0.5 s of the last word" lesson (−1). |
+| Shareability | 7.0 | A real couple joke everyone gets and a YES / WAIT vote. But the sendable frame — Lucia holding up a dress with HURRY ◎ on screen — never exists; and after launch "would you press it?" is a question most players have already answered. |
+| **Overall** | **6.9** | mean 55.5 / 8 = 6.94 |
+
+**Verdict: HOLD** (Overall 6.9 < 7.0 and Truth 8.0 < 8.5). Previous Delta film gta-calories was 7.6 / T9.0; this is below it.
+
+### Fixes, ranked by impact
+1. **16.8–19.3 Truth, post-launch.** NOT EXPLAINED + DOES ? state as fact that nobody knows what HURRY does, about a released game. Re-check at the primary sources today (Rockstar Support, the in-game controls/help, own capture). If Rockstar has documented it, rewrite the end around the answer; if not, change the stamp to ROCKSTAR HASN'T SAID (≥ 48 px, same card) and voice "In this video, Rockstar never says…". Drop the DOES ? slot.
+2. **Wow: show the press (rule 8, own capture).** Replace the 13.45–19.3 boards with a < 5 s own capture of pressing HURRY in the same apartment beat, labelled OUR CAPTURE, as the payoff after "Would you press it?" — or, if no capture, build one hero frame for 1.2 s+: the 6:58 dress shot (418.3–419.05) on top, the 7:06.7 HUD crop below it, joined by a leader, and make it the poster.
+3. **0.0–1.5 frame 0 fill.** Put the 6:58 Lucia-with-dress card (≈ 840 × 470) under the HURRY crop at y 1120–1440 so the couple joke reads sound-off; keep the frame-0 word count at 5 (credit still enters at 0.35 s).
+4. **19.2 press SFX and silent beats.** Raise the press to about −18 dB RMS with a 1–3 kHz transient (≥ 3 dB under the words); add hits on the HUD push at 13.45 and the YES/WAIT pop; curtain at 6.0 from −36 to about −24.
+5. **20.38–22.07 tail.** Cut `dur` 22.05 → ~20.9 (last word + 0.5 s), seam hit at the frame-0 return.
+6. **6.15–8.9 pair hold.** Play both clips at real speed (tank 386.5–388.0, shirt 412.0–413.5) or push 1.0 → 1.15× over the hold; 2.75 s of two stills is the film's deadest stretch.
+7. **13.45–16.3 RE-DRAWN board.** Draw LUCIA's L2 glyph greyed in a white ring as the source shows while HURRY is up (or use the real 2× crop at 427.4 tagged 7:07), and fill under y 1300; or cut the L2 beat to one line to keep one idea.
+8. **16.47–16.53 rail.** Clamp the sliding L2 glyph inside x 930.
+9. **1.5–2.0 payoff.** The ring appears only with the 6× dock; ring the HUD on the full door frame from 1.5 s or dock the zoom from 1.5 s.
+10. **Process.** `out/check/` holds only sheet.jpg; readcheck and listen-check output belong there before the jury (gta-switch r2 lesson).
+
+Generic / AI-made look: the neon-outlined rounded pills (HURRY / LUCIA / YES / WAIT) on a purple stripe are the most template part; the footage and bulb frames read as made.

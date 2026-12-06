@@ -129,7 +129,7 @@
      the prompt, a footage card in a bulb frame, the two-frame pair, the HUD zoom, the stamp, the vote.
      Native move: THE CURTAIN WIPE. On the bigger turns two pink curtains swish shut over the frame and pull open on the next beat.
      ===================================================================================================== */
-  var CARD = { x: 90, y: 470, w: 840, h: 472 }, HOOKP = { x: 90, y: 700, w: 840, h: 380 }, INS = { x: 330, y: 995, w: 600, h: 300 }, BIG = { x: 90, y: 470, w: 840, h: 472 };
+  var CARD = { x: 90, y: 470, w: 840, h: 472 }, HOOKP = { x: 90, y: 700, w: 840, h: 380 }, INS = { x: 330, y: 995, w: 588, h: 294 }, BIG = { x: 90, y: 470, w: 840, h: 472 };
   /* the HUD in source px (1920 x 1080), read off full-res crops at 427.4 s */
   var HUD = { hurry: [1773, 958, 1840, 980], hc: [1867, 970, 14], lucia: [1785, 1028, 1840, 1047], lc: [1867, 1037, 20], line: 1002 };
   var T = {}, U = {}, BG, NOISE, WIPES = [], PUNCH = [];
@@ -264,8 +264,8 @@
     if (k <= 0) return; var nr = NOREC; NOREC = nr || k < .999;
     g.save(); g.globalAlpha *= k;
     /* the button presses every 1.1 s (first press at 0.2 s): the dot sinks pink, a ring ripples out */
-    var ph = ((t - .2) % 1.1 + 1.1) % 1.1, press = t < .2 ? 0 : Math.max(0, 1 - ph / .18), rip = t < .2 ? 0 : ph / .7;
-    var bob = 6 * Math.sin(TAU * t / 1.7), s = 1 + .025 * press;
+    /* round 3: no press loop; the button sits still (a slow bob) until the vote */
+    var press = 0, rip = 0, bob = 6 * Math.sin(TAU * t / 1.7), s = 1;
     g.translate(CX, y + bob); g.scale(s, s);
     var p = hudPrompt(g, 'HURRY', 0, 0, 160, 'circle', { press: press, ripple: rip });
     tag(g, 'RE-DRAWN', p.x1 - 10, 118, { align: 'right' });
@@ -283,11 +283,16 @@
     bulbs(g, box.x - 2, box.y - 2, box.w + 4, box.h + 4, t, {});
     g.restore(); NOREC = nr;
   }
+  /* frame 0 (round 3): a question in <= 5 words: GTA 6 · HURRY BUTTON? · the real HURRY in the crop */
+  function hookQ(g, t, k) {
+    if (k <= 0) return; var nr = NOREC; NOREC = nr || k < .999;
+    g.save(); g.globalAlpha *= k; var bob = 4 * Math.sin(TAU * t / 1.7);
+    T2(g, 'HURRY BUTTON?', CX, 385 + bob, 140, { col: CREAM, max: 820, stroke: 14, scol: '#050305' });
+    g.restore(); NOREC = nr;
+  }
   function hookBeat(g, t) {
     if (t >= T.payCut) return;
     realPanel(g, t, U.hook, HOOKP, 1, { credit: true, creditFrom: .35 });
-    heroPrompt(g, t, 1, 470);
-    waitStrip(g, t, 1250, 1);
   }
   /* payoff by 2.0 s: the real prompt on the footage, ringed, and docked under it the same prompt zoomed 6x (>= 90 px cap height) */
   var ZIN = { x: 90, y: 1010, w: 840, h: 320 };
@@ -327,17 +332,15 @@
     g.save(); g.translate(CX, 690); T2(g, 'AN EXTENDED LOOK', 0, 0, 100, { col: CREAM, max: 760 }); g.restore();
     rr(g, 140, 790, 740, 400, 14); g.fillStyle = '#07040a'; g.fill(); g.lineWidth = 3; g.strokeStyle = 'rgba(251,240,226,.25)'; g.stroke();
     /* the run: playhead and timecode move together, quantized to the frame */
-    var tqq = tq(t), rk = eio(seg(tqq, T.runA, T.runB)), sec = Math.floor(426.6 * rk), tc = mmss(sec);
+    var rk = 1;
     var bx0 = 150, bx1 = 870, by = 1320, mk0 = bx0 + (bx1 - bx0) * .265, hp = lerp(bx0, mk0, rk);
-    var gk = eo(seg(t, T.growA, T.growB)), fk = eio(seg(t, T.foldA, T.foldB)), sz = gk * (1 - fk);
+    var gk = eo(seg(t, T.growA, T.growB)), sz = gk;
     /* inside the screen: the ticking timecode until the frame grows, the spoken time once it has folded away */
-    if (t < T.growB) { g.save(); g.globalAlpha *= 1 - gk; T2(g, tc, CX, 990, 200, { col: rk >= 1 ? GOLD : CREAM }); g.restore(); }
-    if (t >= T.foldA) { var hk = seg(t, T.foldA, T.foldB); g.save(); g.globalAlpha *= hk; g.translate(CX, 990); var s3 = lerp(1.4, 1, eo(hk)) * kn(t, T.foldB, .08); g.scale(s3, s3); T2(g, '7:06', 0, 0, 230, { col: CREAM }); g.restore(); }
+    { var dk = eio(seg(t, T.growA, T.growB)); g.save(); g.translate(lerp(CX, mk0, dk), lerp(990, by + 72, dk)); var s3 = lerp(1, .42, dk) * kn(t, T.shownCut + .05, .1); g.scale(s3, s3); T2(g, '7:06', 0, 0, 230, { col: GOLD }); g.restore(); }
     rr(g, bx0, by - 7, bx1 - bx0, 14, 7); g.fillStyle = 'rgba(251,240,226,.25)'; g.fill();
     rr(g, bx0, by - 7, Math.max(14, hp - bx0), 14, 7); g.fillStyle = PINK; g.fill();
     if (rk >= 1) { g.fillStyle = GOLD; g.fillRect(mk0 - 3, by - 40, 6, 80); }
     disc(g, hp, by, 20, CREAM);
-    if (t >= T.runA && t < T.growA + .1) M2(g, tc, clamp(hp, 200, 820), by - 52, 36, { align: 'center', col: GOLD, ls: 1 });
     g.restore(); NOREC = nr;
     /* the real frame, out of the thumb and back */
     if (sz > .005) {
@@ -351,7 +354,6 @@
       var a = map(HUD.hurry[0] - 14, HUD.hurry[1] - 12), b = map(HUD.hc[0] + HUD.hc[2] + 12, HUD.hurry[3] + 12);
       ringR(g, a[0], a[1], Math.min(b[0], R.x + R.w - 4), b[1], seg(t, T.growB - .05, T.growB + .2), PINK, 7);
       if (sz > .9) { g.save(); g.globalAlpha *= seg(sz, .9, 1); CLIP.credit(g, u, R.x + 22, R.y + 50, '700 30px "Geist Mono", monospace'); g.restore(); }
-      if (t >= T.growB && sz > .5) stamp(g, '7:06', R.x + R.w - 120, R.y + 120, 72, t, T.growB, GOLD, INK, .04);
       g.restore(); NOREC = nr2;
     }
   }
@@ -372,7 +374,7 @@
   }
   function cutChip(g, t) {
     if (t < T.readyCut || t >= T.waitCut) return;
-    var ck = seg(t, T.readyCut + .1, T.readyCut + .3) * (1 - seg(t, T.waitCut - .12, T.waitCut)), nr = NOREC; NOREC = nr || ck < .999;
+    var ck = seg(t, T.readyCut + .1, T.readyCut + .3) * (1 - seg(t, T.waitCut - .3, T.waitCut - .15)), nr = NOREC; NOREC = nr || ck < .999;
     g.save(); g.globalAlpha *= ck; chip(g, 'IN THIS CUT', CX, 505, 56, CREAM, INK, { rot: -.02 }); g.restore(); NOREC = nr;
   }
   function readyBeat(g, t) { shotBeat(g, t, U.hang, T.readyCut, T.hangOut, '6:46', -.02); }
@@ -417,8 +419,8 @@
     curtainPanel(g, box.x, box.x + cw, -1, 0); curtainPanel(g, box.x + box.w - cw, box.x + box.w, 1, 0); g.restore();
   }
   function waitBeat(g, t) {
-    if (t < T.waitCut - .1 || t >= T.doorCut) return;
-    var k = eo(seg(t, T.waitCut - .1, T.waitCut + .2)), pk = eio(seg(t, T.doorCut - .3, T.doorCut)), nr = NOREC; NOREC = nr || k < .999 || pk > 0;
+    if (t < T.waitCut || t >= T.doorCut) return;
+    var k = eo(seg(t, T.waitCut, T.waitCut + .25)), pk = eio(seg(t, T.doorCut - .3, T.doorCut)), nr = NOREC; NOREC = nr || k < .999 || pk > 0;
     g.save(); g.globalAlpha *= clamp(k * 4, 0, 1) * (1 - .7 * pk);
     var sc = (1 + .06 * seg(t, T.waitCut, T.doorCut - .3)) * lerp(1, 1.5, pk);
     g.translate(CX, 820); g.scale(sc, sc); g.translate(-CX, -820);
@@ -438,7 +440,8 @@
      (HURRY above LUCIA) and our redraw takes over on "Right under it" (no timer, no number beside LUCIA) */
   function doorBeat(g, t) {
     if (t < T.doorCut || t >= T.doorEnd) return;
-    var u = U.door, tt = clamp(t, u.t0, u.t1 - 1e-3), s = srcAbs(u, tt), on = s >= 426.6 && s < 428.2;
+    var u = t < U.door2.t0 ? U.door : U.door2, tt = clamp(t, u.t0, u.t1 - 1e-3), s = srcAbs(u, tt), on = s >= 426.6 && s < 428.2;
+    var hold = t >= T.holdA && t < U.door2.t0;
     var k = eo(seg(t, T.doorCut, T.doorCut + .25)), pk = eio(seg(t, T.pushB0, T.doorEnd));
     var sw = 1920 * Math.pow(330 / 1920, pk), f = (1920 - sw) / (1920 - 330), cx = lerp(960, 1754, f), cy = lerp(540, 987, f);
     g.save();
@@ -466,6 +469,10 @@
       frameBox(g, INS, t, {});
       var m2 = crop(g, u, tt, INS, 1770, 1005, 300, { br: 1.2 });
       if (on) { var p2 = m2(HUD.hurry[0] - 14, HUD.hurry[1] - 12), q2 = m2(HUD.hc[0] + HUD.hc[2] + 12, HUD.hurry[3] + 12); ringR(g, p2[0], p2[1], q2[0], q2[1], seg(s, 426.6, 426.85), PINK, 8); }
+      /* the pop, held 0.4 s: a pink outline draws round both prompts (HURRY above LUCIA) */
+      var ok = seg(t, T.holdA, T.holdA + .3) * (1 - seg(t, U.door2.t0 + .4, U.door2.t0 + .7));
+      if (ok > 0) { var o1 = m2(HUD.hurry[0] - 22, HUD.hurry[1] - 18), o2 = m2(HUD.lc[0] + HUD.lc[2] + 14, HUD.lc[1] + HUD.lc[2] + 12); var ow = (Math.min(o2[0], INS.x + INS.w - 8) - o1[0]), oh = o2[1] - o1[1]; g.save(); g.strokeStyle = PINK; g.lineWidth = 8; g.setLineDash([ow * 2 + oh * 2, 4000]); g.lineDashOffset = (ow * 2 + oh * 2) * (1 - eo(ok)); rr(g, o1[0], o1[1], ow, oh, 12); g.stroke(); g.restore(); }
+      if (hold) tag(g, 'FROZEN', INS.x + 18, INS.y + INS.h - 36, { px: 30, col: GOLD });
       tag(g, 'ZOOM 2×', INS.x + 18, INS.y + 40, { px: 30 });
       if (on) sticker(g, 'HURRY', 210, 1080, 60, Math.min(ik, seg(s, 426.6, 426.8)), null, null, { bg: PINK, fg: INK, rot: -.03 });
       g.restore(); NOREC = nr;
@@ -501,6 +508,8 @@
     g.restore();
     bulbs(g, BIG.x - 2, BIG.y - 2, BIG.w + 4, BIG.h + 4, t, {});
     g.restore(); NOREC = nr;
+    /* round 3: say plainly that the second prompt is not explained either */
+    sticker(g, 'NOT SAID', CX, 1010, 52, seg(t, T.doorEnd + .45, T.doorEnd + .65), null, null, { bg: CREAM, fg: INK, rot: -.02 });
     /* our L2 trigger slams on "L2" */
     var tk = seg(t, T.l2W - .15, T.l2W + .05);
     if (tk > 0) { var nr2 = NOREC; NOREC = nr2 || tk < .999; g.save(); g.globalAlpha *= clamp(tk * 3, 0, 1); var pr = Math.max(0, 1 - Math.abs(t - T.l2W - .1) / .15); trigger(g, CX, 1200 - 120 * (1 - eo(tk)), .9 * kn(t, T.l2W, .08), pr); g.restore(); NOREC = nr2; }
@@ -530,7 +539,7 @@
     var rk = seg(t, T.unkCut + .1, T.unkCut + .3);
     void rk;
     g.restore(); NOREC = nr;
-    stamp(g, 'NOT EXPLAINED', CX, 915, 108, t, T.stampS, CORAL, CREAM, -.07);
+    stamp(g, 'NOT EXPLAINED', CX - 10, 915, 104, t, T.stampS, CORAL, CREAM, -.035);
   }
 
   /* end: WOULD YOU PRESS IT? over our prompt in the frame-0 place; YES and WAIT the same size and colour */
@@ -552,13 +561,14 @@
     cutChip(g, t); hookBeat(g, t); payBeat(g, t); shownBeat(g, t); readyBeat(g, t); pairBeat(g, t); pickBeat(g, t); waitBeat(g, t); doorBeat(g, t); l2Beat(g, t); unkBeat(g, t);
     if (t >= T.endCut) {
       endBeat(g, t);
-      if (t >= T.seamIn) realPanel(g, t, U.seam, HOOKP, seamK, { ringK: seamK, credit: true, creditUntil: DUR - .3, t0: DUR });
-      heroPrompt(g, t, eo(seg(t, T.endCut, T.endCut + .3)), 470);
-      waitStrip(g, t, 1250, eo(seg(t, T.endCut + .1, T.endCut + .4)));
+      if (t >= T.seamIn) realPanel(g, t, U.seam, HOOKP, seamK, { ringK: seamK, credit: true, t0: DUR });
+      heroPrompt(g, t, eo(seg(t, T.endCut, T.endCut + .3)) * (1 - seamK), 470);
+      hookQ(g, t, seamK);
     }
     /* the top line: GTA 6 through the hook and payoff; the end question; GTA 6 again at the seam */
     if (POSTERMODE) { hookTop(g, t, 1, false); return; }
     if (t < T.shownCut) hookTop(g, t, 1, false);
+    if (t < T.shownCut + .3) hookQ(g, t, 1 - seg(t, T.shownCut + .15, T.shownCut + .3));
     else if (t >= T.endCut) { hookTop(g, t, eo(seg(t, T.endCut, T.endCut + .3)) * (1 - seamK), true); hookTop(g, t, seamK, false); }
   }
 
@@ -653,12 +663,12 @@
     var o = [];
     function Tx(id, text, a, b) { if (t >= a && t < b) o.push({ id: id, text: text, x0: 0, y0: 0, x1: 0, y1: 0 }); }
     Tx('gta', 'GTA 6', 0, T.shownCut); Tx('gta', 'GTA 6', T.seamIn + .2, DUR + 1);
-    Tx('hurry', 'HURRY RE-DRAWN', 0, T.payCut); Tx('hurry', 'HURRY RE-DRAWN', T.endCut + .3, DUR + 1);
-    Tx('el', 'ROCKSTAR AN EXTENDED LOOK', T.shownCut + .02, T.readyCut);
-    Tx('time', '7:06', T.runB, T.growB - .1); Tx('time', '7:06', T.growB + .1, T.readyCut);
+    Tx('hq', 'HURRY BUTTON?', 0, T.shownCut + .2); Tx('hurry', 'HURRY RE-DRAWN', T.endCut + .02, T.seamIn); Tx('hq', 'HURRY BUTTON?', T.seamIn + .2, DUR + 1);
+    Tx('el', 'EXTENDED LOOK', T.shownCut + .02, T.readyCut);
+    Tx('time', '7:06', T.shownCut + .05, T.readyCut);
     Tx('cut', 'IN THIS CUT', T.readyCut + .3, T.waitCut - .12);
     Tx('tank', '6:27 TANK TOP', T.pairIn + .2, T.pickCut); Tx('black', 'BLACK SHIRT ON TOP', T.pairIn + .2, T.pickCut);
-    Tx('lucia', 'LUCIA L2', T.doorEnd + .18, T.unkCut);
+    Tx('lucia', 'LUCIA L2', T.doorEnd + .18, T.unkCut); Tx('ns', 'NOT SAID', T.doorEnd + .65, T.unkCut);
     Tx('ne', 'NOT EXPLAINED', T.stampS + .1, T.endCut);
     Tx('q', 'PRESS IT?', T.endCut + .2, T.seamIn + .15); Tx('yw', 'YES WAIT', T.waitS, T.seamIn + .15);
     return o;
@@ -667,14 +677,15 @@
   /* ---------- times, clips and sound events, all from the voice ---------- */
   function initTimes() {
     T.hurry0 = at('hook', 'hurry'); T.payCut = 1.5;
-    T.shownCut = 2.45; T.timeW = at('shown', '7');
-    T.runA = 2.5; T.runB = 3.5; T.growA = 3.65; T.growB = 3.95; T.pushA = 4.5; T.foldA = 4.82; T.foldB = 5.0;
-    T.readyCut = 5.55; T.hangOut = 6.65;
-    T.pairCut = 7.05; T.pairIn = 7.15; T.blackW = at('changed', 'black');
-    T.pickCut = 9.9; T.stillW = at('picking', 'still');
-    T.waitCut = 10.6; T.doorW = at('door', 'door');
-    T.doorCut = 12.1; T.hurryW = at('door', 'hurry'); T.pushB0 = 13.92; T.doorEnd = 14.45;
-    T.underW = at('l2', 'under'); T.luciaW = at('l2', 'lucia'); T.l2W = at('l2', 'l2');
+    T.shownCut = 2.15; T.timeW = at('shown', '7');
+    T.growA = 3.4; T.growB = 3.65; T.pushA = 3.7; T.foldB = start('ready') - .05;
+    T.readyCut = start('ready') - .05; T.hangOut = T.readyCut + 1.1;
+    T.pairCut = T.readyCut + 1.5; T.pairIn = T.pairCut + .1; T.blackW = at('changed', 'black');
+    T.pickCut = T.readyCut + 4.35; T.stillW = at('picking', 'still');
+    T.waitCut = T.readyCut + 5.05; T.doorW = at('door', 'door');
+    T.doorCut = T.readyCut + 6.55; T.hurryW = at('door', 'hurry'); T.doorEnd = start('l2'); T.pushB0 = T.doorEnd - .53;
+    T.holdA = T.doorCut + .62; T.holdB = T.holdA + .4;
+    T.underW = at('l2', 'under'); T.luciaW = at('l2', 'lucia'); T.l2W = at('l2b', 'l2');
     T.unkCut = start('unknown') - .35; T.whatW = at('unknown', 'what');
     T.endCut = start('end') - .25;
     T.seamIn = DUR - .3;
@@ -682,31 +693,30 @@
     /* door clip: 424.8-429.9 s; HURRY is on screen 426.6-428.2 s (local 1.8-3.4) */
     U.hook = CLIP.use('door', 0, T.payCut, { from: 1.95, speed: .8, zoom: [1, 1], note: 'hook: An Extended Look 7:06.75-7:07.95 at 0.8x, the HUD cropped and zoomed about 5x on the HURRY prompt (LUCIA row kept out of frame 0), pink ring, credit in at 0.35 s (frame 0 stays at 5 words); next to our RE-DRAWN prompt' });
     U.pay = CLIP.use('door', T.payCut, T.shownCut, { from: 2.1, freeze: 0, zoom: [1.1, 1.35], focus: [.8, .75], note: 'payoff by 2.0 s: An Extended Look 7:06.9 held, Jason at the door, the HURRY prompt ringed, with a 6x zoom of the prompt docked under it' });
-    U.shown = CLIP.use('door', T.growA, T.foldB, { from: 2.1, freeze: 0, zoom: [1, 1], note: 'attribution card: the same 7:06.9 frame grows out of the drawn playhead at 26.5 %, pushes 1.1x onto the HUD (HURRY ringed), stamped 7:06, folds back' });
+    U.shown = CLIP.use('door', T.growA, T.foldB, { from: 2.1, freeze: 0, zoom: [1, 1], note: 'attribution card: 7:06 on the card from its first frame; the same 7:06.9 frame grows out of the parked thumb at 26.5 % and pushes 1.1x onto the HUD (HURRY ringed) at 3.5 s' });
     U.hang = CLIP.use('hangers', T.readyCut, T.hangOut, { from: 1.0, speed: 1, zoom: [1.0, 1.04], focus: [.36, .45], note: 'ready: An Extended Look 6:46.0-6:47.1: Lucia holds up a mint dress and a black sequin dress, Jason in the black shirt at frame right; tagged 6:46 · IN THIS CUT under "Lucia is getting ready"' });
     U.tank = CLIP.use('tank', T.pairIn, T.pickCut, { from: 1.0, freeze: 0, zoom: [1.0, 1.06], focus: [.25, .42], note: 'pair, left: An Extended Look 6:27.5 held, Jason in a white tank top, tagged 6:27, TANK TOP, IN THIS CUT, beside the 6:52 frame' });
     U.shirt = CLIP.use('shirt', T.pairIn, T.pickCut, { from: .6, freeze: 0, zoom: [1.0, 1.06], focus: [.6, .42], note: 'pair, right: An Extended Look 6:52.6 held, Jason in an open black shirt over a white undershirt by the lit mirror, a pink ring on "black", tagged 6:52, BLACK SHIRT ON TOP' });
     U.dress = CLIP.use('dress', T.pickCut, T.waitCut, { from: 0, speed: 1, zoom: [1.0, 1.04], focus: [.5, .5], note: 'picking: An Extended Look 6:58.3-6:59.05: Lucia holds up a red dress, Jason in the black shirt in the foreground; tagged 6:58 under "She\'s still picking"' });
-    U.door = CLIP.use('door', T.doorCut, T.doorEnd, { from: 1.3, speed: 1, freeze: 1.85, zoom: [1, 1], note: 'door: An Extended Look 7:06.1-7:07.95 at real speed: Jason waits at the door, the HURRY prompt comes up (ringed, 2x inset), then the camera pushes into the HUD corner on the held 7:07.95 frame: HURRY ringed above LUCIA (L2)' });
+    U.door = CLIP.use('door', T.doorCut, T.holdB, { from: 1.3, speed: 1, freeze: .62, zoom: [1, 1], note: 'door: An Extended Look 7:06.1-7:06.72 at real speed, Jason at the door; HURRY pops at 7:06.6 in the 2x zoom with a click and the 7:06.72 frame holds 0.4 s (FROZEN) while a pink outline draws round HURRY above LUCIA (L2)' });
+    U.door2 = CLIP.use('door', T.holdB, T.doorEnd, { from: 1.92, speed: 1, freeze: 1.23, zoom: [1, 1], note: 'door, cont.: 7:06.72-7:07.95 at real speed, then the camera pushes into the HUD corner on the held 7:07.95 frame: HURRY ringed above LUCIA (L2)' });
     U.seam = CLIP.use('door', T.seamIn, DUR + .02, { from: 1.95, freeze: 0, zoom: [1, 1], note: 'loop seam: the frame-0 HUD crop returns' });
     function plate(name, t0, t1, o) { o = o || {}; return CLIP.use(name, t0, t1, { plate: true, from: o.from || 0, speed: o.speed || 1, zoom: o.zoom || [1.1, 1.0], focus: o.focus || [.5, .5], note: 'background plate' }); }
     plate('hall', 0, T.payCut, { from: 0, focus: [.4, .5] });
     plate('bed', T.unkCut - .1, T.endCut, { from: .3, focus: [.5, .5] });
-    plate('hall', T.endCut, DUR + .02, { from: 1.4, focus: [.5, .5] });
+    plate('hall', T.endCut, DUR + .02, { from: 1.5, speed: .9, focus: [.5, .5] });
     /* two curtain wipes only (the pair reveal and into the end card); the other turns are pushes and cuts */
     WIPES = [{ t: T.pairCut }, { t: T.endCut }];
     WIPES.forEach(function (c, i) { if (G('wf' + i, c.t - .22, 'swish', .3, 1) === c.t - .22 && !EV.some(function (e) { return e.id === 'wf' + i; })) U_('wf' + i, c.t - .22, 'swish', .7); });
     PUNCH = [T.payCut, T.shownCut, T.readyCut, T.pickCut, T.waitCut, T.unkCut];
     G('pc0', T.payCut, 'thud', .2, .8); U_('pc0u', T.payCut, 'tick', .5);
-    U_('run', T.runA, 'tickrun', .45); U_('grow', T.growA - .05, 'swish', .35);
+    G('slam706', T.shownCut + .05, 'slam', .25, .8, .03); U_('grow', T.growA - .05, 'swish', .35);
     if (G('pc1', T.readyCut, 'thud', .2, .8) === T.readyCut && !EV.some(function (e) { return e.id === 'pc1'; })) U_('pc1', T.readyCut, 'thud', .6);
     G('pc2', T.pickCut, 'thud', .25, .8); G('pc3', T.waitCut, 'thud', .25, .8);
-    G('press0', .02, 'press', .1, 1, .02);
-    U_('time', T.growB, 'stamp', .4);
     U_('black', T.blackW - .05, 'tick', .5);
     U_('still', T.stillW, 'tick', .5);
     U_('dcut', T.doorCut, 'thud', .5);
-    U_('hon', T.doorCut + (426.6 - (424.8 + 1.3)), 'tick', .5);
+    U_('hon', T.holdA, 'press', .7);
     G('push', T.pushB0 + .05, 'swish', .2, .8, .03);
     G('lucia', T.luciaW - .1, 'tick', .2, 1, .03); U_('l2', T.l2W, 'slam', .5);
     T.stampS = U_('stamp', start('unknown') + .02, 'stamp', .55);
@@ -715,7 +725,7 @@
     G('vote', lastw('end') + .1, 'press', .3, .8, .03);
     G('seam', T.seamIn - .05, 'press', .25, .8, .03);
     CUTS = [T.shownCut].concat(WIPES.map(function (w) { return w.t; }));
-    STRESS = [at('shown', '7'), at('changed', 'black'), at('picking', 'still'), at('door', 'hurry'), at('l2', 'lucia'), at('l2', 'l2'), at('unknown', 'hasn')];
+    STRESS = [at('changed', 'black'), at('picking', 'still'), at('door', 'hurry'), at('l2', 'lucia'), at('l2b', 'l2'), at('unknown', 'hasn')];
     EV.sort(function (a, b) { return a.t - b.t; });
   }
 
@@ -752,7 +762,7 @@
     var LEVEL = { swish: 3, thud: 3, tick: 2, stamp: 3, press: 2.5, tickrun: 2, slam: 3 };
     /* trims (dB), measured on the final mix against the neighbouring words (50 ms RMS peak): round 2 re-measured after the re-time
        (grow, black, push, hon sat 17-24 dB under; the 7:06 stamp 3.7 dB under). Target: every hit 6-14 dB under the words */
-    var TRIM = window.SFX_TRIM || { press0: 7, pc0u: 23, run: 19, grow: 20, time: 3, black: 24, still: 22, wf0: 12, wf1: 10, dcut: 6, hon: 23, push: 13, lucia: 18, upress: 2, yes: 16, wait: 16, pc1: 4, pc3: 2, vote: 2, seam: 2 };
+    var TRIM = window.SFX_TRIM || { press0: 7, pc0u: 23, run: 19, grow: 20, time: 3, black: 24, still: 22, wf0: 12, wf1: 10, dcut: 6, hon: 14, slam706: 6, push: 13, lucia: 18, upress: 2, yes: 16, wait: 16, pc1: 4, pc3: 2, vote: 2, seam: 2 };
     var TYPE_DB = { swish: -8, thud: -12, tick: -10, stamp: -6, press: -8, tickrun: -8, slam: -8 };
     EV.forEach(function (e) {
       var g = (e.g == null ? 1 : e.g) * (LEVEL[e.type] || 1) * Math.pow(10, ((TRIM[e.id] || 0) + (TYPE_DB[e.type] || 0)) / 20);
@@ -783,7 +793,8 @@
         { id: 'changed', name: 'Black shirt on', t0: start('changed'), t1: start('picking') },
         { id: 'picking', name: 'Still picking', t0: start('picking'), t1: start('door') },
         { id: 'door', name: 'Hurry', t0: start('door'), t1: start('l2') },
-        { id: 'l2', name: 'Lucia, on L2', t0: start('l2'), t1: start('unknown') },
+        { id: 'l2', name: 'Right under it: Lucia', t0: start('l2'), t1: start('l2b') },
+        { id: 'l2b', name: 'On L2', t0: start('l2b'), t1: start('unknown') },
         { id: 'unknown', name: 'Not explained', t0: start('unknown'), t1: start('end') },
         { id: 'end', name: 'Would you press it?', t0: start('end'), t1: DUR }];
       window.READY = true;
