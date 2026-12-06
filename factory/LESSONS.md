@@ -258,8 +258,8 @@ Read 2026-11-04 05:50 UTC; Nov 6–11 rows added 2026-11-11 05:50 UTC. YT = YouT
 | waterproof (a9Z_1BURXDw) | Dec 2 00:00 | 37 s | 7.3 r1 → 7.7 r2 + polish | 545 (8 h) → 1,168 (19 h) → 1,202 (3.8 d) → 1,204 (4 d, stalled) | – | – | "Your iPhone isn't waterproof" myth-buster (Apple: avoid showers, 30 min lab rating, no warranty for liquid); 7 PM ET slot; 0 views at 25 min, then 545 by 8 h: best start in weeks. A universal-device myth with a short title ("Your iPhone Isn't Waterproof 😮") beat the scam/privacy titles around it |
 | deliverytext (IAmEF6bZd_0) | Dec 2 18:00 | – | – | 4 (25 min) → 5 (2 d) | – | – | USPS "package on hold" text scam; "deliverytext" comment pinned at 25 min, 0 comments before |
 | photolocation (MejkKgRI578) | Dec 3 18:00 | 36 s | 7.6 | 13 (1.1 d) → 16 (2.3 d, flat) | – | – | "do your photos show where you took them"; comment pinned late at 1.1 d (PC check slipped a day); 1 PM ET slot |
-| giftcardscam (n5y-bv31VTc) | Dec 5 18:00 | 34 s | 7.3 | 3 (20 min) → 80 (7 h) | – | – | "the code is the money" gift card scam; comment pinned at 20 min, 0 comments before; 1 PM ET Saturday slot |
-| smarttv (Eism2jaobFo) | Dec 6 00:00 | – | 7.5 | 2 (20 min) | – | – | smart TVs watching what you watch (ACR); comment pinned at ~20 min, 0 comments before; 7 PM ET Saturday slot |
+| giftcardscam (n5y-bv31VTc) | Dec 5 18:00 | 34 s | 7.3 | 3 (20 min) → 80 (7 h) → 82 (14 h) | – | – | "the code is the money" gift card scam; comment pinned at 20 min, 0 comments before; 1 PM ET Saturday slot |
+| smarttv (Eism2jaobFo) | Dec 6 00:00 | – | 7.5 | 2 (20 min) → 31 (8 h) | – | – | smart TVs watching what you watch (ACR); comment pinned at ~20 min, 0 comments before; 7 PM ET Saturday slot |
 | Parked, never posted | | | | | | | temperature, password, gpus, wifi, math |
 
 ## Delta
@@ -406,7 +406,7 @@ Read 2026-11-04 05:50 UTC; Nov 6–11 rows added 2026-11-11 05:50 UTC. YT = YouT
 - Wow: the 5G status tile (the film's thread since frame 0) rides the coral chart line from SLOW through the crossing to FAST.
 - Tooling: the container restarted mid-fix and the resumed director was lost. A fresh director told "some fixes may be half-applied, read film.js first" picked it up cleanly. Save fix lists to a file so they survive.
 
-### offlinemaps (#50), jury r1 6.8 / Truth 8.5 → r2 7.4 / Truth 9.0, r2 polish applied; YouTube Sun Dec 6 19:00 ET (handed to PC)
+### offlinemaps (#50), jury r1 6.8 / Truth 8.5 → r2 7.4 / Truth 9.0, r2 polish applied; YouTube Sun Dec 6 19:00 ET (Ct8PupFby7g)
 - r1 failed on three repeat LESSONS hits at once (stock-looking icon tiles, a stamp left on the end card, a hero hold under 3 s). Read the last three runs' jury lists before the first render, not after r1.
 - "Driving works" was the researcher's reading of two Google sentences, and "It runs off the map" was wrong (the route leaves the saved box; the map goes on). Paraphrase the limit, not the permission: "Driving gets no traffic or alternate routes."
 - Labels that negate ("NOT OFFLINE") read backwards in a slot; say what you can't get ("CAN'T GET OFFLINE").
