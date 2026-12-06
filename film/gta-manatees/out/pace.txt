@@ -1,0 +1,2 @@
+/home/user/molindesign/film/gta-manatees/out/gta-manatees-vo.mp4: 29.4 s, 0 hard cuts (0.0/10 s), motion 0-1 s 0.507, 0-3 s 0.311, median 0.198, still frames 19.6 %
+OK    no frozen stretches, opening moves
