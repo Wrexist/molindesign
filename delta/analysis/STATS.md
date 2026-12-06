@@ -2,6 +2,29 @@
 
 Weekly read from `python3 factory/stats.py --channel UCZXuxrznrR3EfHH5q17xSSA` (delta/RUN.md step 8). Newest read on top. Likes show NA when the count is hidden. The subscriber count is public only rounded to 1k (161k on Nov 18), so subscribers gained and swipe-away live in YouTube Studio.
 
+## 2026-12-06 (week 3 after launch)
+
+Read at 02:17 UTC (yt-dlp had to be pip-installed in the container first). 16 Shorts posted since the last read, all on Dec 1, 2, 5 and 6 (nothing went out Nov 26–30: the PC hit the daily upload limit Nov 30 and wasn't ticking before that). **The ten Dec 1–2 Shorts have settled at a median of ~1,240 views**, back at the old ceiling and well above last week's 448. These are footage-first, one-detail films: "It has X, shown" (iguanas 1,215, fridge menu 1,215, streamer in the trunk 1,254) and trailer comparisons (Trailer 1 ending 1,618, same trailer 1,601) all cleared 1,000, and the list format won (9 things to do, 1,841, best since launch). Furries passed 1,600 within a day. Below 1,000: pay-$20 shops (116, a pre-order/edition angle, like the news numbers before it), small talk to shootout (501), gators (546); the Dec 6 Walmart history Short is too young to judge. Read: footage did not cause last week's drop; the six-in-one-day burst of Nov 24 more likely did, and the one-detail format holds the ceiling. Still no week at a steady 6 a day, so the slot count stays (RUN.md "Raise it only on numbers").
+
+| Posted | Title | Length | Views | Likes | Comments | Like % |
+|---|---|---|---|---|---|---|
+| 20261201 | GTA 6: Who Do You Trust? 👀 | 27 s | 1016 | 14 | NA | 1.4 |
+| 20261201 | GTA 6 Lets Aliens Take You 🛸 | 32 s | 750 | 7 | NA | 0.9 |
+| 20261201 | GTA 6 Ultimate Edition: Use These Before Chapter 2 ⚠️ | 23 s | 1261 | 9 | NA | 0.7 |
+| 20261201 | 9 Things to Do in GTA 6 (Rockstar Showed Them All) 🪂 | 29 s | 1841 | 18 | 1 | 1.0 |
+| 20261201 | GTA 5 vs GTA 6: The Same Trailer? 🤯 | 21 s | 1601 | 7 | NA | 0.4 |
+| 20261201 | GTA 6 Hides an Actual Easter Egg 🥚 | 34 s | 918 | 5 | NA | 0.5 |
+| 20261202 | GTA 6 Has Iguanas 🦎 | 27 s | 1215 | 13 | NA | 1.1 |
+| 20261202 | GTA 6 Has a Fridge Menu 🍺 | 28 s | 1215 | 10 | 1 | 0.8 |
+| 20261202 | GTA 6 Has a Streamer in the Trunk 😭 | 28 s | 1254 | 17 | NA | 1.4 |
+| 20261202 | GTA 6 Trailer 1 Ended on This 👀 | 26 s | 1618 | 16 | NA | 1.0 |
+| 20261205 | GTA 6's Gators Aren't the Deadliest Thing 🐊 | 30 s | 546 | 11 | NA | 2.0 |
+| 20261205 | 5 GTA 6 Shops Stay Shut Unless You Pay $20 More 🔒 | 29 s | 116 | 1 | NA | 0.9 |
+| 20261205 | GTA 6: Small Talk to Shootout in 59 Seconds 😳 | 28 s | 501 | 2 | NA | 0.4 |
+| 20261205 | GTA 6 Made Furries Illegal 🦊 | 24 s | 1620 | 17 | NA | 1.0 |
+| 20261205 | GTA Online Outlived Its Consoles. Will GTA 6? 😮 | 40 s | 964 | 12 | NA | 1.2 |
+| 20261206 | Why Walmart Pulled GTA in 2005 (Not GTA 6) | 30 s | 152 | 2 | NA | 1.3 |
+
 ## 2026-11-29 (week 2 after launch)
 
 Read at 07:23 UTC. **First footage-first batch** (9 Shorts, all posted Nov 24–25 by the PC's last tick): median **448** views vs **~1,010** for the 16 graphics Shorts of Nov 15–21. Same split as before: 3 passed the test audience (pre-orders 1,172, stash house 1,185, settings 1,050) and 6 stalled under 500. Footage alone did not break the ~1,270 ceiling, and the drop is confounded: Nov 24 put 6 Shorts out in one day for the first time, which splits the same test audience (RUN.md "Why 6"). News-number Shorts stalled again (live viewers 317, $3.79B day sales 267, as Metacritic 99 did), while tip/mystery hooks passed. No question comments on any of the 9 (the PC stopped ticking after Nov 24/25), and nothing has posted since Nov 25 with 14 Shorts ready in the queue. The 6-a-day rule needs 7 days at 6 a day before it moves; only ~1.5 days ran, so the slots stay as they are. Next read can split volume from footage once the PC posts again at a steady pace.
