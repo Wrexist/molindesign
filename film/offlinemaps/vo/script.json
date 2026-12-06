@@ -1,0 +1,115 @@
+{
+ "about": "Does Google Maps work without signal. Factory backlog row 56, slug offlinemaps. One hard idea: Google's own help page says that after you download an area, 'if your internet connection is slow or unavailable, your offline maps can guide you to your destination as long as the entire route is within the offline map'; offline there are no transit, bicycling or walking directions, and driving gets no traffic info or alternate routes. Frame 0 is a test: a route on a saved map, does it stay inside the box? Sources read by curl 2026-12-06, see BRIEF.md.",
+ "engine": "ming",
+ "ming": {
+  "voice": "US_James",
+  "seed": 7
+ },
+ "lang": "en-us",
+ "speed": 1,
+ "pace": {
+  "max": 3.5
+ },
+ "names": [
+  "Google Maps",
+  "Google",
+  "Offline maps"
+ ],
+ "pronounce": {},
+ "chain": {
+  "room": 0.25
+ },
+ "duck": {
+  "db": -6,
+  "score_db": 0,
+  "smr_db": 27.0
+ },
+ "dur": 36.82,
+ "tail": 0.4,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "No signal? Your map still works.",
+   "pause": 0.45,
+   "at": 0.2
+  },
+  {
+   "id": "yes",
+   "text": "Google Maps works offline, if you saved the area.",
+   "pause": 0.35,
+   "at": 2.79
+  },
+  {
+   "id": "ask",
+   "text": "But would this route work?",
+   "pause": 0.45,
+   "at": 6.36
+  },
+  {
+   "id": "tap",
+   "text": "Online, tap your profile picture, then Offline maps.",
+   "pause": 0.25,
+   "at": 8.59
+  },
+  {
+   "id": "pick",
+   "text": "Select your own map. Download.",
+   "pause": 0.4,
+   "at": 11.7
+  },
+  {
+   "id": "guide",
+   "text": "Now it can guide you with no signal.",
+   "pause": 0.45,
+   "at": 13.89
+  },
+  {
+   "id": "walk",
+   "text": "Walking, biking and transit directions? Unavailable.",
+   "pause": 0.35,
+   "at": 17.19
+  },
+  {
+   "id": "drive",
+   "text": "Driving works, with no traffic or alternate routes.",
+   "pause": 0.4,
+   "at": 19.69
+  },
+  {
+   "id": "catch",
+   "text": "And the entire route must fit inside your map.",
+   "pause": 0.35,
+   "at": 22.94
+  },
+  {
+   "id": "edge",
+   "text": "Past the edge, Google doesn't promise a route.",
+   "pause": 0.9,
+   "at": 26.51,
+   "tail_fade": 0.3
+  },
+  {
+   "id": "look",
+   "text": "Now look back at this route.",
+   "pause": 0.35,
+   "at": 30.26
+  },
+  {
+   "id": "answer",
+   "text": "It runs off the map.",
+   "pause": 0.45,
+   "at": 32.76
+  },
+  {
+   "id": "end",
+   "text": "Does your trip fit?",
+   "pause": 0,
+   "at": 34.99,
+   "tail_fade": 0.15
+  }
+ ],
+ "fit": {
+  "min": 0.8,
+  "max": 1.1
+ }
+}
