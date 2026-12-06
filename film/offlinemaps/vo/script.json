@@ -22,89 +22,89 @@
  "duck": {
   "db": -6,
   "score_db": 0,
-  "smr_db": 27.0
+  "smr_db": 31.0
  },
- "dur": 36.82,
- "tail": 0.4,
+ "dur": 34.56,
+ "tail": 0.18,
  "lines": [
   {
    "id": "hook",
    "text": "No signal? Your map still works.",
-   "pause": 0.45,
+   "pause": 0.35,
    "at": 0.2
   },
   {
    "id": "yes",
-   "text": "Google Maps works offline, if you saved the area.",
+   "text": "Google Maps works offline, if you save the area first.",
    "pause": 0.35,
-   "at": 2.79
+   "at": 3.02
   },
   {
    "id": "ask",
    "text": "But would this route work?",
    "pause": 0.45,
-   "at": 6.36
+   "at": 6.25
   },
   {
    "id": "tap",
    "text": "Online, tap your profile picture, then Offline maps.",
    "pause": 0.25,
-   "at": 8.59
+   "at": 8.13
   },
   {
    "id": "pick",
    "text": "Select your own map. Download.",
    "pause": 0.4,
-   "at": 11.7
+   "at": 11.68
   },
   {
    "id": "guide",
    "text": "Now it can guide you with no signal.",
    "pause": 0.45,
-   "at": 13.89
+   "at": 13.93
   },
   {
    "id": "walk",
-   "text": "Walking, biking and transit directions? Unavailable.",
+   "text": "Walking, biking and transit directions are unavailable.",
    "pause": 0.35,
-   "at": 17.19
+   "at": 16.66
   },
   {
    "id": "drive",
    "text": "Driving works, with no traffic or alternate routes.",
-   "pause": 0.4,
-   "at": 19.69
+   "pause": 0.3,
+   "at": 20.37
   },
   {
    "id": "catch",
    "text": "And the entire route must fit inside your map.",
    "pause": 0.35,
-   "at": 22.94
+   "at": 23.49
   },
   {
    "id": "edge",
-   "text": "Past the edge, Google doesn't promise a route.",
-   "pause": 0.9,
-   "at": 26.51,
+   "text": "Beyond the edge, Google doesn't promise a route.",
+   "pause": 0.55,
+   "at": 26.42,
    "tail_fade": 0.3
   },
   {
    "id": "look",
    "text": "Now look back at this route.",
    "pause": 0.35,
-   "at": 30.26
+   "at": 29.39
   },
   {
    "id": "answer",
    "text": "It runs off the map.",
    "pause": 0.45,
-   "at": 32.76
+   "at": 31.4
   },
   {
    "id": "end",
    "text": "Does your trip fit?",
    "pause": 0,
-   "at": 34.99,
+   "at": 33.28,
    "tail_fade": 0.15
   }
  ],
