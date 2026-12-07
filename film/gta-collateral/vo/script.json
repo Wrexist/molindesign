@@ -1,0 +1,97 @@
+{
+ "engine": "ming",
+ "ming": {
+  "voice": "US_James",
+  "seed": 7
+ },
+ "lang": "en-us",
+ "speed": 1,
+ "pace": {
+  "max": 3.5
+ },
+ "chain": {
+  "room": 0.25
+ },
+ "duck": {
+  "db": -6,
+  "score_db": 0,
+  "smr_db": 17.0
+ },
+ "tail": 0.2,
+ "fit": {
+  "min": 0.9,
+  "max": 1.0
+ },
+ "about": "GTA 6 random encounter (Delta, slug gta-collateral): a stranger in a dark suit and sunglasses gets into Jason's car, says 'Jason. I need to borrow you for a bit.', orders him to 'speed through a red light' ('Pick a red light and run it. Now.'), sends him to Harborside Park in Vice Beach and tells him to ignore Lucia's call (clip @Testyment on X, Nov 19 2026; ComingSoon/Yahoo Nov 20; GameRant Nov 22). Outlets call it a nod to Collateral (2004, Michael Mann), where Tom Cruise's hitman Vincent takes cab driver Max (Jamie Foxx) hostage for a night in Los Angeles. Rockstar hasn't confirmed. Sources in BRIEF.md.",
+ "names": [
+  "GTA",
+  "GTA 6",
+  "Rockstar",
+  "Jason",
+  "Lucia",
+  "Collateral",
+  "Tom Cruise",
+  "Vice Beach",
+  "Harborside Park"
+ ],
+ "dur": 28.5,
+ "lines": [
+  {
+   "id": "hook",
+   "at": 0.12,
+   "text": "A stranger just got in your car in GTA 6.",
+   "say": "A stranger just got in your car in G T A six.",
+   "pause": 0.3
+  },
+  {
+   "id": "borrow",
+   "at": 3.4,
+   "text": "He says: Jason, I need to borrow you for a bit.",
+   "pause": 0.3,
+   "say": "He says... Jason, I need to borrow you for a bit."
+  },
+  {
+   "id": "red",
+   "at": 6.75,
+   "text": "His test? Run a red light. Now.",
+   "pause": 0.3
+  },
+  {
+   "id": "where",
+   "at": 9.6,
+   "text": "Then he sends you to Harborside Park, in Vice Beach.",
+   "pause": 0.3
+  },
+  {
+   "id": "lucia",
+   "at": 12.85,
+   "text": "Lucia calls. He tells you to ignore her.",
+   "pause": 0.3
+  },
+  {
+   "id": "movie",
+   "at": 15.9,
+   "text": "Sound familiar? It's like Collateral, from 2004.",
+   "pause": 0.3
+  },
+  {
+   "id": "plot",
+   "at": 19.0,
+   "text": "Tom Cruise plays a hitman who makes a cab driver drive him all night.",
+   "pause": 0.3
+  },
+  {
+   "id": "nod",
+   "at": 23.1,
+   "text": "Outlets call it a nod. Rockstar hasn't said.",
+   "pause": 0.3
+  },
+  {
+   "id": "end",
+   "at": 26.5,
+   "text": "Would you stay in the car?",
+   "pause": 0,
+   "say": "Would you... stay in the car?"
+  }
+ ]
+}
