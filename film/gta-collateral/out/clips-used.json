@@ -1,0 +1,68 @@
+{
+ "DUR": 28.5,
+ "uses": [
+  {
+   "clip": "door",
+   "t0": 0,
+   "t1": 3.23,
+   "from": 0.5,
+   "srcTo": 1.2429000000000001,
+   "note": "hook: @Testyment 4.48 s, slowed: the man in the dark suit opens Jason's passenger door; ringed on \"stranger\", A STRANGER. IN A SUIT. pinned to him by 1.1 s, under WHO JUST GOT IN?",
+   "plate": false
+  },
+  {
+   "clip": "borrow",
+   "t0": 3.71,
+   "t1": 6.5,
+   "from": 0,
+   "srcTo": 2.79,
+   "note": "borrow: the car pulls away with him (17.15 s); the game subtitle ringed small, our card re-types \"Jason. I need to borrow you for a bit.\" word for word",
+   "plate": false
+  },
+  {
+   "clip": "runit",
+   "t0": 7,
+   "t1": 9.83,
+   "from": 0,
+   "srcTo": 2.6319000000000004,
+   "note": "red: ORDER 1; the game subtitle ringed, our card re-types \"Pick a red light and run it. Now.\" big; our traffic light turns red on \"red\"",
+   "plate": false
+  },
+  {
+   "clip": "p3drive",
+   "t0": 9.6,
+   "t1": 12.95,
+   "from": 0,
+   "srcTo": 3.3499999999999996,
+   "note": "background plate: Lucia drives (13:36), dimmed .55 under our map",
+   "plate": true
+  },
+  {
+   "clip": "p2car",
+   "t0": 12.95,
+   "t1": 16.2,
+   "from": 0.3,
+   "srcTo": 3.55,
+   "note": "background plate: Jason and Lucia in the car (13:21), dimmed .55 under our phone",
+   "plate": true
+  },
+  {
+   "clip": "p1car",
+   "t0": 22.950000000000003,
+   "t1": 26.43,
+   "from": 0,
+   "srcTo": 3.479999999999997,
+   "note": "background plate: Jason and Lucia in the car (13:17), dimmed .55 under our match board",
+   "plate": true
+  },
+  {
+   "clip": "door",
+   "t0": 28.2,
+   "t1": 28.52,
+   "from": 0.5,
+   "srcTo": 0.5,
+   "note": "loop seam: the frame-0 frame of the door clip returns under WHO JUST GOT IN?",
+   "plate": false
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "film": "gta-collateral",
+ "sources": {
+  "testy": {
+   "key": "twitter-2123552190832799744",
+   "url": "https://x.com/Testyment/status/2123552776001404928",
+   "title": "TESTY - random NPC just got in my car and held me hostage in GTA 6, it's supp...",
+   "uploader": "TESTY",
+   "verdict": "CREATOR",
+   "checked": "GTA 6 gameplay: minimap, in-game subtitles, continuous play; the same encounter is reported by Yahoo/ComingSoon, GameRant and DiscussingFilm. No watermark or handle burned in; the stream overlay (facecam, counter, sub goal) sits at x>=945 and is cropped out",
+   "credit": "@Testyment"
+  },
+  "el": {
+   "key": "generic-v4-rk721912-flv-en-us-1080p-mp4",
+   "url": "https://videos-rockstargames-com.akamaized.net/v4/rk721912/flv/en-us-1080p.mp4",
+   "title": "en-us-1080p",
+   "uploader": null,
+   "verdict": "OFFICIAL",
+   "checked": null,
+   "credit": "Rockstar Games \u00b7 An Extended Look"
+  }
+ },
+ "clips": {
+  "door": {
+   "src": "testy",
+   "in": 4.05,
+   "out": 5.35,
+   "fps": 30,
+   "frames": 39,
+   "w": 1280,
+   "crop": "920:720:0:0"
+  },
+  "borrow": {
+   "src": "testy",
+   "in": 17.1,
+   "out": 19.9,
+   "fps": 30,
+   "frames": 84,
+   "w": 1280,
+   "crop": "920:720:0:0"
+  },
+  "runit": {
+   "src": "testy",
+   "in": 29.7,
+   "out": 32.4,
+   "fps": 30,
+   "frames": 81,
+   "w": 1280,
+   "crop": "920:720:0:0"
+  },
+  "p1car": {
+   "src": "el",
+   "in": 797.2,
+   "out": 801.0,
+   "fps": 30,
+   "frames": 114,
+   "w": 1280,
+   "crop": "1920:1080:0:0"
+  },
+  "p2car": {
+   "src": "el",
+   "in": 801.2,
+   "out": 805.8,
+   "fps": 30,
+   "frames": 138,
+   "w": 1280,
+   "crop": "1920:1080:0:0"
+  },
+  "p3drive": {
+   "src": "el",
+   "in": 816.0,
+   "out": 819.8,
+   "fps": 30,
+   "frames": 114,
+   "w": 1280,
+   "crop": "1920:1070:0:10"
+  }
+ }
+}
