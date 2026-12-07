@@ -1,0 +1,121 @@
+{
+ "about": "Does Low Power Mode turn itself off. Factory backlog row 60, slug lowpowermode. One hard idea: Apple's own support page says 'When you charge the device to 80% or higher, Low Power Mode turns off', and 'If your device supports Adaptive Power and it's turned on, Low Power Mode turns on when your battery goes below 20%.' The yellow battery icon is the viewer's check ('When Low Power Mode is active, the battery icon in the status bar turns yellow'). Source read by curl 2026-12-07, see BRIEF.md.",
+ "engine": "ming",
+ "ming": {
+  "voice": "US_James",
+  "seed": 7
+ },
+ "lang": "en-us",
+ "speed": 1,
+ "pace": {
+  "max": 3.5
+ },
+ "names": [
+  "Low Power Mode",
+  "Auto-Lock",
+  "Background App Refresh",
+  "Adaptive Power",
+  "Apple"
+ ],
+ "pronounce": {},
+ "chain": {
+  "room": 0.25
+ },
+ "duck": {
+  "db": -6,
+  "score_db": 0,
+  "smr_db": 31.0
+ },
+ "dur": 35.0,
+ "tail": 0.18,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Low Power Mode turns itself off.",
+   "pause": 0.45,
+   "at": 0.2,
+   "take": 4
+  },
+  {
+   "id": "check",
+   "text": "Look at your battery icon. Yellow means it's on.",
+   "pause": 0.3,
+   "at": 2.44
+  },
+  {
+   "id": "ask",
+   "text": "Apple's support page says exactly when.",
+   "pause": 0.4,
+   "at": 5.61
+  },
+  {
+   "id": "story",
+   "text": "Say you switch it on at fifteen percent.",
+   "pause": 0.3,
+   "at": 8.28
+  },
+  {
+   "id": "dims",
+   "text": "Your screen dims. Auto-Lock goes to thirty seconds.",
+   "pause": 0.3,
+   "at": 10.87,
+   "say": "Your screen dims. Auto Lock goes to thirty seconds."
+  },
+  {
+   "id": "fetch",
+   "text": "Email fetch and Background App Refresh turn off.",
+   "pause": 0.35,
+   "at": 14.4,
+   "tail_fade": 0.2
+  },
+  {
+   "id": "plug",
+   "text": "Later, you plug it in.",
+   "pause": 0.3,
+   "at": 17.59
+  },
+  {
+   "id": "hero",
+   "text": "At eighty percent or higher, it turns itself off.",
+   "pause": 0.9,
+   "at": 19.31
+  },
+  {
+   "id": "gone",
+   "text": "The yellow is gone.",
+   "pause": 0.9,
+   "at": 22.86
+  },
+  {
+   "id": "low",
+   "text": "At ninety, you unplug, and it's still off.",
+   "pause": 0.6,
+   "at": 25.06,
+   "tail_fade": 0.25,
+   "take": 0
+  },
+  {
+   "id": "twist",
+   "text": "It can switch itself on, too.",
+   "pause": 0.25,
+   "at": 28.1
+  },
+  {
+   "id": "cond",
+   "text": "With Adaptive Power on, it starts below twenty percent.",
+   "pause": 0.5,
+   "at": 30.07
+  },
+  {
+   "id": "end",
+   "text": "Is yours yellow right now?",
+   "pause": 0,
+   "at": 33.39,
+   "tail_fade": 0.15
+  }
+ ],
+ "fit": {
+  "min": 0.8,
+  "max": 1.1
+ }
+}

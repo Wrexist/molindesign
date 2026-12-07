@@ -406,6 +406,15 @@ Read 2026-11-04 05:50 UTC; Nov 6–11 rows added 2026-11-11 05:50 UTC. YT = YouT
 - Wow: the 5G status tile (the film's thread since frame 0) rides the coral chart line from SLOW through the crossing to FAST.
 - Tooling: the container restarted mid-fix and the resumed director was lost. A fresh director told "some fixes may be half-applied, read film.js first" picked it up cleanly. Save fix lists to a file so they survive.
 
+### lowpowermode (#51), jury r1 6.8 / Truth 8.5 → r2 7.4 / Truth 9.0, r2 polish applied; YouTube pending (PC offline Dec 7)
+- r1 Craft 5.0: the hero beat played on a 270 px gauge and a 250 px phone. Size the hero for a phone screen first (gauge ≥380×700, phones ≥380 px), then fit everything else around it.
+- The safe-area clip cut the frame-0 icon flat at x≈928: check frame 0 and the last frame for clipped hero shapes, not only text bounds.
+- 38 % still frames in r1 (offlinemaps had 4 %): pacecheck's "no frozen stretch" isn't enough; keep still frames under ~25 %.
+- The EXAMPLE tag dropped out for the whole story act again (offlinemaps r1 too): when the numbers are ours, EXAMPLE stays on screen every frame they show.
+- The voice narrowed Apple's "80% or higher" to "at eighty percent"; say the source's threshold in full.
+- Label/value collisions in re-created settings rows ("Auto-Loc30 seconds") don't trip boundscheck; give every row a fixed gap.
+- The desk band (y 1452+) is the TikTok caption zone: give it a job (props land there) instead of moving the stage into it.
+
 ### offlinemaps (#50), jury r1 6.8 / Truth 8.5 → r2 7.4 / Truth 9.0, r2 polish applied; YouTube Sun Dec 6 19:00 ET (Ct8PupFby7g)
 - r1 failed on three repeat LESSONS hits at once (stock-looking icon tiles, a stamp left on the end card, a hero hold under 3 s). Read the last three runs' jury lists before the first render, not after r1.
 - "Driving works" was the researcher's reading of two Google sentences, and "It runs off the map" was wrong (the route leaves the saved box; the map goes on). Paraphrase the limit, not the permission: "Driving gets no traffic or alternate routes."
