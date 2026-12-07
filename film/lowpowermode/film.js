@@ -94,12 +94,12 @@
   };
   var OURS = {
     head: ['IS YOURS', 'YELLOW?'], query: ['LOW POWER MODE', 'TURNS OFF AT 80'], recreated: 'RE-CREATED', example15: ['EXAMPLE', '15%'],
-    offwhen: 'OFF WHEN?', later: ['LATER', 'PLUGGED IN'], unplugged: ['UNPLUGGED', '90%'], lpm: ['LOW POWER', 'MODE OFF'],
+    offwhen: 'OFF WHEN?', later: ['LATER', 'PLUGGED IN'], unplugged: ['UNPLUGGED', '90%'], lpm: ['LOW POWER', 'MODE OFF'], lpmOn: ['LOW POWER', 'MODE ON'], later19: ['LATER', '19%'], example: 'EXAMPLE',
     cond: ['ON · IF ADAPTIVE', 'POWER IS ON'], hero: 'OFF AT\n80%+'
   };
 
   var K = {
-    hook: start('hook'), off0: at('hook', 'off.'), hookEnd: lend('hook'),
+    hook: start('hook'), itself: at('hook', 'itself'), off0: at('hook', 'off.'), hookEnd: lend('hook'),
     check: start('check'), battery: at('check', 'battery'), icon: wend('check', 'icon.'), yellow: at('check', 'Yellow'), checkEnd: lend('check'),
     ask: start('ask'), page: at('ask', 'page'), exactly: at('ask', 'exactly'), askEnd: lend('ask'),
     story: start('story'), onW: at('story', 'on'), fifteen: at('story', 'fifteen'), storyEnd: lend('story'),
@@ -122,10 +122,10 @@
     place('qc', 'pop', K.storyEnd + .1, .19, K.storyEnd, K.dims + .04);             /* OFF WHEN? */
     place('dm', 'tick', K.dimsWe + .06, .19, K.dimsWe, K.auto + .04);               /* the brightness settles */
     place('rh', 'click', K.fetchEnd + .08, .19, K.fetchEnd, K.plug - .42);          /* OFF WHEN? pulses before the cut */
-    place('pl', 'click', K.plugEnd + .1, .19, K.plugEnd, K.hero + .04);             /* the cable seats */
+    place('pl', 'click', K.plugEnd + .1, .17, K.plugEnd, K.hero + .04);             /* the cable seats */
     place('an', 'thump', K.heroEnd + .12, .19, K.heroEnd, K.gone - .1);             /* the hero stamp */
     place('gn', 'tick', K.goneEnd + .1, .19, K.goneEnd, K.low + .04);               /* the phone's cream icon pulses */
-    place('dr', 'knock', K.lowEnd + .1, .19, K.lowEnd, K.twist + .04);              /* the 20 tick unfolds, the stamp peels */
+    place('dr', 'knock', K.lowEnd + .1, .19, K.lowEnd, K.twist + .04);              /* the phones drop, the gauge comes back */
     place('cp', 'slap', K.twistEnd + .06, .19, K.twistEnd, K.cond + .04);           /* Apple's condition */
     place('ri', 'pop', K.condEnd + .1, .19, K.condEnd, K.end + .04);                /* the gauge turns back */
     place('en', 'tick', K.endEnd + .1, .19, K.endEnd, DUR - .06);                   /* frame 0 again */
@@ -133,7 +133,7 @@
   function gt(n, d) { return GT[n] != null ? GT[n] : d; }
   K.F0 = gt('f0', .02); K.SL = gt('sl', K.hookEnd + .1); K.PQ = gt('pq', K.icon + .06); K.FL = gt('fl', K.askEnd + .08); K.QC = gt('qc', K.storyEnd + .1);
   K.DM = gt('dm', K.dimsWe + .06); K.RH = gt('rh', K.fetchEnd + .08); K.PL = gt('pl', K.plugEnd + .1); K.AN = gt('an', K.heroEnd + .12); K.GN = gt('gn', K.goneEnd + .1);
-  K.DR = gt('dr', K.lowEnd + .1); K.CP = gt('cp', K.twistEnd + .06); K.RI = gt('ri', K.condEnd + .1); K.EN = gt('en', K.endEnd + .1);
+  K.DR = gt('dr', K.lowEnd + .1); K.TW = K.twist + .26; K.CP = gt('cp', K.twistEnd + .06); K.RI = gt('ri', K.condEnd + .1); K.EN = gt('en', K.endEnd + .1);
   var TEND = Math.round(DUR * 30) / 30;                      /* frame 0 of the next loop sits at TEND */
   var SC = [
     { id: 'test', fn: 'testScene', name: 'The test', t0: 0 },
@@ -373,11 +373,14 @@
       for (var x = -20; x <= W + 20; x += 30) { var yy = y + amp * Math.sin(x * k + o + .3 * Math.sin(ph + i)); if (x < -10) g.moveTo(x, yy); else g.lineTo(x, yy); } g.stroke(); }
     g.beginPath(); g.rect(0, 1452, W, H - 1452); grainIn(g, 0, 1452, W, H - 1452, 4343, 1.1);
     /* a pencil, rolling a little on the desk */
-    var px = 700 + 26 * Math.sin(ph), rot = -.18 + .03 * Math.sin(ph);
-    g.save(); g.translate(px, 1640); g.rotate(rot);
+    var px = 640 + 150 * Math.sin(3 * ph), rot = -.16 + .04 * Math.sin(3 * ph), py = 1640 + 30 * Math.sin(3 * ph + .8);
+    g.save(); g.translate(px, py); g.rotate(rot);
     g.fillStyle = 'rgba(0,0,0,.3)'; rr(g, -150 + 6, -12 + 9, 300, 24, 4); g.fill();
     g.fillStyle = '#5f8f8a'; g.fillRect(-150, -12, 260, 24);
-    g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(-150, 2, 260, 10);
+    /* the facets roll with it */
+    g.save(); g.beginPath(); g.rect(-150, -12, 260, 24); g.clip();
+    for (var fk = 0; fk < 3; fk++) { var fy = -12 + (((fk * 8 + px * .35) % 24) + 24) % 24; g.fillStyle = fk === 1 ? 'rgba(255,255,255,.14)' : 'rgba(0,0,0,.16)'; g.fillRect(-150, fy, 260, 5); }
+    g.restore();
     g.fillStyle = '#e8d3b0'; poly(g, [[110, -12], [150, 0], [110, 12]]); g.fill();
     g.fillStyle = INK; poly(g, [[140, -4], [152, 0], [140, 4]]); g.fill();
     g.fillStyle = '#b9b1a3'; g.fillRect(-170, -12, 22, 24); g.fillStyle = '#c96f5c'; g.fillRect(-190, -12, 22, 24);
@@ -535,13 +538,17 @@
       if (ink > 0 && pe < 1) {
         var yw = Math.max(fw * L * ink, Math.min(fw * L, rf * 1.2));
         g.save();
+        var lip = 0;
         if (pe > 0) {
-          var e = eio(pe), pv = o.pv || [0, 300, .5], cx0 = fx0 + yw / 2, cy0 = 0;
-          g.translate(cx0, cy0); g.translate(pv[0] * e * e, pv[1] * e * e - 30 * Math.sin(Math.PI * clamp(pe * 1.6, 0, 1))); g.rotate(pv[2] * e); g.scale(1 + .06 * Math.sin(Math.PI * clamp(pe * 2, 0, 1)), 1); g.translate(-cx0, -cy0);
-          g.fillStyle = 'rgba(0,0,0,' + (.35 * Math.sin(Math.PI * clamp(pe * 1.5, 0, 1))) + ')'; rr(g, fx0 + 8, fy0 + 14, yw, fh, rf); g.fill();
+          /* like tape: the free end curls up and back about the far end (0..45 %), then the strip lets go and drops along pv */
+          var pv = o.pv || [0, 300, .5], e1 = eio(clamp(pe / .45, 0, 1)), e2 = clamp((pe - .45) / .55, 0, 1), e2e = e2 * e2;
+          g.translate(fx0 + pv[0] * e2e, pv[1] * e2e - 40 * Math.sin(Math.PI * e2)); g.rotate(-.3 * e1 + pv[2] * e2); g.scale(1 - .12 * e1, 1 - .16 * e1); g.translate(-fx0, 0);
+          lip = Math.min(yw * .4, 90 * (h / 390) * e1 * (1 - .4 * e2));
+          g.fillStyle = 'rgba(0,0,0,' + (.4 * Math.sin(Math.PI * clamp(pe * 1.2, 0, 1))) + ')'; rr(g, fx0 + 10, fy0 + 18, yw, fh, rf); g.fill();
         }
-        g.fillStyle = YEL; rr(g, fx0, fy0, yw, fh, rf); g.fill();
-        if (h > 120) { rr(g, fx0, fy0, yw, fh, rf); grainIn(g, fx0, fy0, yw, fh, 9702, .6); }
+        g.fillStyle = YEL; rr(g, fx0, fy0, yw - lip * .5, fh, rf); g.fill();
+        if (h > 120) { rr(g, fx0, fy0, yw - lip * .5, fh, rf); grainIn(g, fx0, fy0, yw, fh, 9702, .6); }
+        if (lip > 1) { g.fillStyle = '#c99a12'; rr(g, fx0 + yw - lip, fy0 - 6, lip, fh + 12, Math.min(rf, lip / 2)); g.fill(); g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(fx0 + yw - lip * .55, fy0 - 6, Math.max(2, lip * .12), fh + 12); }
         g.restore();
       }
       g.restore();
@@ -712,8 +719,8 @@
      ===================================================================================================== */
   var IC = { x: 495, y: 885 }, IW = 700, IH = 330, F0L = .55;
   function f0k(t) { return eout(seg(t, 0, 1.1)); }
-  function icon0(t) { var e = f0k(t); return { x: IC.x + 180 * (1 - e), y: IC.y, s: 1 + .1 * (1 - e), rot: -.05 * (1 - e) }; }
-  function f0Phone(t) { var e = f0k(t); return { x: PL.x - 100 * (1 - e), y: PL.y + 24 * (1 - e), s: PL.s, rot: .05 * (1 - e) }; }
+  function icon0(t) { var e = f0k(t); return { x: IC.x - 40 * (1 - e), y: IC.y + 10 * (1 - e), s: 1 - .1 * (1 - e), rot: -.03 * (1 - e) }; }
+  function f0Phone(t) { var e = f0k(t); return { x: PL.x - 70 * (1 - e), y: PL.y - 20 * (1 - e), s: PL.s, rot: -.02 * (1 - e) }; }
   /* the support page (RE-CREATED): Apple's title, the published date, a kraft flap with a ? over the "when" line */
   function supportPage(g, x0, y0, w, inn, out, t) {
     if (inn <= 0 || out >= 1) return;
@@ -748,8 +755,8 @@
     var lift = 0, cam = 1 + .02 * sio(seg(t, 2.1, 8.3));   /* a slow push through the act (frame 0 untouched) */
     g.save(); g.translate(510, 1062); g.scale(cam, cam); g.translate(-510 - 14 * sio(seg(t, 4.4, 8.3)), -1062);
     var pIc = icon0(t), pPh = f0Phone(t);
-    var flash = bump(t, K.battery - .04, .4) + .7 * bump(t, K.yellow - .04, .36);
-    var pulse = 1 + .03 * bump(t, K.yellow - .03, .3) + .02 * bump(t, K.exactly - .03, .3);
+    var flash = bump(t, K.battery - .04, .4) + .7 * bump(t, K.yellow - .04, .36) + .9 * bump(t, K.itself - .04, .5);
+    var pulse = 1 + .03 * bump(t, K.yellow - .03, .3) + .02 * bump(t, K.exactly - .03, .3) + .035 * bump(t, K.itself - .03, .4);
     quiet(function () {
       phoneL(g, pPh, { level: F0L, ink: 1, bp: bump(t, K.battery - .04, .36) + bump(t, K.PQ - .02, .3) });
       cone(g, pPh, pIc, IW * pIc.s, IH * pIc.s, 1, flash, 1);
@@ -759,7 +766,7 @@
     /* WHEN YOU CHARGE TO 80%+ · APPLE from 0.8 s, on the phone's left side; peels before "Apple's" */
     quiet(function () { scopeChip(g, 318 - 240 * Math.pow(1 - eout(seg(t, .5, .8)), 2), 1268, seg(tq(t), .5, .58), lerp(1.12, 1, eout(seg(t, .5, .68))) * (1 + .02 * Math.sin(t * 1.7)), seg(t, K.ask - .25, K.ask - .02)); }, t < .82);
     /* frame 0's headline; the search bar lands fully typed on "off."; Apple's A6 sentence on "Yellow"; the page on "Apple's" */
-    var SB = Math.max(2.02, K.hookEnd + .12);
+    var SB = 2.0;
     banner(g, 1, seg(t, SB - .06, SB + .08), 0);
     searchCard(g, 510, BY, t, SB, seg(t, K.yellow + .1, K.yellow + .26), K.SL);
     var pin = seg(t, K.yellow + .08, K.yellow + .36);
@@ -809,9 +816,9 @@
       g.fillStyle = 'rgba(0,0,0,.18)'; rr(g, -sw / 2 + 18, -40, sw - 32, 84, 16); g.fill();
       g.fillStyle = hl > 0 ? mixc(hex('#fbf6ea'), hex('#cfe2dc'), hl) : '#fbf6ea'; rr(g, -sw / 2 + 14, -44, sw - 28, 84, 16); g.fill();
       g.strokeStyle = OUTB; g.lineWidth = 4; rr(g, -sw / 2 + 14, -44, sw - 28, 84, 16); g.stroke();
-      txt(g, SRC.ui.auto, -sw / 2 + 32, -2, 36, INK, 'left', 900, DISP, 160, 1, 30, 'condensed');
-      txt(g, SRC.ui.secs, sw / 2 - 52, -2, 34, OUTB, 'right', 900, DISP, 160, 1, 30, 'condensed');
-      g.strokeStyle = OUTB; g.lineWidth = 5; g.beginPath(); g.moveTo(sw / 2 - 40, -12); g.lineTo(sw / 2 - 30, -2); g.lineTo(sw / 2 - 40, 8); g.stroke();
+      txt(g, SRC.ui.auto, -sw / 2 + 26, -2, 34, INK, 'left', 900, DISP, 134, 1, 30, 'condensed');
+      txt(g, SRC.ui.secs, sw / 2 - 40, -2, 32, OUTB, 'right', 900, DISP, 142, 1, 30, 'condensed');
+      g.strokeStyle = OUTB; g.lineWidth = 5; g.beginPath(); g.moveTo(sw / 2 - 30, -12); g.lineTo(sw / 2 - 21, -2); g.lineTo(sw / 2 - 30, 8); g.stroke();
       g.restore();
     };
   }
@@ -877,25 +884,31 @@
   }
 
   /* =====================================================================================================
-     ACT C: THE GAUGE (plug → end). The icon stands up (270 × 610, nub on top), digits inside it, ticks at 80 (and 20 from
-     the knock), the phone on the right with a paper cable from the right edge. The yellow peels off at 80; the stamp;
-     unplug at 90; Adaptive Power's condition; below 20 the yellow re-inks. On the pop after `cond` the gauge turns back into
-     frame 0's icon with no fill; the last 0.45 s ink it yellow again into frame 0.
+     ACT C: THE GAUGE (plug → end). The icon stands up big (390 × 720, nub on top), digits inside it, ticks at 80 (and 20
+     on the return), a small phone inset on the right with a paper cable from the right edge. On "eighty" the camera pushes
+     1.14× into the 80 tick; on "off." the yellow peels like tape and drops out of frame; the stamp holds under the hero
+     line's caption. On `low` the gauge slides out and two phones rise: 15 % · LOW POWER MODE ON beside 90 % · LOW POWER
+     MODE OFF, Apple's A7 above them. On the knock the gauge comes back smaller under A4: it drains to 19 (LATER · 19%),
+     the yellow re-inks below 20. On the pop after `cond` it turns back into frame 0's icon; the last 0.45 s ink it yellow.
      ===================================================================================================== */
-  var GG = { x: 285, y: 1075 }, GW = 610, GH = 270, PC = { x: 800, y: 1150, s: .62 };
+  var GG = { x: 300, y: 990 }, GW = 720, GH = 390, PC = { x: 800, y: 1200, s: .42 }, PV = { x: 130, y: 900 }, GB = { x: 300, y: 1150, s: .8 };
   function levelAt(t) {
     var L = .15;
     L = lerp(L, .80, eio(seg(t, K.plugW + .05, K.eighty + .06)));
-    L = lerp(L, .90, sio(seg(t, K.offH + .35, K.ninety + .02)));
-    L = lerp(L, .19, eio(seg(t, K.adaptive - .15, K.adaptive + .6)));
+    L = lerp(L, .90, sio(seg(t, K.offH + .5, K.low - .3)));
+    L = lerp(L, .19, eio(seg(t, K.adaptive - .15, K.adaptive + .65)));
     return L;
   }
+  /* the gauge group: out (slides left on `low`), back (returns at GB.s on the knock), drift (a slow push while it is back) */
+  function gOut(t) { return eio(seg(t, K.low - .2, K.low + .2)); }
+  function gBack(t) { return eout(seg(t, K.TW + .06, K.TW + .46)); }
+  function exTag(g, x, y, a) { if (a > 0) onprop(function () { tag(g, OURS.example, x, y, a, -.02, 240, CREAM, 'rgba(16,22,28,.92)', 38); }); }
   function gaugeScene(g, t) {
     if (LAYER === 'over') return;
     if (LAYER === 'bg') { paperBg(g, t - TEND, palAt('gauge', t)); return; }
-    var E0 = S('gauge').t0, ex = EXITING;
+    var E0 = S('gauge').t0;
     var L = levelAt(tq(t)), ROLL = Math.abs(levelAt(t + .12) - levelAt(t - .12)) > .003;
-    var peel = seg(t, K.offH - .04, K.offH + .7), reink = eio(seg(t, K.adaptive + .55, K.adaptive + .85));
+    var peel = seg(t, K.offH - .12, K.offH + .95), reink = eio(seg(t, K.adaptive + .6, K.adaptive + .9));
     var ink = peel < 1 ? 1 : reink;
     /* the morph back to frame 0: mk 0..1 over the pop after `cond`; then the last 0.45 s */
     var mk = eio(seg(t, K.RI - .05, K.RI + .55)), back = eio(seg(t, TEND - .45, TEND - 1 / 60));
@@ -904,71 +917,99 @@
     var gx = lerp(GG.x, Pend.x, mk), gy = lerp(GG.y, Pend.y, mk), grot = lerp(-Math.PI / 2, 0, mk), gw = lerp(GW, IW, mk), gh = lerp(GH, IH, mk);
     if (back > 0) { gx = lerp(Pend.x, P0.x, back); gy = lerp(Pend.y, P0.y, back); grot = lerp(0, P0.rot, back); }
     var gsc = back > 0 ? lerp(1, P0.s, back) : 1;
-    /* the hero push (gauge, ticks, stamp): 1.0 → 1.06 from "off" to the knock, about the 80 tick */
-    var push = 1 + .06 * sio(seg(t, K.offH, K.AN + .6)) * (1 - sio(seg(t, K.DR - .2, K.DR + .4)));
-    var gp = bump(t, K.eighty - .03, .3) * .03 + bump(t, K.AN - .02, .3) * .025;
-    var moving = t < E0 + .1 || mk > 0;
-    g.save();
-    g.translate(300, 950); g.scale(push, push); g.translate(-300, -950);
-    quiet(function () {
-      var o = back > 0 ? { level: lerp(0, F0L, eio(seg(t, TEND - .42, TEND - .05))), ink: 1, fa: 1 } : { level: L, ink: ink, peel: peel < 1 ? peel : 0, pv: [-520, -420, -.9], fa: fa, bolt: 0 };
-      if (peel >= 1 && back <= 0) o.ink = reink;
-      g.save(); g.translate(gx, gy); g.rotate(grot); var s3 = gsc * (1 + gp); g.scale(s3, s3);
-      prop(g, 'gauge', -gw / 2, -gh / 2, gw / 2 + gh * .2, gh / 2);
-      batt(g, gw, gh, o);
-      g.restore();
-    }, moving || back > 0);
-    /* ticks and digits (fold away on the morph) */
-    var ta = (1 - seg(t, K.RI + .05, K.RI + .4)) * seg(t, E0 + .1, E0 + .3), fg = fillGeo(GW, GH);
-    function ly(l) { return GG.y - (fg[0] + fg[1] * l); }
-    if (ta > 0) quiet(function () {
-      g.save(); g.globalAlpha *= ta;
-      [[.8, 1], [.2, eout(seg(t, K.DR - .02, K.DR + .3))]].forEach(function (T2, i) {
-        if (T2[1] <= 0) return; var y = ly(T2[0]), k = T2[1], tp = i ? bump(t, K.DR, .3) : bump(t, K.eighty - .03, .3) + bump(t, K.offH - .03, .3);
-        g.strokeStyle = CREAM; g.lineWidth = 8; g.lineCap = 'round'; g.beginPath(); g.moveTo(GG.x + GH / 2 + 8, y); g.lineTo(GG.x + GH / 2 + 8 + 34 * k, y); g.stroke();
-        g.save(); g.translate(GG.x + GH / 2 + 52, y); g.scale(1 + .1 * tp, 1 + .1 * tp); g.globalAlpha *= k;
-        txt(g, i ? '20%' : '80%', 0, 0, 60, CREAM, 'left', 900, DISP, 140, 1, 44, 'condensed');
-        if (!i) { var la = seg(tq(t), K.offH - .02, K.offH + .06); if (la > 0) { txt(g, OURS.lpm[0], 2, 52, 36, CREAM, 'left', 900, DISP, 160, la, 30, 'condensed'); txt(g, OURS.lpm[1], 2, 90, 36, CREAM, 'left', 900, DISP, 160, la, 30, 'condensed'); } }
+    var go = gOut(t), gb = gBack(t), away = go >= 1 && gb <= 0;
+    /* the hero push: 1.0 → 1.14 into the 80 tick on "eighty", held through the stamp */
+    var push = gb > 0 ? 1 : 1 + .14 * sio(seg(t, K.eighty - .12, K.eighty + .75));
+    var gp = bump(t, K.eighty - .03, .3) * .02 + bump(t, K.AN - .02, .3) * .02 + bump(t, K.twenty - .03, .3) * .02;
+    var moving = t < E0 + .1 || mk > 0 || (go > 0 && go < 1) || (gb > 0 && gb < 1);
+    /* the group transform: slide out, come back small with a slow push, unwind to identity on the morph */
+    var gs = gb > 0 ? lerp(GB.s * (1 + .04 * sio(seg(t, K.TW + .4, K.RI))), 1, mk) : 1, gdx = gb > 0 ? 900 * (1 - gb) : -900 * go, gpy = gb > 0 ? GB.y : PV.y, gpx = gb > 0 ? GB.x : PV.x;
+    function grp(g) { g.translate(gdx, 0); g.translate(gpx, gpy); g.scale(gs * push, gs * push); g.translate(-gpx, -gpy); }
+    var ex = EXITING; if (go > 0 && gb <= 0) EXITING = true; if (gb > 0 && gb < 1) EXITING = true;
+    if (!away) {
+      g.save(); grp(g);
+      quiet(function () {
+        var o = back > 0 ? { level: lerp(0, F0L, eio(seg(t, TEND - .42, TEND - .05))), ink: 1, fa: 1 } : { level: L, ink: ink, peel: peel < 1 ? peel : 0, pv: [-1150, -160, -1.3], fa: fa, bolt: 0 };
+        if (peel >= 1 && back <= 0) o.ink = reink;
+        g.save(); g.translate(gx, gy); g.rotate(grot); var s3 = gsc * (1 + gp); g.scale(s3, s3);
+        prop(g, 'gauge', -gw / 2, -gh / 2, gw / 2 + gh * .2, gh / 2);
+        batt(g, gw, gh, o);
         g.restore();
-      });
-      /* the level digits inside the gauge, ink on the fill, cream above it */
-      var pct = Math.round(L * 100) + '%', dy = GG.y - 70, ftop = ly(L);
-      var nrD = NOREC; if (ROLL) NOREC = true; onprop(function () {
-      g.save(); g.beginPath(); g.rect(GG.x - 120, ftop, 240, 400); g.clip(); txt(g, pct, GG.x, dy, 96, INK, 'center', 900, DISP, 190, 1, 60, 'condensed'); g.restore();
-      g.save(); g.beginPath(); g.rect(GG.x - 120, ftop - 400, 240, 400); g.clip(); txt(g, pct, GG.x, dy, 96, CREAM, 'center', 900, DISP, 190, 1, 60, 'condensed'); g.restore();
-      }); NOREC = nrD;
+      }, moving || back > 0 || (peel > 0 && peel < 1));
+      /* ticks and digits (fold away on the morph) */
+      var ta = (1 - seg(t, K.RI + .05, K.RI + .4)) * seg(t, E0 + .1, E0 + .3), fg = fillGeo(GW, GH);
+      var ly = function (l) { return GG.y - (fg[0] + fg[1] * l); };
+      if (ta > 0) quiet(function () {
+        g.save(); g.globalAlpha *= ta;
+        [[.8, 1], [.2, gb > 0 ? eout(seg(t, K.TW + .2, K.TW + .5)) : 0]].forEach(function (T2, i) {
+          if (T2[1] <= 0) return; var y = ly(T2[0]), k = T2[1], tp = i ? bump(t, K.TW + .2, .3) + bump(t, K.twenty - .03, .3) : bump(t, K.eighty - .03, .3) + bump(t, K.offH - .03, .3);
+          g.strokeStyle = CREAM; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(GG.x + GH / 2 + 10, y); g.lineTo(GG.x + GH / 2 + 10 + 38 * k, y); g.stroke();
+          g.save(); g.translate(GG.x + GH / 2 + 58, y); g.scale(1 + .1 * tp, 1 + .1 * tp); g.globalAlpha *= k;
+          txt(g, i ? '20%' : '80%', 0, 0, 64, CREAM, 'left', 900, DISP, 150, 1, 48, 'condensed');
+          if (!i) { var la = seg(tq(t), K.offH - .02, K.offH + .06) * (1 - seg(t, K.low - .3, K.low - .14)); if (la > 0 && gb <= 0) { txt(g, OURS.lpm[0], 2, 54, 40, CREAM, 'left', 900, DISP, 210, la, 38, 'condensed'); txt(g, OURS.lpm[1], 2, 96, 40, CREAM, 'left', 900, DISP, 210, la, 38, 'condensed'); } }
+          g.restore();
+        });
+        /* the level digits inside the gauge, ink on the fill, cream above it */
+        var pct = Math.round(L * 100) + '%', dy = GG.y - 30, ftop = ly(L);
+        var nrD = NOREC; if (ROLL) NOREC = true; onprop(function () {
+        g.save(); g.beginPath(); g.rect(GG.x - 160, ftop, 320, 500); g.clip(); txt(g, pct, GG.x, dy, 120, INK, 'center', 900, DISP, 270, 1, 80, 'condensed'); g.restore();
+        g.save(); g.beginPath(); g.rect(GG.x - 160, ftop - 500, 320, 500); g.clip(); txt(g, pct, GG.x, dy, 120, CREAM, 'center', 900, DISP, 270, 1, 80, 'condensed'); g.restore();
+        }); NOREC = nrD;
+        g.restore();
+      }, ta < 1 || moving);
       g.restore();
-    }, ta < 1);
-    /* the hero stamp: thumps in the pause after "off.", peels on the knock (one stamp, never on the end card) */
-    var so = eio(seg(t, K.DR - .02, K.DR + .16));
+    }
+    /* the hero stamp: thumps in the pause after "off.", holds under the hero caption, peels before `low` (never on the end card) */
+    var so = eio(seg(t, K.low - .3, K.low - .1));
     if (t >= K.AN && so < 1) quiet(function () {
-      g.save(); peelT(g, 160, 1300, so); var sp = 1 + .05 * bump(t, K.GN - .02, .26); g.translate(292, 1215); g.scale(sp, sp); g.translate(-292, -1215);
-      stamp(g, OURS.hero, 292, 1215, t, K.AN, 84, HOT, -.08, .7, '#f6efe2'); g.restore();
+      g.save(); g.translate(PV.x, PV.y); g.scale(push, push); g.translate(-PV.x, -PV.y); peelT(g, 160, 1300, so);
+      var sp = 1 + .05 * bump(t, K.GN - .02, .26); g.translate(300, 1190); g.scale(sp, sp); g.translate(-300, -1190);
+      stamp(g, OURS.hero, 300, 1190, t, K.AN, 88, HOT, -.08, .7, '#f6efe2'); g.restore();
     }, so > 0);
-    g.restore();
-    /* the phone: charging, then unplugged; flies out on the morph while frame 0's phone rises into place */
-    var po = eio(seg(t, K.RI - .05, K.RI + .45));
-    var phInk = peel < .05 ? 1 : reink, pp = bump(t, K.yel2 - .03, .34) + bump(t, K.GN - .02, .26);
-    if (po < 1) quiet(function () {
-      var P = { x: PC.x + 420 * po, y: PC.y + 3 * Math.sin(t * 1.4) + 120 * po, s: PC.s * (1 + .025 * pp), rot: .25 * po };
-      var plugged = seg(t, K.plugW - .1, K.PL) * (1 - seg(t, K.unplug - .04, K.unplug + .2));
+    EXITING = ex;
+    /* the inset phone: charging, then out with the gauge on `low` */
+    var po = eio(seg(t, K.RI - .05, K.RI + .45)), pso = eio(seg(t, K.low - .3, K.low + .1));
+    var pp = bump(t, K.yel2 - .03, .34) + bump(t, K.GN - .02, .26), phInk = peel < .05 ? 1 : 0;
+    if (pso < 1) quiet(function () {
+      var P = { x: PC.x + 420 * pso, y: PC.y + 4 * Math.sin(t * 1.4) + 60 * pso, s: PC.s * (1 + .03 * pp), rot: .2 * pso };
+      var plugged = seg(t, K.plugW - .1, K.PL);
       var nrP = NOREC; if (ROLL) NOREC = true;
-      phoneP(g, P, { batt: { level: L, ink: phInk, bolt: plugged > .9 ? 1 : 0 }, pct: Math.round(L * 100) + '%', bp: pp, screen: function (g2, sx0, sy0, sw, sh) {
+      phoneP(g, P, { name: 'inset phone', batt: { level: L, ink: phInk, bolt: plugged > .9 ? 1 : 0 }, bp: pp, screen: function (g2, sx0, sy0, sw, sh) {
         g2.fillStyle = '#25384a'; g2.fillRect(sx0, sy0, sw, sh);
         g2.fillStyle = '#35566a'; poly(g2, [[sx0, sy0 + 470], [sx0 + 160, sy0 + 420], [sx0 + sw, sy0 + 480], [sx0 + sw, sy0 + sh], [sx0, sy0 + sh]]); g2.fill();
-        g2.save(); g2.translate(0, -60); var bs = 1 + .1 * pp; g2.scale(bs, bs); batt(g2, 210, 98, { level: L, ink: phInk, bolt: plugged > .9 ? 1 : 0 }); g2.restore();
-        txt(g2, Math.round(L * 100) + '%', 0, 70, 92, CREAM, 'center', 900, DISP, 300, 1, 60, 'condensed');
+        g2.save(); g2.translate(0, -60); var bs = 1 + .1 * pp; g2.scale(bs, bs); batt(g2, 230, 108, { level: L, ink: phInk, bolt: plugged > .9 ? 1 : 0 }); g2.restore();
+        txt(g2, Math.round(L * 100) + '%', 0, 90, 100, CREAM, 'center', 900, DISP, 320, 1, 80, 'condensed');
       } });
       NOREC = nrP;
-      /* the cable: from the right edge into the bottom port; seats on the click, pulls out on "unplug" and drops */
-      var app = 1 - eout(seg(t, K.plugW - .1, K.PL)), un = eio(seg(t, K.unplug - .04, K.unplug + .2)), fall = seg(t, K.unplug + .2, K.unplug + .9);
-      var cy = P.y + PH * P.s / 2 + 70 * app + 60 * un + 520 * fall * fall, cx = P.x + 160 * fall * fall;
+      /* the cable: from the right edge into the bottom port; seats on the click */
+      var app = 1 - eout(seg(t, K.plugW - .1, K.PL));
+      var cy = P.y + PH * P.s / 2 + 60 * app, cx = P.x;
       g.save(); NOMEASURE.cable = 1;
-      g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 20; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx + 4, cy + 56); g.bezierCurveTo(cx + 4, cy + 200, 900, 1300, 1010, 1240); g.stroke();
-      g.strokeStyle = '#e9e1d2'; g.lineWidth = 16; g.beginPath(); g.moveTo(cx, cy + 50); g.bezierCurveTo(cx, cy + 196, 896, 1296, 1006, 1236); g.stroke();
-      g.fillStyle = '#d6cdbd'; rr(g, cx - 22, cy, 44, 62, 10); g.fill(); g.fillStyle = '#9b9385'; g.fillRect(cx - 12, cy - 12, 24, 14);
+      g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 16; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx + 4, cy + 46); g.bezierCurveTo(cx + 4, cy + 160, 900, 1330, 1010 + 420 * pso, 1300); g.stroke();
+      g.strokeStyle = '#e9e1d2'; g.lineWidth = 12; g.beginPath(); g.moveTo(cx, cy + 40); g.bezierCurveTo(cx, cy + 156, 896, 1326, 1006 + 420 * pso, 1296); g.stroke();
+      g.fillStyle = '#d6cdbd'; rr(g, cx - 16, cy, 32, 46, 8); g.fill(); g.fillStyle = '#9b9385'; g.fillRect(cx - 9, cy - 9, 18, 10);
       g.restore();
-    }, P_MOVING(t, po));
+    }, pso > 0 || t < E0 + .1);
+    /* the two-phone frame on `low`: 15 % · ON beside 90 % · OFF (EXAMPLE on each), Apple's A7 above them */
+    var tin = seg(t, K.low - .25, K.low + .3), tout = eio(seg(t, K.TW - .2, K.TW + .12));
+    if (tin > 0 && tout < 1) {
+      [[302, .15, 1, '15%', OURS.lpmOn, 0], [718, .9, 0, '90%', OURS.lpm, .08]].forEach(function (D) {
+        var e = eout(seg(t, K.low - .25 + D[5], K.low + .25 + D[5])), un = D[2] ? 0 : seg(t, K.unplug - .04, K.unplug + .1);
+        var hp = (D[2] ? bump(t, K.low + .27, .3) : bump(t, K.ninety - .03, .3) + bump(t, K.still - .03, .3)) + bump(t, K.DR - .02, .3);
+        var P = { x: D[0], y: 1068 + 760 * (1 - e) + 900 * tout * tout + 4 * Math.sin(t * 1.3 + D[0]), s: .95 * (1 + .02 * hp), rot: (D[2] ? -.012 : .012) * (1 + Math.sin(t * .9 + D[0])) + .1 * (1 - e) * (D[2] ? -1 : 1) };
+        quiet(function () {
+          phoneP(g, P, { name: D[2] ? 'phone 15' : 'phone 90', batt: { level: D[1], ink: D[2], bolt: 1 - un }, pct: D[3], bp: hp, screen: function (g2, sx0, sy0, sw, sh) {
+            g2.fillStyle = '#25384a'; g2.fillRect(sx0, sy0, sw, sh);
+            g2.fillStyle = '#35566a'; poly(g2, [[sx0, sy0 + 560], [sx0 + 200, sy0 + 520], [sx0 + sw, sy0 + 575], [sx0 + sw, sy0 + sh], [sx0, sy0 + sh]]); g2.fill();
+            exTag(g2, 0, sy0 + 122, 1);
+            g2.save(); g2.translate(0, sy0 + 262); var bs = 1 + .12 * hp; g2.scale(bs, bs); batt(g2, 240, 112, { level: D[1], ink: D[2], bolt: 1 - un }); g2.restore();
+            txt(g2, D[3], 0, sy0 + 430, 130, CREAM, 'center', 900, DISP, 320, 1, 90, 'condensed');
+            txt(g2, D[4][0], 0, sy0 + 540, 46, CREAM, 'center', 900, DISP, 320, 1, 40, 'condensed');
+            txt(g2, D[4][1], 0, sy0 + 592, 46, CREAM, 'center', 900, DISP, 320, 1, 40, 'condensed');
+          } });
+        }, e < 1 || tout > 0);
+      });
+    }
     /* frame 0's phone rises back into place on the morph and settles into frame 0's offset at the end */
     if (po > 0) quiet(function () {
       var Pf = f0Phone(1 / 60), Pe = { x: PL.x, y: PL.y, s: PL.s, rot: 0 }, e = eout(po);
@@ -976,33 +1017,37 @@
       phoneL(g, P2, back > 0 ? { level: lerp(0, F0L, eio(seg(t, TEND - .42, TEND - .05))), ink: 1 } : { level: 0, ink: 0 });
       if (back > 0) cone(g, P2, { x: gx, y: gy, s: gsc, rot: grot }, IW * gsc, IH * gsc, back, 0, back);
     }, true);
-    /* Apple's words on top: A7 from "eighty" (80% OR HIGHER underlined), A4 with its full condition from the slap */
-    var a7in = seg(t, K.eighty - .12, K.eighty + .2), a7out = seg(t, K.twist - .2, K.twist - .04), ul = eio(seg(t, K.eighty - .05, K.offH));
+    /* Apple's words on top: A7 over the two phones (80% OR HIGHER underlined), A4 with its full condition from the knock */
+    var a7in = seg(t, K.low - .2, K.low + .15), a7out = seg(t, K.TW - .08, K.TW + .08), ul = eio(seg(t, K.low + .1, K.ninety + .3));
     quiet(function () { plateU(g, 130, 455, 760, SRC.a7, 46, [SRC.apple], 9851, a7in, a7out, [[1, 0, SRC.a7[1].indexOf(','), ul]]); }, a7in < 1 || a7out > 0);
-    var a4in = seg(t, K.twist - .08, K.twist + .2), a4out = seg(t, K.RI - .05, K.RI + .15);
+    var a4in = seg(t, K.TW, K.TW + .25), a4out = seg(t, K.RI - .05, K.RI + .15);
     quiet(function () { plate(g, 130, 455, 760, SRC.a4, 42, [SRC.apple], 9852, a4in, a4out); }, a4in < 1 || a4out > 0);
-    /* the right column: LATER · PLUGGED IN, UNPLUGGED · 90%, then Adaptive Power's condition beside the 20 tick */
-    var n1 = seg(tq(t), E0 - .3, E0 - .2), n1o = seg(t, K.offH - .2, K.offH - .04);
-    if (n1 > 0 && n1o < 1) quiet(function () { g.save(); peelT(g, 640, 880, eio(n1o)); note(g, OURS.later, 760, 820, 1, .04, 280); g.restore(); }, n1 < 1 || n1o > 0);
-    var n2 = seg(tq(t), K.ninety - .06, K.ninety + .02), n2o = seg(t, K.DR - .12, K.DR + .04);
-    if (n2 > 0 && n2o < 1) quiet(function () { var k = eout(seg(t, K.ninety - .06, K.ninety + .12)); g.save(); peelT(g, 640, 880, eio(n2o)); g.translate(0, -40 * (1 - k)); note(g, OURS.unplugged, 760, 820, 1, -.03, 280); g.restore(); }, n2 < 1 || n2o > 0);
-    var ca = seg(tq(t), K.DR - .02, K.DR + .06), co = seg(t, K.RI - .08, K.RI + .1);
-    if (ca > 0 && co < 1) quiet(function () { g.save(); if (co > 0) peelT(g, 640, 900, eio(co)); onprop(function () { chip2(g, OURS.cond, 752, 836, { px: 42, w: 310, bg: CREAM, line: INK, a: ca, s: lerp(1.2, 1, eout(seg(t, K.DR - .02, K.DR + .16))) * (1 + .05 * bump(t, K.CP - .02, .26)), rot: .02 }); }); g.restore(); }, ca < 1 || co > 0);
+    /* the right column: LATER · PLUGGED IN (EXAMPLE) at the start; on the return the condition, LATER · 19% and EXAMPLE */
+    var n1 = seg(tq(t), E0 - .3, E0 - .2), n1o = seg(t, K.offH - .3, K.offH - .14);
+    if (n1 > 0 && n1o < 1) quiet(function () { g.save(); peelT(g, 640, 700, eio(n1o)); note(g, OURS.later, 750, 650, 1, .04, 290); g.restore(); }, n1 < 1 || n1o > 0);
+    var xa = seg(tq(t), E0 - .3, E0 - .2) * (1 - seg(t, K.low - .3, K.low - .14));
+    if (xa > 0) quiet(function () { exTag(g, 750, 525, xa); }, xa < 1);
+    var ca = seg(tq(t), K.TW + .3, K.TW + .4), co = seg(t, K.RI - .08, K.RI + .1);
+    if (ca > 0 && co < 1) quiet(function () { g.save(); if (co > 0) peelT(g, 640, 1060, eio(co)); onprop(function () { chip2(g, OURS.cond, 756, 1000, { px: 42, w: 310, bg: CREAM, line: INK, a: ca, s: lerp(1.08, 1, eout(seg(t, K.TW + .3, K.TW + .46))) * (1 + .05 * bump(t, K.CP - .02, .26)), rot: .02 }); }); g.restore(); }, ca < 1 || co > 0);
+    var n3 = seg(tq(t), K.adaptive - .2, K.adaptive - .1), n3o = seg(t, K.RI - .08, K.RI + .1);
+    if (n3 > 0 && n3o < 1) quiet(function () { var k = eout(seg(t, K.adaptive - .2, K.adaptive + .05)); g.save(); if (n3o > 0) peelT(g, 640, 1230, eio(n3o)); g.translate(0, 40 * (1 - k)); note(g, OURS.later19, 762, 1170, 1, -.03, 290); g.restore(); }, n3 < 1 || n3o > 0);
+    var xb = seg(tq(t), K.TW + .3, K.TW + .4) * (1 - seg(t, K.RI - .08, K.RI + .06));
+    if (xb > 0) quiet(function () { exTag(g, 762, 1330, xb); }, xb < 1);
     /* frame 0's headline drops back in */
     var bd = seg(t, TEND - .34, TEND - .12);
     if (bd > 0) banner(g, bd, 0, 1 - eout(bd));
   }
-  function P_MOVING(t, po) { return po > 0 || t < S('gauge').t0 + .1; }
 
   /* ---------- captions ---------- */
-  var CAPGROUPS = { hook: [[3, 3]], check: [[5], [4]], ask: [[3, 3]], story: [[5, 3]], dims: [[3], [3, 2]], fetch: [[3], [3, 2]], plug: [[5]], hero: [[3, 4]], gone: [[4]], low: [[2, 2], [4]], twist: [[3, 3]], cond: [[4], [3, 2]], end: [[3, 2]] };
+  var CAPGROUPS = { hook: [[3, 3]], check: [[5], [4]], ask: [[3, 3]], story: [[5, 3]], dims: [[3], [3, 2]], fetch: [[3], [3, 2]], plug: [[5]], hero: [[5, 4]], gone: [[4]], low: [[2, 2], [4]], twist: [[3, 3]], cond: [[4], [3, 2]], end: [[3, 2]] };
   var CAPS = [];
   VO.lines.forEach(function (l) {
     var G = CAPGROUPS[l.id]; if (!G) return; var i = 0;
-    G.forEach(function (card0) { var n = card0.reduce(function (a, b) { return a + b; }, 0), ws = l.words.slice(i, i + n); i += n; CAPS.push({ id: l.id, t0: ws[0].t0, t1: ws[ws.length - 1].t1, words: ws, split: card0 }); });
+    /* the hero hold keeps the hero line's card under the stamp: `gone` is heard, not captioned */
+    G.forEach(function (card0) { var n = card0.reduce(function (a, b) { return a + b; }, 0), ws = l.words.slice(i, i + n); i += n; if (l.id !== 'gone') CAPS.push({ id: l.id, t0: ws[0].t0, t1: ws[ws.length - 1].t1, words: ws, split: card0 }); });
     if (i !== l.words.length) throw new Error('caption groups for ' + l.id + ' cover ' + i + ' of ' + l.words.length + ' words');
   });
-  var STRESS = [['hook', 'off.'], ['check', 'Yellow'], ['ask', 'exactly'], ['story', 'fifteen'], ['dims', 'thirty'], ['fetch', 'off.'], ['plug', 'plug'], ['hero', 'eighty'], ['gone', 'gone.'], ['low', 'still'], ['twist', 'on,'], ['cond', 'twenty'], ['end', 'yellow']]
+  var STRESS = [['hook', 'off.'], ['check', 'Yellow'], ['ask', 'exactly'], ['story', 'fifteen'], ['dims', 'thirty'], ['fetch', 'off.'], ['plug', 'plug'], ['hero', 'eighty'], ['hero', 'higher,'], ['gone', 'gone.'], ['low', 'still'], ['twist', 'on,'], ['cond', 'twenty'], ['end', 'yellow']]
     .map(function (p) { return at(p[0], p[1]); });
 
   function stressed(w) { for (var i = 0; i < STRESS.length; i++) if (Math.abs(STRESS[i] - w.t0) < .02) return true; return false; }
@@ -1014,7 +1059,7 @@
     if (!card0) return;
     var s = capStart(card0), nx = CAPS[ci + 1], ns = nx ? capStart(nx) : 1e9;
     var keep = nx && ns - card0.t1 < 2.4;
-    var o1 = !nx ? Math.min(card0.t1 + .2, TEND - .36) : keep ? ns - (nx.id === 'end' ? .2 : .04) : Math.min(card0.t1 + .5, ns - (nx.id === 'end' ? .2 : .04)), o0 = o1 - .1;
+    var o1 = !nx ? Math.min(card0.t1 + .2, TEND - .36) : (keep || card0.id === 'hero') ? ns - (nx.id === 'end' ? .2 : .04) : Math.min(card0.t1 + .5, ns - (nx.id === 'end' ? .2 : .04)), o0 = o1 - .1;
     SC.forEach(function (Sc) { var tr = Sc.t0 - (Sc.tw || 0); if (tr > s + .3 && tr < ns && tr + .06 < o1) { o1 = tr + .06; o0 = o1 - .1; } });
     var fi = seg(t, s, s + .08), out = 1 - seg(t, o0, o1);
     if (fi * out <= 0) return;
@@ -1148,7 +1193,7 @@
     });
     return best;
   }
-  var GAIN = { f0: 0.0163, sl: 0.00515, pq: 0.019, fl: 0.0088, qc: 0.019, dm: 0.0228, rh: 0.0225, pl: 0.0104, an: 0.00546, gn: 0.012, dr: 0.0088, cp: 0.012, ri: 0.019, en: 0.0134 };   /* relative only: render.mjs peak-normalizes the stem; voiceover.py sets the voice from duck.smr_db against the room bed. Levelled on the jury meter (r1/jmeter.py) */
+  var GAIN = { f0: 0.0163, sl: 0.00515, pq: 0.019, fl: 0.007, qc: 0.019, dm: 0.0228, rh: 0.0225, pl: 0.0082, an: 0.0042, gn: 0.012, dr: 0.0088, cp: 0.012, ri: 0.019, en: 0.0105 };   /* relative only: render.mjs peak-normalizes the stem; voiceover.py sets the voice from duck.smr_db against the room bed. Levelled on the jury meter (r1/jmeter.py) */
   var TYPE = { f0: 'tick', sl: 'slap', pq: 'pop', fl: 'knock', qc: 'pop', dm: 'tick', rh: 'click', pl: 'click', an: 'thump', gn: 'tick', dr: 'knock', cp: 'slap', en: 'tick' };   /* ri (the morph) stays silent: no Whisper gap that clears 0.14 s */
   function initTimes() {
     Object.keys(TYPE).forEach(function (n) { if (GT[n] != null) EV.push({ t: +GT[n].toFixed(3), type: TYPE[n], g: GAIN[n], id: n, t1: +(GT[n] + BODY[TYPE[n]]).toFixed(3) }); });
@@ -1242,7 +1287,7 @@
     });
   }
   initTimes();
-  var HOLD = { t0: K.AN, t1: K.DR - .05 };
+  var HOLD = { t0: K.AN, t1: K.low - .3 };
   SC.forEach(function (s, i) { s.t1 = i + 1 < SC.length ? SC[i + 1].t0 : DUR; });
   SHOTS = SC.map(function (s) { return { id: s.id, name: s.name, t0: s.t0, t1: s.t1 }; });
   window.FILM = { POSTERPX: function () { return POSTERPX; }, bare: function () { ctx.setTransform(1, 0, 0, 1, 0, 0); stage(ctx); }, W: W, H: H, DUR: DUR, TEND: TEND, POSTER: Math.round((K.AN + .3) * 30) / 30 + 1 / 60, SLUG: 'lowpowermode', SHOTS: SHOTS, init: init, render: render, frame: frame, LIVE: LIVE, K: K, GT: GT, HOLD: HOLD, SC: SC, CAPMIN: function () { return CAPMIN; } };

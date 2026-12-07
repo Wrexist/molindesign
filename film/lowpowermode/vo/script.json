@@ -26,7 +26,7 @@
   "score_db": 0,
   "smr_db": 31.0
  },
- "dur": 34.51,
+ "dur": 35.32,
  "tail": 0.18,
  "lines": [
   {
@@ -75,21 +75,21 @@
   },
   {
    "id": "hero",
-   "text": "At eighty percent, it turns itself off.",
-   "pause": 0.65,
+   "text": "At eighty percent or higher, it turns itself off.",
+   "pause": 0.9,
    "at": 19.63
   },
   {
    "id": "gone",
    "text": "The yellow is gone.",
-   "pause": 0.35,
-   "at": 22.92
+   "pause": 0.9,
+   "at": 23.18
   },
   {
    "id": "low",
    "text": "At ninety, you unplug, and it's still off.",
    "pause": 0.6,
-   "at": 24.57,
+   "at": 25.38,
    "tail_fade": 0.25,
    "take": 0
   },
@@ -97,19 +97,19 @@
    "id": "twist",
    "text": "It can switch itself on, too.",
    "pause": 0.25,
-   "at": 27.61
+   "at": 28.42
   },
   {
    "id": "cond",
    "text": "With Adaptive Power on, it starts below twenty percent.",
    "pause": 0.5,
-   "at": 29.58
+   "at": 30.39
   },
   {
    "id": "end",
    "text": "Is yours yellow right now?",
    "pause": 0,
-   "at": 32.9,
+   "at": 33.71,
    "tail_fade": 0.15
   }
  ],

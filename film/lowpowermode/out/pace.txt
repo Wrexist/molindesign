@@ -1,2 +1,2 @@
-/home/user/molindesign/film/lowpowermode/out/lowpowermode-vo.mp4: 34.5 s, 0 hard cuts (0.0/10 s), motion 0-1 s 0.648, 0-3 s 0.35, median 0.103, still frames 38.1 %
+/home/user/molindesign/film/lowpowermode/out/lowpowermode-vo.mp4: 35.3 s, 0 hard cuts (0.0/10 s), motion 0-1 s 0.456, 0-3 s 0.316, median 0.141, still frames 23.4 %
 OK    no frozen stretches, opening moves
