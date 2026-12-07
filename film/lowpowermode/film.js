@@ -118,10 +118,10 @@
     placeV('f0', 'tick', .02, 0, K.hook - .02);                                  /* frame 0: the icon starts to slide */
     place('sl', 'slap', K.hookEnd + .1, .19, K.hookEnd, K.check + .04);             /* the search bar's press */
     place('pq', 'pop', K.icon + .06, .19, K.icon, K.yellow + .04);                  /* the phone's icon pops before "Yellow" */
-    place('fl', 'knock', K.askEnd + .08, .19, K.askEnd, K.story - .3);              /* the ? lands on the flap */
+    place('fl', 'pop', K.askEnd + .08, .15, K.askEnd, K.story + .02);              /* the ? lands on the flap */
     place('qc', 'pop', K.storyEnd + .1, .19, K.storyEnd, K.dims + .04);             /* OFF WHEN? */
     place('dm', 'tick', K.dimsWe + .06, .19, K.dimsWe, K.auto + .04);               /* the brightness settles */
-    place('rh', 'click', K.fetchEnd + .08, .19, K.fetchEnd, K.plug - .42);          /* OFF WHEN? pulses before the cut */
+    place('rh', 'click', K.fetchEnd + .08, .15, K.fetchEnd, K.plug + .02);          /* OFF WHEN? pulses before the cut */
     place('pl', 'click', K.plugEnd + .1, .17, K.plugEnd, K.hero + .04);             /* the cable seats */
     place('an', 'thump', K.heroEnd + .12, .19, K.heroEnd, K.gone - .1);             /* the hero stamp */
     place('gn', 'tick', K.goneEnd + .1, .19, K.goneEnd, K.low + .04);               /* the phone's cream icon pulses */
@@ -768,8 +768,8 @@
     /* frame 0's headline; the search bar lands fully typed on "off."; Apple's A6 sentence on "Yellow"; the page on "Apple's" */
     var SB = 2.0;
     banner(g, 1, seg(t, SB - .06, SB + .08), 0);
-    searchCard(g, 510, BY, t, SB, seg(t, K.yellow + .1, K.yellow + .26), K.SL);
-    var pin = seg(t, K.yellow + .08, K.yellow + .36);
+    searchCard(g, 510, BY, t, SB, seg(t, K.yellow + .32, K.yellow + .48), K.SL);
+    var pin = seg(t, K.yellow + .02, K.yellow + .3);
     if (pin > 0) { g.save(); g.translate(0, 6 * Math.sin(t * 2.1) * seg(t, K.yellow + .4, K.yellow + .8)); supportPage(g, 130, 452, 760, pin, 0, t); g.restore(); }
     g.restore();
   }
@@ -782,28 +782,21 @@
   function scrCC(t) {
     return function (g, sx0, sy0, sw, sh) {
       g.fillStyle = '#222a36'; g.fillRect(sx0, sy0, sw, sh);
-      g.fillStyle = 'rgba(79,122,124,.35)'; el(g, sx0 + 80, sy0 + 560, 160, 120); g.fillStyle = 'rgba(120,90,130,.3)'; el(g, sx0 + 300, sy0 + 640, 150, 110);
+      g.fillStyle = 'rgba(79,122,124,.35)'; el(g, sx0 + 80, sy0 + 590, 160, 120); g.fillStyle = 'rgba(120,90,130,.3)'; el(g, sx0 + 300, sy0 + 650, 150, 110);
       var T = 'rgba(244,237,224,.16)';
-      g.fillStyle = T; rr(g, sx0 + 20, sy0 + 90, 160, 160, 34); g.fill(); rr(g, sx0 + 190, sy0 + 90, 158, 160, 34); g.fill();
-      [[66, 136], [134, 136], [66, 204], [134, 204]].forEach(function (p, i) { g.fillStyle = i < 2 ? OUTB : 'rgba(244,237,224,.3)'; el(g, sx0 + p[0], sy0 + p[1], 26, 26); });
-      g.fillStyle = CREAM; poly(g, [[sx0 + 250, sy0 + 150], [sx0 + 250, sy0 + 190], [sx0 + 282, sy0 + 170]]); g.fill();
-      scribble(g, sx0 + 214, sy0 + 222, 110, 9821, 3, 'rgba(244,237,224,.5)');
-      /* brightness (drops on "dims") and volume */
+      /* brightness (drops on "dims"): the only other control left */
       var bl = lerp(.78, .3, eio(seg(t, K.dimsW - .12, K.dimsW + .3)));
-      g.fillStyle = T; rr(g, sx0 + 20, sy0 + 270, 74, 200, 30); g.fill();
-      g.save(); rr(g, sx0 + 20, sy0 + 270, 74, 200, 30); g.clip(); g.fillStyle = CREAM; g.fillRect(sx0 + 20, sy0 + 470 - 200 * bl, 74, 200 * bl); g.restore();
-      g.strokeStyle = INK; g.lineWidth = 4; g.beginPath(); g.arc(sx0 + 57, sy0 + 440, 9, 0, 6.283); g.stroke();
-      for (var k = 0; k < 8; k++) { var a = k * .785; g.beginPath(); g.moveTo(sx0 + 57 + Math.cos(a) * 14, sy0 + 440 + Math.sin(a) * 14); g.lineTo(sx0 + 57 + Math.cos(a) * 19, sy0 + 440 + Math.sin(a) * 19); g.stroke(); }
-      g.fillStyle = T; rr(g, sx0 + 108, sy0 + 270, 74, 200, 30); g.fill();
-      g.save(); rr(g, sx0 + 108, sy0 + 270, 74, 200, 30); g.clip(); g.fillStyle = CREAM; g.fillRect(sx0 + 108, sy0 + 370, 74, 100); g.restore();
-      /* the Low Power Mode tile: its battery icon inks yellow on the tap */
+      g.fillStyle = T; rr(g, sx0 + 22, sy0 + 150, 82, 300, 34); g.fill();
+      g.save(); rr(g, sx0 + 22, sy0 + 150, 82, 300, 34); g.clip(); g.fillStyle = CREAM; g.fillRect(sx0 + 22, sy0 + 450 - 300 * bl, 82, 300 * bl); g.restore();
+      g.strokeStyle = INK; g.lineWidth = 4; g.beginPath(); g.arc(sx0 + 63, sy0 + 412, 10, 0, 6.283); g.stroke();
+      for (var k = 0; k < 8; k++) { var a = k * .785; g.beginPath(); g.moveTo(sx0 + 63 + Math.cos(a) * 15, sy0 + 412 + Math.sin(a) * 15); g.lineTo(sx0 + 63 + Math.cos(a) * 21, sy0 + 412 + Math.sin(a) * 21); g.stroke(); }
+      /* the Low Power Mode tile at 2×: its battery icon inks yellow on the tap */
       var on = eio(seg(t, K.onW - .02, K.onW + .3)), tp = bump(t, K.onW - .04, .3);
-      g.save(); g.translate(sx0 + 273, sy0 + 370); g.scale(1 + .12 * tp, 1 + .12 * tp);
-      g.fillStyle = on > 0 ? mixc([62, 70, 84], [244, 237, 224], .25 * on) : T; rr(g, -77, -100, 154, 200, 34); g.fill();
-      batt(g, 92, 42, { level: .15, ink: on });
+      g.save(); g.translate(sx0 + 240, sy0 + 300); g.scale(1 + .1 * tp, 1 + .1 * tp);
+      g.fillStyle = on > 0 ? mixc([62, 70, 84], [244, 237, 224], .25 * on) : T; rr(g, -110, -150, 220, 300, 44); g.fill();
+      batt(g, 150, 70, { level: .15, ink: on });
       g.restore();
-      tapRing(g, sx0 + 273, sy0 + 370, t, K.onW, K.dims - .2, 52);
-      [0, 1, 2, 3].forEach(function (i) { g.fillStyle = T; rr(g, sx0 + 20 + i * 84, sy0 + 490, 72, 72, 20); g.fill(); g.fillStyle = 'rgba(244,237,224,.45)'; el(g, sx0 + 56 + i * 84, sy0 + 526, 12, 12); });
+      tapRing(g, sx0 + 240, sy0 + 300, t, K.onW, K.dims - .2, 80);
     };
   }
   function scrAuto(t) {
@@ -854,7 +847,7 @@
     var pg1 = eio(seg(t, K.auto - .32, K.auto - .02)), pg2 = eio(seg(t, K.fetch - .34, K.fetch - .04));
     var dim = eio(seg(t, K.dimsW - .12, K.dimsW + .3)) * lerp(1, .6, pg1);
     var bob = 4 * Math.sin(t * 1.3), push = 1 + .03 * sio(seg(t, K.story, K.plug));
-    var P = { x: PB.x, y: PB.y + bob, s: PB.s * push };
+    var P = { x: PB.x - 40 * sio(seg(t, K.turn + .1, K.plug)), y: PB.y + bob, s: PB.s * push };
     quiet(function () {
       miniIcon(g, 368, 575, t, ink, 1);
       phoneP(g, P, { batt: { level: .15, ink: ink }, pct: '15%', bp: bump(t, K.onW + .05, .3), dim: dim, screen: function (g2, sx0, sy0, sw, sh) {
@@ -872,7 +865,7 @@
     onprop(function () { tag(g, OURS.recreated, 248, 918, seg(tq(t), E0 - .3, E0 - .2), .02, 280, CREAM, 'rgba(16,22,28,.92)', 38); });
     function colChip(L, y, t0, t1, hit) {
       var a = seg(tq(t), t0 - .04, t0 + .04), o = t1 == null ? 0 : seg(t, t1, t1 + .16); if (a <= 0 || o >= 1) return;
-      quiet(function () { g.save(); if (o > 0) peelT(g, 100, y + 100, eio(o)); onprop(function () { chip2(g, L, 250, y, { px: 44, w: 292, sub: [SRC.apple], subpx: 36, subst: 'condensed', bg: CREAM, line: INK, a: a, s: lerp(1.2, 1, eout(seg(t, t0 - .04, t0 + .14))) * (1 + .05 * (hit != null ? bump(t, hit - .02, .26) : 0)), rot: -.02 }); }); g.restore(); }, a < 1 || o > 0);
+      quiet(function () { g.save(); if (o > 0) peelT(g, 100, y + 100, eio(o)); onprop(function () { chip2(g, L, 254, y, { px: 44, w: 292, sub: [SRC.apple], subpx: 36, subst: 'condensed', bg: CREAM, line: INK, a: a, s: lerp(1.2, 1, eout(seg(t, t0 - .04, t0 + .14))) * (1 + .05 * (hit != null ? bump(t, hit - .02, .26) : 0)), rot: -.02 }); }); g.restore(); }, a < 1 || o > 0);
     }
     colChip(SRC.dims, 1062, K.dimsW - .02, K.fetch - .12, K.DM);
     colChip(SRC.auto, 1272, K.auto + .02, at('fetch', 'and') - .24);
@@ -903,13 +896,39 @@
   function gOut(t) { return eio(seg(t, K.low - .2, K.low + .2)); }
   function gBack(t) { return eout(seg(t, K.TW + .06, K.TW + .46)); }
   function exTag(g, x, y, a) { if (a > 0) onprop(function () { tag(g, OURS.example, x, y, a, -.02, 240, CREAM, 'rgba(16,22,28,.92)', 38); }); }
+  /* the peeled strip, once it lets go: it falls out of the gauge onto the desk and lies there until the morph, when it
+     slides off left. Drawn outside the safe clip (the desk is below it); no text, no prop */
+  var PEEL0 = -.45, PEEL1 = 1.25, PD = .6;
+  function peelAt(t) { return seg(t, K.offH + PEEL0, K.offH + PEEL1); }
+  function stripOver(g, t) {
+    var p = peelAt(t); if (p < PD) return;
+    var lv = eio(seg(t, K.RI - .05, K.RI + .5)); if (lv >= 1) return;
+    var f = (p - PD) / (1 - PD), td = K.offH + PEEL0 + PD * (PEEL1 - PEEL0);
+    /* the pose at the moment it lets go: the same chain as the gauge plus the curl's end transform */
+    var w = GW, h = GH, th = Math.max(5, h * .085), gap = Math.max(4, h * .06), fx0 = -w / 2 + th + gap, fw = w - 2 * (th + gap), fh = h - 2 * (th + gap), r = h * .26, rf = Math.max(2, r - th - gap * .6);
+    var yw = fw * levelAt(td), pu = 1 + .15 * sio(seg(td, K.eighty - .12, K.eighty + .75)), s3 = 1 + bump(td, K.eighty - .03, .3) * .02 + bump(td, K.AN - .02, .3) * .02;
+    g.save(); var base = g.getTransform();
+    g.translate(PV.x, PV.y); g.scale(pu, pu); g.translate(-PV.x, -PV.y); g.translate(GG.x, GG.y); g.rotate(-Math.PI / 2); g.scale(s3, s3);
+    g.translate(fx0, 0); g.rotate(-.3); g.scale(.88, .84); g.translate(-fx0, 0); g.translate(fx0 + yw / 2, 0);
+    var m = base.inverse().multiply(g.getTransform()); g.restore();
+    var P0 = { x: m.e, y: m.f, a: Math.atan2(m.b, m.a), sx: Math.hypot(m.a, m.b), sy: Math.hypot(m.c, m.d) };
+    var LD = { x: 300, y: 1606, a: -Math.PI - .07, sx: .7, sy: .36 };
+    var fe = f * f, ea = eio(f), land = bump(t, K.offH + PEEL1, .3);
+    var x = lerp(P0.x, LD.x, f) - 900 * lv, y = lerp(P0.y, LD.y, fe) - 70 * Math.sin(Math.PI * f) * (1 - f), a = lerp(P0.a, LD.a, ea) + .15 * Math.sin(Math.PI * f), sx = lerp(P0.sx, LD.sx, ea), sy = lerp(P0.sy, LD.sy, ea) * (1 - .12 * land);
+    g.save(); g.translate(x, y);
+    g.fillStyle = 'rgba(0,0,0,' + (.22 + .18 * f) + ')'; g.save(); g.translate(10, 14 + 10 * f); g.rotate(a); g.scale(sx, sy); rr(g, -yw / 2, -fh / 2, yw, fh, rf); g.fill(); g.restore();
+    g.rotate(a); g.scale(sx, sy);
+    g.fillStyle = YEL; rr(g, -yw / 2, -fh / 2, yw, fh, rf); g.fill(); rr(g, -yw / 2, -fh / 2, yw, fh, rf); grainIn(g, -yw / 2, -fh / 2, yw, fh, 9702, .6);
+    g.fillStyle = 'rgba(0,0,0,.12)'; g.fillRect(-yw / 2, fh / 2 - 26, yw, 26);
+    g.restore();
+  }
   function gaugeScene(g, t) {
-    if (LAYER === 'over') return;
+    if (LAYER === 'over') { stripOver(g, t); return; }
     if (LAYER === 'bg') { paperBg(g, t - TEND, palAt('gauge', t)); return; }
     var E0 = S('gauge').t0;
     var L = levelAt(tq(t)), ROLL = Math.abs(levelAt(t + .12) - levelAt(t - .12)) > .003;
-    var peel = seg(t, K.offH - .12, K.offH + .95), reink = eio(seg(t, K.adaptive + .6, K.adaptive + .9));
-    var ink = peel < 1 ? 1 : reink;
+    var peel = peelAt(t), reink = eio(seg(t, K.adaptive + .6, K.adaptive + .9));
+    var ink = peel < PD ? 1 : reink;
     /* the morph back to frame 0: mk 0..1 over the pop after `cond`; then the last 0.45 s */
     var mk = eio(seg(t, K.RI - .05, K.RI + .55)), back = eio(seg(t, TEND - .45, TEND - 1 / 60));
     var fa = 1 - seg(t, K.RI - .05, K.RI + .25);
@@ -919,7 +938,7 @@
     var gsc = back > 0 ? lerp(1, P0.s, back) : 1;
     var go = gOut(t), gb = gBack(t), away = go >= 1 && gb <= 0;
     /* the hero push: 1.0 → 1.14 into the 80 tick on "eighty", held through the stamp */
-    var push = gb > 0 ? 1 : 1 + .14 * sio(seg(t, K.eighty - .12, K.eighty + .75));
+    var push = gb > 0 ? 1 : 1 + .15 * sio(seg(t, K.eighty - .12, K.eighty + .75));
     var gp = bump(t, K.eighty - .03, .3) * .02 + bump(t, K.AN - .02, .3) * .02 + bump(t, K.twenty - .03, .3) * .02;
     var moving = t < E0 + .1 || mk > 0 || (go > 0 && go < 1) || (gb > 0 && gb < 1);
     /* the group transform: slide out, come back small with a slow push, unwind to identity on the morph */
@@ -929,13 +948,13 @@
     if (!away) {
       g.save(); grp(g);
       quiet(function () {
-        var o = back > 0 ? { level: lerp(0, F0L, eio(seg(t, TEND - .42, TEND - .05))), ink: 1, fa: 1 } : { level: L, ink: ink, peel: peel < 1 ? peel : 0, pv: [-1150, -160, -1.3], fa: fa, bolt: 0 };
-        if (peel >= 1 && back <= 0) o.ink = reink;
+        var o = back > 0 ? { level: lerp(0, F0L, eio(seg(t, TEND - .42, TEND - .05))), ink: 1, fa: 1 } : { level: L, ink: ink, peel: peel < PD ? .45 * peel / PD : 0, pv: [0, 0, 0], fa: fa, bolt: 0 };
+        if (peel >= PD && back <= 0) o.ink = reink;
         g.save(); g.translate(gx, gy); g.rotate(grot); var s3 = gsc * (1 + gp); g.scale(s3, s3);
         prop(g, 'gauge', -gw / 2, -gh / 2, gw / 2 + gh * .2, gh / 2);
         batt(g, gw, gh, o);
         g.restore();
-      }, moving || back > 0 || (peel > 0 && peel < 1));
+      }, moving || back > 0 || (peel > 0 && peel < PD));
       /* ticks and digits (fold away on the morph) */
       var ta = (1 - seg(t, K.RI + .05, K.RI + .4)) * seg(t, E0 + .1, E0 + .3), fg = fillGeo(GW, GH);
       var ly = function (l) { return GG.y - (fg[0] + fg[1] * l); };
@@ -967,9 +986,12 @@
       stamp(g, OURS.hero, 300, 1190, t, K.AN, 88, HOT, -.08, .7, '#f6efe2'); g.restore();
     }, so > 0);
     EXITING = ex;
+    /* "The yellow is gone." as a label beside the cream fill (the hero caption stays on top) */
+    var gl = seg(tq(t), K.gone - .14, K.gone - .04) * (1 - seg(t, K.low - .24, K.low - .1));
+    if (gl > 0) quiet(function () { var k = eout(seg(t, K.gone - .14, K.gone + .08)); g.save(); g.translate(30 * (1 - k), 0); txt(g, 'YELLOW', 596, 956, 52, CREAM, 'left', 900, DISP, 220, gl, 46, 'condensed'); txt(g, 'GONE', 596, 1008, 52, HL, 'left', 900, DISP, 220, gl, 46, 'condensed'); g.restore(); }, gl < 1);
     /* the inset phone: charging, then out with the gauge on `low` */
     var po = eio(seg(t, K.RI - .05, K.RI + .45)), pso = eio(seg(t, K.low - .3, K.low + .1));
-    var pp = bump(t, K.yel2 - .03, .34) + bump(t, K.GN - .02, .26), phInk = peel < .05 ? 1 : 0;
+    var pp = bump(t, K.yel2 - .03, .34) + bump(t, K.GN - .02, .26), phInk = peel < .2 ? 1 : 0;
     if (pso < 1) quiet(function () {
       var P = { x: PC.x + 420 * pso, y: PC.y + 4 * Math.sin(t * 1.4) + 60 * pso, s: PC.s * (1 + .03 * pp), rot: .2 * pso };
       var plugged = seg(t, K.plugW - .1, K.PL);
@@ -1064,26 +1086,26 @@
     var fi = seg(t, s, s + .08), out = 1 - seg(t, o0, o1);
     if (fi * out <= 0) return;
     var k = clamp(spring(t - s, 3.2, .8), 0, 1.04);
-    var BIG = card0.id === 'end'; g.save(); var cpx = BIG ? 112 : CAPPX; font(g, cpx, 800, DISP, 'semi-expanded');
+    var BIG = card0.id === 'end'; g.save(); var cpx = BIG ? 120 : CAPPX, CW = BIG ? 900 : 800, CST = BIG ? 'extra-condensed' : 'semi-expanded'; font(g, cpx, CW, DISP, CST);
     g.textBaseline = 'alphabetic';
-    var words = card0.words, maxw = 820;
+    var words = BIG ? card0.words.map(function (w) { return Object.assign({}, w, { w: w.w.toUpperCase() }); }) : card0.words, maxw = 820;
     /* a forced two-line break (CAPGROUPS) shrinks the card's type until each line fits, rather than orphaning a word */
     for (var guard = 0; guard < 16; guard++) { var wsx = words.map(function (w) { return g.measureText(w.w).width; }), k0 = 0, over = false;
       card0.split.forEach(function (n) { var w2 = 0; for (var j = 0; j < n; j++) w2 += wsx[k0 + j] + (j ? cpx * .3 : 0); k0 += n; if (w2 > maxw) over = true; });
-      if (!over || cpx <= (BIG ? 90 : 42)) break; cpx -= 1; font(g, cpx, 800, DISP, 'semi-expanded'); }
+      if (!over || cpx <= (BIG ? 90 : 42)) break; cpx -= 1; font(g, cpx, CW, DISP, CST); }
     var ws = words.map(function (w) { return g.measureText(w.w).width; }), gap = cpx * .3, lines = [], lw, wi = 0;
     card0.split.forEach(function (n) { var ln = [], w = 0; for (var j = 0; j < n; j++, wi++) { if (w + ws[wi] > maxw && ln.length) { lines.push(ln); ln = []; w = 0; } ln.push(wi); w += ws[wi] + gap; } lines.push(ln); });
     lw = lines.map(function (ln) { var w = 0; ln.forEach(function (i) { w += ws[i] + gap; }); return w; });
     var lh = cpx * 1.18, y0 = 308 + cpx * .9 + (BIG ? 20 : 0);
     g.globalAlpha = fi * out * (alpha == null ? 1 : alpha);
-    if (BIG) { var bw = Math.max.apply(null, lw) + 40, bh = lines.length * lh + 30; g.fillStyle = 'rgba(16,22,28,.82)'; rr(g, CX - bw / 2, y0 - cpx * .95, bw, bh, 24); g.fill(); }
+    if (BIG) { var bw = Math.max.apply(null, lw) + 40, bh = lines.length * lh + 30; g.save(); g.translate(CX, y0 - cpx * .95 + bh / 2); g.rotate(-.012); g.fillStyle = 'rgba(0,0,0,.4)'; rr(g, -bw / 2 + 9, -bh / 2 + 12, bw, bh, 10); g.fill(); g.fillStyle = PAPER; rr(g, -bw / 2, -bh / 2, bw, bh, 10); g.fill(); g.restore(); }
     NOREC = true;
     lines.forEach(function (ln, li) {
       var x = CX - (lw[li] - gap) / 2, y = y0 + li * lh + (1 - Math.min(1, k)) * 26;
       ln.forEach(function (i) {
         var w = words[i], nw = words[i + 1], tf = tq(t), cur = stressed(w) && tf >= w.t0 - .03 && tf < Math.min(w.t1 + .05, nw ? nw.t0 - .03 : 1e9) + .2;
-        if (cur) { g.fillStyle = CREAM; g.beginPath(); g.roundRect(x - 12, y - cpx * .87, ws[i] + 24, cpx * 1.15, BIG ? 26 : 18); g.fill(); CAPMIN = Math.min(CAPMIN, y - cpx * .87); }
-        g.fillStyle = cur ? BG : CREAM;
+        if (cur) { g.fillStyle = BIG ? INK : CREAM; g.beginPath(); g.roundRect(x - 12, y - cpx * .87, ws[i] + 24, cpx * 1.15, BIG ? 26 : 18); g.fill(); CAPMIN = Math.min(CAPMIN, y - cpx * .87); }
+        g.fillStyle = BIG ? (cur ? PAPER : INK) : (cur ? BG : CREAM);
         g.fillText(w.w, x, y); x += ws[i] + gap;
         CAPMIN = Math.min(CAPMIN, y - cpx * .74);
       });
@@ -1114,6 +1136,7 @@
   function fullScene(g, Sc, t) {
     bgLayer(g, function (l) { drawScene(l, Sc, t, 'bg'); });
     g.save(); safeClip(g); drawScene(g, Sc, t, 'fg'); g.restore();
+    drawScene(g, Sc, t, 'over');
   }
   /* the native move: a torn paper strip sweeps the frame (one axis only); its crest is the link's blue underline. The band
      below the crest is the outgoing act's paper, lightened; `dir` 1 rises (the next act under it) */
@@ -1193,8 +1216,8 @@
     });
     return best;
   }
-  var GAIN = { f0: 0.0163, sl: 0.00515, pq: 0.019, fl: 0.007, qc: 0.019, dm: 0.0228, rh: 0.0225, pl: 0.0082, an: 0.0042, gn: 0.012, dr: 0.0088, cp: 0.012, ri: 0.019, en: 0.0105 };   /* relative only: render.mjs peak-normalizes the stem; voiceover.py sets the voice from duck.smr_db against the room bed. Levelled on the jury meter (r1/jmeter.py) */
-  var TYPE = { f0: 'tick', sl: 'slap', pq: 'pop', fl: 'knock', qc: 'pop', dm: 'tick', rh: 'click', pl: 'click', an: 'thump', gn: 'tick', dr: 'knock', cp: 'slap', en: 'tick' };   /* ri (the morph) stays silent: no Whisper gap that clears 0.14 s */
+  var GAIN = { f0: 0.0163, sl: 0.00515, pq: 0.019, fl: 0.007, qc: 0.019, dm: 0.0228, rh: 0.0225, pl: 0.0082, an: 0.0037, gn: 0.009, dr: 0.0088, cp: 0.012, ri: 0.019, en: 0.0105 };   /* relative only: render.mjs peak-normalizes the stem; voiceover.py sets the voice from duck.smr_db against the room bed. Levelled on the jury meter (r1/jmeter.py) */
+  var TYPE = { f0: 'tick', sl: 'slap', pq: 'pop', fl: 'pop', qc: 'pop', dm: 'tick', rh: 'click', pl: 'click', an: 'thump', gn: 'tick', dr: 'knock', cp: 'slap', en: 'tick' };   /* ri (the morph) stays silent: no Whisper gap that clears 0.14 s */
   function initTimes() {
     Object.keys(TYPE).forEach(function (n) { if (GT[n] != null) EV.push({ t: +GT[n].toFixed(3), type: TYPE[n], g: GAIN[n], id: n, t1: +(GT[n] + BODY[TYPE[n]]).toFixed(3) }); });
     EV.sort(function (a, b) { return a.t - b.t; });

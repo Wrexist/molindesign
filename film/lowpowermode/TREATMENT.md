@@ -37,3 +37,12 @@ One giant paper battery icon. It is yellow on frame 0; in the phone act it is th
 | twist | It can switch itself on, too. | Phones drop; A4 plate; gauge returns at 0.8× with the 20 tick + ON · IF ADAPTIVE POWER IS ON (slap). |
 | cond | With Adaptive Power on, it starts below twenty percent. | LATER · 19% (EXAMPLE); fill drains 90 → 19, yellow re-inks; slow push. |
 | end | Is yours yellow right now? | Icon back to frame 0's place with no fill, 112 px question; last 0.45 s: yellow inks back into frame 0 (tick). |
+
+## r3 polish (jury r2 7.4)
+- Peel: push 1.15× on "eighty"; the strip curls for ≈1.0 s, lets go, falls out of the gauge (drawn outside the safe clip) and lands on the desk, where it lies until the morph slides it off. The desk now has a job; the pencil keeps rolling.
+- "The yellow is gone." is a YELLOW / GONE label beside the cream fill (≥ 52 px); the hero caption stays on top.
+- Act B: the phone slides 40 px after the last toggle, so 16–17 s is never still.
+- Control Center: only the brightness slider and the Low Power Mode tile at 2× (no stock dot tiles).
+- End question in frame 0's headline face (extra-condensed caps, ink on the cream label).
+- Hook take 4 (Whisper hears "Power" at 0.84 solo).
+- Stage not lifted: y 1450–1750 is TikTok's caption overlay, so the desk band stays as the floor and carries the strip instead.
