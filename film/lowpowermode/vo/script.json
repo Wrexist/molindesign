@@ -26,7 +26,7 @@
   "score_db": 0,
   "smr_db": 31.0
  },
- "dur": 37.43,
+ "dur": 34.51,
  "tail": 0.18,
  "lines": [
   {
@@ -39,75 +39,77 @@
    "id": "check",
    "text": "Look at your battery icon. Yellow means it's on.",
    "pause": 0.3,
-   "at": 2.84
+   "at": 2.76
   },
   {
    "id": "ask",
    "text": "Apple's support page says exactly when.",
    "pause": 0.4,
-   "at": 6.41
+   "at": 5.93
   },
   {
    "id": "story",
    "text": "Say you switch it on at fifteen percent.",
    "pause": 0.3,
-   "at": 9.0
+   "at": 8.6
   },
   {
    "id": "dims",
    "text": "Your screen dims. Auto-Lock goes to thirty seconds.",
    "pause": 0.3,
-   "at": 12.21,
+   "at": 11.19,
    "say": "Your screen dims. Auto Lock goes to thirty seconds."
   },
   {
    "id": "fetch",
    "text": "Email fetch and Background App Refresh turn off.",
    "pause": 0.35,
-   "at": 15.41
+   "at": 14.72,
+   "tail_fade": 0.2
   },
   {
    "id": "plug",
    "text": "Later, you plug it in.",
    "pause": 0.3,
-   "at": 18.67
+   "at": 17.91
   },
   {
    "id": "hero",
    "text": "At eighty percent, it turns itself off.",
    "pause": 0.65,
-   "at": 20.81
+   "at": 19.63
   },
   {
    "id": "gone",
    "text": "The yellow is gone.",
    "pause": 0.35,
-   "at": 24.01
+   "at": 22.92
   },
   {
    "id": "low",
-   "text": "Unplug at ninety, and it's still off.",
+   "text": "At ninety, you unplug, and it's still off.",
    "pause": 0.6,
-   "at": 25.84,
-   "tail_fade": 0.25
+   "at": 24.57,
+   "tail_fade": 0.25,
+   "take": 0
   },
   {
    "id": "twist",
    "text": "It can switch itself on, too.",
    "pause": 0.25,
-   "at": 28.99
+   "at": 27.61
   },
   {
    "id": "cond",
    "text": "With Adaptive Power on, it starts below twenty percent.",
    "pause": 0.5,
-   "at": 31.43
+   "at": 29.58
   },
   {
    "id": "end",
    "text": "Is yours yellow right now?",
    "pause": 0,
-   "at": 35.19,
+   "at": 32.9,
    "tail_fade": 0.15
   }
  ],

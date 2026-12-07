@@ -86,7 +86,7 @@ def words(text):
 
 
 NUM = dict(zip('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(), map(str, range(21))))
-NUM.update({'thirty': '30', 'forty': '40', 'fifty': '50', 'sixty': '60', 'hundred': '100', 'thousand': '1000'})
+NUM.update({'thirty': '30', 'forty': '40', 'fifty': '50', 'sixty': '60', 'seventy': '70', 'eighty': '80', 'ninety': '90', 'hundred': '100', 'thousand': '1000'})
 WEAK = set('a an the of to in on at for with and or but it its is as by from that this ai your their his her our my than more less turned worlds'.split())
 SAME = {'their': 'there', "they're": 'there', 'c': 'see', 'sea': 'see', 'u': 'you', 'r': 'are', 'to': '2', 'too': '2', 'for': '4', 'vi': '6', 'v': '5', 'mt': 'mount', 'nov': 'november', 'gb': 'gigs', 'gigabytes': 'gigs', 'cancelled': 'canceled', 'whole': 'hole', "hero's": 'heroes', "it's": 'its', 'first': '1', 'beets': 'beats', 'flamengos': 'flamingos', "one's": 'ones', 'brake': 'break', "model's": 'models', 'disk': 'disc', "game's": 'games', 'know': 'no'}   # homophones/spellings Whisper picks by context (restartphone: "hole"/"whole"; gta-everytrailer); Whisper writes a spoken "gigs" as "GB" (gta-preload); "one's"/"ones" (publicwifi); brake/break (gta-iguana); disc/disk and game's/games (gta-pulled); know/no (photolocation "How many know?")
 
@@ -329,6 +329,10 @@ def drop_tail(h, script, end):
     extra trailing words that are low-confidence or start after the line has ended (`end`, seconds) go."""
     if not h:
         return h
+    # Whisper writes a line-final "fifteen percent" as "15%." and then hears the word again as a low-confidence ghost
+    # ("15%. percent.", lowpowermode); a ghost that repeats the word before it ("off. off.") is the same ring-out
+    while len(h) > 1 and (('%' in h[-2]['w'] and norm(h[-1]['w']) == 'percent' and h[-1]['p'] < 0.7) or (h[-1]['p'] < 0.35 and (norm(h[-1]['w']) == norm(h[-2]['w']) or norm(h[-1]['w']) in norm(h[-2]['w'])))):
+        h = h[:-1]
     a, b = [norm(w) for w in script], [norm(x['w']) for x in h]
     last = None
     for blk in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
