@@ -212,6 +212,9 @@ Post: x.com/ErnestoSOFTWARE/status/2117765472141664455 (125k views, 17k likes on
 - Paste the full YouTube description into the PC instructions; the PC can't read repo files, so it fell back to a short version (noise).
 - YouTube Studio on the PC may open on Isac's game channel "Delta"; every posting instruction says to switch to and verify "Tech, explained" before uploading (fyp).
 - Comments can't be posted before a scheduled video is live; the PC posts the pinned comment after the slot (noise).
+- Dec 20: YouTube took "advanced features" from Tech, explained ("not enough channel history"): no pinning comments and no clickable links in descriptions until Isac verifies (Studio › Settings › Channel › Feature eligibility, by video or ID). Uploading, scheduling and plain comments still work. Keep posting the question comment; pin later.
+- YouTube rejects ">" in descriptions; the PC writes menu paths with "&gt;". Write menu paths as "Settings, Battery, Low Power Mode" in new descriptions instead.
+- The PC was offline Dec 6–19 (Remote Control off for the factory folder). Daily runs made no new video while the last one sat unposted; laptopcharger still got 504 views without a pinned comment.
 - YouTube rejects "<" and ">" in descriptions (the field turns red and blocks Next); write "Settings › Battery" with › (battery).
 - On a clock-change day YouTube Studio's typed time can shift an hour; pick the slot from the dropdown and check the saved time (battery, 2026-10-25).
 - Web uploads through Chrome cap files at 10 MB; drafts through Higgsfield don't.
@@ -255,11 +258,14 @@ Read 2026-11-04 05:50 UTC; Nov 6–11 rows added 2026-11-11 05:50 UTC. YT = YouT
 | findableoff (CKhIhY0bs5Y) | Nov 25 18:00 | 38 s | 7.0 r1 → 7.4 r2 + polish | 52 (4.5 d) | – | 6 | "Turned off? Still findable" myth-buster with Apple scope chip; comment pinned only on day 5 (PC offline), so the end question had no early pin |
 | stolendevice (LrQFVWiqcF8) | Nov 30 18:00 | 37 s | 7.4 r1 → 7.7 r2 + polish | 13 (1 d) | – | 6 | "a thief who knows your passcode" threat + Security Delay hour + "might be on by default" check; Mon 1 PM ET slot (Sun slot missed, PC off); pinned at 25 min |
 | publicwifi (h-_IrvzkkMQ) | Dec 1 18:00 | 34 s | 7.4 + polish | 17 (1 d) | – | – | "real or fake?" bank-domain quiz (lumembank.example) on FTC public Wi-Fi advice; pinned at 25 min (1 view), answer reply posted at 3.4 h |
-| waterproof (a9Z_1BURXDw) | Dec 2 00:00 | 37 s | 7.3 r1 → 7.7 r2 + polish | 545 (8 h) → 1,168 (19 h) → 1,202 (3.8 d) → 1,204 (4 d, stalled) | – | – | "Your iPhone isn't waterproof" myth-buster (Apple: avoid showers, 30 min lab rating, no warranty for liquid); 7 PM ET slot; 0 views at 25 min, then 545 by 8 h: best start in weeks. A universal-device myth with a short title ("Your iPhone Isn't Waterproof 😮") beat the scam/privacy titles around it |
+| waterproof (a9Z_1BURXDw) | Dec 2 00:00 | 37 s | 7.3 r1 → 7.7 r2 + polish | 545 (8 h) → 1,168 (19 h) → 1,202 (3.8 d) → 1,204 (4 d, stalled) → 1,215 (18 d) | – | – | "Your iPhone isn't waterproof" myth-buster (Apple: avoid showers, 30 min lab rating, no warranty for liquid); 7 PM ET slot; 0 views at 25 min, then 545 by 8 h: best start in weeks. A universal-device myth with a short title ("Your iPhone Isn't Waterproof 😮") beat the scam/privacy titles around it |
 | deliverytext (IAmEF6bZd_0) | Dec 2 18:00 | – | – | 4 (25 min) → 5 (2 d) | – | – | USPS "package on hold" text scam; "deliverytext" comment pinned at 25 min, 0 comments before |
 | photolocation (MejkKgRI578) | Dec 3 18:00 | 36 s | 7.6 | 13 (1.1 d) → 16 (2.3 d, flat) | – | – | "do your photos show where you took them"; comment pinned late at 1.1 d (PC check slipped a day); 1 PM ET slot |
-| giftcardscam (n5y-bv31VTc) | Dec 5 18:00 | 34 s | 7.3 | 3 (20 min) → 80 (7 h) → 82 (14 h) | – | – | "the code is the money" gift card scam; comment pinned at 20 min, 0 comments before; 1 PM ET Saturday slot |
-| smarttv (Eism2jaobFo) | Dec 6 00:00 | – | 7.5 | 2 (20 min) → 31 (8 h) | – | – | smart TVs watching what you watch (ACR); comment pinned at ~20 min, 0 comments before; 7 PM ET Saturday slot |
+| giftcardscam (n5y-bv31VTc) | Dec 5 18:00 | 34 s | 7.3 | 3 (20 min) → 80 (7 h) → 82 (14 h) → 98 (15 d) | – | – | "the code is the money" gift card scam; comment pinned at 20 min, 0 comments before; 1 PM ET Saturday slot |
+| smarttv (Eism2jaobFo) | Dec 6 00:00 | – | 7.5 | 2 (20 min) → 31 (8 h) → 120 (14 d) | – | – | smart TVs watching what you watch (ACR); comment pinned at ~20 min, 0 comments before; 7 PM ET Saturday slot |
+| laptopcharger (z9B8wXrvvqA) | Dec 6 18:00 | 32 s | 7.3 | 504 (13.5 d) | – | – | "your laptop charger works on iPhone"; comment posted Dec 20 (13 d late, PC offline), NOT pinned (channel needs re-verification) |
+| offlinemaps (Ct8PupFby7g) | Dec 7 00:00 | 35 s | 7.4 | 38 (13 d) | – | – | Google Maps offline; comment posted Dec 20, NOT pinned |
+| lowpowermode (tGqXcNazx8g) | Dec 20 18:00 | – | 7.4 | – | – | – | scheduled Dec 20 after the PC was offline Dec 6–19 |
 | Parked, never posted | | | | | | | temperature, password, gpus, wifi, math |
 
 ## Delta
@@ -406,7 +412,7 @@ Read 2026-11-04 05:50 UTC; Nov 6–11 rows added 2026-11-11 05:50 UTC. YT = YouT
 - Wow: the 5G status tile (the film's thread since frame 0) rides the coral chart line from SLOW through the crossing to FAST.
 - Tooling: the container restarted mid-fix and the resumed director was lost. A fresh director told "some fixes may be half-applied, read film.js first" picked it up cleanly. Save fix lists to a file so they survive.
 
-### lowpowermode (#51), jury r1 6.8 / Truth 8.5 → r2 7.4 / Truth 9.0, r2 polish applied; YouTube pending (PC offline Dec 7)
+### lowpowermode (#51), jury r1 6.8 / Truth 8.5 → r2 7.4 / Truth 9.0, r2 polish applied; YouTube Sun Dec 20 13:00 ET (tGqXcNazx8g), 13 days late: PC offline Dec 6–19
 - r1 Craft 5.0: the hero beat played on a 270 px gauge and a 250 px phone. Size the hero for a phone screen first (gauge ≥380×700, phones ≥380 px), then fit everything else around it.
 - The safe-area clip cut the frame-0 icon flat at x≈928: check frame 0 and the last frame for clipped hero shapes, not only text bounds.
 - 38 % still frames in r1 (offlinemaps had 4 %): pacecheck's "no frozen stretch" isn't enough; keep still frames under ~25 %.
