@@ -1,0 +1,2 @@
+/home/user/molindesign/film/silentalarm/out/silentalarm-vo.mp4: 34.3 s, 0 hard cuts (0.0/10 s), motion 0-1 s 0.569, 0-3 s 0.475, median 0.173, still frames 16.0 %
+OK    no frozen stretches, opening moves
