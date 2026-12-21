@@ -263,9 +263,10 @@ Read 2026-11-04 05:50 UTC; Nov 6–11 rows added 2026-11-11 05:50 UTC. YT = YouT
 | photolocation (MejkKgRI578) | Dec 3 18:00 | 36 s | 7.6 | 13 (1.1 d) → 16 (2.3 d, flat) | – | – | "do your photos show where you took them"; comment pinned late at 1.1 d (PC check slipped a day); 1 PM ET slot |
 | giftcardscam (n5y-bv31VTc) | Dec 5 18:00 | 34 s | 7.3 | 3 (20 min) → 80 (7 h) → 82 (14 h) → 98 (15 d) | – | – | "the code is the money" gift card scam; comment pinned at 20 min, 0 comments before; 1 PM ET Saturday slot |
 | smarttv (Eism2jaobFo) | Dec 6 00:00 | – | 7.5 | 2 (20 min) → 31 (8 h) → 120 (14 d) | – | – | smart TVs watching what you watch (ACR); comment pinned at ~20 min, 0 comments before; 7 PM ET Saturday slot |
-| laptopcharger (z9B8wXrvvqA) | Dec 6 18:00 | 32 s | 7.3 | 504 (13.5 d) | – | – | "your laptop charger works on iPhone"; comment posted Dec 20 (13 d late, PC offline), NOT pinned (channel needs re-verification) |
-| offlinemaps (Ct8PupFby7g) | Dec 7 00:00 | 35 s | 7.4 | 38 (13 d) | – | – | Google Maps offline; comment posted Dec 20, NOT pinned |
-| lowpowermode (tGqXcNazx8g) | Dec 20 18:00 | – | 7.4 | – | – | – | scheduled Dec 20 after the PC was offline Dec 6–19 |
+| laptopcharger (z9B8wXrvvqA) | Dec 6 18:00 | 32 s | 7.3 | 504 (13.5 d) → 506 (15 d) | – | – | "your laptop charger works on iPhone"; comment posted Dec 20 (13 d late, PC offline), NOT pinned (channel needs re-verification) |
+| offlinemaps (Ct8PupFby7g) | Dec 7 00:00 | 35 s | 7.4 | 38 (13 d) → 40 (14 d) | – | – | Google Maps offline; comment posted Dec 20, NOT pinned |
+| lowpowermode (tGqXcNazx8g) | Dec 20 18:00 | 35 s | 7.4 | 12 (20 min) → 65 (15 h) | – | – | scheduled Dec 20 after the PC was offline Dec 6–19; comment posted, not pinned |
+| silentalarm (lVdj83aWg_c) | Dec 21 18:00 | 34 s | 7.06 r1 → 7.5 r2 + polish | – | – | 6 | "Silent mode won't stop your alarm" (Apple 118444) + "only buzzes? Sound is set to None" fix; Mon 1 PM ET slot |
 | Parked, never posted | | | | | | | temperature, password, gpus, wifi, math |
 
 ## Delta
@@ -411,6 +412,15 @@ Read 2026-11-04 05:50 UTC; Nov 6–11 rows added 2026-11-11 05:50 UTC. YT = YouT
 - Craft (repeat): with the bench at y 1150 the lower third went empty for 3 s. An empty dashed slot that the tape later prints into fills it and builds anticipation.
 - Wow: the 5G status tile (the film's thread since frame 0) rides the coral chart line from SLOW through the crossing to FAST.
 - Tooling: the container restarted mid-fix and the resumed director was lost. A fresh director told "some fixes may be half-applied, read film.js first" picked it up cleanly. Save fix lists to a file so they survive.
+
+### silentalarm (#52), jury r1 7.06 / Truth 8.0 → r2 7.5 / Truth 8.5, polish applied; YouTube Mon Dec 21 13:00 ET (lVdj83aWg_c)
+- Truth (repeat of gta-gators r2): Apple's "the alarm still sounds" quote stayed on screen over "But one morning, it only buzzes." A quote plate must peel before the line that turns against it.
+- Truth (repeat): a re-created Sound row without a RE-CREATED tag cost half a point and nearly failed the run. Tag every re-created UI surface for its whole time on screen, not only the first sheet.
+- Sound: a short `tail_fade` clipped the final nasal ("None" heard as "not"); use about 0.35 s on lines that end in "-n". A tick right after a line was transcribed as "Ready?", and a pop in a gap registered as a word edge where a click did not. Keep hits out of the 0.5 s after a line's last word and prefer clicks in tight gaps.
+- Loop: SSIM ≥0.97 needs frame 0 to start from rest and fast periodic motion (ring arcs, second hands) to slow near the seam; encoder grain alone costs about 0.012.
+- Craft (4th repeat): the steps scene left y 1000–1430 empty for 4 s. Raise the phone or sheet into the lower stage on the "check yours" line.
+- Tooling: voiceover.py now maps "nun" to "none" and `drop_tail` takes the first number Whisper hears after a line ending in a number word ("six thirty" is heard as "6.30").
+- Ops: /mnt/project-files returned a different md5 for the same mp4 on each read after copying; the Higgsfield copies matched the repo bytes. Verify the upload against the repo file, not the shared folder.
 
 ### lowpowermode (#51), jury r1 6.8 / Truth 8.5 → r2 7.4 / Truth 9.0, r2 polish applied; YouTube Sun Dec 20 13:00 ET (tGqXcNazx8g), 13 days late: PC offline Dec 6–19
 - r1 Craft 5.0: the hero beat played on a 270 px gauge and a 250 px phone. Size the hero for a phone screen first (gauge ≥380×700, phones ≥380 px), then fit everything else around it.

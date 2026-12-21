@@ -88,7 +88,7 @@ def words(text):
 NUM = dict(zip('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(), map(str, range(21))))
 NUM.update({'thirty': '30', 'forty': '40', 'fifty': '50', 'sixty': '60', 'seventy': '70', 'eighty': '80', 'ninety': '90', 'hundred': '100', 'thousand': '1000'})
 WEAK = set('a an the of to in on at for with and or but it its is as by from that this ai your their his her our my than more less turned worlds'.split())
-SAME = {'their': 'there', "they're": 'there', 'c': 'see', 'sea': 'see', 'u': 'you', 'r': 'are', 'to': '2', 'too': '2', 'for': '4', 'vi': '6', 'v': '5', 'mt': 'mount', 'nov': 'november', 'gb': 'gigs', 'gigabytes': 'gigs', 'cancelled': 'canceled', 'whole': 'hole', "hero's": 'heroes', "it's": 'its', 'first': '1', 'beets': 'beats', 'flamengos': 'flamingos', "one's": 'ones', 'brake': 'break', "model's": 'models', 'disk': 'disc', "game's": 'games', 'know': 'no'}   # homophones/spellings Whisper picks by context (restartphone: "hole"/"whole"; gta-everytrailer); Whisper writes a spoken "gigs" as "GB" (gta-preload); "one's"/"ones" (publicwifi); brake/break (gta-iguana); disc/disk and game's/games (gta-pulled); know/no (photolocation "How many know?")
+SAME = {'their': 'there', "they're": 'there', 'c': 'see', 'sea': 'see', 'u': 'you', 'r': 'are', 'to': '2', 'too': '2', 'for': '4', 'vi': '6', 'v': '5', 'mt': 'mount', 'nov': 'november', 'gb': 'gigs', 'gigabytes': 'gigs', 'cancelled': 'canceled', 'whole': 'hole', "hero's": 'heroes', "it's": 'its', 'first': '1', 'beets': 'beats', 'flamengos': 'flamingos', "one's": 'ones', 'brake': 'break', "model's": 'models', 'disk': 'disc', "game's": 'games', 'know': 'no', 'nun': 'none'}   # homophones/spellings Whisper picks by context (restartphone: "hole"/"whole"; gta-everytrailer); Whisper writes a spoken "gigs" as "GB" (gta-preload); "one's"/"ones" (publicwifi); brake/break (gta-iguana); disc/disk and game's/games (gta-pulled); know/no (photolocation "How many know?"); nun/none (silentalarm "set to None")
 
 
 def norm(w):
@@ -348,6 +348,12 @@ def drop_tail(h, script, end):
         for i in range(len(b)):
             if '%' in h[i]['w']:
                 last = i + 1
+    if last is None and a and (a[-1].isdigit() or a[-1] in ('thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety', 'hundred', 'thousand')):
+        p = max([blk.b + blk.size for blk in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks() if blk.size] or [0])
+        for i in range(p, len(b)):                 # Whisper writes "six thirty." as "6.30.": the first number heard after the matched words ends the line (silentalarm)
+            if re.search(r'\d', h[i]['w']):
+                last = i + 1
+                break
     if last is not None:
         return h[:last]
     while len(h) > len(script) and (h[-1]['p'] < 0.3 or h[-1]['t0'] >= end - 0.05):

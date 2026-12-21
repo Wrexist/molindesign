@@ -1,0 +1,108 @@
+{
+  "title": "Does silent mode stop alarms on iPhone?",
+  "caption": "Does silent mode stop alarms? Apple says no: silent mode and Do Not Disturb don't affect the alarm sound.\nSo why do some alarms only buzz? Apple's check is one setting in the Clock app.\nIs your alarm's sound set to None?",
+  "hashtags": [
+    "#techexplained",
+    "#iphone",
+    "#iphonetips",
+    "#iphonealarm",
+    "#silentmode"
+  ],
+  "keywords": [
+    "does silent mode stop alarms",
+    "does silent mode turn off alarms",
+    "will my alarm go off on silent iphone",
+    "will my alarm go off on silent and do not disturb",
+    "does do not disturb turn off alarms",
+    "iphone alarm only vibrates",
+    "iphone alarm only vibrates no sound",
+    "silent mode alarm iphone"
+  ],
+  "cover_text": "Is yours on silent?",
+  "cover_time": 0.0,
+  "cover_note": "Frame 0 is the loop frame: the paper alarm clock ringing next to the phone with its switch on SILENT, headline IS YOURS ON SILENT? (the only words on frame 0). If YouTube Studio's picker is used, the alternative is the screenshot frame at about 19.5-21 s (the re-created edit sheet, Sound row NONE ringed, stamp SOUND ≠ NONE · APPLE, RE-CREATED tag visible). Never a frame of the buzzing clock alone (it reads as 'silent mode broke my alarm').",
+  "pinned_comment": "Bonus from the same Apple page: if headphones are connected, your alarm doesn't only play in your ears. It also plays through your iPhone's built-in speaker. Did you know that, or have you been counting on earbuds to keep it quiet?",
+  "pinned_backups": [
+    {
+      "if": "Mine didn't go off at all / it was silent",
+      "reply": "Apple's checklist for an alarm that \"doesn't sound or is too quiet\": set the volume (volume buttons, or Settings, Sounds & Haptics, the slider under Ringtone and Alerts), and make sure the alarm's Sound isn't set to None. The same page also says manually changing your iPhone's time to change app behavior \"isn't recommended and can affect alarms.\""
+    },
+    {
+      "if": "What about Android / Samsung?",
+      "reply": "This one is iPhone only: we read Apple's page, not Google's or Samsung's, so we're not saying anything about Android."
+    },
+    {
+      "if": "What about Apple Watch?",
+      "reply": "Apple's page we read covers the iPhone Clock app, so we don't claim anything about Apple Watch."
+    },
+    {
+      "if": "Mine only vibrates on the charger stand at night",
+      "reply": "Apple's page mentions StandBy: \"When you use StandBy, haptics for your alarms are disabled.\" That's about vibration, not sound; for an alarm that only vibrates, Apple's check is still that its Sound isn't set to None."
+    },
+    {
+      "if": "Can the alarm be quieter than my ringer?",
+      "reply": "In iOS 27, yes, per Apple: Settings, Sounds & Haptics, under Alarms and Timers turn off Match Ringtone Volume, then set your alarm volume."
+    },
+    {
+      "if": "Does this work for alarm apps like Alarmy?",
+      "reply": "Apple's page covers the Clock app's alarms only, so we can't say how third-party alarm apps behave on silent."
+    },
+    {
+      "if": "Is this AI?",
+      "reply": "The clock, phone and switch are paper props we made by hand, and every quote is from Apple Support article 118444 (read Dec 21, 2026). The narration is a text-to-speech voice reading our script; we won't pretend otherwise."
+    }
+  ],
+  "pending_comments": {
+    "silentalarm": {
+      "text": "Bonus from the same Apple page: if headphones are connected, your alarm doesn't only play in your ears. It also plays through your iPhone's built-in speaker. Did you know that, or have you been counting on earbuds to keep it quiet?",
+      "post_after_utc": "2026-12-21 18:00",
+      "pin": true,
+      "note": "Comments can't be posted before a scheduled video is live. Since Dec 20 the channel can't pin (advanced features removed until Isac re-verifies), so the PC posts this as a plain comment after the slot and pins it once pinning is back. If the fallback slot is used, post_after_utc is 2026-12-22 00:00."
+    }
+  },
+  "post_time_et": "YouTube Shorts: 13:00 ET (EST) Mon Dec 21, 2026 = 18:00 UTC Mon Dec 21. Why: the orchestrator's slot, a day after lowpowermode (Sun Dec 20 13:00 ET); a weekday lunch break is when people fix the phone setting that bothered them that morning, and the 13:00 ET YouTube slot is the one that has served our phone-myth Shorts (deletephoto 757 in 12 h). Gate run 2026-12-21: python3 factory/repost.py check silentalarm --channel tech --platform youtube --at \"2026-12-21 18:00\": PASS R1 (no silentalarm post within 7 days on tech/youtube), PASS R6 (0 posts already on 2026-12-21 ET on tech/youtube, max 3), OK to schedule (Mon 13:00 ET). Fallback (if the upload misses 18:00 UTC): 19:00 ET Mon Dec 21 = 00:00 UTC Tue Dec 22, same gate: PASS R1, PASS R6, OK to schedule (Mon 19:00 ET). Pick the time from YouTube Studio's dropdown and check the saved UTC time. TikTok: on hold.",
+  "post_time_stockholm": "19:00 Mon Dec 21 (CET, 6 h ahead of EST). Fallback: 01:00 Tue Dec 22, so schedule it in YouTube Studio.",
+  "slot_utc": "2026-12-21 18:00",
+  "fallback_utc": "2026-12-22 00:00",
+  "sounds": [],
+  "sound_note": "None: YouTube Shorts only, TikTok is on hold, and this film has no music by design (BRIEF). YouTube goes out with the film's own mix. tiktok_music_trending was not called this run, so no sound is named as trending. When TikTok resumes, out/silentalarm-voice-only.mp4 is the cut to lay a US-trending sound under; pick it that week with tiktok_music_trending, never from this note.",
+  "youtube_title": "Silent Mode Won't Stop Your Alarm 😮",
+  "youtube_title_alternatives": [
+    "Your Alarm Still Rings on Silent 😮",
+    "Why Your iPhone Alarm Only Vibrates 🤔"
+  ],
+  "youtube_title_check": "Google US suggestions read by curl Dec 21, 2026 (suggestqueries, gl=us, hl=en): \"does silent mode\" completes to \"…silence alarms\", \"…turn off alarms\", \"…mute alarms\", \"…stop alarms\", \"…affect alarms iphone\"; \"will my alarm go off on silent\" to \"…iphone\", \"…mode iphone\", \"…and do not disturb\", \"…android\", \"…samsung\"; \"iphone alarm only vibrates\" to \"…no sound\", \"…reddit\", \"…once\"; \"silent mode alarm\" to \"…iphone\", \"…still work\"; \"does do not disturb turn off alarm\" to \"…alarms\", \"…alarms iphone\". Chosen: \"Silent Mode Won't Stop Your Alarm 😮\" (6 words, 35 characters with the emoji): the brief's title and the spoken hook word for word, \"Silent Mode\" in words 1-2, consequence verb \"Won't Stop\", answers the top completions (stop/turn off/mute alarms) and is Apple's own claim, no hedge needed. Not used: any title naming Android, Samsung or Apple Watch (not read), any title promising why an alarm failed (Apple gives a check, not a cause), anything implying volume doesn't matter.",
+  "youtube_description": "Does silent mode stop your alarm on iPhone? No. Apple's support page: \"Do Not Disturb, the Ring/Silent switch, and Silent mode don't affect the alarm sound.\" And: \"If you use the Ring/Silent switch or Action button to turn on Silent mode or turn on Do Not Disturb, the alarm still sounds.\"\n\nIf your alarm only vibrates. Apple: \"If your alarm only vibrates, make sure that your alarm sound isn't set to None.\" Apple's steps: open the Clock app, tap the Alarms tab, then tap Edit. Tap the alarm, then tap Sound and choose a sound. In short: Clock, Alarms, Edit, tap the alarm, Sound.\n\nIf your alarm is too quiet. Apple: \"Set the volume on your iPhone. If your alarm volume is too low or too loud, press the volume up or volume down button to adjust it.\" Or in the Settings app: Sounds & Haptics, then drag the slider under Ringtone and Alerts. In iOS 27, Apple adds a separate alarm volume: Settings, Sounds & Haptics, under Alarms and Timers turn off Match Ringtone Volume, then set your alarm volume.\n\nFine print: silent mode doesn't change the alarm sound, but volume still matters, so check both. Apple lists \"Sound isn't set to None\" as its check for an alarm that only vibrates; the page doesn't say it's the only cause. The 6:30 AM alarm in the video is our example. This covers alarms in the iPhone Clock app only; we didn't read anything about Android, Samsung, Apple Watch or third-party alarm apps, so we make no claim about them. The clock, phone and switch are drawn by hand; the Clock app screens are re-created, not screenshots. Not affiliated with Apple.\n\nSource (read Dec 21, 2026):\nApple Support article 118444, \"How to set and change alarms on your iPhone\" (Published Date: November 30, 2026). Search \"Apple support 118444\" to find it.\n\n#techexplained #iphone #iphonealarm\n\nHow tech works, part 35.",
+  "youtube_description_chars": 1815,
+  "youtube_tags": [
+    "does silent mode stop alarms",
+    "does silent mode turn off alarms",
+    "does silent mode mute alarms",
+    "will my alarm go off on silent iphone",
+    "will my alarm go off on silent and do not disturb",
+    "does do not disturb turn off alarms",
+    "iphone alarm only vibrates",
+    "iphone alarm only vibrates no sound",
+    "silent mode alarm iphone",
+    "iphone alarm sound none",
+    "silent mode alarm",
+    "how tech works",
+    "tech explained"
+  ],
+  "youtube_tags_chars": 386,
+  "youtube_playlist": "How tech works",
+  "youtube_altered_content": "No",
+  "series": "How tech works, part 35",
+  "disclosure": "None in any copy, per Isac's rule of 2026-11-03: no AI tag, no voice or narration line, no AI hashtag. YouTube Altered content: No (hand-made paper clock, phone, switch and labels; no people, no real person's voice, no realistic footage, no real screenshot, no logo; UI screens re-created and tagged). The fine print's hand-made/example/re-created/not-affiliated notes are picture and brand notes, not an AI disclosure. The 'Is this AI?' ready reply answers honestly only if a viewer asks. TikTok's is_aigc toggle per factory/TIKTOK-PLAYBOOK.md row 14, handled by the orchestrator when TikTok resumes.",
+  "claims_check": "Apple 118444 re-read by curl on Dec 21, 2026 (HTTP 200, tags stripped, Published Date: November 30, 2026), matched word for word: the 'don't affect the alarm sound' sentence, the 'alarm still sounds' sentence, the volume step (buttons, Sounds & Haptics slider under Ringtone and Alerts), the 'only vibrates … isn't set to None' sentence and its Clock steps, the iOS 27 Match Ringtone Volume step, the headphones sentence (pinned comment), the StandBy sentence and the manual-time sentence (replies only). Apple's 'choose a Sound' is written 'choose a sound' outside quotes. Scope kept to iPhone Clock alarms; volume is never said not to matter; None is Apple's check, never 'the cause'; 6:30 is flagged as our example. No Android, Samsung, Apple Watch, third-party app or phone-off claim (asserted). No '<' or '>' anywhere in the description (asserted); menu paths use commas. No URL in the description (channel can't use clickable links since Dec 20); the source is cited as plain text 'Apple Support article 118444'.",
+  "packaging_score": {
+    "total": "6/6",
+    "mine": "1: nearly every iPhone owner sets an alarm in Clock.",
+    "myth_threat": "1: belief broken: 'silent mode mutes my alarm'; stake: sleeping through it.",
+    "frame0_test": "1: ringing paper clock beside a phone on SILENT + IS YOURS ON SILENT? (4 words); jury r1 asks for the clock to be fully visible on frame 0.",
+    "takeaway": "1: silent is fine; Clock, Alarms, Edit, tap the alarm, Sound: make sure it isn't None; too quiet: set the volume.",
+    "title": "1: 'Silent Mode Won't Stop Your Alarm 😮': the thing in words 1-2, consequence verb, 6 words, one emoji, matches the spoken hook.",
+    "searched": "1: 'does silent mode stop alarms', 'does silent mode turn off alarms', 'will my alarm go off on silent iphone', 'iphone alarm only vibrates no sound' are Google US completions (Dec 21, 2026). Volume not measured."
+  },
+  "jury": "Jury r1 of this cut (out/jury.md): 7.5 overall, Truth 8.5, verdict fix then post (10 ranked fixes, none changes the spoken lines). Copy here matches vo/script.json as of Dec 21: hook 'Silent mode won't stop your alarm.', dnd 'Do Not Disturb won't either. Apple says so.', fix 'Apple's fix: make sure its sound isn't set to None.', quiet 'If it's too quiet, Apple says set the volume.', end 'Is your alarm set to None?'. If a fix round rewords a line, re-check the caption and description."
+}
