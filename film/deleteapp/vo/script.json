@@ -1,0 +1,115 @@
+{
+ "about": "Does deleting an app cancel the subscription. Factory backlog row 64, slug deleteapp. One hard idea: both phone makers say deleting an app leaves its subscription running. Apple 'Delete apps on your iPhone or iPad' (support.apple.com/en-us/101550, Published Date September 14, 2026): 'If you delete an app, it doesn’t automatically cancel in-app subscriptions.' Google Play Help 'Cancel, pause, or change a subscription on Google Play' (support.google.com/googleplay/answer/7018481): 'Important: When you uninstall the app, your subscription won't cancel.' Steps from Apple 118428 and Google 7018481. All read by curl 2026-12-22, see BRIEF.md.",
+ "engine": "ming",
+ "ming": {
+  "voice": "US_James",
+  "seed": 7
+ },
+ "lang": "en-us",
+ "speed": 1,
+ "pace": {
+  "max": 3.5
+ },
+ "names": [
+  "Apple",
+  "Google",
+  "Google Play",
+  "iPhone",
+  "Android",
+  "Settings",
+  "Subscriptions"
+ ],
+ "pronounce": {},
+ "chain": {
+  "room": 0.25
+ },
+ "duck": {
+  "db": -6,
+  "score_db": 0,
+  "smr_db": 31.0
+ },
+ "dur": 34.51,
+ "tail": 0.18,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Deleting the app won't cancel it.",
+   "pause": 0.45,
+   "at": 0.2
+  },
+  {
+   "id": "both",
+   "text": "The subscription keeps going. Apple and Google both say so.",
+   "pause": 0.35,
+   "at": 2.46
+  },
+  {
+   "id": "ask",
+   "text": "So where do you really stop it?",
+   "pause": 0.4,
+   "at": 5.84
+  },
+  {
+   "id": "story",
+   "text": "Say a photo app costs $9.99 a month.",
+   "pause": 0.3,
+   "at": 8.24,
+   "say": "Say, a photo app costs nine ninety-nine a month.",
+   "take": 1
+  },
+  {
+   "id": "delete",
+   "text": "You stop using it, so you delete it.",
+   "pause": 0.3,
+   "at": 11.06
+  },
+  {
+   "id": "later",
+   "text": "But a month later, the charge comes anyway.",
+   "pause": 0.4,
+   "at": 13.75
+  },
+  {
+   "id": "low",
+   "text": "And the month after that.",
+   "pause": 1.08,
+   "at": 16.78
+  },
+  {
+   "id": "ios",
+   "text": "On iPhone, open Settings, tap your name, then Subscriptions.",
+   "pause": 0.3,
+   "at": 19.28
+  },
+  {
+   "id": "android",
+   "text": "On Android, open Google Play, then Subscriptions.",
+   "pause": 0.3,
+   "at": 23.2
+  },
+  {
+   "id": "tap",
+   "text": "Tap it, then tap Cancel Subscription.",
+   "pause": 0.5,
+   "at": 26.48,
+   "tail_fade": 0.35
+  },
+  {
+   "id": "keep",
+   "text": "Google says you keep what you already paid for.",
+   "pause": 0.4,
+   "at": 29.41
+  },
+  {
+   "id": "end",
+   "text": "Still paying for an app you deleted?",
+   "pause": 0,
+   "at": 32.47,
+   "tail_fade": 0.3
+  }
+ ],
+ "fit": {
+  "min": 0.8,
+  "max": 1.1
+ }
+}

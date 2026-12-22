@@ -1,0 +1,2 @@
+/home/user/molindesign/film/deleteapp/out/deleteapp-vo.mp4: 34.5 s, 0 hard cuts (0.0/10 s), motion 0-1 s 0.414, 0-3 s 0.511, median 0.276, still frames 12.7 %
+OK    no frozen stretches, opening moves
