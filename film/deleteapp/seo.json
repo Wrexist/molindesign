@@ -1,0 +1,107 @@
+{
+  "title": "Does deleting an app cancel the subscription?",
+  "caption": "Does deleting an app cancel the subscription? Apple and Google both say no.\nThe bill lives in the store, so that's where you stop it: two steps, iPhone and Android.\nStill paying for an app you deleted?",
+  "hashtags": [
+    "#techexplained",
+    "#subscriptions",
+    "#iphonetips",
+    "#androidtips",
+    "#googleplay"
+  ],
+  "keywords": [
+    "does deleting an app cancel the subscription",
+    "does uninstalling an app cancel the subscription",
+    "does deleting an app cancel the subscription iphone",
+    "will deleting an app cancel the subscription",
+    "does deleting an app cancel the free trial",
+    "how to cancel subscription iphone",
+    "cancel subscription google play",
+    "deleted app still charging me"
+  ],
+  "cover_text": "Still paying for it?",
+  "cover_time": 0.0,
+  "cover_note": "Frame 0 is the loop frame: the paper credit card with the receipt tape printing and the PHOTO APP icon on its string, headline STILL PAYING FOR IT? plus the SUBSCRIPTION tag. If YouTube Studio's picker is used, the alternative is the hero frame at about 18.2-19.2 s (DELETED ≠ CANCELED stamp over the trash can, Apple and Google sentences, $9.99 · EXAMPLE rows) once jury fix 3 lands; before that the card is covered by the plates, so stay on frame 0. Never a frame where the stamp sits on the end card (jury fix 1).",
+  "pinned_comment": "Free trial tip from Apple: if you signed up for a trial on iPhone and don't want to pay, cancel it at least 24 hours before the trial ends. How many subscriptions did you find in that list that you forgot about?",
+  "pinned_backups": [
+    {
+      "if": "I deleted it, so why am I still charged?",
+      "reply": "That's what both pages say: deleting the app doesn't cancel the subscription. Apple: \"If you delete an app, it doesn’t automatically cancel in-app subscriptions.\" Google Play: \"When you uninstall the app, your subscription won't cancel.\" Cancel it in Settings, your name, Subscriptions (iPhone) or Google Play, subscriptions (Android)."
+    },
+    {
+      "if": "It's not in my Subscriptions list",
+      "reply": "Apple says you might've bought it from another company: check your bank or credit card statement to see who bills you, and contact that company to cancel. Our video only covers subscriptions billed through Apple or Google Play."
+    },
+    {
+      "if": "What about Netflix / Spotify / subscriptions I pay on the website?",
+      "reply": "We only read Apple's and Google Play's pages, which cover subscriptions they bill. If you pay a company directly, cancel with that company; we're not making any claim about how each one works."
+    },
+    {
+      "if": "Do I get a refund when I cancel?",
+      "reply": "Canceling stops future charges. Google says you keep using it for the time you already paid; its page also says past subscriptions \"can’t be refunded, with some exceptions.\" We didn't cover refunds in the video."
+    },
+    {
+      "if": "My app got removed from the Play Store, do I still pay?",
+      "reply": "Google's page has a separate tip for that: \"If you have a subscription with an app and the app gets removed from Google Play, your future subscription will be canceled.\" That's the app leaving the store, not you deleting it."
+    },
+    {
+      "if": "Is there a Cancel button? I only see an expiration date",
+      "reply": "Apple: \"If there is no Cancel button or you see an expiration message in red text, the subscription is already canceled.\""
+    },
+    {
+      "if": "Is this real or computer-made?",
+      "reply": "The card, trash can and phones are paper props we made by hand, the phone screens are re-created, and every quote is from Apple Support 101550 and 118428 and Google Play Help 7018481 (read Dec 22, 2026). The narration is a text-to-speech voice reading our script; we won't pretend otherwise."
+    }
+  ],
+  "pending_comments": {
+    "deleteapp": {
+      "text": "Free trial tip from Apple: if you signed up for a trial on iPhone and don't want to pay, cancel it at least 24 hours before the trial ends. How many subscriptions did you find in that list that you forgot about?",
+      "post_after_utc": "2026-12-22 18:00",
+      "pin": true,
+      "note": "Comments can't be posted before a scheduled video is live. Pinning is off on Tech, explained since Dec 20, so the PC posts this as a plain comment after the slot and pins it once pinning is back. If the fallback slot is used, post_after_utc is 2026-12-23 00:00."
+    }
+  },
+  "post_time_et": "YouTube Shorts: 13:00 ET (EST) Tue Dec 22, 2026 = 18:00 UTC Tue Dec 22. Why: a day after silentalarm (Mon Dec 21 13:00 ET), and a weekday lunch break is when people open their phone and check a charge; 13:00 ET is the slot that has served our phone-myth Shorts (deletephoto 757 in 12 h). Gate run 2026-12-22 09:26 UTC: python3 factory/repost.py check deleteapp --channel tech --platform youtube --at \"2026-12-22 18:00\": PASS R1 (no deleteapp post within 7 days on tech/youtube), PASS R6 (0 posts already on 2026-12-22 ET, max 3), OK to schedule (Tue 13:00 ET). Fallback: 19:00 ET Tue Dec 22 = 00:00 UTC Wed Dec 23, same gate: PASS R1, PASS R6, OK to schedule (Tue 19:00 ET). The jury verdict is fix then post; if the fix round misses 18:00 UTC, use the fallback. Pick the time from YouTube Studio's dropdown and check the saved UTC time. TikTok: on hold.",
+  "post_time_stockholm": "19:00 Tue Dec 22 (CET, 6 h ahead of EST). Fallback: 01:00 Wed Dec 23, so schedule it in YouTube Studio.",
+  "slot_utc": "2026-12-22 18:00",
+  "fallback_utc": "2026-12-23 00:00",
+  "sounds": [],
+  "sound_note": "None: YouTube Shorts only, TikTok is on hold, and this film has no music by design (BRIEF). YouTube goes out with the film's own mix. tiktok_music_trending was not called this run, so no sound is named as trending. When TikTok resumes, out/deleteapp-voice-only.mp4 is the cut to lay a US-trending sound under; pick it that week with tiktok_music_trending, never from this note.",
+  "youtube_title": "Deleting an App Won't Cancel Your Subscription 😮",
+  "youtube_title_alternatives": [
+    "Deleting the App Won't Cancel It 😱",
+    "Still Paying for an App You Deleted? 😮"
+  ],
+  "youtube_title_check": "Google US suggestions read by curl Dec 22, 2026 (BRIEF §0): \"does deleting an app cancel the subscription iphone\", \"does deleting an app cancel the subscription\", \"does deleting an app cancel the free trial\", \"will deleting an app cancel the subscription\", \"does uninstalling an app cancel the subscription\". Chosen: \"Deleting an App Won't Cancel Your Subscription 😮\" (7 words, 48 characters with the emoji): the everyday action in words 1-3, consequence verb \"Won't Cancel\", carries both searched words (deleting, cancel, subscription), and is Apple's and Google's own claim, no hedge needed. It names \"Subscription\" instead of the brief's \"It\" so the title reads alone in search and Shorts feed. Not used: any title promising a refund, any title about website or carrier subscriptions (not read), anything implying the app bills you (the store does).",
+  "youtube_description": "Does deleting an app cancel the subscription? No. Apple and Google both say so on their own help pages.\n\nApple: \"If you delete an app, it doesn’t automatically cancel in-app subscriptions.\"\nGoogle Play: \"Important: When you uninstall the app, your subscription won't cancel.\"\nGoogle also says Google Play subscriptions are charged \"at the beginning of each billing cycle according to your subscription terms (for example, weekly, annually, or another period), unless you unsubscribe.\"\n\nHow to cancel on iPhone (Apple's steps): open Settings, tap your name, tap Subscriptions, tap the subscription, then tap Cancel Subscription. You might need to scroll down to find the button. Apple: \"If there is no Cancel button or you see an expiration message in red text, the subscription is already canceled.\"\n\nHow to cancel on Android (Google's steps): open Google Play, go to subscriptions, select the subscription, then tap Cancel subscription. Google: \"When you cancel a subscription you’ll still be able to use your subscription for the time you’ve already paid.\"\n\nFree trial on iPhone? Apple: \"If you signed up for a trial subscription and you don't want to renew it, cancel it at least 24 hours before the trial ends.\"\n\nFine print: this covers subscriptions billed through Apple (the App Store) or Google Play only. If you can't find a subscription there, Apple says you might've bought it from another company: check your bank or credit card statement and contact the company that bills you. We make no claim about subscriptions paid on a company's website, through your carrier or elsewhere. Canceling stops future charges; it isn't a refund. \"You keep what you already paid for\" is Google's sentence; the Apple page we read doesn't say it. The $9.99-a-month photo app in the video is our example, not a real app. The card, trash can and phones are drawn by hand; the phone screens are re-created, not screenshots. Not affiliated with Apple or Google.\n\nSources (read Dec 22, 2026): Apple Support, \"Delete apps on your iPhone or iPad\" (article 101550); Apple Support, \"Cancel a subscription from Apple\" (article 118428); Google Play Help, \"Cancel, pause, or change a subscription on Google Play\" (article 7018481).\n\n#techexplained #subscriptions #iphonetips\n\nHow tech works, part 36.",
+  "youtube_description_chars": 2281,
+  "youtube_tags": [
+    "does deleting an app cancel the subscription",
+    "does uninstalling an app cancel the subscription",
+    "does deleting an app cancel the free trial",
+    "does deleting an app cancel the subscription iphone",
+    "how to cancel subscription iphone",
+    "cancel subscription google play",
+    "how to cancel app subscriptions",
+    "deleted app still charging me",
+    "cancel free trial iphone",
+    "app store subscriptions",
+    "how tech works",
+    "tech explained"
+  ],
+  "youtube_tags_chars": 406,
+  "youtube_playlist": "How tech works",
+  "youtube_altered_content": "No",
+  "series": "How tech works, part 36",
+  "disclosure": "None in any copy, per Isac's rule of 2026-11-03: no AI tag, no voice or narration line, no AI hashtag. YouTube Altered content: No (hand-made paper card, receipt tape, trash can, phones and labels; no people, no real person's voice, no realistic footage, no real screenshot, no logo; phone screens re-created and tagged). The fine print's hand-made/example/re-created/not-affiliated notes are picture and brand notes, not an AI disclosure. The 'Is this AI?' ready reply answers honestly only if a viewer asks. TikTok's is_aigc toggle per factory/TIKTOK-PLAYBOOK.md row 14, handled by the orchestrator when TikTok resumes.",
+  "claims_check": "Every quote is copied from BRIEF.md §3a (Apple 101550, Published Date September 14, 2026; Google Play Help 7018481; Apple 118428, Published Date September 29, 2026; all read by curl Dec 22, 2026, HTTP 200): A1 delete sentence, G2 uninstall sentence, G3 billing-cycle sentence (quoted from 'at the beginning'), C7 iPhone steps and 'already canceled' sentence, G4 Android steps, G5 'time you've already paid' sentence (Google only), C8 'another company' guidance (paraphrased), C9 24-hour trial sentence (Apple only, iPhone), G refund and G6 removed-app sentences (replies only). Curly apostrophes kept as the pages print them. Scope kept to subscriptions billed through Apple or Google Play; 'keep what you paid' attributed to Google only; canceling is never called a refund; $9.99 photo app flagged as our example; phone screens flagged as re-created. No website, carrier, bank-card, Netflix/Spotify-direct claim (asserted). No '<' or '>' in the description (asserted), no URL (asserted), no 'AI' word (asserted); menu paths use commas.",
+  "packaging_score": {
+    "total": "6/6",
+    "mine": "1: almost everyone has deleted an app they once paid for or trialed.",
+    "myth_threat": "1: belief broken: 'delete the app = stop paying'; stake: money every month.",
+    "frame0_test": "1: paper card printing a receipt + STILL PAYING FOR IT? (4 words) + SUBSCRIPTION tag.",
+    "takeaway": "1: cancel in the store: Settings, your name, Subscriptions (iPhone) or Google Play, subscriptions (Android).",
+    "title": "1: 'Deleting an App Won't Cancel Your Subscription 😮': the thing in words 1-3, consequence verb, 7 words, one emoji.",
+    "searched": "1: five Google US completions on 'does deleting an app cancel the subscription' (BRIEF §0, Dec 22, 2026). Volume not measured."
+  },
+  "jury": "Jury r2 of this cut (out/jury.md): 7.0 overall, Truth 8.5, verdict fix then post (10 ranked fixes, none changes a spoken line). Copy matches vo/script.json as of Dec 22: hook 'Deleting the app won't cancel it.', both 'The subscription keeps going. Apple and Google both say so.', ios 'On iPhone, open Settings, tap your name, then Subscriptions.', android 'On Android, open Google Play, then Subscriptions.', tap 'Tap it, then tap Cancel Subscription.', keep 'Google says you keep what you already paid for.', end 'Still paying for an app you deleted?'. If a fix round rewords a line, re-check the caption and description."
+}
