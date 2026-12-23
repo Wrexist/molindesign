@@ -1,0 +1,111 @@
+{
+  "about": "Can you clean your phone with alcohol wipes. Factory backlog row 65, slug cleanphone. One hard idea: Apple's own iPhone cleaning page allows a 70 percent alcohol wipe, gently, on the exterior, but says no other cleaning products (window spray isn't on the list), no bleach or hydrogen peroxide, no moisture in openings, and that cleaning products diminish the oleophobic coating. Apple 'How to clean your iPhone' (support.apple.com/en-us/108765, Published Date October 28, 2026), read by curl 2026-12-23, see BRIEF.md.",
+  "engine": "ming",
+  "ming": {
+    "voice": "US_James",
+    "seed": 7
+  },
+  "lang": "en-us",
+  "speed": 1,
+  "pace": {
+    "max": 3.5
+  },
+  "names": [
+    "Apple",
+    "iPhone"
+  ],
+  "pronounce": {},
+  "chain": {
+    "room": 0.25
+  },
+  "duck": {
+    "db": -6,
+    "score_db": 0,
+    "smr_db": 31.0
+  },
+  "dur": 34.2,
+  "tail": 0.18,
+  "lines": [
+    {
+      "id": "hook",
+      "text": "Apple says alcohol wipes are fine.",
+      "pause": 0.45,
+      "at": 0.2
+    },
+    {
+      "id": "ask",
+      "text": "So what should you clean your phone with?",
+      "pause": 0.4,
+      "at": 2.65
+    },
+    {
+      "id": "story",
+      "text": "Your phone just got back from the gym.",
+      "pause": 0.3,
+      "at": 5.34
+    },
+    {
+      "id": "grab",
+      "text": "It's glass, so you grab the window spray.",
+      "pause": 0.35,
+      "at": 7.92
+    },
+    {
+      "id": "low",
+      "text": "But Apple says don't use cleaning products.",
+      "pause": 0.8,
+      "at": 10.61
+    },
+    {
+      "id": "hero",
+      "text": "Except a few, like a seventy percent alcohol wipe.",
+      "pause": 1.2,
+      "at": 13.98
+    },
+    {
+      "id": "gently",
+      "text": "Wipe gently, on the outside only.",
+      "pause": 0.3,
+      "at": 17.75
+    },
+    {
+      "id": "openings",
+      "text": "Keep moisture out of every opening.",
+      "pause": 0.3,
+      "at": 20.82
+    },
+    {
+      "id": "bleach",
+      "text": "And no bleach or hydrogen peroxide.",
+      "pause": 0.45,
+      "at": 22.99,
+      "say": "And no bleach, or hydrogen peroxide."
+    },
+    {
+      "id": "coating",
+      "text": "Cleaning products and abrasives wear down its coating.",
+      "pause": 0.4,
+      "at": 25.96
+    },
+    {
+      "id": "cloth",
+      "text": "Wipe to disinfect, then a damp cloth.",
+      "pause": 0.4,
+      "at": 28.98,
+      "tail_fade": 0.3,
+      "say": "Wipe, to disinfect. Then a damp cloth."
+    },
+    {
+      "id": "end",
+      "text": "So, wipe or window spray?",
+      "pause": 0,
+      "at": 31.79,
+      "tail_fade": 0.3,
+      "say": "So... wipe, or window spray?"
+    }
+  ],
+  "fit": {
+    "min": 0.8,
+    "max": 1.1
+  }
+}

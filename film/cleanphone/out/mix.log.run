@@ -1,0 +1,26 @@
+duck -6 dB over 11 phrases; voice set +9.1 dB for a 31.0 dB speech-to-music ratio
+wrote /home/user/molindesign/film/cleanphone/out/cleanphone-vo.mp4
+integrated -14.1 LUFS   true peak -1.6 dBTP
+
+IN-CONTEXT CHECK  (each line heard through the finished mix)
+ok    hook       wer 0.00  heard "Apple says alcohol wipes are fine."
+ok    ask        wer 0.00  heard "So what should you clean your phone with?"
+ok    story      wer 0.00  heard "Your phone just got back from the gym."
+ok    grab       wer 0.00  heard "It's glass, so you grab the window spray."
+ok    low        wer 0.00  heard "But Apple says don't use cleaning products."
+ok    hero       wer 0.00  heard "Except a few, like a 70 % alcohol wipe."
+ok    gently     wer 0.00  heard "Wipe gently, on the outside only."
+ok    openings   wer 0.00  heard "Keep moisture out of every opening."
+ok    bleach     wer 0.00  heard "And no bleach or hydrogen peroxide."
+ok    coating    wer 0.00  heard "Even so, cleaning products wear down its coating."
+ok    cloth      wer 0.00  heard "Damp cloth to clean, wipe to disinfect."
+ok    end        wer 0.00  heard "So, wipe or window spray."
+cleanphone-vo:  I: -14.1 LUFS  Peak: -1.6 dBFS 
+cleanphone-voice-only:  I: -14.9 LUFS  Peak: -1.4 dBFS 
+/home/user/molindesign/film/cleanphone/out/cleanphone-vo.mp4: 34.5 s, 0 hard cuts (0.0/10 s), motion 0-1 s 0.321, 0-3 s 0.227, median 0.047, still frames 51.8 %
+FAIL  frozen 1.00 s from 19.73 s (no static stretch over 1 s)
+FAIL  frozen 1.83 s from 32.57 s (no static stretch over 1 s)
+WARN  frozen 0.77 s from 6.03 s, inside the 3.5-6.5 s drop-off window
+WARN  motion over 0-3 s is 0.23 (< 0.3); every Short over 300 views had 0.24+, most 0.30+
+pacecheck FAIL: a frozen stretch over 1 s (see out/pace.txt); fix it before the jury
+no black stretches

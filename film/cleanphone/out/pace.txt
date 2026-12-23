@@ -1,0 +1,2 @@
+/home/user/molindesign/film/cleanphone/out/cleanphone-vo.mp4: 34.2 s, 0 hard cuts (0.0/10 s), motion 0-1 s 0.51, 0-3 s 0.391, median 0.191, still frames 0.9 %
+OK    no frozen stretches, opening moves
