@@ -265,9 +265,10 @@ Read 2026-11-04 05:50 UTC; Nov 6–11 rows added 2026-11-11 05:50 UTC. YT = YouT
 | smarttv (Eism2jaobFo) | Dec 6 00:00 | – | 7.5 | 2 (20 min) → 31 (8 h) → 120 (14 d) | – | – | smart TVs watching what you watch (ACR); comment pinned at ~20 min, 0 comments before; 7 PM ET Saturday slot |
 | laptopcharger (z9B8wXrvvqA) | Dec 6 18:00 | 32 s | 7.3 | 504 (13.5 d) → 506 (15 d) | – | – | "your laptop charger works on iPhone"; comment posted Dec 20 (13 d late, PC offline), NOT pinned (channel needs re-verification) |
 | offlinemaps (Ct8PupFby7g) | Dec 7 00:00 | 35 s | 7.4 | 38 (13 d) → 40 (14 d) | – | – | Google Maps offline; comment posted Dec 20, NOT pinned |
-| lowpowermode (tGqXcNazx8g) | Dec 20 18:00 | 35 s | 7.4 | 12 (20 min) → 65 (15 h) → 86 (1.7 d) | – | – | scheduled Dec 20 after the PC was offline Dec 6–19; comment posted, not pinned |
-| silentalarm (lVdj83aWg_c) | Dec 21 18:00 | 34 s | 7.06 r1 → 7.5 r2 + polish | 5 (25 min) → 959 (16.5 h) | – | 6 | "Silent mode won't stop your alarm" (Apple 118444) + "only buzzes? Sound is set to None" fix; Mon 1 PM ET slot |
-| deleteapp (JB2TqKXv6r4) | Dec 22 18:00 | 35 s | 7.1 r1 → 7.0 r2 + polish | – | – | 6 | "Deleting the app won't cancel it" (Apple 101550 + Google Play 7018481), cancel steps for both; Tue 1 PM ET slot |
+| lowpowermode (tGqXcNazx8g) | Dec 20 18:00 | 35 s | 7.4 | 12 (20 min) → 65 (15 h) → 86 (1.7 d) → 97 (2.7 d) | – | – | scheduled Dec 20 after the PC was offline Dec 6–19; comment posted, not pinned |
+| silentalarm (lVdj83aWg_c) | Dec 21 18:00 | 34 s | 7.06 r1 → 7.5 r2 + polish | 5 (25 min) → 959 (16.5 h) → 993 (1.7 d) | – | 6 | "Silent mode won't stop your alarm" (Apple 118444) + "only buzzes? Sound is set to None" fix; Mon 1 PM ET slot |
+| deleteapp (JB2TqKXv6r4) | Dec 22 18:00 | 35 s | 7.1 r1 → 7.0 r2 + polish | 4 (20 min) → 77 (16 h) | – | 6 | "Deleting the app won't cancel it" (Apple 101550 + Google Play 7018481), cancel steps for both; Tue 1 PM ET slot |
+| cleanphone (D9uYQxdgHg8) | Dec 23 18:00 | 34 s | 6.8 r1 → 7.1 r2 + polish | – | – | 6 | "Apple says alcohol wipes are fine" (Apple 108765) + window spray vs wipe choice card, coating twist in Apple's words; Wed 1 PM ET slot |
 | Parked, never posted | | | | | | | temperature, password, gpus, wifi, math |
 
 ## Delta
@@ -413,6 +414,16 @@ Read 2026-11-04 05:50 UTC; Nov 6–11 rows added 2026-11-11 05:50 UTC. YT = YouT
 - Craft (repeat): with the bench at y 1150 the lower third went empty for 3 s. An empty dashed slot that the tape later prints into fills it and builds anticipation.
 - Wow: the 5G status tile (the film's thread since frame 0) rides the coral chart line from SLOW through the crossing to FAST.
 - Tooling: the container restarted mid-fix and the resumed director was lost. A fresh director told "some fixes may be half-applied, read film.js first" picked it up cleanly. Save fix lists to a file so they survive.
+
+### cleanphone (#54), jury r1 6.8 / Truth 8.5 → r2 7.1 / Truth 8.5, polish applied; YouTube Wed Dec 23 13:00 ET (D9uYQxdgHg8)
+- Truth (new): a quote plate can be exact and still misattribute. Apple's coating quote stayed over the DISINFECT wipe packet, and "Even so," after the allowed wipe tied the coating loss to it. Peel each plate before the act changes, clear the last act's props off the desk, and start the line with the source's own subject ("Cleaning products and abrasives wear down its coating.").
+- Truth: follow the source's order of steps on screen and in the voice. Apple says disinfect first, then a damp cloth, so the line became "Wipe to disinfect, then a damp cloth."
+- Pace: resting props need about 1 px/frame of constant-speed motion. A small circular orbit with a whole number of turns per loop took still frames from 52 % to 0.5 % and keeps the seam exact. A sine bob of 3–4 px at about 1.3 rad/s reads as still.
+- Loop: under GRAIN=2 a busier frame 0 dropped the encoded seam SSIM to 0.966. Rendering the last frame as t = 0 brought it back to 0.976. When act A draws through a translate, the end card has to use the same one.
+- Sound: the jury meter reads `under` hits with the voice included, so a wipe slap on a word fails. Put slaps in gaps or just before the next line. Scaling every hit gain moves them all by the same dB against the voice (×0.48 ≈ −6 dB). Whisper pulled the next line's first word onto ticks placed in 0.6–0.7 s gaps twice; a tick at the previous word's heard end +0.04 s passed. Run the effects gate on the final mix.
+- Voice: Ming read "Wipe to disinfect" as "Wiped" twice; `say` "Wipe, to disinfect." fixed it.
+- Craft (repeat): the desk band sat idle for 23 s in r1 (−1 craft). Every act needs a desk job: dirty phone, gym bag, the discard pile.
+- Tooling: the scratchpad gate.py and jmeter.py went missing and were rebuilt from these notes; mkpc.py was also gone, so the PC job was written from deleteapp's pc-job.txt.
 
 ### deleteapp (#53), jury r1 7.1 / Truth 8.0 → r2 7.0 / Truth 8.5, polish applied; YouTube Tue Dec 22 13:00 ET (JB2TqKXv6r4)
 - Truth (repeat of wifibattery #37 / trackeralert): Google's "time you've already paid" plate faded in over the iPhone and its chip. A quote plate can be clean at rest and still land on the other maker's phone in its entrance frames: box-check every entrance frame against the other platform's phone and chip (film.js `OVERLAP_RUN` does this at 1/120 s).

@@ -1,0 +1,104 @@
+{
+  "title": "Can I clean my phone with alcohol wipes?",
+  "caption": "Can I clean my phone with alcohol wipes? Apple says yes, gently, on the outside.\nBut the window spray you'd grab because it's glass isn't on Apple's list.\nWhat do you usually clean your phone with?",
+  "hashtags": [
+    "#techexplained",
+    "#iphonetips",
+    "#phonecleaning",
+    "#cleaningtips",
+    "#iphone"
+  ],
+  "keywords": [
+    "can i clean my phone with alcohol wipes",
+    "can i clean my phone screen with alcohol wipes",
+    "can i clean my iphone with alcohol wipes",
+    "can you clean your phone with alcohol",
+    "can you clean your phone with windex",
+    "can you clean your phone with clorox wipes",
+    "can you clean your phone with bleach",
+    "how to clean phone screen without damaging oleophobic coating"
+  ],
+  "cover_text": "Which one?",
+  "cover_time": 0.0,
+  "cover_note": "Frame 0 is the loop frame: WHICH ONE? over the WIPE packet (left) and the WINDOW SPRAY bottle (right), the smudged paper phone on the desk below. If YouTube Studio's picker is used, the alternative is the hero frame at about 16.8-18.0 s (A1 plate with GENTLY and EXTERIOR SURFACES, ON APPLE'S LIST stamp on the 70% ISOPROPYL ALCOHOL WIPE packet; out/poster.jpg). Never a frame from the coating act (25.9-28.9 s), where the A10 plate could read as the wipe's verdict.",
+  "pinned_comment": "Apple also says: check the expiration date on the wipes and don’t use any expired products. What do you usually clean your phone with?",
+  "pinned_backups": [
+    {
+      "if": "Won't alcohol strip the coating?",
+      "reply": "Apple's page says cleaning products and abrasive materials will diminish the coating, and it also lists a 70 percent isopropyl alcohol wipe for disinfecting, gently, on the exterior. It doesn't say whether those wipes count toward the coating sentence, so we don't claim either way. Apple's everyday advice: a soft, slightly damp, lint-free cloth; the wipe is for disinfecting."
+    },
+    {
+      "if": "Can I use rubbing alcohol from a bottle?",
+      "reply": "Apple's disinfecting list names wipes: a 70 percent isopropyl alcohol wipe, a 75 percent ethyl alcohol wipe, or Clorox Disinfecting Wipes. It also says no moisture in any openings and don't submerge it. We only cover what that list says."
+    },
+    {
+      "if": "Is Windex really bad for it?",
+      "reply": "For current iPhones Apple says: “Don’t use cleaning products unless following the instructions for disinfecting your iPhone.” Window spray isn't on the disinfecting list. Apple names window cleaners by name only in the sections for iPhone 6s and older."
+    },
+    {
+      "if": "What about Lysol or other wipes?",
+      "reply": "We only read Apple's list: 70 percent isopropyl alcohol wipes, 75 percent ethyl alcohol wipes, or Clorox Disinfecting Wipes. Anything else isn't on that page, so we can't say."
+    },
+    {
+      "if": "Does this work for Samsung / Android?",
+      "reply": "We only read Apple's iPhone page. Check your phone maker's own cleaning page; we make no claim about other phones."
+    },
+    {
+      "if": "Is this real or computer-made?",
+      "reply": "The phone, wipe packet, bottles and cloth are drawn by hand, the search bar is re-created, and every quote is from Apple Support article 108765, “How to clean your iPhone” (read Dec 23, 2026). The narration is a text-to-speech voice reading our script; we won't pretend otherwise."
+    }
+  ],
+  "pending_comments": {
+    "cleanphone": {
+      "text": "Apple also says: check the expiration date on the wipes and don’t use any expired products. What do you usually clean your phone with?",
+      "post_after_utc": "2026-12-23 18:00",
+      "pin": true,
+      "note": "Comments can't be posted before a scheduled video is live. Pinning is off on Tech, explained since Dec 20, so the PC posts this as a plain comment after the slot and pins it once pinning is back. If the fallback slot is used, post_after_utc is 2026-12-24 00:00."
+    }
+  },
+  "post_time_et": "YouTube Shorts: 13:00 ET (EST) Wed Dec 23, 2026 = 18:00 UTC Wed Dec 23. Why: one a day after deleteapp (Tue Dec 22 13:00 ET), and the weekday lunch break is when people wipe down a phone and search how; 13:00 ET has served our phone-myth Shorts. Gate run 2026-12-23 09:47 UTC: python3 factory/repost.py check cleanphone --channel tech --platform youtube --at \"2026-12-23 18:00\": PASS R1 (no cleanphone post within 7 days on tech/youtube), PASS R6 (0 posts already on 2026-12-23 ET, max 3), OK to schedule (Wed 13:00 ET). Fallback: 19:00 ET Wed Dec 23 = 00:00 UTC Thu Dec 24, same gate: PASS R1, PASS R6, OK to schedule (Wed 19:00 ET). The jury verdict is fix then post; if a fix round misses 18:00 UTC, use the fallback. Pick the time from YouTube Studio's dropdown and check the saved UTC time. TikTok: on hold.",
+  "post_time_stockholm": "19:00 Wed Dec 23 (CET, 6 h ahead of EST). Fallback: 01:00 Thu Dec 24, so schedule it in YouTube Studio.",
+  "slot_utc": "2026-12-23 18:00",
+  "fallback_utc": "2026-12-24 00:00",
+  "sounds": [],
+  "sound_note": "None: YouTube Shorts only, TikTok is on hold, and this film has no music by design (BRIEF). YouTube goes out with the film's own mix. tiktok_music_trending was not called this run, so no sound is named as trending. When TikTok resumes, out/cleanphone-voice-only.mp4 is the cut to lay a US-trending sound under; pick it that week with tiktok_music_trending, never from this note.",
+  "youtube_title": "Apple Says Alcohol Wipes Are Fine 😮",
+  "youtube_title_alternatives": [
+    "Window Spray Isn't on Apple's iPhone List 😮",
+    "Your iPhone Can Take an Alcohol Wipe 😮"
+  ],
+  "youtube_title_check": "Google US suggestions read by curl Dec 23, 2026 (BRIEF §0): \"can i clean my phone with alcohol wipes\", \"can i clean my iphone with alcohol wipes\", \"can you clean your phone with windex\", \"can you clean your phone with clorox wipes\", \"is it safe to clean phone screen with alcohol\". Chosen: \"Apple Says Alcohol Wipes Are Fine 😮\" (6 words, 36 characters with the emoji): the source first, the searched thing (alcohol wipes) in words 3-4, and it is the spoken hook word for word, so the title and the first second agree. It is word-true to Apple 108765's permission (\"you may gently wipe the exterior surfaces\" with a 70 percent isopropyl alcohol wipe); the first description line adds \"for disinfecting, gently, on the outside only\". Not used: \"Alcohol Wipes Won't Ruin Your iPhone\" (Apple says cleaning products diminish the coating and doesn't say whether the listed wipes count, so \"won't ruin\" overclaims), any \"safe\"/\"harmless\" wording, anything naming Windex (a brand Apple's current-model section doesn't name), any claim about Android.",
+  "youtube_description": "Can you clean your phone with alcohol wipes? Apple's own iPhone cleaning page says yes, for disinfecting, gently, on the outside only.\n\nApple: “Using a 70 percent isopropyl alcohol wipe, 75 percent ethyl alcohol wipe, or Clorox Disinfecting Wipes, you may gently wipe the exterior surfaces of your iPhone.”\nApple: “Don't use products containing bleach or hydrogen peroxide.”\nApple: “Avoid getting moisture in any openings, and don’t submerge your iPhone in any cleaning agents.”\nApple: “After disinfecting, wipe with a soft, slightly damp (with water), lint-free cloth.”\nApple: “Make sure to check the expiration date and don’t use any expired products.”\n\nSo why not the window spray? For current iPhones (iPhone 11 and later), Apple says: “Don’t use cleaning products unless following the instructions for disinfecting your iPhone.” Window spray isn't on that disinfecting list. For everyday cleaning, Apple says to use a soft, slightly damp, lint-free cloth, for example a lens cloth or other microfiber cloth.\n\nWhy it matters: “Your iPhone has a fingerprint-resistant oleophobic” (oil-repellent) “coating. Cleaning products and abrasive materials will diminish the coating and might scratch your iPhone.”\n\nFine print: this covers iPhone and Apple's one page only; we make no claim about Android phones, other makers, screen protectors or cases. Apple's page doesn't say whether the listed disinfecting wipes count toward the coating sentence; we don't claim either way. The voice says “seventy percent alcohol wipe”; Apple's list says 70 percent isopropyl (or 75 percent ethyl) alcohol wipes, or Clorox Disinfecting Wipes. Apple names “window cleaners” and “aerosol sprays” only in the sections for iPhone 6s and older; for current models the rule is the cleaning-products sentence above. The gym bag and the glass cleaner bottle are our example, not a real product. The search bar is re-created. The phone, packet, bottles and cloth are drawn by hand. Not affiliated with Apple or Clorox.\n\nSource (read Dec 23, 2026): Apple Support, “How to clean your iPhone” (article 108765, published October 28, 2026).\n\n#techexplained #iphonetips #phonecleaning\n\nHow tech works, part 37.",
+  "youtube_description_chars": 2178,
+  "youtube_tags": [
+    "can i clean my phone with alcohol wipes",
+    "can i clean my iphone with alcohol wipes",
+    "can you clean your phone with windex",
+    "is it safe to clean phone screen with alcohol",
+    "can you clean your phone with clorox wipes",
+    "how to clean iphone screen",
+    "clorox wipes on iphone",
+    "how to clean your phone",
+    "how to disinfect your phone",
+    "oleophobic coating",
+    "phone cleaning",
+    "how tech works",
+    "tech explained"
+  ],
+  "youtube_tags_chars": 384,
+  "youtube_playlist": "How tech works",
+  "youtube_altered_content": "No",
+  "series": "How tech works, part 37",
+  "disclosure": "None in any copy, per Isac's rule of 2026-11-03: no AI tag, no voice or narration line, no AI hashtag. YouTube Altered content: No (hand-drawn paper phone, wipe packet, spray bottle, bleach and peroxide bottles, cloth and gym bag; no people, no real person's voice, no realistic footage, no real screenshot, no logo; the search bar is re-created and tagged). The fine print's hand-drawn/example/re-created/not-affiliated notes are picture and brand notes, not an AI disclosure. The 'Is this real or computer-made?' ready reply answers honestly only if a viewer asks. TikTok's is_aigc toggle per factory/TIKTOK-PLAYBOOK.md row 14, handled by the orchestrator when TikTok resumes.",
+  "claims_check": "Every quote is copied from BRIEF.md §3a (Apple 108765, Published Date October 28, 2026, read by curl Dec 23, 2026, HTTP 200): A1 disinfecting list (whole sentence), A2 expiration date (pinned comment), A3 bleach/hydrogen peroxide, A4 openings/submerge, A5 after-disinfecting cloth, A6 cloth paraphrased without its em dash, A8 cleaning-products sentence (scoped to current models, iPhone 11 and later), A10 coating sentences (the page's em dashes replaced by quote breaks around 'oil-repellent'). A11 (window cleaners, aerosol sprays) is mentioned only as scoped to iPhone 6s and older, never as a current-model rule. Curly apostrophes kept as the page prints them. The coating sentence is never tied to the listed wipes; 'fine' is always followed by 'for disinfecting, gently, on the outside only'. No 'safe', 'harmless' or 'won't ruin'. No rubbing-alcohol-bottle claim. No Android claim. No '<' or '>' in the description (asserted), no URL (asserted), no 'AI' word (asserted).",
+  "packaging_score": {
+    "total": "6/6",
+    "mine": "1: everyone wipes their phone; flu season and the gym make the question universal.",
+    "myth_threat": "1: belief broken: 'alcohol strips the screen, never use wipes'; and the quiet one: 'it's glass, so glass cleaner is fine'.",
+    "frame0_test": "1: WHICH ONE? over WIPE vs WINDOW SPRAY and a smudged phone (5 words).",
+    "takeaway": "1: wipe to disinfect (70% isopropyl, gently, outside only), then a damp cloth; nothing in the openings; no bleach or hydrogen peroxide.",
+    "title": "1: 'Apple Says Alcohol Wipes Are Fine 😮': the searched thing in words 3-4, the source's permission, 6 words, one emoji.",
+    "searched": "1: nine Google US completions on 'can i clean my phone with alcohol wipes' (BRIEF §0, Dec 23, 2026). Volume not measured."
+  },
+  "jury": "Jury r2 (out/jury.md): 7.1 overall, Truth 8.5, verdict fix then post. After the jury, the coating line was re-voiced (BRIEF Log, polish) and the film re-rendered 09:45 UTC. Copy matches vo/script.json as of Dec 23: hook 'Apple says alcohol wipes are fine.', ask 'So what should you clean your phone with?', grab 'It's glass, so you grab the window spray.', low 'But Apple says don't use cleaning products.', hero 'Except a few, like a seventy percent alcohol wipe.', gently 'Wipe gently, on the outside only.', openings 'Keep moisture out of every opening.', bleach 'And no bleach or hydrogen peroxide.', coating 'Cleaning products and abrasives wear down its coating.', cloth 'Wipe to disinfect, then a damp cloth.', end 'So, wipe or window spray?'. If a fix round rewords a line, re-check the caption and description."
+}
