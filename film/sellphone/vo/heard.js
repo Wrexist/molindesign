@@ -1,0 +1,3 @@
+/* the SFX gate inputs, written by gate.py write from out/vo/vo.wav: VOICED = every stretch where the voice-only track is at or above -40 dBFS of its loudest 10 ms. A hit keeps clear of it. */
+window.HEARD_EDGES = [];
+window.VOICED = [{"t0": 0.3, "t1": 2.11}, {"t0": 2.71, "t1": 4.53}, {"t0": 4.83, "t1": 6.95}, {"t0": 7.32, "t1": 9.3}, {"t0": 9.76, "t1": 11.49}, {"t0": 11.96, "t1": 15.03}, {"t0": 16.06, "t1": 16.76}, {"t0": 16.93, "t1": 17.74}, {"t0": 18.31, "t1": 19.18}, {"t0": 19.38, "t1": 19.85}, {"t0": 19.97, "t1": 20.48}, {"t0": 20.66, "t1": 21.21}, {"t0": 21.57, "t1": 22.04}, {"t0": 22.27, "t1": 23.91}, {"t0": 24.34, "t1": 27.35}, {"t0": 28.66, "t1": 30.71}, {"t0": 30.98, "t1": 31.36}, {"t0": 31.64, "t1": 32.05}, {"t0": 32.3, "t1": 32.95}];
