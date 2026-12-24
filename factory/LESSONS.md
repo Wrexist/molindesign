@@ -269,7 +269,7 @@ Read 2026-11-04 05:50 UTC; Nov 6–11 rows added 2026-11-11 05:50 UTC. YT = YouT
 | silentalarm (lVdj83aWg_c) | Dec 21 18:00 | 34 s | 7.06 r1 → 7.5 r2 + polish | 5 (25 min) → 959 (16.5 h) → 993 (1.7 d) | – | 6 | "Silent mode won't stop your alarm" (Apple 118444) + "only buzzes? Sound is set to None" fix; Mon 1 PM ET slot |
 | deleteapp (JB2TqKXv6r4) | Dec 22 18:00 | 35 s | 7.1 r1 → 7.0 r2 + polish | 4 (20 min) → 77 (16 h) | – | 6 | "Deleting the app won't cancel it" (Apple 101550 + Google Play 7018481), cancel steps for both; Tue 1 PM ET slot |
 | cleanphone (D9uYQxdgHg8) | Dec 23 18:00 | 34 s | 6.8 r1 → 7.1 r2 + polish | – | – | 6 | "Apple says alcohol wipes are fine" (Apple 108765) + window spray vs wipe choice card, coating twist in Apple's words; Wed 1 PM ET slot |
-| Parked, never posted | | | | | | | temperature, password, gpus, wifi, math |
+| Parked, never posted | | | | | | | temperature, password, gpus, wifi, math, sellphone (rescue pending) |
 
 ## Delta
 - A re-time can leave a counter showing the previous scene's year over the next scene's card: after any shift in vo/script.json, flip the dial under the wipe (before the new card shows) and re-check every scene boundary frame by frame (gta-vicecity r1: 1986 · IN-GAME YEAR over the PSP · 2006 card for 0.85 s cost Truth).
@@ -414,6 +414,14 @@ Read 2026-11-04 05:50 UTC; Nov 6–11 rows added 2026-11-11 05:50 UTC. YT = YouT
 - Craft (repeat): with the bench at y 1150 the lower third went empty for 3 s. An empty dashed slot that the tape later prints into fills it and builds anticipation.
 - Wow: the 5G status tile (the film's thread since frame 0) rides the coral chart line from SLOW through the crossing to FAST.
 - Tooling: the container restarted mid-fix and the resumed director was lost. A fresh director told "some fixes may be half-applied, read film.js first" picked it up cleanly. Save fix lists to a file so they survive.
+
+### sellphone (#55), jury r1 7.3 / Truth 8.0 → r2 7.3 / Truth 8.0, PARKED (not posted)
+- A fix that removes one wrong label can leave a quote plate still printing ahead of its state change. r1 dropped READY FOR THE BUYER but the "...Find My and Activation Lock turn off." plate still printed at 28.6 s with both toggles ON. Key every result plate to the frame after the last state change it describes, and re-check the whole beat frame by frame, not only the flagged label.
+- Flip a toggle on the first word that names it ("Activation", not "Lock"), so the picture is never behind the voice.
+- A hero push lifts a top prop into the caption block: anchor pushes at the prop's bottom edge and check caption clearance on every pushed frame.
+- The hero stamp must be gone before the next line's caption starts; budget a hero pause of about 1.6 s instead of squeezing the next line.
+- A missing `duck.smr_db` in script.json leaves the voice only 12 dB over the bed and fails the jury meter; copy 31.0 from cleanphone. render.mjs samples frame centres, so frame 0 must also draw as t = 0 when the last frame wraps to 0 (SSIM 0.956 → 0.977).
+- Hits more than about 15 dB under the voice median vanish on a phone speaker; the effects track is normalised to its loudest peak, so lift quiet hits by lowering the loud ones less, and meter again.
 
 ### cleanphone (#54), jury r1 6.8 / Truth 8.5 → r2 7.1 / Truth 8.5, polish applied; YouTube Wed Dec 23 13:00 ET (D9uYQxdgHg8)
 - Truth (new): a quote plate can be exact and still misattribute. Apple's coating quote stayed over the DISINFECT wipe packet, and "Even so," after the allowed wipe tied the coating loss to it. Peel each plate before the act changes, clear the last act's props off the desk, and start the line with the source's own subject ("Cleaning products and abrasives wear down its coating.").
