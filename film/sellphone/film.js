@@ -85,7 +85,7 @@
      ===================================================================================================== */
   var SRC = {
     a1: ['“WHEN YOU’RE SIGNED', 'IN TO iCLOUD WITH', 'YOUR APPLE ACCOUNT,', 'MANUALLY DELETING', 'ITEMS PERMANENTLY', 'REMOVES THEM. THIS', 'INCLUDES CONTACTS,', 'CALENDARS, REMINDERS,', 'DOCUMENTS, AND PHOTOS', 'FROM iCLOUD SERVERS', 'AND ALL YOUR', 'CONNECTED DEVICES.”'],   /* A1, both sentences, whole */
-    a8: ['“YOUR CONTENT', 'WON’T DELETE', 'FROM iCLOUD WHEN', 'YOU ERASE YOUR', 'DEVICE.”'],                           /* A8, whole */
+    a8: ['“YOUR CONTENT', 'WON’T DELETE', 'FROM iCLOUD', 'WHEN YOU ERASE', 'YOUR DEVICE.”'],                           /* A8, whole */
     a9: ['“…FIND MY', '[DEVICE] AND', 'ACTIVATION LOCK', 'TURN OFF.”'],                                               /* A9, its last clause (cut: "…") */
     by: ['APPLE SUPPORT'],
     steps: ['BACK UP', 'SIGN OUT', 'ERASE'],                     /* A2, A4, A5: Apple's order */
@@ -94,7 +94,7 @@
   var OURS = {
     head: ['WHICH', 'ONE?'], query: ['WHAT TO DELETE', 'BEFORE SELLING', 'IPHONE'], recreated: 'RE-CREATED', example: 'EXAMPLE',
     scope: 'iPHONE · APPLE SUPPORT', signed: 'WHILE SIGNED IN TO iCLOUD', del: 'DELETE', era: 'ERASE', dec: 'DEC 25 · EXAMPLE',
-    conn: 'CONNECTED DEVICE', cloud: 'iCLOUD', backup: 'BACKUP', more: ['APPLE’S LIST HAS', 'MORE STEPS'], hello: 'Hello',
+    conn: 'CONNECTED DEVICE', cloud: 'iCLOUD', backup: 'BACKUP', more: ['APPLE’S LIST HAS', 'MORE STEPS'], hello: 'Hello', rewind: 'REWIND · APPLE’S WAY',
     findmy: 'FIND MY', alock: 'ACTIVATION LOCK', ready: ['READY FOR', 'THE BUYER'], hero: 'WON’T DELETE\nFROM iCLOUD'
   };
 
@@ -122,12 +122,12 @@
     placeV('sn', 'snip', K.signoutEnd + .2, K.signoutEnd + .1, K.erase - .06);    /* the thread snaps */
     placeV('sh', 'swish', K.eraseW - .17, K.eraseW - .6, K.eraseW);              /* the erase sheet starts its sweep (in the breath before "Erase") */
     placeV('sw', 'slap', K.eraseEnd + .4, K.eraseEnd + .25, K.hero - .06);        /* the erase sheet lands on the desk */
-    placeV('an', 'thump', K.heroEnd + .4, K.heroEnd + .3, K.lock - .5);           /* the hero stamp, held ≥ 1.05 s with a push */
+    placeV('an', 'thump', K.heroEnd + .06, K.heroEnd + .05, K.lock - 1.2);           /* the hero stamp, held ≥ 1.05 s with a push */
   })();
   function gt(n, d) { return GT[n] != null ? GT[n] : d; }
   K.C1 = gt('c1', K.hookEnd + .4); K.LP = gt('lp', K.grabEnd + .4); K.T1 = gt('t1', K.signedEnd + .4); K.TH = gt('th', K.lowEnd + .45);
   K.SN = gt('sn', K.signoutEnd + .2); K.SW = gt('sw', K.eraseEnd + .4); K.AN = gt('an', K.heroEnd + .4); K.T2 = gt('t2', K.lockEnd + .4);
-  K.PEEL = K.lockW + .1;                                   /* the stamp peels here (held from K.AN, ≥ 2.3 s on screen) */
+  K.PEEL = K.lock - .3;                                    /* the stamp peels here, gone before the lock caption (held from K.AN ≈ 1.3 s, with the push) */
   K.SB = K.hookE2 + .04;                                   /* the search bar lands as the hook's last word ends (its click follows in the breath) */
   var TEND = Math.round(DUR * 30) / 30;                       /* frame 0 of the next loop sits at TEND */
   var WIPEH = ['w1', 'w2', 'w3'];
@@ -135,7 +135,7 @@
     { id: 'test', fn: 'testScene', name: 'Which one?', t0: 0 },
     { id: 'story', fn: 'storyScene', name: 'A new iPhone', t0: K.story + .16, tw: .3 },
     { id: 'way', fn: 'wayScene', name: 'Apple’s way', t0: K.backup + .01, tw: .36, dir: -1 },
-    { id: 'endc', fn: 'endScene', name: 'Delete or erase?', t0: K.end + .77, tw: .3 }
+    { id: 'endc', fn: 'endScene', name: 'Delete or erase?', t0: K.end - .02, tw: .26 }
   ];
   var SHOTS;
 
@@ -585,7 +585,7 @@
       }
       g.restore();
     }
-    if (o.hello > 0) onprop(function () { txt(g, OURS.hello, 0, -120, 96, CREAM, 'center', 600, DISP, 300, o.hello, 60, 'normal'); });
+    if (o.hello > 0) onprop(function () { var hw = o.helloWord || OURS.hello, nr = NOREC; if (hw !== OURS.hello) NOREC = true; txt(g, hw, 0, -120, 96, CREAM, 'center', 600, DISP, 300, o.hello * (o.helloA == null ? 1 : o.helloA), 60, 'normal'); NOREC = nr; });
     g.restore();
     g.fillStyle = '#050608'; el(g, 0, -PH / 2 + 38, 11, 11);
     if (o.top) onprop(function () { screenTag(g, o.top, 0, -PH / 2 + 74, o.topA == null ? 1 : o.topA, o.topBg); });
@@ -650,7 +650,7 @@
       var p = cloudTileXY(i), st = o.tiles ? o.tiles[i] : null;
       if (st === 'gone') slotP(g, p[0], p[1], 72, 54, 1);
       else if (typeof st === 'number') vanish(g, p[0], p[1], 72, 54, i, st);
-      else tileP(g, p[0], p[1], 72, 54, i, 1, 1);
+      else tileP(g, p[0], p[1], 72, 54, i, 1, o.pulse != null ? 1 + .06 * Math.sin(Math.PI * clamp((o.pulse - .025 * i) / .3, 0, 1)) : 1);
     }
     if (o.glint > 0 && o.glint < 1) {   /* a cream glint across the full panel: untouched */
       g.save(); g.beginPath(); g.rect(-290, -86, 330, 196); g.clip(); var gx = lerp(-400, 160, eio(o.glint));
@@ -1018,10 +1018,12 @@
      the erase sheet rolls down the phone and leaves it blank; the cloud keeps every tile. Hero: A8 exact, the cloud
      pushes, WON'T DELETE FROM iCLOUD stamps onto the cloud in the pause. "Find My…": Hello, two switches go off, A9.
      ===================================================================================================== */
-  var CW0 = { x: 510, y: 556, s: 1.03 }, PC = { x: 294, y: 1084, s: .95 }, RX0 = 506, RW = 414, RCX = RX0 + RW / 2;
+  var CW0 = { x: 510, y: 575, s: 1 }, PC = { x: 294, y: 1084, s: .95 }, RX0 = 506, RW = 414, RCX = RX0 + RW / 2;
   function pushK(t) { return 1 + .03 * sio(seg(t, K.hero, K.AN)) + .09 * eout(seg(t, K.AN - .05, K.AN + 1.15)); }
-  function wayCloud(t) { var o = orb(t, 6, 5, 19, .3), pk = pushK(t); return { x: CW0.x + o[0], y: CW0.y + o[1] - 18 * sio(seg(t, K.hero, K.AN)), s: CW0.s * pk }; }
+  function wayCloud(t) { var o = orb(t, 6, 5, 19, .3), pk = pushK(t); return { x: CW0.x + o[0], y: CW0.y + o[1] + 125 * CW0.s * (pk - 1), s: CW0.s * pk }; }   /* scaled about its top edge: the top never rises into the captions */
   function wayPhone(t) { var o = orb(t, 5, 4, 21, .2); return { x: PC.x + o[0], y: PC.y + o[1], s: PC.s, rot: .008 * lp(t, 13, .4) }; }
+  /* after "off.", the setup screen's greeting cycles like the real one (Hello, Hola, Bonjour, Ciao, Hallo) */
+  function helloCycle(t) { var T0 = K.offW + .45; if (t < T0) return { w: null, a: 1 }; var u = (t - T0) / .5, i = Math.floor(u), f = u - i; return { w: ['Hola', 'Bonjour', 'Ciao', 'Hallo'][i % 4], a: Math.min(1, 5 * f, 5 * (1 - f)) }; }
   function sheetK(t) { return { a: eio(seg(t, K.eraseW + .32, K.settingsE + .2)), b: eio(seg(t, K.eraseW - .14, K.eraseW + .46)) }; }
   function stepK(i) { return [K.back - .04, K.signW - .04, K.eraseW - .04][i]; }
   function wayScene(g, t) {
@@ -1032,10 +1034,11 @@
     var snap = seg(t, K.SN - .02, K.SN + .7);
     quiet(function () { threadP(g, [top, [top[0], top[1] + 160], [P.x + 260, P.y - 190], [P.x + 186, P.y - 140]], 1, snap, t); }, true);
     var gl = seg(t, K.settingsE - .1, K.settingsE + .5);
-    quiet(function () { cloudP(g, C, { glint: gl }); }, t < E0 + .3 || (t > K.hero && t < K.AN + 1.2) || (gl > 0 && gl < 1));
+    var pul = t - K.wont;
+    quiet(function () { cloudP(g, C, { glint: gl, pulse: pul > -.05 && pul < .65 ? pul : null }); }, t < E0 + .3 || (t > K.hero && t < K.AN + 1.2) || (gl > 0 && gl < 1));
     /* the phone: tiles, then the erase sheet, then blank; Hello on "Find"; the buyer's tag after "off" */
-    var sk = sheetK(t), done = sk.a >= 1, hello = seg(t, K.findW - .1, K.findW + .3), ready = 0;
-    quiet(function () { phoneP(g, P, { seed: 4, refl: .35 + .04 * t, sheet: sk.b > 0 && !done ? sk : null, blank: done, hello: hello, ready: ready, name: 'phone' }); }, t < E0 + .3 || (sk.b > 0 && !done));
+    var hwd = helloCycle(t), sk = sheetK(t), done = sk.a >= 1, hello = seg(t, K.findW - .1, K.findW + .3), ready = 0;
+    quiet(function () { phoneP(g, P, { seed: 4, refl: .35 + .04 * t, sheet: sk.b > 0 && !done ? sk : null, blank: done, hello: hello, helloWord: hwd.w, helloA: hwd.a, ready: ready, name: 'phone' }); }, t < E0 + .3 || (sk.b > 0 && !done));
     /* back up: an arrow from the phone to the box, and three tile copies fly into it (the phone keeps its tiles) */
     var bxIn = eout(seg(t, E0 - .35, E0)), bxOut = eio(seg(t, K.signout - .28, K.signout - .04));
     if (bxOut < 1) quiet(function () {
@@ -1050,6 +1053,9 @@
       boxP(g, bx, by + 500 * (1 - bxIn), .9);
     }, bxIn < 1 || bxOut > 0);
     EXITING = ex;
+    /* a kraft tape across the gap: this is the other path (rewound), not the photos coming back */
+    var rwIn = eout(seg(t, E0 - .1, E0 + .16)), rwOut = eio(seg(t, K.signout + .6, K.signout + .77));
+    if (rwIn > 0 && rwOut < 1) quiet(function () { chip(g, OURS.rewind, 628 + 160 * (1 - rwIn), 724 - 40 * rwOut, { px: 50, wt: 900, bg: KRAFT, fg: INK, line: INK, lw: 3, r: 4, st: 'condensed', rot: -.03, a: rwIn * (1 - rwOut), s: 1 }); }, rwIn < 1 || rwOut > 0);
     /* the right column's cards: Settings (signout), the path (erase), A8 (hero), the switches and A9 (lock) */
     PEELDIR = -1;
     var s1 = seg(t, K.signout - .02, K.signout + .3), s1o = seg(t, K.SN - .2, K.SN - .04);
@@ -1079,20 +1085,20 @@
     }, 'path card');
     var a8in = seg(t, K.hero + .12, K.hero + .4), a8out = seg(t, K.lock - .82, K.lock - .6);
     quiet(function () { plateU(g, RX0, 774, RW, SRC.a8, 46, SRC.by, 9858, a8in, a8out, [[1, 0, 12, eout(seg(t, K.wont - .02, K.wont + .3))], [2, 0, 11, eout(seg(t, K.icloudH - .04, K.icloudH + .24))]]); }, a8in < 1 || a8out > 0);
-    toggleChip(g, OURS.findmy, RCX, 806, seg(t, K.lock - .16, K.lock + .14), seg(t, K.findW + .2, K.findW + .42));   /* flips on "Find My" */
-    toggleChip(g, OURS.alock, RCX, 880, seg(t, K.lock - .1, K.lock + .2), seg(t, K.lockW - .04, K.lockW + .2));   /* flips on "Lock" */
-    var a9in = seg(t, K.lock - .58, K.lock - .33);
-    quiet(function () { plateU(g, RX0, 930, RW, SRC.a9, 42, SRC.by, 9859, a9in, seg(t, K.end - .3, K.end - .08), [[0, 2, 9, eout(seg(t, K.findW - .02, K.findW + .24))], [2, 0, 15, eout(seg(t, K.activ - .02, K.lockW + .2))], [3, 0, 8, eout(seg(t, K.offW - .06, K.offW + .2))]]); }, a9in < 1 || t > K.end - .3);
+    toggleChip(g, OURS.findmy, RCX, 806, seg(t, K.lock - .55, K.lock - .3), seg(t, K.findW - .02, K.findW + .18));   /* flips on "Find" */
+    toggleChip(g, OURS.alock, RCX, 880, seg(t, K.lock - .5, K.lock - .25), seg(t, K.activ - .02, K.activ + .12));   /* flips on "Activation" */
+    var a9in = seg(t, K.activ + .13, K.activ + .23);   /* only once both switches read OFF */
+    quiet(function () { plateU(g, RX0, 930, RW, SRC.a9, 42, SRC.by, 9859, a9in, 0, [[0, 2, 9, eout(seg(t, K.findW - .02, K.findW + .24))], [2, 0, 15, eout(seg(t, K.activ - .02, K.lockW + .2))], [3, 0, 8, eout(seg(t, K.offW - .06, K.offW + .2))]]); }, a9in < 1);
     /* Apple's order: one step per line; it slides down to the desk as the switches come in */
     var so = eio(seg(t, K.lock - .42, K.lock - .12));
     if (so < 1) {
       g.save(); g.translate(0, 360 * so * so); var exs = EXITING; if (so > 0) EXITING = true;
-      for (var i = 0; i < 3; i++) stepChip(g, i + 1, SRC.steps[i], RCX, 1186 + 66 * i, seg(t, stepK(i), stepK(i) + .16), RW);
+      for (var i = 0; i < 3; i++) stepChip(g, i + 1, SRC.steps[i], RCX, 1180 + 60 * i, seg(t, stepK(i), stepK(i) + .16), RW);
       EXITING = exs; g.restore();
     }
     /* APPLE'S LIST HAS MORE STEPS stays put until both switches are off */
     var na = seg(tq(t), K.contentE - .04, K.contentE + .06) * (1 - seg(t, K.lockW + .3, K.lockW + .5));
-    if (na > 0) quiet(function () { txt(g, OURS.more[0], RCX, 1384, 36, CREAM, 'center', 800, DISP, RW, na, 32, 'condensed'); txt(g, OURS.more[1], RCX, 1422, 36, CREAM, 'center', 800, DISP, RW, na, 32, 'condensed'); }, na < 1);
+    if (na > 0) quiet(function () { txt(g, OURS.more[0], RCX, 1360, 44, CREAM, 'center', 800, DISP, RW, na, 38, 'condensed'); txt(g, OURS.more[1], RCX, 1402, 44, CREAM, 'center', 800, DISP, RW, na, 38, 'condensed'); }, na < 1);
     PEELDIR = 1;
   }
   /* the hero stamp: WON'T DELETE FROM iCLOUD on the cloud's right half (never on the phone), inked in the pause, pushes
@@ -1101,10 +1107,10 @@
     if (t < K.AN || t >= K.PEEL + .2 || sceneAt(t) !== 2) return;
     var eo = eio(seg(t, K.PEEL, K.PEEL + .18));
     quiet(function () {
-      var C = wayCloud(t), c = cloudPt(C, 184, 118), sp = C.s / CW0.s;
+      var C = wayCloud(t), c = cloudPt(C, 210, 98), sp = C.s / CW0.s;
       g.save(); if (eo > 0) peelT(g, c[0] - 180, c[1] + 60, eo);
       g.translate(c[0], c[1]); g.scale(sp, sp); g.translate(-c[0], -c[1]);
-      stamp(g, OURS.hero, c[0], c[1], t, K.AN, 50, HOT, -.04, .7, '#f6efe2'); g.restore();
+      stamp(g, OURS.hero, c[0], c[1], t, K.AN, 40, HOT, -.04, .7, '#f6efe2'); g.restore();
     }, t < K.AN + .1 || eo > 0);
   }
 
@@ -1129,7 +1135,7 @@
     G.forEach(function (card0) { var n = card0.reduce(function (a, b) { return a + b; }, 0), ws = l.words.slice(i, i + n); i += n; CAPS.push({ id: l.id, t0: ws[0].t0, t1: ws[ws.length - 1].t1, words: ws, split: card0 }); });
     if (i !== l.words.length) throw new Error('caption groups for ' + l.id + ' cover ' + i + ' of ' + l.words.length + ' words');
   });
-  var STRESS = [['hook', 'delete'], ['ask', 'wipe'], ['story', 'Christmas.'], ['grab', 'delete'], ['signed', 'signed'], ['low', 'iCloud'], ['low', 'connected'], ['backup', 'back'], ['signout', 'Out.'], ['erase', 'Erase'], ['hero', "won't"], ['lock', 'off.'], ['end', 'delete'], ['end', 'erase?']]
+  var STRESS = [['hook', 'delete'], ['ask', 'wipe'], ['story', 'Christmas.'], ['grab', 'delete'], ['signed', 'signed'], ['low', 'iCloud'], ['low', 'connected'], ['backup', 'back'], ['signout', 'Out.'], ['erase', 'Erase'], ['hero', "won't"], ['lock', 'off.']]
     .map(function (p) { return at(p[0], p[1]); });
 
   function stressed(w) { for (var i = 0; i < STRESS.length; i++) if (Math.abs(STRESS[i] - w.t0) < .02) return true; return false; }
@@ -1342,7 +1348,7 @@
     });
     return best;
   }
-  var GAIN = { c1: .0019, lp: .00155, t1: .002, th: .0007, sn: .0016, sh: .00145, sw: .00112, an: .0007, t2: .0005, w1: .0011, w2: .00049, w3: .00105 };   /* relative only: render.mjs peak-normalizes the stem; voiceover.py sets the voice from duck.smr_db against the room bed */
+  var GAIN = { c1: .0024, lp: .00195, t1: .0025, th: .0007, sn: .002, sh: .0018, sw: .0014, an: .0007, t2: .0005, w1: .0014, w2: .00062, w3: .00065 };   /* w3 sits in the open pause before the end line (no duck): half the gain */   /* relative only: render.mjs peak-normalizes the stem; voiceover.py sets the voice from duck.smr_db against the room bed */
   var TYPE = { sh: 'swish', c1: 'click', lp: 'pop', t1: 'tick', th: 'thud', sn: 'snip', sw: 'slap', an: 'thump', t2: 'tick', w1: 'slap', w2: 'slap', w3: 'slap' };
   function initTimes() {
     /* each wipe gets a short paper slap as the tear starts (LESSONS #609: pushed directly, measured under the words) */
