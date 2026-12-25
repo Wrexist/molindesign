@@ -1,0 +1,103 @@
+{
+  "title": "What to delete before selling iPhone",
+  "caption": "What to delete before selling your iPhone? Not your photos while you're signed in to iCloud.\nApple's way is three steps, and the last one leaves iCloud alone.\nAre you selling your old iPhone, trading it in, or handing it down?",
+  "hashtags": [
+    "#techexplained",
+    "#iphonetips",
+    "#icloud",
+    "#iphone",
+    "#newiphone"
+  ],
+  "keywords": [
+    "what to delete before selling iphone",
+    "how to wipe iphone before selling",
+    "does erasing iphone delete icloud photos",
+    "erase all content and settings",
+    "how to erase iphone before selling",
+    "how to factory reset iphone before selling",
+    "does resetting iphone delete icloud photos",
+    "what to remove when selling iphone"
+  ],
+  "cover_text": "Which one?",
+  "cover_time": 0.0,
+  "cover_note": "Frame 0 is the loop frame: WHICH ONE? over DELETE (photo stack and trash can, left) and ERASE (phone under the erase sheet, right). The jury calls it legible but flat as a still (r3 fix 8); if YouTube Studio's picker is used, the alternative is the hero frame at about 27.5-28.5 s (WON'T DELETE FROM iCLOUD stamp on the full cloud) in the r3 render. Never a frame from 16.0-16.5 s (act C opens with a full cloud, reads as deleted photos coming back) or 32.7-33.3 s (end card with ERASE highlighted), unless the fix round has changed them. Times are from the r3 render (33.47 s); re-check after fixes.",
+  "pinned_comment": "Apple's list also says to check that recent changes have synced to iCloud before you sign out. Are you selling your old iPhone, trading it in, or handing it down?",
+  "pinned_backups": [
+    {
+      "if": "Doesn't erasing the phone delete my iCloud photos?",
+      "reply": "Apple's page says: “Your content won't delete from iCloud when you erase your device.” The risk Apple warns about is deleting items by hand while you're still signed in. Back up first, sign out, then Erase All Content and Settings."
+    },
+    {
+      "if": "Can't I get them back from Recently Deleted?",
+      "reply": "This video only quotes Apple's selling page, which says that while you're signed in, manually deleting items “permanently removes them” from iCloud servers and all your connected devices. That page doesn't mention Recently Deleted, so we don't claim either way. The safe order is Apple's: back up, sign out, erase."
+    },
+    {
+      "if": "What about Sign Out But Don't Erase?",
+      "reply": "On iOS 26 or later, Apple says signing out asks you to choose Erase this [Device] or Sign Out But Don't Erase. The video doesn't pick one for you. Either way, Apple's next step is Settings › General › Transfer or Reset [device] › Erase All Content and Settings."
+    },
+    {
+      "if": "Is that the whole list?",
+      "reply": "No. Apple's list has more steps, such as unpairing an Apple Watch, checking that recent changes have synced to iCloud, and deregistering iMessage if you're leaving iPhone. The video shows the three that protect your photos: back up, sign out, erase."
+    },
+    {
+      "if": "Does this work for Samsung / Android?",
+      "reply": "We only read Apple's iPhone page (article 109511). Check your phone maker's own page; we make no claim about other phones."
+    },
+    {
+      "if": "Is this real or computer-made?",
+      "reply": "The phones, cloud and props are drawn by hand, the search bar and Settings screens are re-created, and every quote is from Apple Support article 109511 (read Dec 24, 2026). The narration is a text-to-speech voice reading our script; we won't pretend otherwise."
+    }
+  ],
+  "pending_comments": {
+    "sellphone": {
+      "text": "Apple's list also says to check that recent changes have synced to iCloud before you sign out. Are you selling your old iPhone, trading it in, or handing it down?",
+      "post_after_utc": "2026-12-26 18:00",
+      "pin": true,
+      "note": "Pinning is off on Tech, explained since Dec 20 (factory/LESSONS.md), so post this as a plain comment after the slot and pin it once pinning is back. On the fallback slot, post_after_utc is 2026-12-27 00:00."
+    }
+  },
+  "post_time_et": "YouTube Shorts: 13:00 ET (EST) Sat Dec 26, 2026 = 18:00 UTC Sat Dec 26. Note: Dec 26, 2026 is a Saturday, not a Friday. Why: the day after Christmas is when people set up the new iPhone and look up how to wipe the old one before selling, trading in or handing it down; one a day after cleanphone's run, and 13:00 ET has served our phone-myth Shorts. Gate run 2026-12-25: python3 factory/repost.py check sellphone --channel tech --platform youtube --at \"2026-12-26 18:00\": PASS R1 (no sellphone post within 7 days on tech/youtube), PASS R6 (0 posts already on 2026-12-26 ET, max 3), OK to schedule (Sat 13:00 ET). Fallback: 19:00 ET Sat Dec 26 = 00:00 UTC Sun Dec 27, same gate: PASS, OK to schedule (Sat 19:00 ET). deletephoto (#30, the nearest topic) went out Nov 10, well over a week ago. The jury verdict is fix then post; if a fix round misses 18:00 UTC, use the fallback. Pick the time from YouTube Studio's dropdown and check the saved UTC time. TikTok: on hold.",
+  "post_time_stockholm": "19:00 Sat Dec 26 (CET, 6 h ahead of EST). Fallback: 01:00 Sun Dec 27, so schedule it in YouTube Studio.",
+  "slot_utc": "2026-12-26 18:00",
+  "fallback_utc": "2026-12-27 00:00",
+  "sounds": [],
+  "sound_note": "None: YouTube Shorts only, TikTok is on hold, and this film has no music by design (BRIEF). YouTube goes out with the film's own mix. tiktok_music_trending was not called this run, so no sound is named as trending. When TikTok resumes, out/sellphone-voice-only.mp4 is the cut to lay a US-trending sound under; pick it that week with tiktok_music_trending, never from this note.",
+  "youtube_title": "Don't Delete Photos Before Selling Your iPhone 😱",
+  "youtube_title_alternatives": [
+    "Deleting Photos Before Selling Can Wipe iCloud 😱",
+    "Erase Your Old iPhone, Don't Delete Photos 😱"
+  ],
+  "youtube_title_check": "Google US suggestions read by curl Dec 24, 2026 (BRIEF §0): \"what to delete before selling iphone\", \"what to remove when selling iphone\", \"how to wipe iphone before selling\", \"how to erase iphone before selling\", \"how to factory reset iphone before selling\", \"does erasing iphone delete icloud photos\". Chosen (the researcher's pick): \"Don't Delete Photos Before Selling Your iPhone 😱\" (7 words, 48 characters with the emoji, limit 70): the everyday thing (\"Delete Photos\") in words 2-3, the searched words \"delete … before selling … iphone\", a warning like silentalarm's, and it matches the spoken hook \"Don't delete your photos before selling.\" 😱 because the stake is losing photos. True as advice: Apple's removal step is erase, and the description's first line carries the condition \"while you're signed in to iCloud\" (the film shows it from 0.8 s). Not used as main: \"Deleting Photos Before Selling Can Wipe iCloud 😱\" (\"wipe iCloud\" is our word and overclaims: Apple says the deleted items are removed, not the account); no \"lose everything\", no \"Apple warns\" in the title (the hook is our advice drawn from Apple's page, not Apple's words; jury r3 Truth note).",
+  "youtube_description": "Selling or trading in your old iPhone after Christmas? Don't start by deleting your photos. Apple says that while you're signed in to iCloud, deleting things by hand removes them from iCloud and your connected devices too.\n\nApple: “When you're signed in to iCloud with your Apple Account, manually deleting items permanently removes them. This includes contacts, calendars, reminders, documents, and photos from iCloud servers and all your connected devices.”\n\nApple's way, in Apple's order:\n1. Back up. Apple: “Back up your device.”\n2. Sign out. On iOS 26 or later: Settings › your name › Sign Out.\n3. Erase. Apple: “Go back to the Settings app and tap General. Then tap Transfer or Reset [device] and tap Erase All Content and Settings.”\n\nThe part people worry about: Apple: “Your content won't delete from iCloud when you erase your device.”\nAnd for the buyer: Apple: “When you erase your iPhone or iPad with Erase All Content and Settings, Find My [device] and Activation Lock turn off.”\n\nFine print: this covers iPhone and Apple's one page only; we make no claim about Android phones, carriers or trade-in programs. Apple's list has more steps than the three in the video, such as unpairing an Apple Watch and checking that recent changes have synced to iCloud before you sign out. Erasing doesn't put back anything that was never in iCloud, which is why backing up comes first. The voice leaves out Apple's word “permanently”; the quote above is Apple's exact sentence. The new iPhone for Christmas and the gift box are our example. The search bar and the Settings screens are re-created, and the phones, cloud and props are drawn by hand. Not affiliated with Apple.\n\nSource (read Dec 24, 2026): Apple Support article 109511, “What to do before you sell, give away, or trade in your iPhone or iPad” (published December 17, 2026).\n\n#techexplained #iphonetips #icloud\n\nHow tech works, part 38.",
+  "youtube_description_chars": 1897,
+  "youtube_tags": [
+    "what to delete before selling iphone",
+    "how to wipe iphone before selling",
+    "how to erase iphone before selling",
+    "does erasing iphone delete icloud photos",
+    "how to factory reset iphone before selling",
+    "what to remove when selling iphone",
+    "erase all content and settings",
+    "selling old iphone",
+    "trade in iphone",
+    "icloud photos",
+    "how tech works",
+    "tech explained"
+  ],
+  "youtube_tags_chars": 345,
+  "youtube_playlist": "How tech works",
+  "youtube_altered_content": "No",
+  "series": "How tech works, part 38",
+  "disclosure": "None in any copy, per Isac's rule of 2026-11-03: no AI tag, no voice or narration line, no AI hashtag. YouTube Altered content: No (hand-drawn paper iPhones, photo stack, trash can, iCloud cloud, erase sheet and gift box; no people, no real person's voice, no realistic footage, no real screenshot, no logo; the search bar and Settings screens are re-created and tagged). The fine print's hand-drawn/example/re-created/not-affiliated notes are picture and brand notes, not an AI disclosure. The 'Is this real or computer-made?' ready reply answers honestly only if a viewer asks. TikTok's is_aigc toggle per factory/TIKTOK-PLAYBOOK.md row 14, handled by the orchestrator when TikTok resumes.",
+  "claims_check": "Every quote is copied from BRIEF.md §3a (Apple 109511, Published Date December 17, 2026, read by curl Dec 24, 2026, HTTP 200), straight apostrophes as Apple prints them, footnote digits dropped: A1 (whole two sentences), A2 back up, A3 sync check (pinned comment, paraphrased), A4 iOS 26 sign-out path (paraphrased as a menu path; the sheet's two choices only in a ready reply, never picked for the viewer), A5 erase path (exact), A8 hero (exact), A9 Find My / Activation Lock (exact). The deletion warning always carries 'while you're signed in to iCloud'. Erase is never said to remove anything from iCloud. Three steps are never called the full list. No Recently Deleted or 30-day claim. No Android claim. 'Connected devices', never 'your new phone'. No '<' or '>' in the description (asserted), no URL (asserted), no 'AI' word (asserted).",
+  "packaging_score": {
+    "total": "6/6",
+    "mine": "1: new iPhones this week; the old one gets sold, traded in or handed down.",
+    "myth_threat": "1: belief broken: 'clean the phone for sale by deleting your stuff first'; threat: while signed in, that deletes it from iCloud and your connected devices too.",
+    "frame0_test": "1: WHICH ONE? over DELETE vs ERASE (4 words).",
+    "takeaway": "1: back up, sign out, then Erase All Content and Settings; don't hand-delete while signed in.",
+    "title": "1: 'Don't Delete Photos Before Selling Your iPhone 😱': the everyday thing in words 2-3, the searched words, a warning, 7 words, one emoji.",
+    "searched": "1: eight Google US completions (BRIEF §0, Dec 24, 2026), including the exact fear 'does erasing iphone delete icloud photos'. Volume not measured."
+  },
+  "jury": "Jury r3 (out/jury-r3.md, Dec 25): 7.0 overall, Truth 9.0, verdict fix then post (9 fixes, none reword a line). Copy matches vo/script.json as of Dec 25: hook 'Don't delete your photos before selling.', ask 'So how should you wipe your iPhone?', story 'Say you got a new iPhone for Christmas.', grab 'So you delete photos off the old one.', signed 'But you're still signed in to iCloud.', low 'Apple says that removes them from iCloud and your connected devices.', backup 'Apple's way: back up first.', signout 'Then sign out. Settings, your name, Sign Out.', erase 'Last, Erase All Content and Settings.', hero 'Your content won't delete from iCloud when you erase your device.', lock 'Find My and Activation Lock turn off.', end 'So, delete or erase?'. If a fix round rewords a line, re-check the caption and description."
+}

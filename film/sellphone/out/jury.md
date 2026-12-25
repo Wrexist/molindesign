@@ -1,82 +1,55 @@
-# Jury round 2: sellphone (#55), "Don't delete your photos before selling."
+# Jury: sellphone (#55), "Don't delete your photos before selling."
 
-Film: film/sellphone/out/sellphone-vo.mp4 (33.0 s, 1080×1920, rendered 08:52). Judged as it is now. I looked at the contact sheet plus frames I pulled at 0.0, 1.0, 2.0, 2.2, 2.5, 3.5, 6.0, 8.5, 10.5, 12.8, 13.6, 14.4, 15.3, 16.5, 19.5, 22.0, 22.6, 23.5, 25.5, 27.0, 27.8, 28.0, 28.4–30.4 (every 0.2 s, cropped on the toggles), 31.0, 31.2, 31.6, 32.0, 32.4 and 32.95. I also checked word times (out/vo/vo.json), events.json, pace.txt, ebur128, blackdetect, mix.log, and measured each hit's level on the final mix.
+Fresh jury, 2026-12-25. Film: `film/sellphone/out/sellphone-vo.mp4` (33.47 s, 1080x1920). I did not read earlier jury files. What I checked: sheet.jpg, poster; frames at 0.0, 1.0, 2.5, 9.0, 10.0, 12.6, 14.2, 15.9, 16.1, 18.9, 22.4, 23.0, 27.9, 31.8, 33.0 and 33.4 s; 27.0 to 33.5 s every 0.1 s (65 frames); pacecheck; ebur128; blackdetect; effects level per hit (final mix minus the voice-only track over each hit's first 150 ms) against the voice's 100 ms median.
 
-## Overall: 7.3 / 10, Truth 8.0. Verdict: **don't post** (Truth is under 8.5)
+## Overall: 7.0 / 10. Truth 9.0. Verdict: **fix then post**
 
-| # | Criterion | Score | One line |
+| # | Criterion | Score | Why |
 |---|---|---|---|
-| 1 | Hook | 7.0 | Frame 0 has 4 words (WHICH ONE? / DELETE / ERASE) and a real choice. Motion over 0–3 s is 0.906 and the voice says the search words at 0.2 s. But at 1.0 s the phone is fully under the blank sheet, so half the frame is a cream rectangle, and the search bar doesn't land until 2.17 s, after the 2 s mark. |
-| 2 | Retention | 7.0 | No frozen stretch (pace OK, 0.1 % still frames) and something changes roughly every second. Act C (16–31 s) is still 15 s of one layout: cloud on top, phone on the left, cards swapping in the right column. The only re-hook in it is the stamp at 27.45 s. |
-| 3 | Clarity | 7.5 | A 14-year-old gets "delete bad, erase good" and the 1-2-3 strip. The A1 plate (10 lines, about 30 px caps) still can't be read in its roughly 3.5 s while the caption is running. From 26.3 to 30.3 s the caption runs into the cloud (see craft). |
-| 4 | Truth | 8.0 | The claims match 109511, and the condition, order, CONNECTED DEVICE label and stamp placement all pass. **−1 for a repeated LESSONS mistake** (password r3 / LESSONS l.182 and l.408: a label prints while the picture says the opposite). The A9 plate "…FIND MY [DEVICE] AND ACTIVATION LOCK TURN OFF." is fully printed at 28.6 s while both toggles read ON. Find My flips at about 28.95 s. Activation Lock stays ON until about 29.9 s. |
-| 5 | Motion and design craft | 6.5 | Better than r1: torn dark holes instead of grey dashes, tiles that fall, a bigger condition chip, and the stamp moved off the wordmark. **−1 for a repeated LESSONS mistake** (l.96, l.547, l.553): the hero stamp stays on screen under the next line's caption ("Find My and Activation Lock turn off.") from 28.63 to about 30.2 s. The 1.08 cloud push lifts the cloud into the caption block, so white caption text sits on the pale cloud and its tiles at 26.3–30.3 s ("erase your device.", "Activation Lock"). "APPLE'S LIST HAS MORE STEPS" is about 24 px, and its second line is cut by the desk edge from 23.5 to 30.4 s. The act C desk holds a white card with a grey rectangle and a bulleted card. Nobody can name either object. |
-| 6 | Voice and sound | 7.5 | No music. −14.0 LUFS, true peak −2.7 dBTP, no black frames, WER 0 on all 12 lines in context. The hits went from 20–26 dB under the voice in r1 to about 10–15 dB under the speech median now: thud −11.8, stamp thump −8.7, slap w3 −10.5, snip −12.4. The click (−15.0), pop (−14.8) and tick (−15.5) are still thin on a phone speaker. Whisper still hears the end as a statement: "So, delete or erase." |
-| 7 | Loop and ending | 8.0 | The last frame is frame 0's layout, and "So, delete or erase?" leads into "Don't delete…". From 31.0 to about 31.5 s, SO, DELETE OR ERASE? still sits over the act C cloud and the toggles before the wipe (not fixed from r1). |
-| 8 | Shareability | 7.5 | The DM beat now reads: the three tiles tumble off the CONNECTED DEVICE and leave black torn holes, and the cloud holes are black too. But the cloud tiles are about 40 px, the 10-line A1 plate takes 40 % of that frame, and there's no push-in, so the screenshot is busy rather than shocking. |
+| 1 | Hook | 7.0 | Frame 0 has 4 words (WHICH ONE? / DELETE / ERASE) and starts moving at once (motion 0.898 over 0 to 1 s, 0.904 over 0 to 3 s). The delete-vs-erase choice reads with the sound off. As a still, though, it is a grey bin next to a cream card: clear, but it would not stop a thumb. The caption has "delete … before selling" from about 0.5 s. The full search phrase is only typed out by about 2.4 s, a little after the 2 s target. |
+| 2 | Retention | 7.0 | Something changes every 1 to 2 s, and pace.txt reports no frozen stretch. The softest part is 24.4 to 27.3 s: the phone is blank and the A8 plate sits still, so a slow 1.00 to 1.08 push is the only motion for about 2.9 s before the stamp. 30.0 to 31.3 s holds about 1.3 s after the A9 plate. |
+| 3 | Clarity | 7.0 | A 14-year-old gets the one idea. With the sound off, one thing goes against it: at the act C wipe (16.0 s) the cloud is full again with all 12 tiles, and the three holes from act B are filled. Meanwhile the act B phone on the desk still shows its holes under the wipe at 15.9 s. Read silently, that says the deleted photos came back. |
+| 4 | Truth | 9.0 | The checks in the brief pass (detail below). Half a point off for the act C cloud refill above (BRIEF §5.4 says never to show deleted photos coming back). Another half off because the hook's "Don't delete" is our advice, inferred from Apple's page, not Apple's words; the chip covers it. |
+| 5 | Motion and design craft | 6.0 | The cut-paper look is consistent and the props are drawn by hand. Minus 1 for a repeat (see below): the end caption SO, DELETE OR ERASE? sits on top of the iCloud cloud from 31.4 to 32.6 s and hides the iCLOUD word and half the tiles. The A1 and A8 quote plates are set at about 22 to 24 px at 1080 width, under the 36 px floor for meaning-carrying text. The EXAMPLE tags are about 24 px. |
+| 6 | Voice and sound | 6.0 | Ming is clean: WER 0.00 on every line, the hook is the first words, and there is no music. Loudness is -14.0 LUFS integrated and the true peak is -2.7 dBTP. Minus 1 for a repeat: 10 of the 11 hits measure -31 to -33 dB against a voice median of -13.8 dB, so they sit 17 to 19 dB under the voice and will vanish on a phone speaker. Only the stamp thump (-24.1 dB, about 10 dB under) and the thud (-28.6 dB) will be heard. |
+| 7 | Loop and ending | 7.0 | The line "So, delete or erase?" leads straight back into "Don't delete…". The last frame is frame 0's layout, and WHICH ONE? swaps in at 33.4 s. Minus 1 for a repeat: from 32.7 to 33.3 s the end card shows ERASE in a dark highlight box while DELETE is plain. With the sound off that is the answer, highlighted on the end card. |
+| 8 | Shareability | 7.0 | The DM frame works: tiles pop off the cloud and off CONNECTED DEVICE at 13.4 to 14.6 s. But the cloud tiles are about 50 px, so the holes are small at phone size. The WON'T DELETE FROM iCLOUD stamp at 27.4 to 28.6 s makes a decent screenshot. |
 
-Mean: (7.0 + 7.0 + 7.5 + 8.0 + 6.5 + 7.5 + 8.0 + 7.5) / 8 = 7.375, rounded down to **7.3**.
-Comparison: cleanphone (#54) scored r2 7.1 / T8.5, and sellphone r1 scored 7.3 / T8.0. The overall score is flat against r1, and Truth is still 8.0 because the r1 fix to the lock beat was only half done: READY FOR THE BUYER is gone, but the plate still runs ahead of the toggles.
+Mean: (7 + 7 + 7 + 9 + 6 + 6 + 7 + 7) / 8 = **7.0**. Previous factory video: cleanphone (#54), 7.1 / Truth 8.5. This one is 0.1 lower overall and 0.5 higher on Truth.
 
-## Truth checklist (as asked)
-- **Signed-in condition visible when the claim is made: PASS.** WHILE SIGNED IN TO iCLOUD is up from about 0.8 s (stacked above iPHONE · APPLE SUPPORT, about 40 px caps) and on every frame of grab, signed and low. From `signed` it is a full-width label on the threads, and it sits directly above the A1 plate as "removes them" is said (12.6 s). The A1 plate underlines "SIGNED IN TO iCLOUD".
-- **Apple's order: PASS.** 1 BACK UP (about 17 s), 2 SIGN OUT (about 19.5 s) and 3 ERASE (about 22.5 s) build one per line, never out of order. APPLE'S LIST HAS MORE STEPS appears from about 23.5 s, but it's tiny and clipped (fix 5).
-- **WON'T DELETE FROM iCLOUD stamp: PASS with a nit.** It sits on the cloud's lower-right lip, never on the phone, and it's the only coral stamp. It clears the iCLOUD wordmark now. It still clips the top-left corner of the bottom-right cloud tile by about 15 % (crop at 28.0 s), so "hides no tiles" isn't strictly met. Cloud tiles never dim during erase or hero.
-- **Second phone labelled CONNECTED DEVICE: PASS** (12.5–15.5 s). It keeps its EXAMPLE tag.
-- **On-screen state matches the voice, no result tag before its state change: FAIL at 28.6–29.9 s.** The A9 plate saying "turn off" is fully printed at 28.6 s, before the voice says "Find" (28.63) and before either toggle flips. Find My flips about 28.95 s ("My" 28.87, good). Activation Lock flips about 29.9 s ("Lock" 29.87). That leaves 1.3 s where the plate says Activation Lock is off while its toggle shows ON. The voice's "turn off" doesn't come until 30.07–30.29.
-- **Quote plates: PASS.** A1 dims and peels at about 15.3 s, before "Apple's way" (15.97). It never sits over the erase sheet or the hero. A8 is up only during hero and is replaced at the lock beat. A9 sits next to the phone it describes and is gone by the end wipe.
-- **Tags: PASS.** RE-CREATED is on the search bar, the Settings card and the Transfer or Reset card. EXAMPLE and DEC 25 · EXAMPLE are on both story phones. Minor: the old phone lying on the desk at 11.5–15.5 s has no EXAMPLE tag.
-- **Frame 0: PASS.** 4 words, no caption, a real two-way choice.
-- **Loop seam: PASS.** The end card matches frame 0. Minor: the end caption sits over act C for 0.5 s.
-- **Desk band (y 1450–1920) has a job in every act: PARTIAL.** Act A has the mailer and loose prints (they only orbit). Act B has the sunk phone with holes, the trash can and the gift box (good). Act C has the backup box and the fallen erase sheet (good), plus a blank grey-rectangle card and a bulleted card that mean nothing.
-- **Dead stretches: none** (pacecheck OK).
-- **Hits audible yet under the voice: PASS on level ceiling, weak on floor.** No hit is louder than the words. Three small hits sit about 15 dB under.
+## The checks you asked for
+
+- **Signed-in condition when the claim is said: PASS.** The WHILE SIGNED IN TO iCLOUD chip is on from 0.8 s and on every frame where tiles vanish (7.5 to 15.5 s). It grows to the large label at `signed`. The A1 plate (exact, both sentences, beginning "When you're signed in to iCloud…") is up from 12.0 s, as "Apple says…" is spoken.
+- **Apple's order: PASS.** 1 BACK UP prints at about 17.3 s, 2 SIGN OUT at about 19.4 s and 3 ERASE at about 22.3 s, one step per line and never all at once. APPLE'S LIST HAS MORE STEPS appears from 23 s.
+- **Stamp on the cloud, never on the phone: PASS.** It lands at 27.4 s on the cloud's lower right, holds to about 28.7 s and is gone at 28.8 s. Its bottom edge touches the top of the A8 plate (about 4 px gap at 27.9 s). Push it up by 20 px.
+- **CONNECTED DEVICE label: PASS** from 12.0 s, on the second phone. Its DEC 25 · EXAMPLE label is swapped for CONNECTED DEVICE plus EXAMPLE at the bottom.
+- **State matches the voice, 27.0 to 33.5 s at 0.1 s: PASS.** A8 peels at 28.3 to 28.4 s, before `lock` (29.03 s). FIND MY flips OFF at about 29.2 s, on "Find My". ACTIVATION LOCK flips at 29.8 s, on "Activation". The A9 plate "…Find My [device] and Activation Lock turn off." prints at 29.9 s, after both flips. "Hello" fades in from 29.0 s. Nothing disagrees with the voice.
+- **Plates and captions over props: FAIL, once.** The end caption card covers the cloud from 31.4 to 32.6 s (fix 1). A1 peels at about 15.5 s, before `backup`, and never touches act C. A8 is up only during `hero`.
+- **Tags: PASS.** RE-CREATED is on the search bar (2.2 to 4.8 s), the Settings card and the path card. EXAMPLE is on both story phones and the gift.
+- **Frame 0: PASS (4 words). Seam: PASS.** The last frame draws frame 0, which then moves on.
+- **Desk band: PASS but weak in act C.** Act A has the mailer and loose prints. Act B has the bin, the gift box and the old phone sinking onto the desk. In act C the backup box drops at sign-out (19 s), but after that the band holds a blank mailer and blank slips. From 22 to 31 s it does nothing that matches the voice.
+- **Dead stretches:** none frozen. Soft at 24.4 to 27.3 s.
+- **No black frames.** File size 6.4 MB.
+- **Hits audible under the voice: FAIL** (fix 2). None collides with a voiced stretch, but most are too quiet.
 
 ## Fixes, ranked by impact
 
-1. **28.6–29.9 s, Truth (blocking, repeated lesson).**
-   - What I saw: the A9 plate "…TURN OFF." prints before either toggle flips, and it sits beside an ON Activation Lock for 1.3 s.
-   - Change: flip Find My on "My" (28.87, as now) and Activation Lock on "Activation" (29.27), not on "Lock" (29.87). Hold the A9 plate until both toggles read OFF, so it prints no earlier than 29.4 s. Keep it on through the end wipe at about 31.0 s so it gets ≥ 1.5 s for readcheck; it describes the phone beside it, so that's allowed. Re-run readcheck afterwards.
-2. **28.63–30.2 s, Craft (repeated lesson, about −1).**
-   - What I saw: the hero stamp is still on screen under the lock caption.
-   - Change: lengthen the hero pause from 1.2 to 1.6 s (DUR about 33.45 s, still inside the window). Land the stamp at about 27.2 s, just after "device." ends, hold it to about 28.9 s (≥ 1.5 s), and peel it before the lock line's first word (move `lock` to about 29.0 s).
-3. **26.3–30.3 s, Craft and clarity.**
-   - What I saw: the 1.00 → 1.08 push raises the cloud into the caption block, so the caption's second line ("erase your device.", "Activation Lock turn off.") is white on the pale cloud and its tiles.
-   - Change: anchor the push at the cloud's bottom centre (transform origin about y 640) or shift the act C cloud down 40 px, and keep ≥ 16 px between the caption baseline and the cloud's top edge on every frame. Check it with the bounds check, not by eye.
-4. **12.6–15.3 s, wow and shareability (the DM frame).**
-   - What I saw: the "same photos vanish everywhere" beat works but is small. The cloud holes are about 40 px and the 10-line A1 plate covers 40 % of the frame.
-   - Change:
-     - Push in 1.00 → 1.15 on the cloud plus CONNECTED DEVICE pair during the 0.75 s pause after "devices." (14.6–15.3 s), with the thud.
-     - Give each of the three cloud holes a one-frame cream flash and a 6 px ink-edge shake the moment its tile tears out, so the holes are seen leaving, not just found empty.
-     - Shrink A1 to an exact, ellipsised extract at ≥ 40 px caps: "WHEN YOU'RE SIGNED IN TO iCLOUD … MANUALLY DELETING ITEMS PERMANENTLY REMOVES THEM … FROM iCLOUD SERVERS AND ALL YOUR CONNECTED DEVICES." Keep the full sentence in the pinned comment.
+1. **31.3 to 32.6 s: end caption on the cloud (Craft, repeat).** The SO, DELETE OR ERASE? card (about 560x300 px) sits on the iCloud cloud, hiding the iCLOUD word and 8 tiles. Start the D wipe on "So" (31.35 s), not at 32.7 s, so the question card lands over frame 0's layout, where it belongs, above the props at y ≤ 560. Or drop the act C cloud 0 to 1 and fade it out by 31.3 s.
+2. **Every hit except the stamp: 17 to 19 dB under the voice (Sound, repeat of the sellphone lesson).** Click 2.17 s, slap 4.66 s, pop 9.5 s, tick 11.56 s, slap 15.72 s, snip 21.41 s, swish 22.1 s, slap 24.18 s and slap 32.53 s all measure -31 to -33 dB against a voice median of -13.8 dB. Raise each by +6 to +8 dB, to about -25 dB, and give each a 1 to 3 kHz paper transient. Keep the stamp thump where it is, about 10 dB under. Run the meter again on the final mix.
+3. **16.0 to 16.5 s: deleted photos come back (Clarity/Truth).** Act C opens with a full cloud and a full phone, while act B's holed phone is still visible under the wipe. Put a tape label on the wipe edge, REWIND · APPLE'S WAY (≥ 48 px, 15.8 to 17.0 s), or run the wipe as a 0.4 s rewind (tiles fly back up with a reverse whoosh) so it reads as the other timeline, not a recovery.
+4. **32.7 to 33.3 s: ERASE highlighted on the end card (Loop, repeat).** The karaoke box on ERASE right before WHICH ONE? picks the answer for silent viewers. On the end card, highlight both words together or neither.
+5. **24.4 to 27.3 s: soft hold before the stamp (Retention).** The only motion is a 1.00 to 1.08 push over about 2.9 s. Key a beat to "won't delete": the cloud's 12 tiles pulse once in a cascade (0.3 s, scale 1.00 to 1.06 each, staggered 25 ms). On "erase your device", the cream sheet that fell to the desk at 23 s slides 200 px across the desk band. That also gives act C's desk a job.
+6. **13.4 to 14.6 s: make the DM frame bigger (wow).** This is the frame people will send, and the holes are about 50 px tiles. On "iCloud", push 1.00 to 1.18 toward the cloud. Make the three vanished tiles fly visibly from the cloud and from CONNECTED DEVICE into the same desk bin from act B, 0.35 s per flight, so one bin swallows the photos from three places. Add a small chip on the bin, 3 PHOTOS · 3 PLACES (≥ 44 px), from 14.6 to 15.5 s. That turns one image into the whole argument.
+7. **12.0 to 15.5 s and 24.4 to 28.3 s: quote plates too small (Craft).** The A1 plate's body is about 22 px and A8 about 24 px. For A1, keep the exact text but widen the plate to 420 px and raise the type to 30 px, or show the first sentence big (≥ 36 px) with the second sentence in smaller type below it. For A8 there is room to set it at 40 px. It is the screenshot frame.
+8. **0.0 s: frame 0 as a still (Hook, wow).** A grey bin next to a cream card is legible but flat. Put the stake on frame 0: three photo prints mid-fall into the bin, one with a tiny cloud on its back, and give the ERASE card a 6° tilt with a shadow. Same 4 words. Also type the search bar 0.3 s faster so the whole phrase is readable by 2.0 s.
+9. **27.4 to 28.7 s: stamp touching the plate.** The stamp's bottom edge is about 4 px from the A8 plate. Move it up 20 px, keeping it on the cloud, so it reads as sitting on the cloud and not on the quote.
 
-     That frame (black holes in the cloud and on the second phone at the same time) is the one people forward to whoever got a new iPhone.
-5. **23.5–30.4 s, Craft and Truth support.**
-   - What I saw: APPLE'S LIST HAS MORE STEPS is about 24 px, and "MORE STEPS" is cut in half by the desk edge.
-   - Change: set it at ≥ 36 px, fully above y 1430. Turn the meaningless bulleted desk card into the list it stands for: WATCH · APPLECARE · SYNC CHECK · iMESSAGE, ≥ 36 px, landing on the desk at "Last," (21.49). That gives the act C desk a job and makes the "more steps" claim visible.
-6. **0.8–2.2 s, Hook.**
-   - What I saw: at 1.0 s the erase sheet covers the whole phone (a blank cream slab), and the search bar arrives at 2.17 s.
-   - Change: stop the sheet at about 45 % of the phone height so tiles show under it at 1.0 s. Bring the click and the search bar in at 1.80 s, right after "selling." ends (about 1.74 s), so WHAT TO DELETE BEFORE SELLING IPHONE is readable by 2.0 s.
-7. **Act C desk, 16–31 s, Craft.**
-   - What I saw: the white card with a grey rectangle is unreadable as an object.
-   - Change: swap it for act A's kraft trade-in mailer, the one named prop that ties to "selling", and let the backup box drop into it at "Sign Out" (20.64).
-8. **Audio.**
-   - What I saw: the click (2.17), pop (9.5) and tick (11.56) peak about 15 dB under the speech median.
-   - Change: raise each by 3 dB (to about −12 dB) and re-meter, since raising hits can move the stem normalisation (gta-airport lesson).
-   - End line: change `say` to "So... delete, or erase?" with a rising read, or try another take, until Whisper hears a "?".
-9. **31.0–31.5 s, Loop.**
-   - What I saw: the end caption SO, DELETE OR ERASE? sits over the act C cloud and toggles before the wipe.
-   - Change: start the end wipe on "So," (30.93) so the caption first appears over frame 0's layout.
-10. **28.0 s, nit.**
-    - What I saw: the stamp clips the corner of the bottom-right cloud tile.
-    - Change: move it 30 px right and 20 px down, still on the cloud's lip, so it covers no tile.
-    - Also tag the sunk old phone on the desk at 11.5–15.5 s with EXAMPLE.
+## Generic or AI-made?
 
-## Generic or AI-made looks
-- The cloud with a centred "iCLOUD" wordmark and a 4×3 grid of sunset-and-hill thumbnails reads as a stock icon set. Every photo tile is the same sun-over-hills placeholder. Give the tiles 3–4 distinct paper motifs (a dog, a cake, a beach, a face-free group shot) so losing them costs something.
-- Act C is a right-column card stack (Settings card, path card, quote card, toggle card) under a header. That's the same template as cleanphone and deleteapp, and it is why 16–31 s feels like slides.
-- The orbit drift on the desk props is honest motion, but nothing on the desk acts, so it reads as a screensaver.
+Not AI-made: the props are hand-cut paper and nothing is stock. It does look formulaic. The cream plate, right-column quote card, coral stamp and numbered strip are now the channel's template; cleanphone and deleteapp used the same pieces. The end caption card over a prop is the template showing through. The flying-bin idea in fix 6 is the one image this film has that no other film in the run has.
 
-## Notes for memory (from this review, not from user memory)
-- From this film: a fix that removes one wrong label (READY FOR THE BUYER) can leave a quote plate that still prints ahead of its state change. Juries should check toggles frame by frame against plate entry time.
-- From this film: a hero push of 1.08 can lift a top prop into the caption block. Check caption clearance after any push.
+## Lessons repeated (cost a point each)
+
+- Caption block over the top prop (LESSONS, sellphone r2: check caption clearance against the top prop). Cost: Craft.
+- Hits more than about 15 dB under the voice median (LESSONS, sellphone r2). Cost: Sound.
+- End card hinting at the answer (LESSONS, voiceclone r3 and qrcode r1). Cost: Loop.

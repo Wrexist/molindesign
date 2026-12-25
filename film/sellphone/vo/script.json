@@ -24,9 +24,9 @@
   "duck": {
     "db": -6,
     "score_db": 0,
-    "smr_db": 31.0
+    "smr_db": 27.0
   },
-  "dur": 33.05,
+  "dur": 34.55,
   "tail": 0.18,
   "lines": [
     {
@@ -87,21 +87,21 @@
     {
       "id": "hero",
       "text": "Your content won't delete from iCloud when you erase your device.",
-      "pause": 1.2,
+      "pause": 1.6,
       "at": 24.29
     },
     {
       "id": "lock",
       "text": "Find My and Activation Lock turn off.",
       "pause": 0.3,
-      "at": 28.63,
+      "at": 29.03,
       "take": 2
     },
     {
       "id": "end",
       "text": "So, delete or erase?",
       "pause": 0,
-      "at": 30.93,
+      "at": 32.43,
       "tail_fade": 0.3,
       "say": "So, delete, or erase?",
       "speed": 1.1
