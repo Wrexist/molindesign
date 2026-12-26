@@ -269,7 +269,7 @@ Read 2026-11-04 05:50 UTC; Nov 6–11 rows added 2026-11-11 05:50 UTC. YT = YouT
 | silentalarm (lVdj83aWg_c) | Dec 21 18:00 | 34 s | 7.06 r1 → 7.5 r2 + polish | 5 (25 min) → 959 (16.5 h) → 993 (1.7 d) | – | 6 | "Silent mode won't stop your alarm" (Apple 118444) + "only buzzes? Sound is set to None" fix; Mon 1 PM ET slot |
 | deleteapp (JB2TqKXv6r4) | Dec 22 18:00 | 35 s | 7.1 r1 → 7.0 r2 + polish | 4 (20 min) → 77 (16 h) | – | 6 | "Deleting the app won't cancel it" (Apple 101550 + Google Play 7018481), cancel steps for both; Tue 1 PM ET slot |
 | cleanphone (D9uYQxdgHg8) | Dec 23 18:00 | 34 s | 6.8 r1 → 7.1 r2 + polish | – | – | 6 | "Apple says alcohol wipes are fine" (Apple 108765) + window spray vs wipe choice card, coating twist in Apple's words; Wed 1 PM ET slot |
-| Parked, never posted | | | | | | | temperature, password, gpus, wifi, math |
+| Parked, never posted | | | | | | | temperature, password, gpus, wifi, math, gaspump |
 
 ## Delta
 - A re-time can leave a counter showing the previous scene's year over the next scene's card: after any shift in vo/script.json, flip the dial under the wipe (before the new card shows) and re-check every scene boundary frame by frame (gta-vicecity r1: 1986 · IN-GAME YEAR over the PSP · 2006 card for 0.85 s cost Truth).
@@ -414,6 +414,17 @@ Read 2026-11-04 05:50 UTC; Nov 6–11 rows added 2026-11-11 05:50 UTC. YT = YouT
 - Craft (repeat): with the bench at y 1150 the lower third went empty for 3 s. An empty dashed slot that the tape later prints into fills it and builds anticipation.
 - Wow: the 5G status tile (the film's thread since frame 0) rides the coral chart line from SLOW through the crossing to FAST.
 - Tooling: the container restarted mid-fix and the resumed director was lost. A fresh director told "some fixes may be half-applied, read film.js first" picked it up cleanly. Save fix lists to a file so they survive.
+
+### gaspump (#56), jury r1 6.9 / Truth 8.5 → r2 6.8 / Truth 8.5, parked Dec 26
+- Two juries, two different fix lists: r1 asked for a bigger stamp, a neutral end card and the scope at 48 px; a fresh r2 then docked five LESSONS repeats the fix round introduced or left (frame 0 at 5 words, half-empty stage under the story wipe, label sitting at the nozzle, stamp thump at −27 dB RMS, a merged credit). Before re-rendering a fix round, re-run the whole LESSONS checklist, not only the jury's list.
+- A split credit must never cover words one source didn't print: the Florida sign wording credited "· API GUIDANCE" too (gps r2 lesson repeated). Give the second source its own exact chip.
+- A dimension label for "away from X" goes on the bracket between X and the hand, never at X; with the sound off a label at the nozzle reads as the opposite advice.
+- Every act builds its full stage under the wipe: an empty dashed placeholder plate reads as a missing prop, not anticipation.
+- Hero thump: meter the stamp hit's RMS (aim about −18 dB), not only its peak versus the voice median; a peak-legal thump can still sound like nothing.
+- The flame and its thud land together; a hit 1 s after the picture reads as a mistake. A spark on screen needs its own sound.
+- Whisper placed "Not" about 0.28 s before the measured voice onset; a thump in a short gap between two lines needs ~0.3 s slack toward the next word for the effects gate.
+- readcheck counts quote marks and credit lines too (letters/15 + 1.5 s per string): with ~2.4 s for an act, keep plate lines ≤ 14 characters and make a long credit a tab that lives across the whole act.
+- Rescue scope (for next run): fixes 1–5 and 8 in out/jury-r2.md, then a FRESH jury. Truth risks are solved except the merged credit and the "appear to be" hedge on the tally footer.
 
 ### sellphone (#55), jury r1 7.3 / Truth 8.0 → r2 7.3 / Truth 8.0, parked; rescued Dec 25: fresh jury 7.0 / Truth 9.0, polish applied
 - A fix that removes one wrong label can leave a quote plate still printing ahead of its state change. r1 dropped READY FOR THE BUYER but the "...Find My and Activation Lock turn off." plate still printed at 28.6 s with both toggles ON. Key every result plate to the frame after the last state change it describes, and re-check the whole beat frame by frame, not only the flagged label.
