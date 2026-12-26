@@ -1,0 +1,2 @@
+/home/user/molindesign/film/gaspump/out/gaspump-vo.mp4: 34.4 s, 0 hard cuts (0.0/10 s), motion 0-1 s 0.367, 0-3 s 0.307, median 0.131, still frames 15.3 %
+OK    no frozen stretches, opening moves

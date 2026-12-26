@@ -1,0 +1,115 @@
+{
+  "about": "Can your phone start a fire at the gas pump. Factory backlog row 67, slug gaspump. One hard idea: the fuel-equipment group that collects pump-fire reports (PEI) says 'We have not documented a single incident that was caused by a cellular telephone'; the fires it logs 'appear to be related to static electrical discharge', and in its 2010 report 87 of 176 happened when the fueler got back in the vehicle and then touched the nozzle. PEI Stop Static Campaign (pei.org/resources/stop-static-campaign/, page stamp 2022-05-20) and PEI 'Fires at Refueling Sites That Appear To Be Static Related' (March 2010), both read by curl 2026-12-26, see BRIEF.md.",
+  "engine": "ming",
+  "ming": {
+    "voice": "US_James",
+    "seed": 7
+  },
+  "lang": "en-us",
+  "speed": 1,
+  "pace": {
+    "max": 3.5
+  },
+  "names": [],
+  "pronounce": {},
+  "chain": {
+    "room": 0.25
+  },
+  "duck": {
+    "db": -6,
+    "score_db": 0,
+    "smr_db": 31.0
+  },
+  "dur": 34.37,
+  "tail": 0.18,
+  "lines": [
+    {
+      "id": "hook",
+      "text": "Your phone isn't sparking gas pumps.",
+      "pause": 0.45,
+      "at": 0.2,
+      "take": 1
+    },
+    {
+      "id": "ask",
+      "text": "So what starts gas station fires?",
+      "pause": 0.4,
+      "at": 2.58
+    },
+    {
+      "id": "story",
+      "text": "December 1999. A woman pumps gas.",
+      "say": "December, nineteen ninety-nine. A woman pumps gas.",
+      "pause": 0.4,
+      "at": 5.1
+    },
+    {
+      "id": "back",
+      "text": "She gets back in to write a check.",
+      "pause": 0.4,
+      "at": 9.03
+    },
+    {
+      "id": "touch",
+      "text": "She walks back and touches the nozzle.",
+      "pause": 0.4,
+      "at": 11.59
+    },
+    {
+      "id": "flash",
+      "text": "And a flash fire follows.",
+      "pause": 0.75,
+      "at": 14.14,
+      "tail_fade": 0.3
+    },
+    {
+      "id": "static",
+      "text": "Getting back in can charge you with static.",
+      "pause": 0.4,
+      "at": 16.32
+    },
+    {
+      "id": "half",
+      "text": "In one report, nearly half went like that.",
+      "pause": 0.4,
+      "at": 19.01
+    },
+    {
+      "id": "hero",
+      "text": "So don't get back in.",
+      "pause": 1.35,
+      "at": 21.7
+    },
+    {
+      "id": "hero2",
+      "text": "Not while it pumps.",
+      "pause": 0.55,
+      "at": 24.2
+    },
+    {
+      "id": "metal",
+      "text": "If you do, touch metal away from the nozzle.",
+      "pause": 0.9,
+      "at": 26.0
+    },
+    {
+      "id": "signs",
+      "text": "But phone manuals still say obey the signs.",
+      "pause": 0.4,
+      "at": 29.48,
+      "tail_fade": 0.3
+    },
+    {
+      "id": "end",
+      "text": "So, phone or you?",
+      "say": "So, phone, or you?",
+      "pause": 0,
+      "at": 32.61,
+      "tail_fade": 0.3
+    }
+  ],
+  "fit": {
+    "min": 0.8,
+    "max": 1.1
+  }
+}
