@@ -39,3 +39,11 @@ Static is drawn as amber zigzag bolts that collect around whoever sits in the ca
 | metal | If you do, touch metal away from the nozzle. | Door opens; hand flat on the roof on "metal"; F17 on the sign (credit adds · API GUIDANCE); on "away" a dimension line from the hand to the nozzle tip with AWAY FROM / THE NOZZLE; bolts drain. |
 | signs | But phone manuals still say obey the signs. | Forecourt out, phone in; A20 and G21 on "manuals". |
 | end | So, phone or you? | Wipe to frame 0; big caption; loop. |
+
+## Rescue (jury r2)
+- Frame 0 / end card: banner PHONE OR YOU? (3 words), props unlabelled and brighter, a coral signal arc on the phone and a coral zigzag on the seat on one cycle; both drop 210 px into place over 0–1.1 s (the last frame wraps to frame 0). The hook caption waits until 0.5 s.
+- Story: the car is parked, nozzle in, digits rolling under the wipe; DEC 1999 time card (104 px) on "December", handed to the R7 card on "A woman". R7 is cut at "…THE NOZZLE…”". The spark comes in the gap after "touches the nozzle" (snip), crackles and flares on "flash"; the flame bursts with the thud in the pause after "follows".
+- Static: the DEC tag and R7 leave as the line starts; P3 chip “…DRAG YOUR FEET ON THE CARPET…” · PEI.
+- Tally footer: APPEAR STATIC-RELATED · PEI REPORT, 2010; no legend square.
+- Hero: stamp scaled to the driver door, the car readable around it; 87 OF 176 · PEI 2010 chip on the pump; thump +4 dB (−3.6 dB under the voice median).
+- Metal: she is out; the arm reaches from outside the car and lands flat on the driver door 306 px from the nozzle; a bracket from the nozzle tip to the hand, AWAY FROM / THE NOZZLE over its middle; the charge drains down the door to the ground. Sign credit: FLORIDA FIRE CODE SIGN · PALM BEACH CO. FIRE RESCUE only.
