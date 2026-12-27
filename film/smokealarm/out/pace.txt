@@ -1,0 +1,2 @@
+/home/user/molindesign/film/smokealarm/out/smokealarm-vo.mp4: 32.5 s, 1 hard cuts (0.3/10 s), motion 0-1 s 1.113, 0-3 s 0.965, median 0.188, still frames 0.1 %
+OK    no frozen stretches, opening moves

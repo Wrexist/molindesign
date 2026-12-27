@@ -1,0 +1,108 @@
+{
+ "about": "Do smoke alarms expire. Factory backlog row 70, slug smokealarm. One hard idea: the test beep and a fresh battery don't make an old alarm new; USFA says smoke alarms 'need to be replaced 10 years from the manufacture date', and the date is printed on the alarm's label (First Alert: 'usually printed on the back or side label'). USFA 'Smoke alarms' (usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/, Page last reviewed: Oct. 13, 2026) and First Alert 'Do Smoke Alarms Expire?' (firstalertstore.com/store/product-support/do-smoke-alarms-expire-check-the-date.htm), both read by curl 2026-12-27, see BRIEF.md.",
+ "engine": "ming",
+ "ming": {
+  "voice": "US_James",
+  "seed": 7
+ },
+ "lang": "en-us",
+ "speed": 1,
+ "pace": {
+  "max": 3.5
+ },
+ "names": [
+  "First Alert",
+  "U.S. Fire Administration"
+ ],
+ "pronounce": {},
+ "chain": {
+  "room": 0.25
+ },
+ "duck": {
+  "db": -6,
+  "score_db": 0,
+  "smr_db": 28.8
+ },
+ "dur": 32.47,
+ "tail": 0.18,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Your smoke alarm expires.",
+   "pause": 0.45,
+   "at": 0.2
+  },
+  {
+   "id": "stake",
+   "text": "When one goes off, you may have less than two minutes to get out.",
+   "pause": 0.3,
+   "at": 2.08
+  },
+  {
+   "id": "ask",
+   "text": "So how old is yours?",
+   "pause": 0.4,
+   "at": 6.29
+  },
+  {
+   "id": "story",
+   "text": "Say you swap the battery every year.",
+   "pause": 0.15,
+   "at": 8.34
+  },
+  {
+   "id": "guess",
+   "text": "You press test every month. It beeps.",
+   "pause": 0.35,
+   "at": 10.61
+  },
+  {
+   "id": "low",
+   "text": "But First Alert says that button mainly checks power and the horn.",
+   "pause": 0.3,
+   "at": 13.29
+  },
+  {
+   "id": "reset",
+   "text": "And a new battery doesn't reset the sensor's age.",
+   "pause": 0.6,
+   "at": 17.43
+  },
+  {
+   "id": "flip",
+   "text": "So flip it over.",
+   "pause": 0.3,
+   "at": 20.94
+  },
+  {
+   "id": "label",
+   "text": "Find the date it was made on the label.",
+   "pause": 0.3,
+   "at": 22.41
+  },
+  {
+   "id": "heroA",
+   "text": "The U.S. Fire Administration says:",
+   "pause": 0.5,
+   "at": 25.47,
+   "say": "The U S Fire Administration says:"
+  },
+  {
+   "id": "heroB",
+   "text": "Replace it ten years from that date.",
+   "pause": 1.0,
+   "at": 27.97
+  },
+  {
+   "id": "end",
+   "text": "So, is yours still good?",
+   "pause": 0,
+   "at": 30.85,
+   "tail_fade": 0.3
+  }
+ ],
+ "fit": {
+  "min": 0.8,
+  "max": 1.1
+ }
+}

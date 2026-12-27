@@ -1,0 +1,106 @@
+{
+  "title": "Do smoke alarms expire",
+  "caption": "Do smoke alarms expire? Yours has a date on the back.\nA new battery and a test beep don't reset it. Here's the 10-year rule.\nWhat year is printed on yours?",
+  "hashtags": [
+    "#techexplained",
+    "#smokealarm",
+    "#smokedetector",
+    "#homesafety",
+    "#firesafety"
+  ],
+  "keywords": [
+    "do smoke alarms expire",
+    "smoke detector expiration date",
+    "smoke alarm date on back",
+    "do smoke alarms expire after 10 years",
+    "smoke alarm date of manufacture",
+    "smoke detector expiration date location",
+    "replace smoke alarm every 10 years",
+    "smoke detector expired beeping"
+  ],
+  "cover_text": "Still good?",
+  "cover_time": 0.0,
+  "cover_note": "Frame 0 is the loop frame: the back of the alarm, label 2015, STILL GOOD?, tag EXAMPLE (4 words). Jury r1 fix 6 says it reads as a lid or a clock at small size; if the fix round adds the vent-slot rim and LED, frame 0 stays the cover. If YouTube Studio's picker is used instead, take the hero hold (REPLACE AT 10 YEARS stamp with 2015 → 2025 and the SEALED line), about 28.6-29.8 s in r1; the stake revoice (+3 words) shifts every later time by about 0.8 s, so re-check after the fix render. Never the cut-away mid-peel (about 12.4-13.3 s r1, the ✓ half-drawn reads as a fail) or the stake beat (2.1-5.4 s, the draining ring).",
+  "pinned_comment": "USFA also says a smoke alarm with a dead or missing battery is the same as having no smoke alarm at all. Did you flip yours over? What year is on the label?",
+  "pinned_backups": [
+    {
+      "if": "Mine still works fine, why replace it?",
+      "reply": "The test button mainly confirms power and the horn (First Alert's words). It doesn't prove the sensor works like new. That's why USFA's rule is by age: replace it 10 years from the manufacture date, and keep testing monthly until then."
+    },
+    {
+      "if": "Mine has no date / I can't find it.",
+      "reply": "First Alert says the manufacture date is usually on the back or side label; Kidde says check the back. If there's truly no date you can read, check the maker's manual or support page. We don't guess at coded dates."
+    },
+    {
+      "if": "Mine is a sealed 10-year alarm.",
+      "reply": "USFA says replace those according to the manufacturer's instructions, so follow what the maker prints. The video's 10-year line is USFA's rule for regular smoke alarms."
+    },
+    {
+      "if": "What about carbon monoxide or combo alarms?",
+      "reply": "Not in this video. Kidde gives carbon monoxide and combination alarms 7 to 10 years, so check that one's own label and manual."
+    },
+    {
+      "if": "What does the chirp mean?",
+      "reply": "We didn't read a maker's manual for a specific model, so we won't guess. Your alarm's manual says what its chirps mean."
+    },
+    {
+      "if": "10 years from install or from the date it was made?",
+      "reply": "From the date it was made. USFA: replaced 10 years from the manufacture date. An alarm can sit in a box or a store before it goes up."
+    },
+    {
+      "if": "Is this real or computer-made?",
+      "reply": "The alarm, battery and calendar are drawn by hand, the search bar is re-created, and every quote is from USFA, First Alert or Kidde (read Dec 27, 2026). The narration is a text-to-speech voice reading our script; we won't pretend otherwise."
+    }
+  ],
+  "pending_comments": {
+    "smokealarm": {
+      "text": "USFA also says a smoke alarm with a dead or missing battery is the same as having no smoke alarm at all. Did you flip yours over? What year is on the label?",
+      "post_after_utc": "2026-12-27 18:00",
+      "pin": true,
+      "note": "Pinning is off on Tech, explained since Dec 20 (factory/LESSONS.md), so post it as a plain comment once the video is live and pin it when pinning is back."
+    }
+  },
+  "post_time_et": "YouTube Shorts: 13:00 ET (EST) Sun Dec 27, 2026 = 18:00 UTC. Why: Sunday early afternoon is home-chores time, the slot our everyday-tech Shorts have used, and the week between Christmas and New Year is when people are home and doing house checks; one day after sellphone. Gate run 2026-12-27: python3 factory/repost.py check smokealarm --channel tech --platform youtube --at \"2026-12-27 18:00\": PASS R1, PASS R6 (0 posts on 2026-12-27 ET), OK to schedule (Sun 13:00 ET). Pick the time from YouTube Studio's dropdown and check the saved UTC time. TikTok: on hold.",
+  "post_time_stockholm": "19:00 Sun Dec 27 (CET, 6 h ahead of EST).",
+  "slot_utc": "2026-12-27 18:00",
+  "sounds": [],
+  "sound_note": "None: YouTube Shorts only, TikTok is on hold, and this film has no music by design (BRIEF). YouTube goes out with the film's own mix. tiktok_music_trending was not called this run, so no sound is named as trending. When TikTok resumes, out/smokealarm-voice-only.mp4 is the cut to lay a US-trending sound under; pick it that week with tiktok_music_trending.",
+  "youtube_title": "Your Smoke Alarm Expires. Check the Back 😱",
+  "youtube_title_alternatives": [
+    "Your Smoke Alarm Has a Date on the Back 😱",
+    "Your Smoke Alarm Test Button Mostly Checks the Horn 🤔"
+  ],
+  "youtube_title_check": "Researcher's pick (BRIEF §0). 7 words, 42 characters with the emoji (limit 70). The everyday thing in the first three words, consequence verb \"Expires\", and the action \"Check the Back\" matches the film's turn (\"So flip it over.\"). Matches the spoken hook \"Your smoke alarm expires.\" and the main search phrase \"do smoke alarms expire\". \"Expires\" is First Alert's own verb (\"Smoke alarms can expire even if they still seem to work.\"). No \"expiration date\": First Alert says many alarms don't print one, they print a manufacture date. \"Back\" is Kidde's and First Alert's place (First Alert adds \"or side\"; the description says so). 😱 because the stake is fire safety. Not used: the 9-word alt (too long), \"stops working\" or \"dies\" (no source says that).",
+  "youtube_description": "Your smoke alarm has a date on it, and it's not the day you put it up. The U.S. Fire Administration says smoke alarms need to be replaced 10 years from the date they were made. A fresh battery and a passing test beep don't change that.\n\nWhy it matters. USFA: “When you hear a smoke alarm, you may have less than 2 minutes to get everyone outside and safe.”\n\nWhat the test button checks. First Alert: “The test button mainly confirms that the unit has power and can sound the horn.” And: “Replacing the battery helps keep the alarm powered, but it does not reset the age of the smoke sensor.” Keep testing anyway. USFA: “Test the alarm monthly.”\n\nHow to check yours:\n1. Take the alarm down and flip it over. First Alert says the manufacture date “is usually printed on the back or side label of the unit.” Kidde: “check the back of the alarm for the manufactured date.”\n2. Add 10 years to that date. USFA: “Age matters when it comes to smoke alarms. They need to be replaced 10 years from the manufacture date.”\n3. Count from the date it was made, not the day you moved in or put it up.\n\nFine print: this covers home smoke alarms only. Many alarms print a manufacture date rather than a separate “expiration date” (First Alert). Sealed alarms with a 10-year lithium battery: USFA says replace those “according to the manufacturer's instructions.” Carbon monoxide and combination alarms are not covered here; Kidde gives those 7 to 10 years. We make no claim that an old alarm stops working or about what a chirp means; check your alarm's own manual. The 2015 alarm and the battery routine are our example. The search bar is re-created, and the alarm, battery and calendar are drawn by hand. First Alert and Kidde make and sell smoke alarms; we are not affiliated with either, or with the U.S. Fire Administration.\n\nSources (read Dec 27, 2026):\nU.S. Fire Administration (FEMA), “Smoke alarms” (page last reviewed Oct. 13, 2026)\nFirst Alert, “Do Smoke Alarms Expire? Date Guide & 10-Year Replacement” (product support page)\nKidde, “Alarms replacement time” (support page)\n\n#techexplained #smokealarm #homesafety\n\nHow tech works, part 39.",
+  "youtube_description_chars": 2134,
+  "youtube_tags": [
+    "do smoke alarms expire",
+    "smoke detector expiration date",
+    "do smoke alarms expire after 10 years",
+    "smoke alarm date on back",
+    "smoke alarm date of manufacture",
+    "smoke detector expiration date location",
+    "replace smoke alarm every 10 years",
+    "how old is my smoke detector",
+    "smoke alarm test button",
+    "home safety",
+    "how tech works",
+    "tech explained"
+  ],
+  "youtube_tags_chars": 329,
+  "youtube_playlist": "How tech works",
+  "youtube_altered_content": "No",
+  "series": "How tech works, part 39",
+  "disclosure": "None in any copy, per Isac's rule of 2026-11-03: no AI tag, no voice or narration line, no AI hashtag. YouTube Altered content: No (hand-drawn paper smoke alarm, 9-volt battery, cut-away, calendar and stamps; no people, no real person's voice, no realistic footage, no real product, no logo; the search bar is re-created and tagged). The fine print's hand-drawn/example/re-created/not-affiliated notes are picture and brand notes, not an AI disclosure. The 'Is this real or computer-made?' ready reply answers honestly only if a viewer asks. TikTok's is_aigc toggle per factory/TIKTOK-PLAYBOOK.md row 14 when TikTok resumes.",
+  "claims_check": "Quotes copied from BRIEF.md §3a (read by curl Dec 27, 2026, HTTP 200): U1 (exact), U3 (exact, full sentence), U4 'Test the alarm monthly.' (exact), U5 sealed-alarm clause (exact), U7 (pinned comment, paraphrased with 'USFA also says'), F8 (exact), F10 (exact), F11 clause (exact), F 'expiration date' point (paraphrased, credited), K13 clause 'check the back of the alarm for the manufactured date' (exact; the cut avoids Kidde's mixed apostrophes). Kidde's 7-10 years for CO/combination alarms from BRIEF §5.6. First Alert and Kidde named as makers. No 'stops working', no failure rate, no degradation claim, no chirp meaning. 10 years counted from the manufacture date, never install. Stake copy uses USFA's full sentence, matching the revoiced line 'When one goes off, you may have less than two minutes to get out.' (jury r1 fix 5). No '<' or '>' in the description (asserted), no URL (asserted; clickable links are off since Dec 20 anyway), no 'AI' word (asserted).",
+  "packaging_score": {
+    "total": "6/6",
+    "mine": "1: every US home has one on the ceiling.",
+    "myth_threat": "1: belief broken: 'a new battery and a beep mean it's fine'; threat: less than 2 minutes to get out (USFA).",
+    "frame0_test": "1: STILL GOOD? over the back label 2015 + EXAMPLE (4 words); the viewer does 2015 + 10.",
+    "takeaway": "1: flip it, find the date it was made, replace 10 years from that date; keep testing monthly.",
+    "title": "1: 'Your Smoke Alarm Expires. Check the Back 😱': the thing in words 1-3, consequence verb, 7 words, one emoji.",
+    "searched": "1: Google US autocomplete Dec 27, 2026 (BRIEF §0): 'do smoke alarms expire', 'do smoke alarms expire after 10 years', 'smoke detector expiration date', 'smoke alarm date on back', 'smoke alarm date of manufacture'. Volume not measured."
+  },
+  "jury": "Jury r1 (out/jury-r1.md, Dec 27): 7.0 overall, Truth 9.0, gate PASS, verdict fix then post. Fix 5 revoices the stake to 'When one goes off, you may have less than two minutes to get out.'; vo/script.json still had the old line when this was written (07:52), so the copy follows the revoice as the orchestrator says. Other lines match vo/script.json: hook 'Your smoke alarm expires.', ask 'So how old is yours?', story 'Say you swap the battery every year.', guess 'You press test every month. It beeps.', low 'But First Alert says that button mainly checks power and the horn.', reset 'And a new battery doesn't reset the sensor's age.', flip 'So flip it over.', label 'Find the date it was made on the label.', hero 'The U.S. Fire Administration says replace it ten years from that date.', end 'So, is yours still good?'. If a fix round rewords another line, re-check caption and description."
+}

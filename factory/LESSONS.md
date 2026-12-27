@@ -415,6 +415,13 @@ Read 2026-11-04 05:50 UTC; Nov 6–11 rows added 2026-11-11 05:50 UTC. YT = YouT
 - Wow: the 5G status tile (the film's thread since frame 0) rides the coral chart line from SLOW through the crossing to FAST.
 - Tooling: the container restarted mid-fix and the resumed director was lost. A fresh director told "some fixes may be half-applied, read film.js first" picked it up cleanly. Save fix lists to a file so they survive.
 
+### smokealarm (#57), jury r1 7.0 / Truth 9.0 — posted Dec 27 (polish applied)
+- First pass the same morning gaspump was dropped: frame 0 was the subject itself (the back of the alarm with its 2015 label, STILL GOOD?, EXAMPLE, 4 words) and the hook used the maker's own verb ("expire"), with the dated rule (USFA, 10 years from manufacture) as the payoff.
+- Jury r1 docked: a beep at −31 dB RMS (inaudible), a hero stamp inked 1 s before its thump, an empty lower third under two acts, and a stake line ("less than two minutes") with no object, so the ring draining round the alarm read as the alarm's life. Fixes: square-wave 3 kHz chirp, stamp ink on the thump frame, "…to get out." revoiced, ring moved to the stopwatch.
+- If a hero stamp must land in a pause and still meet readcheck, split the line before the payoff clause ("X says:" / "replace it…"): the stamp lands in the pause and the voice reads it out.
+- render.mjs normalises the effects track to its loudest peak, so raising one hit can quietly lower the hero; re-run the jury meter after every gain change. A square wave carries more than a sine at the same peak.
+- Give a hit ≥0.7 s of gap: Whisper's word times can start ~0.2 s early and the effects gate uses them.
+
 ### gaspump (#56), jury r1 6.9 / Truth 8.5 → r2 6.8 / Truth 8.5, parked Dec 26 → rescue r3 (fresh) 6.7 / Truth 8.5, dropped Dec 27
 - Rescue failed: every r2 fix landed and every gate passed, yet a fresh jury found a new set of LESSONS repeats (Wi-Fi arcs on a phone with no Wi-Fi meaning, frame 0 without the pump, quote plates under 36 px, a low-only flame thud at −30 dB RMS). Three rounds that don't climb means drop: the topic's picture never showed its own subject on frame 0.
 - The jury meter's ≥3 dB-under-voice peak rule caps the hero thump; get loudness from 1–3 kHz content and RMS, not from more low end.
