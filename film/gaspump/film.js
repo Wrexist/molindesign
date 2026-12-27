@@ -87,12 +87,13 @@
      "…" at every cut). Our labels: OURS.
      ===================================================================================================== */
   var SRC = {
-    r7: ['“STARTED FUELING.', 'RETURNED TO CAR', 'TO WRITE A CHECK.', '…WHEN SHE TOUCHED', 'THE NOZZLE,', 'A FLASH FIRE', 'FOLLOWED.”'],   /* R7, cut: "…" for "Returned to the fueling site to stop fueling at $7.00." */
+    r7: ['“STARTED FUELING.', 'RETURNED TO CAR', 'TO WRITE A CHECK.', '…WHEN SHE TOUCHED', 'THE NOZZLE…”'],   /* cut before "a flash fire followed" (the flame and the voice carry it), so the card can leave as the general static line starts */
+    p3: ['“…DRAG YOUR FEET', 'ON THE CARPET…”'], p3by: 'PEI',   /* P3 cut: "…the same thing that shocks you after you drag your feet on the carpet…" */   /* R7, cut: "…" for "Returned to the fueling site to stop fueling at $7.00." */
     rtitle: ['“FIRES AT REFUELING', 'SITES THAT APPEAR', 'TO BE STATIC', 'RELATED”'],     /* R's title */
     rby: ['PEI REPORT · MARCH 2010'],
     f18: ['“DO NOT RE-ENTER YOUR', 'VEHICLE WHILE GASOLINE', 'IS PUMPING.”'],          /* F18, whole */
     f17: ['“…TOUCHING A METAL', 'SURFACE AWAY FROM', 'THE NOZZLE.”'],                  /* F17, cut */
-    fby: ['FLORIDA FIRE CODE SIGN ·', 'PALM BEACH CO. FIRE RESCUE', '· API GUIDANCE'],   /* M16 (API via Maryland MDE) gives the same step: "touching the outside metal portion of your vehicle, away from the filling point" */
+    fby: ['FLORIDA FIRE CODE SIGN ·', 'PALM BEACH CO. FIRE RESCUE'],   /* only the source that printed these words */
     a20: ['“…OBEY ALL', 'SIGNS AND', 'INSTRUCTIONS.”'],                                  /* A20, its last sentence */
     aby: ['APPLE iPHONE', 'USER GUIDE'],
     g21: ['“DO NOT CHARGE,', 'USE, STORE, OR', 'TRANSPORT YOUR', 'DEVICE WHERE', 'FLAMMABLES OR', 'EXPLOSIVES ARE', 'STORED (E.G.,', 'IN GAS', 'STATIONS…)”'],   /* G21, its first sentence to the cut */
@@ -100,9 +101,9 @@
     pei: 'PEI: NO PHONE FIRE DOCUMENTED', peiby: 'PETROLEUM EQUIPMENT INSTITUTE'   /* P1 as the BRIEF words it */
   };
   var OURS = {
-    head: ['WHAT', 'SPARKS IT?'], query: ['CAN A CELL PHONE', 'CAUSE A FIRE AT', 'A GAS STATION'], recreated: 'RE-CREATED',
+    head: ['PHONE', 'OR YOU?'], query: ['CAN A CELL PHONE', 'CAUSE A FIRE AT', 'A GAS STATION'], recreated: 'RE-CREATED',
     phone: 'PHONE', you: 'YOU', note: ['PEI REPORT', 'DEC 1999'], rare: 'RARE · API',
-    n87: '87 OF 176', fires: 'FIRES', scope: 'STATIC-RELATED · PEI REPORT, 2010', away: ['AWAY FROM', 'THE NOZZLE'], cond: ['GOT BACK IN, THEN', 'TOUCHED THE NOZZLE'], hero: 'DON’T GET\nBACK IN'
+    n87: '87 OF 176', fires: 'FIRES', scope: 'APPEAR STATIC-RELATED · PEI REPORT, 2010', tally: ['87 OF 176'], tallyby: 'PEI 2010', dec: 'DEC 1999', away: ['AWAY FROM', 'THE NOZZLE'], cond: ['GOT BACK IN, THEN', 'TOUCHED THE NOZZLE'], hero: 'DON’T GET\nBACK IN'
   };
 
   var K = {
@@ -124,19 +125,20 @@
   function vEnd(t) { var b = t; VAD.forEach(function (v) { if (v.t0 <= t + .05 && v.t1 > b) b = v.t1; }); return b; }   /* the heard end of the voiced span holding t */
   K.ZOUT = Math.max(K.went + 2.92, vEnd(K.heroEnd) + .1);  /* the forecourt grows back once the tally's condition has read (went + .14 + 2.57 s + margin) */
   (function () {
-    placeV('c1', 'click', Math.max(K.hookEnd + .06, 2.17), Math.max(K.hookEnd + .06, 2.15), K.ask - .1);                 /* the search bar lands */
+    placeV('c1', 'click', Math.max(K.hookEnd + .06, 2.33), Math.max(K.hookEnd + .06, 2.31), K.ask - .1);                 /* the search bar lands */
     placeV('t1', 'tick', vEnd(K.backEnd) + .05, vEnd(K.backEnd) + .04, K.touch - .1);      /* a bolt stacks while she writes */
-    placeV('th', 'thud', vEnd(K.flashEnd) + .1, vEnd(K.flashEnd) + .06, K.stat - .25);     /* the low point: the flame flares */
+    placeV('sp', 'snip', vEnd(K.touchEnd) + .05, vEnd(K.touchEnd) + .04, K.flash - .12);   /* the spark at the nozzle */
+    placeV('th', 'thud', vEnd(K.flashEnd) + .05, vEnd(K.flashEnd) + .04, K.stat - .25);     /* the low point: the flame bursts */
     placeV('sw', 'swish', vEnd(K.staticEnd) + .05, vEnd(K.staticEnd) + .04, K.half - .12);  /* the forecourt shrinks to the tally */
     placeV('t2', 'tick', vEnd(K.halfEnd) + .13, vEnd(K.halfEnd) + .12, K.hero - .12);       /* the legend is underlined */
     placeV('an', 'thump', K.ZOUT + .31, K.ZOUT + .3, K.hero2 - .1);     /* the hero stamp, once the car is back, before "Not while it pumps" */
     placeV('t3', 'tick', vEnd(K.metalEnd) + .05, vEnd(K.metalEnd) + .04, K.signs - .12);    /* the charge reaches zero */
   })();
   function gt(n, d) { return GT[n] != null ? GT[n] : d; }
-  K.C1 = gt('c1', K.hookEnd + .4); K.T1 = gt('t1', K.backEnd + .3); K.TH = gt('th', K.flashEnd + .4); K.SW = gt('sw', K.staticEnd + .4);
+  K.SPK = gt('sp', K.touchEnd + .3); K.C1 = gt('c1', K.hookEnd + .4); K.T1 = gt('t1', K.backEnd + .3); K.TH = gt('th', K.flashEnd + .4); K.SW = gt('sw', K.staticEnd + .4);
   K.T2 = gt('t2', K.halfEnd + .3); K.AN = gt('an', K.heroEnd + .4); K.T3 = gt('t3', K.metalEnd + .4);
   K.PEEL = K.metal - .4;                                   /* the stamp peels here, gone before the metal caption */
-  K.SB = Math.max(K.hookEnd + .04, 2.13);                                 /* the search bar lands as the hook's last word ends */
+  K.SB = Math.max(K.hookEnd + .04, 2.29);                                 /* the search bar lands as the hook's last word ends */
   K.ZIN = K.SW - .02;                                      /* the forecourt shrinks to the thumbnail (C) */
   K.EOUT = K.phoneS - .02;                                 /* the forecourt slides out, the phone slides in (E) */
   var TEND = Math.round(DUR * 30) / 30;
@@ -568,15 +570,21 @@
     g.save(); g.translate(P.x, P.y); g.rotate(P.rot || 0); g.scale(P.s, P.s);
     g.fillStyle = '#3a414c'; rr(g, PW / 2 - 6, -200, 16, 90, 6); g.fill();
     g.fillStyle = 'rgba(0,0,0,.42)'; rr(g, -PW / 2 + 12, -PH / 2 + 16, PW, PH, 56); g.fill();
-    g.fillStyle = '#2a2f38'; rr(g, -PW / 2, -PH / 2, PW, PH, 56); g.fill();
+    g.fillStyle = o.bright ? '#3c4350' : '#2a2f38'; rr(g, -PW / 2, -PH / 2, PW, PH, 56); g.fill();
     rr(g, -PW / 2, -PH / 2, PW, PH, 56); grainIn(g, -PW / 2, -PH / 2, PW, PH, 9601 + (o.seed || 0), .8);
     g.strokeStyle = 'rgba(244,237,224,.35)'; g.lineWidth = 4; rr(g, -PW / 2, -PH / 2, PW, PH, 56); g.stroke();
     if (!o.noprop) prop(g, o.name || 'phone', -PW / 2, -PH / 2, PW / 2 + 10, PH / 2);
     var sx0 = -PW / 2 + 16, sy0 = -PH / 2 + 16, sw0 = PW - 32, sh0 = PH - 32;
-    g.fillStyle = '#1d2733'; rr(g, sx0, sy0, sw0, sh0, 42); g.fill();
+    g.fillStyle = o.bright ? '#2a3849' : '#1d2733'; rr(g, sx0, sy0, sw0, sh0, 42); g.fill();
     g.save(); rr(g, sx0, sy0, sw0, sh0, 42); g.clip();
-    g.fillStyle = '#243241'; poly(g, [[sx0, sy0 + 420], [sx0 + 180, sy0 + 330], [sx0 + sw0, sy0 + 400], [sx0 + sw0, sy0 + sh0], [sx0, sy0 + sh0]]); g.fill();
+    g.fillStyle = o.bright ? '#33475e' : '#243241'; poly(g, [[sx0, sy0 + 420], [sx0 + 180, sy0 + 330], [sx0 + sw0, sy0 + 400], [sx0 + sw0, sy0 + sh0], [sx0, sy0 + sh0]]); g.fill();
     var tt = o.tt == null ? CURT : o.tt;
+    if (o.mode === 'arcs') {   /* frame 0: three coral signal arcs lighting in turn (same 1.2 s cycle as the seat's zigzag) */
+      var cyA = ((tt / 1.2) % 1 + 1) % 1;
+      g.lineCap = 'round';
+      for (var ia = 0; ia < 3; ia++) { var on = Math.max(0, Math.sin(Math.PI * clamp(cyA * 1.6 - ia * .22, 0, 1))); g.strokeStyle = 'rgba(255,107,74,' + (.25 + .75 * on) + ')'; g.lineWidth = 26; g.beginPath(); g.arc(0, 90, 70 + ia * 62, -2.36, -.79); g.stroke(); }
+      g.fillStyle = HOT; el(g, 0, 90, 22, 22);
+    }
     if (o.mode === 'bars') {
       /* four signal bars that fill one by one, on a 1.2 s cycle (loop-periodic in tt) */
       var cyc = ((tt / 1.2) % 1 + 1) % 1, nb = o.still ? 3 : Math.floor(cyc * 5);
@@ -601,18 +609,22 @@
     prop(g, 'seat', -190, -310, 190, 310);
     var back = [[-150, -170], [-60, -200], [10, 120], [-90, 150]], head = ptsRR(-150, -300, 120, 100, 30), cush = ptsRR(-110, 110, 300, 90, 36), rail = [[-120, 220], [200, 220], [200, 250], [-120, 250]];
     g.save(); g.translate(-75, -10); g.rotate(-.24); g.translate(75, 10);
-    piece(g, head.map(function (p) { return [p[0] + 30, p[1] + 20]; }), '#6b5a8c', 6401, 3, 6);
-    g.fillStyle = '#4a3f63'; g.fillRect(-90, -200, 14, 40); g.fillRect(-46, -200, 14, 40);
-    piece(g, ptsRR(-160, -180, 170, 340, 50), '#6b5a8c', 6402, 3, 8);
+    piece(g, head.map(function (p) { return [p[0] + 30, p[1] + 20]; }), (o.bright ? '#8572ad' : '#6b5a8c'), 6401, 3, 6);
+    g.fillStyle = (o.bright ? '#5d507c' : '#4a3f63'); g.fillRect(-90, -200, 14, 40); g.fillRect(-46, -200, 14, 40);
+    piece(g, ptsRR(-160, -180, 170, 340, 50), (o.bright ? '#8572ad' : '#6b5a8c'), 6402, 3, 8);
     g.fillStyle = 'rgba(255,255,255,.12)'; rr(g, -140, -160, 34, 290, 16); g.fill();
     g.strokeStyle = 'rgba(30,24,44,.4)'; g.lineWidth = 5; for (var i = 0; i < 4; i++) { g.beginPath(); g.moveTo(-150, -110 + i * 70); g.lineTo(0, -110 + i * 70); g.stroke(); }
     g.restore();
-    piece(g, cush, '#5d4e7c', 6403, 3, 8);
+    piece(g, cush, (o.bright ? '#76649e' : '#5d4e7c'), 6403, 3, 8);
     g.fillStyle = 'rgba(255,255,255,.1)'; rr(g, -96, 118, 270, 18, 9); g.fill();
-    piece(g, rail, '#2a2f38', 6404, 2, 4);
-    g.fillStyle = '#2a2f38'; g.fillRect(-80, 250, 18, 50); g.fillRect(150, 250, 18, 50);
+    piece(g, rail, (o.bright ? '#3c4350' : '#2a2f38'), 6404, 2, 4);
+    g.fillStyle = (o.bright ? '#3c4350' : '#2a2f38'); g.fillRect(-80, 250, 18, 50); g.fillRect(150, 250, 18, 50);
     /* friction lines on the cushion and bolts round the seat, on loop-periodic cycles of tt */
     var B = [[-170, -250, -.3], [60, -170, .4], [130, -40, .2], [-200, 40, -.5], [170, 90, .5], [-30, -320, .1]];
+    if (o.zig) {   /* frame 0: one coral zigzag on the seat back, pulsing on the phone arcs' cycle */
+      var cyZ = ((tt / 1.2) % 1 + 1) % 1, kz = .6 + .4 * Math.sin(Math.PI * clamp(cyZ * 1.3, 0, 1));
+      g.save(); g.translate(110, -150); g.rotate(.2); g.scale(2.2 * kz, 2.2 * kz); g.fillStyle = HOT; poly(g, [[-6, -36], [16, -36], [4, -8], [18, -8], [-12, 36], [-2, 4], [-16, 4]]); g.fill(); g.strokeStyle = PIN2; g.lineWidth = 2; g.stroke(); g.restore();
+    }
     if (!o.calm) B.forEach(function (b, k) { var ph = ((tt / .9 + k * .37) % 1 + 1) % 1, a = Math.min(1, ph * 6, (1 - ph) * 3); bolt(g, b[0] + 6 * Math.sin(ph * 6.28), b[1] - 14 * ph, 1.1, b[2] + .2 * ph, a); });
     g.strokeStyle = 'rgba(244,237,224,.55)'; g.lineWidth = 4; g.lineCap = 'round';
     for (var j = 0; j < (o.calm ? 0 : 3); j++) { var ph2 = ((tt / .7 + j * .33) % 1 + 1) % 1, xx = -60 + 70 * j + 40 * ph2; g.globalAlpha = Math.sin(Math.PI * ph2); g.beginPath(); g.moveTo(xx, 100); g.lineTo(xx + 40, 100); g.stroke(); }
@@ -793,7 +805,6 @@
     if (t >= K.walks - .05 && t < K.ZIN + .4) k = eio(seg(t, K.walks - .05, K.walks + .15)) * (1 - eio(seg(t, K.ZIN + .1, K.ZIN + .4)));   /* out to the nozzle; open while she sits back in and charges */
     if (t >= K.went - .05 && t < K.ZOUT + .3) k = eio(seg(t, K.went - .05, K.went + .12)) * (1 - eio(seg(t, K.ZOUT + .05, K.ZOUT + .3)));
     k = Math.max(k, bump(t, K.metal - .02, K.doW + .2 - (K.metal - .02)));                     /* if you do (get back in) */
-    if (t >= K.touchM - .05) k = Math.max(k, eio(seg(t, K.touchM - .05, K.touchM + .12)));
     return k;
   }
   /* the charge (number of bolts, 0..5, fractional = the newest one printing) */
@@ -807,6 +818,7 @@
     if (t < K.metalW + .2) return Math.min(4, (t - K.doW) / .1);
     return Math.max(0, 4 * (1 - (t - K.metalW - .2) / (K.T3 - K.metalW - .2)));
   }
+  var HANDM = [-85, -270];   /* the touch-metal hand: on the driver door (frame x 840, y 1150), 306 px from the nozzle tip */
   var SSLOT = [[-82, -190], [-82, -250], [-82, -310], [-82, -370], [-82, -430]];
   var BSLOT = [[-150, -500], [-60, -488], [-200, -505], [-20, -430], [-245, -470]];
   /* the hand: where it is (car-local), from the door; null when it is not out */
@@ -824,20 +836,21 @@
       q = [lerp(q[0], DOORP[0], b2), lerp(q[1], DOORP[1], b2)];
       return { p: q, rot: 3.14, flat: false, a: 1 - seg(b2, .8, 1) };
     }
-    if (t >= K.touchM) {
-      var f3 = eio(seg(t, K.touchM + .1, K.metalW + .18));
-      return { p: [lerp(DOORP[0], ROOFP[0], f3), lerp(DOORP[1], ROOFP[1], f3) - 30 * Math.sin(Math.PI * f3)], rot: lerp(3.14, 1.57 + 3.14, f3) - 3.14, flat: f3 > .6, a: 1 };
+    if (t >= K.touchM) {   /* she is out: the arm reaches in from outside the car (right) and lands flat on the door, 300+ px from the nozzle */
+      var f3 = eio(seg(t, K.touchM + .05, K.metalW + .16));
+      return { p: [lerp(HANDM[0] + 150, HANDM[0], f3), lerp(HANDM[1] + 30, HANDM[1], f3) - 16 * Math.sin(Math.PI * f3)], rot: 3.14, flat: f3 > .6, a: seg(t, K.touchM, K.touchM + .08), from: [190, -210] };
     }
     return null;
   }
   function amountAt(t) {
-    if (t < K.pumpsS + .45) return 0;
-    if (t < K.ZOUT) return Math.min(7, (t - K.pumpsS - .45) / (K.touches - K.pumpsS - .45) * 7);
+    var a0 = S('court').t0 - .3;
+    if (t < a0) return 0;
+    if (t < K.ZOUT) return Math.min(7, (t - a0) / (K.touches - a0) * 7);
     if (t < K.AN) return 0;
     return (t - K.AN) * .62;
   }
-  function nozzleState(t) {   /* 0 on the holster, 1 in the fill opening */
-    return eio(seg(t, K.pumpsS - .05, K.pumpsS + .4));
+  function nozzleState(t) {   /* 0 on the holster, 1 in the fill opening: already in when the story opens */
+    return 1;
   }
   /* the push (hero): 1.00 → 1.15 from the car's bottom-right corner, held, eased back as the stamp peels */
   function pushK(t) { return 1 + .15 * sio(seg(t, K.AN - .04, K.PEEL)) * (1 - eio(seg(t, K.PEEL + .05, K.PEEL + .5))) + .05 * sio(seg(t, K.backB - .1, K.backB + .3)) * (1 - sio(seg(t, K.check, K.walks - .1))); }
@@ -851,7 +864,7 @@
     var cs = pushK(t), dk = doorK(t), noz = nozzleState(t);
     g.save();
     g.translate(PX0 - 620 * sE + (ox || 0), PY0 + oy); g.scale(zs, zs); g.translate(-PX0, -PY0);
-    var dC = dropC(t), arr = t < K.pumpsS ? 1 - sio(seg(t, K.dec - .05, K.dec + 1.8)) : 0, moving = (z > 0 && z < 1) || sE > 0 || dC > 0 || arr > 0;
+    var dC = dropC(t), arr = 0, moving = (z > 0 && z < 1) || sE > 0 || dC > 0 || arr > 0;
     quiet(function () {
       pumpP(g, t, { amount: amountAt(t) });
       if (z < .5) onprop(function () { tag(g, OURS.recreated, PX0 + PWD / 2, PY0 + PHT - 110, 1, -.02, 300, CREAM, 'rgba(16,22,28,.9)', 36); });
@@ -861,7 +874,7 @@
       g.save(); g.translate(620 * sE + 560 * arr, 760 * dC);
       g.save(); g.translate(CARO[0], CARO[1]); g.scale(cs, cs);
       var tape = seg(t, K.ZOUT + .3, K.ZOUT + .5) * (1 - seg(t, K.metal - .1, K.metal + .05));
-      carP(g, t, { fdoor: seg(t, K.woman - .3, K.woman - .05), door: dk, check: t > K.write - .05 && t < K.walks ? seg(t, K.write - .05, K.write + .2) * (1 - seg(t, K.walks - .2, K.walks)) : 0, checkT: K.write, rub: (t > K.charge - .1 && t < K.ZIN + .4 ? seg(t, K.charge - .1, K.charge + .1) : 0), sit: (t > K.inS - .2 && t < K.ZIN + .45 ? seg(t, K.inS - .2, K.inS + .05) : 0), tape: tape });
+      carP(g, t, { fdoor: 1, door: dk, check: t > K.write - .05 && t < K.walks ? seg(t, K.write - .05, K.write + .2) * (1 - seg(t, K.walks - .2, K.walks)) : 0, checkT: K.write, rub: (t > K.charge - .1 && t < K.ZIN + .4 ? seg(t, K.charge - .1, K.charge + .1) : 0), sit: (t > K.inS - .2 && t < K.ZIN + .45 ? seg(t, K.inS - .2, K.inS + .05) : 0), tape: tape });
       /* the nozzle: from the holster into the fill opening; the hose follows */
       var nz = L2G(FILL, 1), nzL = [nz[0] - CARO[0], nz[1] - CARO[1]];
       var gox = 620 * sE + 560 * arr, goy = 760 * dC, hol = [(HOLSTER[0] - gox - CARO[0]) / cs, (HOLSTER[1] - goy - CARO[1]) / cs];
@@ -873,7 +886,7 @@
       nozzleP(g, np[0], np[1], nrot, 1);
       /* the hand */
       var H = handAt(t);
-      if (H) handP(g, DOORP, H.p[0], H.p[1] + (H.recoil ? 14 * H.recoil : 0), H.rot, H.flat, H.a);
+      if (H) handP(g, H.from || DOORP, H.p[0], H.p[1] + (H.recoil ? 14 * H.recoil : 0), H.rot, H.flat, H.a);
       /* the charge: bolts at the window, or round the hand when it is out */
       var n = chargeN(t);
       for (var i = 0; i < 5; i++) {
@@ -881,36 +894,34 @@
         var bs = BSLOT[i], jx = 5 * Math.sin(t * 9 + i * 2), jy = 4 * Math.cos(t * 11 + i);
         bs = SSLOT[i];   /* the charge stacks beside her at the driver door (in the open door while she sits and rubs), never over the roof */
         if (H && H.a > .5) { var ang = i / 5 * 6.283 + t * 2.4; bs = [H.p[0] + 30 + 62 * Math.cos(ang), H.p[1] + 52 * Math.sin(ang)]; }
-        if (t > K.metalW + .2 && t < K.T3 + .1 && H) { var dr = seg(t, K.metalW + .2 + i * .18, K.metalW + .7 + i * .18); bs = [lerp(H.p[0] + 30 + 62 * Math.cos(i), -235 + 40 * (i - 2), dr), lerp(H.p[1] + 40 * Math.sin(i), -10, dr)]; }
+        if (t > K.metalW + .2 && t < K.T3 + .1 && H) { var dr = seg(t, K.metalW + .2 + i * .18, K.metalW + .7 + i * .18); bs = [lerp(H.p[0] + 30 + 62 * Math.cos(i), -70 + 26 * (i - 2), dr), lerp(H.p[1] + 40 * Math.sin(i), -10, dr)]; }
         bolt(g, bs[0] + jx, bs[1] + jy, .9, .3 * Math.sin(i * 3 + t * 2), a);
       }
       /* the drain path: dashes down the body to the ground while the charge leaves (no spark) */
       if (t > K.metalW + .15 && t < K.T3 + .3) {
         var da = Math.min(seg(t, K.metalW + .15, K.metalW + .35), 1 - seg(t, K.T3, K.T3 + .3));
         g.save(); g.globalAlpha *= da; g.strokeStyle = AMBER; g.lineWidth = 7; g.lineCap = 'round'; g.setLineDash([14, 16]); g.lineDashOffset = -t * 160;
-        g.beginPath(); g.moveTo(ROOFP[0] + 20, ROOFP[1] + 20); g.lineTo(-250, -350); g.lineTo(-250, -120); g.lineTo(-240, -8); g.stroke(); g.setLineDash([]);
-        g.fillStyle = AMBER; [[-280, -4], [-240, -4], [-200, -4]].forEach(function (p, i) { g.globalAlpha = da * (.4 + .6 * Math.abs(Math.sin(t * 6 + i))); g.fillRect(p[0] - 14, p[1], 28, 5); });
+        g.beginPath(); g.moveTo(HANDM[0] + 20, HANDM[1] + 30); g.lineTo(-62, -150); g.lineTo(-70, -8); g.stroke(); g.setLineDash([]);
+        g.fillStyle = AMBER; [[-110, -4], [-70, -4], [-30, -4]].forEach(function (p, i) { g.globalAlpha = da * (.4 + .6 * Math.abs(Math.sin(t * 6 + i))); g.fillRect(p[0] - 14, p[1], 28, 5); });
         g.restore();
       }
-      /* away from the nozzle: a straight dimension line from the hand on the roof to the nozzle tip, end ticks, a two-line label */
-      var aw = eio(seg(t, K.away - .04, K.away + .1)), awO = seg(t, K.EOUT, K.EOUT + .1);
+      /* away from the nozzle: a measured bracket from the nozzle tip to the hand (drawn from the hand), the label over its middle */
+      var aw = eio(seg(t, K.away - .04, K.away + .12)), awO = seg(t, K.EOUT, K.EOUT + .1);
       if (aw > 0 && awO < 1 && H && t > K.metalW) {
-        var A0 = [H.p[0] + 14, H.p[1] + 24], A1 = [np[0] + 4, np[1] - 8], dx = A1[0] - A0[0], dy = A1[1] - A0[1], dl = Math.hypot(dx, dy), nx2 = -dy / dl * 18, ny2 = dx / dl * 18, Ae = [lerp(A0[0], A1[0], aw), lerp(A0[1], A1[1], aw)];
-        g.save(); g.globalAlpha *= 1 - awO; g.strokeStyle = CREAM; g.lineWidth = 5; g.lineCap = 'round';
-        g.beginPath(); g.moveTo(A0[0], A0[1]); g.lineTo(Ae[0], Ae[1]); g.stroke();
-        g.beginPath(); g.moveTo(A0[0] - nx2, A0[1] - ny2); g.lineTo(A0[0] + nx2, A0[1] + ny2); g.stroke();
-        if (aw >= 1) { g.beginPath(); g.moveTo(A1[0] - nx2, A1[1] - ny2); g.lineTo(A1[0] + nx2, A1[1] + ny2); g.stroke(); }
+        var Bh = H.p[0] + 6, Bn = np[0] + 4, By = Math.min(H.p[1], np[1]) - 74, Bx = lerp(Bh, Bn, aw);
+        g.save(); g.globalAlpha *= 1 - awO; g.strokeStyle = CREAM; g.lineWidth = 6; g.lineCap = 'round';
+        g.beginPath(); g.moveTo(Bh, H.p[1] - 26); g.lineTo(Bh, By); g.lineTo(Bx, By); g.stroke();
+        if (aw >= 1) { g.beginPath(); g.moveTo(Bn, By); g.lineTo(Bn, np[1] - 20); g.stroke(); }
         g.restore();
         var la = t >= K.away + .1 ? 1 : 0;
-        if (la > 0) quiet(function () { onprop(function () { chip2(g, OURS.away, -345, -228, { px: 36, w: 196, rot: -.03, bg: CREAM, fg: INK, line: INK, s: lerp(1.15, 1, eout(seg(t, K.away + .18, K.away + .3))), a: 1 - awO }); }); }, awO > 0);
+        if (la > 0) quiet(function () { onprop(function () { chip2(g, OURS.away, (Bh + Bn) / 2, By - 58, { px: 36, w: 232, rot: -.02, bg: CREAM, fg: INK, line: INK, s: lerp(1.15, 1, eout(seg(t, K.away + .1, K.away + .22))), a: 1 - awO }); }); }, awO > 0);
       }
       /* flash: the spark from the hand to the opening on "flash", the flame on "fire", flaring on the thud, then out */
-      var sp = bump(t, K.flashW - .02, .32);
+      var sp = Math.max(bump(t, K.SPK - .02, .32), t > K.SPK + .1 && t < K.TH ? .5 + .12 * Math.sin(t * 41) + .45 * bump(t, K.flashW - .02, .3) : 0);   /* the same spark crackles at the opening and flares on "flash" */
       if (sp > 0 && H) sparkP(g, [H.p[0] + 20, H.p[1]], [FILL[0], FILL[1]], sp);
-      var fk = eout(seg(t, K.fire - .04, K.fire + .25)) * (1 + .35 * bump(t, K.TH - .02, .35)) * (1 - eio(seg(t, K.TH + .35, K.stat - .05)));
+      var fk = eout(seg(t, K.TH - .03, K.TH + .12)) * (1 + .3 * bump(t, K.TH + .05, .3)) * (1 - eio(seg(t, K.stat - .35, K.stat - .05)));
       flameP(g, FILL[0] + 8, FILL[1] + 16, .85 * fk, t);
       /* the thumbnail's replay: a small spark on "that" */
-      var sp2 = bump(t, K.that - .02, .3); if (sp2 > 0 && H) sparkP(g, [H.p[0] + 20, H.p[1]], [FILL[0], FILL[1]], sp2);
       g.restore(); g.restore();
     }, moving || t < S('court').t0 + .3 || Math.abs(cs - pushK(t - .02)) > 1e-5);
     g.restore();
@@ -927,19 +938,21 @@
     forecourt(g, t);
     EXITING = ex;
     /* B: PEI REPORT / DEC 1999 on every frame of the story; the R7 card prints one line per beat */
-    var nOut = seg(t, K.ZIN, K.ZIN + .05);
+    var nOut = seg(t, K.stat - .1, K.stat - .02);
     if (nOut < 1) quiet(function () { g.save(); if (nOut > 0) peelT(g, 140, 620, eio(nOut)); chip2(g, OURS.note, 265, 562, { px: 48, w: 300, rot: -.02, bg: INK, fg: CREAM, line: CREAM }); g.restore(); }, nOut > 0 || t < E0 + .05);
-    var r7at = [K.pumpsS, K.backB, K.write, K.touches, K.nozzleT, K.flashW, K.follows];
-    var cin = seg(t, K.pumpsS - .1, K.pumpsS + .14);
-    var oA = seg(t, E0 + .1, E0 + .4) * (1 - cin);
-    if (oA > 0) { g.save(); g.globalAlpha *= oA; var oy2 = 4 * lp(t, 23, .3); g.strokeStyle = 'rgba(244,237,224,.55)'; g.lineWidth = 4; g.setLineDash([16, 12]); g.lineDashOffset = -t * 30; rr(g, RX, 520 + oy2, RW2, plate2H(1, 34, 0, 34), 14); g.stroke(); g.setLineDash([]); g.restore(); }
+    var r7at = [K.pumpsS, K.backB, K.write, K.touches, K.nozzleT];
+    var cin = seg(t, K.woman - .02, K.woman + .12);
+    /* the DEC 1999 time card slaps in on "December" and hands over to the R7 card on "A woman" */
+    var dIn = seg(t, K.dec, K.dec + .06), dOut = seg(t, K.woman - .08, K.woman + .04);
+    if (dIn > 0 && dOut < 1) quiet(function () { g.save(); if (dOut > 0) peelT(g, RX + 60, 760, eio(dOut)); chip(g, OURS.dec, RCX2, 640 + 3 * lp(t, 21, .2), { px: 104, wt: 900, bg: INK, fg: CREAM, line: CREAM, lw: 5, r: 18, st: 'extra-condensed', rot: -.025, s: lerp(1.35, 1, eout(seg(t, K.dec, K.dec + .12))), shadow: true }); g.restore(); }, dIn < 1 || dOut > 0);
+    var pIn = seg(t, K.stat - .1, K.stat), pOut = seg(t, K.ZIN + .31, K.ZIN + .36);
+    if (pIn > 0 && pOut < 1) quiet(function () { g.save(); if (pOut > 0) peelT(g, RX + 60, 700, eio(pOut)); chip2(g, SRC.p3, RCX2, 598 + 3 * lp(t, 19, .5), { px: 50, w: 440, rot: .015, bg: CREAM, fg: INK, line: INK, sub: [SRC.p3by], subpx: 38, s: lerp(1.15, 1, eout(pIn)) }); g.restore(); }, pIn < 1 || pOut > 0);
     PLATEDIR = 1;
     quiet(function () {
-      plate2(g, RX, 520, RW2, SRC.r7.map(function (s, i) { return { s: s, a: lineA(t, r7at[i]) }; }).filter(function (L) { return L.a > 0; }), 34, [], 34, 9701, cin, nOut,
-        [[5, 0, 12, eout(seg(t, K.TH - .02, K.TH + .2))], [6, 0, 9, eout(seg(t, K.TH + .1, K.TH + .3))]]);
+      plate2(g, RX, 520, RW2, SRC.r7.map(function (s, i) { return { s: s, a: lineA(t, r7at[i]) }; }).filter(function (L) { return L.a > 0; }), 34, [], 34, 9701, cin, nOut, []);
     }, cin < 1 || nOut > 0);
     /* C: the report's title (right of the thumbnail) and the tally card below */
-    var cIn = seg(t, K.ZIN + .34, K.ZIN + .52), cOut = seg(t, K.ZOUT - .13, K.ZOUT - .01);
+    var cIn = seg(t, K.ZIN + .36, K.ZIN + .54), cOut = seg(t, K.ZOUT - .13, K.ZOUT - .01);
     quiet(function () { plate2(g, 470, 548, 455, SRC.rtitle, 40, SRC.rby, 34, 9702, cIn, cOut); }, cIn < 1 || cOut > 0);
     var tIn = eout(seg(t, K.ZIN + .3, K.ZIN + .62));
     if (tIn > 0 && cOut < 1) quiet(function () { tally(g, t, tIn, cOut); }, tIn < 1 || cOut > 0);
@@ -981,13 +994,12 @@
         g.restore(); EXITING = ex;
       }
       /* the scope, on the card from its first frame ("In one report"); the condition prints on "went" */
-      txt(g, OURS.scope, x0 + w / 2, y0 + 446, 48, '#3d3730', 'center', 900, DISP, w - 70, 1, 48, 'condensed');
+      txt(g, OURS.scope, x0 + w / 2, y0 + 446, 48, '#3d3730', 'center', 900, DISP, w - 70, 1, 48, 'extra-condensed');
       var ly = y0 + 340, ca = lineA(t, K.went), cy = 30 * (1 - eout(ca));
       if (ca < 1) { g.save(); g.strokeStyle = 'rgba(33,29,38,.3)'; g.lineWidth = 3; g.setLineDash([10, 9]); rr(g, x0 + 50, ly - 42, w - 100, 104, 12); g.stroke(); g.setLineDash([]); g.restore(); }
       if (ca > 0) {
         var ex2 = EXITING; if (ca < 1) EXITING = true;
         g.save(); g.globalAlpha *= ca; g.translate(0, cy);
-        g.fillStyle = HOT; rr(g, x0 + 60, ly - 30, 24, 17, 4); g.fill();
         txt(g, OURS.cond[0], x0 + w / 2 + 20, ly - 20, 44, INK, 'center', 900, DISP, w - 160, 1, 40, 'condensed');
         txt(g, OURS.cond[1], x0 + w / 2 + 20, ly + 28, 44, INK, 'center', 900, DISP, w - 160, 1, 40, 'condensed');
         g.restore(); EXITING = ex2;
@@ -1004,23 +1016,16 @@
      ===================================================================================================== */
   function poseA(t, e) {
     var o1 = orb(t, 5, 6, 20, .1), o2 = orb(t, 5, 4, 18, .55);
-    return { ph: { x: 296 - 16 * (1 - e) + o1[0], y: 1084 + 24 * (1 - e) + o1[1], s: lerp(.82, .95, e), rot: .008 * lp(t, 13, .2) + .05 * (1 - e) }, seat: { x: 726 + 16 * (1 - e) + o2[0], y: 1104 + 24 * (1 - e) + o2[1], s: lerp(.84, .98, e), rot: .006 * lp(t, 11, .6) - .05 * (1 - e) } };
+    return { ph: { x: 296 + 60 * (1 - e) + o1[0], y: 1084 - 210 * (1 - e) + o1[1], s: lerp(.8, .95, e), rot: .008 * lp(t, 13, .2) + .05 * (1 - e) }, seat: { x: 726 - 60 * (1 - e) + o2[0], y: 1104 - 210 * (1 - e) + o2[1], s: lerp(.82, .98, e), rot: .006 * lp(t, 11, .6) - .05 * (1 - e) } };
   }
   function eA(t) { return sio(seg(t, 0, 1.1)); }
   function eEnd(t) { return 1 - eio(seg(t, TEND - 1.25, TEND - .55)); }
   function endOff(t) { var E0 = S('endc').t0; return 200 * (1 - eout(seg(t, E0 + .03, E0 + .45))); }
-  /* frame 0 and the end card ask, they never answer: PHONE and YOU get the same three faint grey sparks on the same cycle */
-  function greySparks(g, x, y, s, tt, ph) {
-    [[-80, -150, 0], [70, -80, .25], [-10, -260, .5], [90, -220, .75]].forEach(function (q) {
-      var c = ((tt / 1.05 + q[2] + ph) % 1 + 1) % 1, k = Math.sin(Math.PI * c), r = 40 * s * (.5 + .5 * k), cx = x + q[0] * s, cy = y + q[1] * s - 26 * c;
-      g.save(); g.globalAlpha *= .7 * k; g.fillStyle = '#aab2bb';
-      poly(g, [[cx, cy - r], [cx + r * .22, cy - r * .22], [cx + r, cy], [cx + r * .22, cy + r * .22], [cx, cy + r], [cx - r * .22, cy + r * .22], [cx - r, cy], [cx - r * .22, cy - r * .22]]); g.fill(); g.restore();
-    });
-  }
+  /* frame 0 and the end card ask, they never answer: the phone and the seat, unlabelled, lifted 20 % brighter, one coral sign of
+     life each on the same cycle (signal arcs on the phone, a static zigzag on the seat) */
   function drawA(g, t, tt, p) {
-    phoneG(g, p.ph, { seed: 1, mode: 'bars', still: true, tt: tt, label: OURS.phone, name: 'phone' });
-    seatP(g, p.seat, tt, { label: OURS.you, calm: true });
-    greySparks(g, p.ph.x, p.ph.y, p.ph.s, tt, 0); greySparks(g, p.seat.x, p.seat.y, p.seat.s, tt, 0);
+    seatP(g, p.seat, tt, { calm: true, zig: true, bright: true });
+    phoneG(g, p.ph, { seed: 1, mode: 'arcs', tt: tt, name: 'phone', bright: true });
   }
   var BY = 520;
   function banner(g, a, out) {
@@ -1082,20 +1087,23 @@
     if (t >= K.SWAP) banner(g, 1, 0);
   }
   /* the hero stamp: DON'T GET BACK IN on the driver door, inked in the pause, rides the push, peels before "If" */
-  var SCX = -256, SCY = -280, SPX = 100;   /* across the door and both windows; 2.85 × 100 × 1.15 ≈ 328 px tall at the push */
+  var SCX = -182, SCY = -300, SPX = 64;   /* scaled to the driver door and its window (about 310 × 190 at the push); the car stays readable around it */
   function heroStamp(g, t) {
     if (t < K.AN || t >= K.PEEL + .2 || sceneAt(t) !== 1) return;
     var eo = eio(seg(t, K.PEEL, K.PEEL + .18)), cs = pushK(t), c = [CARO[0] + SCX * cs, CARO[1] + SCY * cs];
     quiet(function () {
       g.save(); if (eo > 0) peelT(g, c[0] - 120, c[1] + 60, eo);
       g.translate(c[0], c[1]); g.scale(cs, cs); g.translate(-c[0], -c[1]);
-      stamp(g, OURS.hero, c[0], c[1], t, K.AN, SPX, HOT, -.105, .7, '#f6efe2', .55); g.restore();
+      stamp(g, OURS.hero, c[0], c[1], t, K.AN, SPX, HOT, -.105, .7, '#f6efe2', .3); g.restore();
     }, t < K.AN + .05 || eo > 0);
+    /* the reason beside the rule: the tally as a corner chip, so one screenshot carries both */
+    var ti = seg(t, K.AN + .04, K.AN + .1);
+    if (ti > 0) quiet(function () { g.save(); if (eo > 0) peelT(g, 150, 1240, eo); onprop(function () { chip2(g, OURS.tally, 265, 1170 + 2 * lp(t, 17, .4), { px: 52, w: 250, rot: -.02, bg: CREAM, fg: INK, line: HOT, sub: [OURS.tallyby], subpx: 36, s: lerp(1.2, 1, eout(ti)) }); }); g.restore(); }, ti < 1 || eo > 0);
   }
   function fallPass() {}
 
   /* ---------- the grounds ---------- */
-  var TS = [hex('#1f2a3a'), hex('#2b384b'), hex('#141b26')], TB = [hex('#2a2a3d'), hex('#3d3a55'), hex('#191826')], TF = [hex('#3a2630'), hex('#563643'), hex('#22161c')], TD = [hex('#1f3633'), hex('#2a4a46'), hex('#142624')];
+  var TS = [hex('#2b3a50'), hex('#3b4c64'), hex('#1c2635')], TB = [hex('#2a2a3d'), hex('#3d3a55'), hex('#191826')], TF = [hex('#3a2630'), hex('#563643'), hex('#22161c')], TD = [hex('#1f3633'), hex('#2a4a46'), hex('#142624')];
   var PAL = { test: TS, court: TB, endc: TS };
   function palAt(id, t) {
     if (id !== 'court') return PAL[id];
@@ -1189,7 +1197,7 @@
 
   function stressed(w) { for (var i = 0; i < STRESS.length; i++) if (Math.abs(STRESS[i] - w.t0) < .02) return true; return false; }
   var CAPPX = 52, CAPMIN = 1e9;
-  function capStart(c) { return c.t0 - .04; }
+  function capStart(c) { return c === CAPS[0] ? Math.max(.5, c.t0 - .04) : c.t0 - .04; }   /* frame 0 stays clean until 0.5 s */
   function captions(g, t, alpha) {
     var card0 = null, ci = -1;
     CAPS.forEach(function (c, i) { if (t >= capStart(c)) { card0 = c; ci = i; } });
@@ -1355,8 +1363,8 @@
     });
     return best;
   }
-  var GAIN = { c1: .00052, t1: .00095, th: .00063, sw: .00054, t2: .00078, an: .00041, t3: .0008, w1: .00088, w2: .00052 };   /* w3 sits in the open pause before the end line (no duck): half the gain */   /* relative only: render.mjs peak-normalizes the stem; voiceover.py sets the voice from duck.smr_db against the room bed */
-  var TYPE = { c1: 'click', t1: 'tick', th: 'thud', sw: 'swish', t2: 'tick', an: 'thump', t3: 'tick', w1: 'slap', w2: 'slap' };
+  var GAIN = { sp: .0007, c1: .00052, t1: .00095, th: .00063, sw: .00054, t2: .00078, an: .00066, t3: .0008, w1: .00088, w2: .00052 };   /* w3 sits in the open pause before the end line (no duck): half the gain */   /* relative only: render.mjs peak-normalizes the stem; voiceover.py sets the voice from duck.smr_db against the room bed */
+  var TYPE = { sp: 'snip', c1: 'click', t1: 'tick', th: 'thud', sw: 'swish', t2: 'tick', an: 'thump', t3: 'tick', w1: 'slap', w2: 'slap' };
   function initTimes() {
     /* each wipe gets a short paper slap as the tear starts (LESSONS #609: pushed directly, measured under the words) */
     /* on the tear's first frame, or just before it when the next line already speaks there (the meter reads the

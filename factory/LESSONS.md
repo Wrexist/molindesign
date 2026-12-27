@@ -415,7 +415,11 @@ Read 2026-11-04 05:50 UTC; Nov 6–11 rows added 2026-11-11 05:50 UTC. YT = YouT
 - Wow: the 5G status tile (the film's thread since frame 0) rides the coral chart line from SLOW through the crossing to FAST.
 - Tooling: the container restarted mid-fix and the resumed director was lost. A fresh director told "some fixes may be half-applied, read film.js first" picked it up cleanly. Save fix lists to a file so they survive.
 
-### gaspump (#56), jury r1 6.9 / Truth 8.5 → r2 6.8 / Truth 8.5, parked Dec 26
+### gaspump (#56), jury r1 6.9 / Truth 8.5 → r2 6.8 / Truth 8.5, parked Dec 26 → rescue r3 (fresh) 6.7 / Truth 8.5, dropped Dec 27
+- Rescue failed: every r2 fix landed and every gate passed, yet a fresh jury found a new set of LESSONS repeats (Wi-Fi arcs on a phone with no Wi-Fi meaning, frame 0 without the pump, quote plates under 36 px, a low-only flame thud at −30 dB RMS). Three rounds that don't climb means drop: the topic's picture never showed its own subject on frame 0.
+- The jury meter's ≥3 dB-under-voice peak rule caps the hero thump; get loudness from 1–3 kHz content and RMS, not from more low end.
+- A brightness `ctx.filter` on the software canvas made every frame render ~10× slower; use lighter fills.
+- When a quote card must leave at a fixed beat, cut the quote at an earlier line instead of fighting readcheck.
 - Two juries, two different fix lists: r1 asked for a bigger stamp, a neutral end card and the scope at 48 px; a fresh r2 then docked five LESSONS repeats the fix round introduced or left (frame 0 at 5 words, half-empty stage under the story wipe, label sitting at the nozzle, stamp thump at −27 dB RMS, a merged credit). Before re-rendering a fix round, re-run the whole LESSONS checklist, not only the jury's list.
 - A split credit must never cover words one source didn't print: the Florida sign wording credited "· API GUIDANCE" too (gps r2 lesson repeated). Give the second source its own exact chip.
 - A dimension label for "away from X" goes on the bracket between X and the hand, never at X; with the sound off a label at the nozzle reads as the opposite advice.
@@ -424,7 +428,6 @@ Read 2026-11-04 05:50 UTC; Nov 6–11 rows added 2026-11-11 05:50 UTC. YT = YouT
 - The flame and its thud land together; a hit 1 s after the picture reads as a mistake. A spark on screen needs its own sound.
 - Whisper placed "Not" about 0.28 s before the measured voice onset; a thump in a short gap between two lines needs ~0.3 s slack toward the next word for the effects gate.
 - readcheck counts quote marks and credit lines too (letters/15 + 1.5 s per string): with ~2.4 s for an act, keep plate lines ≤ 14 characters and make a long credit a tab that lives across the whole act.
-- Rescue scope (for next run): fixes 1–5 and 8 in out/jury-r2.md, then a FRESH jury. Truth risks are solved except the merged credit and the "appear to be" hedge on the tally footer.
 
 ### sellphone (#55), jury r1 7.3 / Truth 8.0 → r2 7.3 / Truth 8.0, parked; rescued Dec 25: fresh jury 7.0 / Truth 9.0, polish applied
 - A fix that removes one wrong label can leave a quote plate still printing ahead of its state change. r1 dropped READY FOR THE BUYER but the "...Find My and Activation Lock turn off." plate still printed at 28.6 s with both toggles ON. Key every result plate to the frame after the last state change it describes, and re-check the whole beat frame by frame, not only the flagged label.
